@@ -79,8 +79,27 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 
 |ID    | Descrição do Requisito  | Prioridade |
 |------|-----------------------------------------|----|
-|RF-001| Permitir que o usuário cadastre tarefas | ALTA | 
-|RF-002| Emitir um relatório de tarefas no mês   | MÉDIA |
+|RF-001| Permitir que o usuário se cadastre como cliente na plataforma | ALTA | 
+|RF-002| Permitir que o usuário cadastre seu negócio como MEI/Autônomo | ALTA |
+|RF-003| Permitir que o prestador de serviço cadastre um preduto ou serviço prestado, indicando detalhes | ALTA |
+|RF-004| Permitir que os clientes visualizem os prestadores de serviço, assim como os produtos e serviços ofertados | ALTA |
+|RF-005| Permitir que os clientes filtrem serviços e prestadores de serviço de acordo com suas preferÊncias | MÉDIA |
+|RF-006| Permitir que o cliente faça uma solicitação de orçamento ou de compra para o prestador de serviços/vendedor | ALTA |
+|RF-007| Permitir que o prestador de serviço consiga visualizar e responder à solicitação de orçamento e compra | ALTA |
+|RF-008| Permitir que tanto os clientes quanto os prestadores de serviço visualizem um histórico de vendas/serviços prestados | MÉDIA |
+|RF-009| Permitir que os cliente anexem os recibos de pagemento ao histórico da venda/contrato | BAIXA |
+|RF-010| Permitir que o prestador registre a forma de pagamento usada pelo cliente e emita um recibo por PDF para a finalização do serviço/venda | ALTA |
+|RF-011| Permitir que tanto os clientes quanto os prestadores de serviço se avaliem após serviços e/ou vendas realizadas | BAIXA |
+|RF-012| Permitir que o prestador de serviço classifique seus clientes com etiquetas que auxiliem na gerência do negócio | BAIXA |
+|RF-013| Permitir que o prestador de serviço cadastre o estoque de seu negócio | ALTA |
+|RF-014| Permitir que o prestador de serviço parametrize os alertas de estoque | MÉDIA |
+|RF-015| Emitir ao prestador de serviço alertas sobre o estoque | MÉDIA |
+|RF-016| Atualizar automaticamente o estoque do negócio a partir das vendas e serviços realizados | ALTA |
+|RF-017| Permitir que o prestador gerencie os pagamentos efetuados e recebidos | ALTA |
+|RF-018| Permitir que o prestador insira os dados de investimento e despesas do negócio | MÉDIA |
+|RF-019| Permitir que o prestador de serviços visualize gráficos de finanças e relatórios do negócio | BAIXO |
+|RF-020| Permitir que o prestador de serviços emita os contratos de serviço via PDF | MÉDIA |
+|RF-021| Permitir que o prestador de serviços a domicílio visualize um mapa dos clientes com serviços agendados para um sugestão de rota a seguir no atendimento | BAIXA |
 
 ### Requisitos não Funcionais
 
