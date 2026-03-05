@@ -16,12 +16,15 @@ Nesse momento, o grupo pode optar por fazer uso  de ferramentas como Design Thin
 
 ## Objetivos
 
-Aqui você deve descrever os objetivos do trabalho indicando que o objetivo geral é desenvolver um software para solucionar o problema apresentado acima. 
+A aplicação tem como objetivo oferecer uma solução completa e simplificada de gestão para Microempreendedores Individuais (MEIs), reunindo, em um único ambiente digital, as principais informações que impactam o dia a dia do negócio.
 
-Apresente também alguns (pelo menos 2) objetivos específicos dependendo de onde você vai querer concentrar a sua prática investigativa, ou como você vai aprofundar no seu trabalho.
- 
-> **Links Úteis**:
-> - [Objetivo geral e objetivo específico: como fazer e quais verbos utilizar](https://blog.mettzer.com/diferenca-entre-objetivo-geral-e-objetivo-especifico/)
+Muitos MEIs atuam de forma autônoma e acumulam diversas funções, como atendimento ao cliente, controle financeiro, organização de agenda, gestão de estoque e cumprimento de obrigações burocráticas. Essa sobrecarga pode gerar desorganização, perda de informações importantes e dificuldade na tomada de decisões estratégicas.
+
+Diante desse cenário, a proposta do aplicativo é centralizar e automatizar processos essenciais da gestão, permitindo que o empreendedor tenha maior controle sobre seu empreendimento.
+
+A aplicação busca oferecer recursos inteligentes que gerem dados capazes de auxiliar na tomada de decisões baseadas em informações concretas, contribuindo para o crescimento sustentável do negocio. Outro objetivo importante é reduzir a complexidade da parte burocrática, possibilitando a visualização de documentos de forma prática e organizada.
+
+Assim, a aplicação não apenas organiza informações, mas também transforma dados em estratégias, promovendo mais profissionalismo, eficiência e competitividade para o microempreendedor individual.
 
 ## Justificativa
 
