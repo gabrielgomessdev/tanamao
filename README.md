@@ -1,4 +1,4 @@
-# TÍTULO DO PROJETO
+# App de Gestão de Negócio para MEIs/autônomos
 
 `Análise e Desenvolvimento de Sistemas`
 
@@ -6,7 +6,9 @@
 
 `3º Semestre`
 
-Descrever resumidamente, em um ou dois parágrafos, o projeto que está sendo desenvolvido.
+O projeto consiste no desenvolvimento de um aplicativo mobile voltado para Microempreendedores Individuais (MEIs) e profissionais autônomos, com o objetivo de centralizar a gestão do negócio em uma única plataforma. A solução integra módulos de cadastro de clientes, controle financeiro, agendamento de serviços, gerenciamento de estoque e emissão de documentos como recibos e contratos digitais, eliminando a necessidade de múltiplos sistemas isolados.
+<br/><br/>
+Além das ferramentas de gestão, o aplicativo conta com um marketplace de serviços onde usuários podem buscar e contratar profissionais cadastrados na plataforma. Com recursos como relatórios de desempenho, integração com meios de pagamento e sistema de fidelidade, o app busca reduzir a burocracia do dia a dia e conectar profissionais a novos clientes, impulsionando o crescimento do negócio.
 
 ## Integrantes
 
