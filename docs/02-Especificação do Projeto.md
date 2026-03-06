@@ -42,17 +42,22 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 
 |EU COMO... `PERSONA`| QUERO/PRECISO ... `FUNCIONALIDADE` |PARA ... `MOTIVO/VALOR`                 |
 |--------------------|------------------------------------|----------------------------------------|
-|Usuário do sistema  | Registrar minhas tarefas           | Não esquecer de fazê-las               |
-|Administrador       | Alterar permissões                 | Permitir que possam administrar contas |
+|Profissional autônomo | Cadastrar clientes e visualizar seu histórico de serviços | Ter controle do relacionamento e facilitar atendimentos futuros |
+|Profissional autônomo | Classificar clientes por perfil (inadimplente, frequente, rentável) | Priorizar atendimentos e tomar decisões estratégicas |
+|Profissional autônomo | Registrar e gerenciar minha agenda de serviços | Não perder compromissos e organizar minha rotina |
+|Profissional autônomo | Configurar agendamentos recorrentes | Evitar reagendamentos manuais de serviços fixos |
+|Profissional autônomo | Registrar pagamentos e inadimplências | Saber exatamente quanto tenho a receber |
+|Profissional autônomo | Emitir recibos e contratos com assinatura digital | Formalizar cobranças e acordos de forma prática |
+|Profissional autônomo | Controlar despesas, investimentos e visualizar relatórios financeiros | Entender minha margem de lucro e planejar melhor |
+|Profissional autônomo | Gerenciar meu estoque e receber alertas de reposição | Evitar falta de insumos durante os atendimentos |
+|Profissional autônomo | Visualizar relatórios de rentabilidade e horários mais lucrativos | Focar esforços onde o retorno é maior |
+|Profissional autônomo | Cadastrar meus serviços no marketplace da plataforma | Atrair novos clientes além da minha rede atual |
+|Profissional autônomo | Criar programas de pontos e cupons para clientes | Fidelizar e reativar clientes inativos |
+|Profissional autônomo | Visualizar no mapa a localização dos meus clientes | Planejar a rota mais econômica para atendimentos a domicílio |
+|Cliente contratante	  | Buscar e contratar profissionais disponíveis na minha região | Encontrar serviços de confiança de forma rápida |
+|Cliente contratante	  | Visualizar avaliações e preços antes de contratar | Tomar decisões seguras e sem surpresas na cobrança |
+|Cliente contratante	  | Acumular pontos a cada serviço contratado | Obter descontos em contratações futuras |
 
-Apresente aqui as histórias de usuário que são relevantes para o projeto de sua solução. As Histórias de Usuário consistem em uma ferramenta poderosa para a compreensão e elicitação dos requisitos funcionais e não funcionais da sua aplicação. Se possível, agrupe as histórias de usuário por contexto, para facilitar consultas recorrentes à essa parte do documento.
-
-> **Links Úteis**:
-> - [Histórias de usuários com exemplos e template](https://www.atlassian.com/br/agile/project-management/user-stories)
-> - [Como escrever boas histórias de usuário (User Stories)](https://medium.com/vertice/como-escrever-boas-users-stories-hist%C3%B3rias-de-usu%C3%A1rios-b29c75043fac)
-> - [User Stories: requisitos que humanos entendem](https://www.luiztools.com.br/post/user-stories-descricao-de-requisitos-que-humanos-entendem/)
-> - [Histórias de Usuários: mais exemplos](https://www.reqview.com/doc/user-stories-example.html)
-> - [9 Common User Story Mistakes](https://airfocus.com/blog/user-story-mistakes/)
 
 ## Modelagem do Processo de Negócio 
 
