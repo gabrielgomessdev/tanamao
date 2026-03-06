@@ -14,22 +14,22 @@ Aqui estão as personas para o projeto:
 **1. Ana Souza, 34 anos — Manicure e designer de unhas**
 Ana é autônoma há 6 anos, atende em casa e faz visitas a domicílio. Tem o ensino médio completo e aprendeu a profissão em cursos técnicos. Usa o WhatsApp para agendar clientes e um caderno para anotar pagamentos, mas frequentemente perde o controle de quem está devendo. Seu maior desafio é organizar a agenda, evitar furos de horário e saber no fim do mês quanto realmente lucrou. Quer crescer, mas sente que a bagunça administrativa a impede.
 
----
+<br/>
 
 **2. Carlos Mendes, 28 anos — Desenvolvedor freelancer**
 Carlos é formado em Sistemas de Informação e trabalha remotamente para múltiplos clientes simultaneamente. É organizado com código, mas tem dificuldade em gerir contratos, prazos e cobranças. Já perdeu dinheiro por esquecer de faturar horas trabalhadas e tem receio de situações de inadimplência. Busca uma solução que centralize seus clientes, contratos e financeiro sem precisar de várias ferramentas diferentes.
 
----
+<br/>
 
 **3. Márcia Oliveira, 45 anos — Doceira e confeiteira**
 Márcia tem um pequeno negócio de doces e bolos sob encomenda, registrado como MEI. Compra insumos semanalmente e tem dificuldade em controlar o estoque, o que frequentemente resulta em compras desnecessárias ou falta de ingredientes na hora errada. Usa planilhas básicas, mas não tem familiaridade com tecnologia. Precisa de algo simples, visual e que a avise quando os ingredientes estiverem acabando.
 
----
+<br/>
 
 **4. Rafael Torres, 38 anos — Eletricista**
 Rafael é MEI há 5 anos e presta serviços residenciais e comerciais. Boa parte dos seus clientes está espalhada pela cidade, e ele perde tempo planejando rotas de atendimento. Tem dificuldade em emitir recibos e contratos no local do serviço e já teve problemas com clientes que negaram ter contratado determinado serviço. Quer poder fechar contratos, assinar digitalmente e emitir recibos diretamente pelo celular, além de otimizar seu deslocamento.
 
----
+<br/>
 
 **5. Juliana Castro, 22 anos — Usuária contratante de serviços**
  Juliana é estudante universitária e mora sozinha pela primeira vez. Frequentemente precisa contratar serviços como diaristas, encanadores e eletricistas, mas não sabe em quem confiar e tem medo de ser cobrada de forma abusiva. Prefere resolver tudo pelo celular, valoriza avaliações de outros usuários e quer transparência no preço antes de fechar qualquer serviço. Representa o lado consumidor do marketplace da plataforma.
