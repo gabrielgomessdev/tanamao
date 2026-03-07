@@ -3,11 +3,15 @@
 Texto descritivo com a visão geral do projeto abordado. Inclui o contexto, o problema, os objetivos, a justificativa e o público-alvo do projeto.
 
 ## Problema
-Nesse momento você deve apresentar o problema que a sua aplicação deve  resolver. No entanto, não é a hora de comentar sobre a aplicação.
+O Microempreendedor Individual (MEI) representa uma parcela significativa dos pequenos negócios no Brasil e exerce um papel importante na economia, especialmente em atividades comerciais e na prestação de serviços. No entanto, por atuarem de forma autônoma ou com equipes reduzidas, esses profissionais frequentemente precisam assumir simultaneamente diversas responsabilidades relacionadas à gestão do próprio negócio.
 
-Descreva também o contexto em que essa aplicação será usada, se  houver: empresa, tecnologias, etc. Novamente, descreva apenas o que de  fato existir, pois ainda não é a hora de apresentar requisitos  detalhados ou projetos.
+Entre essas responsabilidades estão o acompanhamento de clientes, a organização de compromissos e prazos, o controle de movimentações financeiras, o registro de despesas e receitas, além do acompanhamento das atividades operacionais do empreendimento. Na prática, essas informações costumam ser registradas em diferentes formatos e locais, como anotações em cadernos, planilhas eletrônicas ou múltiplos aplicativos independentes.
 
-Nesse momento, o grupo pode optar por fazer uso  de ferramentas como Design Thinking, que permite um olhar de ponta a ponta para o problema.
+Essa dispersão de informações pode dificultar a organização e a visualização geral do funcionamento do negócio. Quando os dados não estão estruturados ou centralizados, torna-se mais complexo acompanhar o desempenho das atividades, manter registros organizados ao longo do tempo e utilizar as informações disponíveis para apoiar decisões estratégicas.
+
+Além disso, a falta de ferramentas integradas e acessíveis voltadas especificamente para a realidade do microempreendedor pode limitar a capacidade de análise e planejamento do negócio. Muitos sistemas de gestão existentes são desenvolvidos para empresas de maior porte, possuindo estruturas complexas ou custos que nem sempre são compatíveis com a realidade do MEI.
+
+Diante desse contexto, observa-se a necessidade de soluções digitais que auxiliem o microempreendedor na organização e no acompanhamento das informações relacionadas ao seu negócio. Uma aplicação voltada para esse público pode contribuir para a centralização dos dados, a melhor visualização das informações e o apoio à gestão cotidiana do empreendimento.
 
 > **Links Úteis**:
 > - [Objetivos, Problema de pesquisa e Justificativa](https://medium.com/@versioparole/objetivos-problema-de-pesquisa-e-justificativa-c98c8233b9c3)
