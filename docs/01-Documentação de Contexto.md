@@ -13,11 +13,6 @@ Além disso, a falta de ferramentas integradas e acessíveis voltadas especifica
 
 Diante desse contexto, observa-se a necessidade de soluções digitais que auxiliem o microempreendedor na organização e no acompanhamento das informações relacionadas ao seu negócio. Uma aplicação voltada para esse público pode contribuir para a centralização dos dados, a melhor visualização das informações e o apoio à gestão cotidiana do empreendimento.
 
-> **Links Úteis**:
-> - [Objetivos, Problema de pesquisa e Justificativa](https://medium.com/@versioparole/objetivos-problema-de-pesquisa-e-justificativa-c98c8233b9c3)
-> - [Matriz Certezas, Suposições e Dúvidas](https://medium.com/educa%C3%A7%C3%A3o-fora-da-caixa/matriz-certezas-suposi%C3%A7%C3%B5es-e-d%C3%BAvidas-fa2263633655)
-> - [Brainstorming](https://www.euax.com.br/2018/09/brainstorming/)
-
 ## Objetivos
 
 A aplicação tem como objetivo oferecer uma solução completa e simplificada de gestão para Microempreendedores Individuais (MEIs), reunindo, em um único ambiente digital, as principais informações que impactam o dia a dia do negócio.
