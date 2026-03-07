@@ -190,6 +190,37 @@ O gerenciamento adequado de tarefas contribuirá para que o projeto alcance alto
 
 ## Gestão de Orçamento
 
-O processo de determinar o orçamento do projeto é uma tarefa que depende, além dos produtos (saídas) dos processos anteriores do gerenciamento de custos, também de produtos oferecidos por outros processos de gerenciamento, como o escopo e o tempo.
+### Custos de Recursos Humanos (Auxílios/Bolsas)
 
-![Orçamento](img/02-orcamento.png)
+![Custos de Recursos Humanos](img/RecursosHumanos.png)
+
+*Observação: Os valores representam possíveis bolsas de estudo/iniciação científica ou auxílio para os estudantes envolvidos no projeto.*
+
+### Infraestrutura Tecnológica (Serviços em Nuvem e Ferramentas)
+
+![Infraestrutura Tecnológica](img/InfraestruturaTecnologica.png)
+
+### Equipamentos
+
+![Equipamentos](img/Equipamentos.png)
+
+*Observação: Considera-se que os alunos utilizarão seus próprios notebooks/computadores para desenvolvimento.*
+
+### Software e Licenças
+
+![Infraestrutura Tecnológica](img/SoftwareElicenças.png)
+
+### Software e Licenças
+
+![Infraestrutura Tecnológica](img/OutrosCustos.png)
+
+### Resumo de Custos
+
+![Infraestrutura Tecnológica](img/ResumoDeCustos.png)
+
+## Observações Importantes
+
+- O projeto prevê o desenvolvimento para aplicações móveis (Android e iOS).
+- O prazo estimado para conclusão do projeto é de **5 meses**.
+- Será considerado o uso de **serviços em nuvem com planos gratuitos**, sempre que possível.
+- O projeto será realizado **de forma remota**, sem necessidade de encontros presenciais.
