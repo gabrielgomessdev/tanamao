@@ -170,17 +170,17 @@ A matriz deve contemplar todos os elementos relevantes que fazem parte do sistem
 
 # Gerenciamento de Projeto
 
-De acordo com o PMBoK v6 as dez áreas que constituem os pilares para gerenciar projetos, e que caracterizam a multidisciplinaridade envolvida, são: Integração, Escopo, Cronograma (Tempo), Custos, Qualidade, Recursos, Comunicações, Riscos, Aquisições, Partes Interessadas. Para desenvolver projetos um profissional deve se preocupar em gerenciar todas essas dez áreas. Elas se complementam e se relacionam, de tal forma que não se deve apenas examinar uma área de forma estanque. É preciso considerar, por exemplo, que as áreas de Escopo, Cronograma e Custos estão muito relacionadas. Assim, se eu amplio o escopo de um projeto eu posso afetar seu cronograma e seus custos.
+O gerenciamento do projeto foi organizado em três aspectos principais: gerenciamento de tempo, gerenciamento de equipe e gestão de orçamento, apresentados a seguir.
 
 ## Gerenciamento de Tempo
 
-Com diagramas bem organizados que permitem gerenciar o tempo nos projetos, o gerente de projetos agenda e coordena tarefas dentro de um projeto para estimar o tempo necessário de conclusão.
+Para o gerenciamento de tempo do projeto, foi realizada a definição das tarefas, suas dependências e o período estimado para a execução de cada atividade.
 
-![Diagrama de rede simplificado notação francesa (método francês)](img/02-diagrama-rede-simplificado.png)
+Inicialmente, as atividades foram estruturadas e organizadas em etapas, permitindo visualizar a sequência lógica de execução do projeto. Em seguida, foi elaborado o cronograma utilizando o Gráfico de Gantt, que apresenta visualmente as atividades planejadas, suas datas de início e término e a duração estimada de cada tarefa.
 
-O gráfico de Gantt ou diagrama de Gantt também é uma ferramenta visual utilizada para controlar e gerenciar o cronograma de atividades de um projeto. Com ele, é possível listar tudo que precisa ser feito para colocar o projeto em prática, dividir em atividades e estimar o tempo necessário para executá-las.
+A figura a seguir apresenta o diagrama de atividades do projeto e o cronograma planejado.
 
-![Gráfico de Gantt](img/02-grafico-gantt.png)
+![Gráfico de Gantt](img/02-grafico-gantt.jpg)
 
 ## Gerenciamento de Equipe
 
