@@ -27,12 +27,8 @@ Assim, a aplicação não apenas organiza informações, mas também transforma 
 
 ## Justificativa
 
-Descreva a importância ou a motivação para trabalhar com esta aplicação que você escolheu. Indique as razões pelas quais você escolheu seus objetivos específicos ou as razões para aprofundar em certos aspectos do software.
-
-O grupo de trabalho pode fazer uso de questionários, entrevistas e dados estatísticos, que podem ser apresentados, com o objetivo de esclarecer detalhes do problema que será abordado pelo grupo.
-
-> **Links Úteis**:
-> - [Como montar a justificativa](https://guiadamonografia.com.br/como-montar-justificativa-do-tcc/)
+O projeto foi criado com o intuito de ajudar o Microempreendedor Individual (MEI) a organizar e profissionalizar sua gestão. A ideia é sistematizar e digitalizar procedimentos que anteriormente eram feitos de forma manual, criando uma solução centralizada que facilite as tarefas do dia a dia e apoie na gestão estratégica do negócio. Ao automatizar processos burocráticos e gerar métricas claras de desempenho, a aplicação permite que o empreendedor passe a planejar seu crescimento utilizando-se de uma visão ampla de negócio. A escolha por uma interface mobile-first e pela integração direta entre prestador e cliente acompanha a evolução dos hábitos digitais do público, facilitando tanto a organização interna quanto a expansão da venda de serviços.
+Dessa forma, o projeto se posiciona como um aliado real do autônomo, oferecendo praticidade, eficiência e mais profissionalismo para quem precisa administrar tudo sozinho.
 
 ## Público-Alvo
 
