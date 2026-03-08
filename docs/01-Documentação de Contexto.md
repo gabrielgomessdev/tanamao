@@ -1,6 +1,8 @@
 # Introdução
 
-Texto descritivo com a visão geral do projeto abordado. Inclui o contexto, o problema, os objetivos, a justificativa e o público-alvo do projeto.
+O avanço da economia digital tem ampliado o espaço para Microempreendedores Individuais (MEIs) e profissionais autônomos, que muitas vezes precisam gerenciar sozinhos todas as frentes do próprio negócio. Sem ferramentas adequadas, informações como agenda, finanças, clientes e estoque acabam dispersas em cadernos, planilhas e aplicativos distintos, dificultando a organização e a tomada de decisões.
+<br/> <br/>
+Diante disso, o presente projeto propõe o desenvolvimento de um aplicativo mobile voltado para esse público, com o objetivo de centralizar a gestão do negócio em uma única plataforma. A solução integra funcionalidades de controle financeiro, agendamento, gestão de clientes, estoque e emissão de documentos, além de um marketplace onde usuários podem buscar e contratar profissionais. Com uma interface acessível e recursos de análise de desempenho, a aplicação busca reduzir a burocracia do dia a dia e oferecer ao empreendedor mais organização, profissionalismo e capacidade de crescimento.
 
 ## Problema
 O Microempreendedor Individual (MEI) representa uma parcela significativa dos pequenos negócios no Brasil e exerce um papel importante na economia, especialmente em atividades comerciais e na prestação de serviços. No entanto, por atuarem de forma autônoma ou com equipes reduzidas, esses profissionais frequentemente precisam assumir simultaneamente diversas responsabilidades relacionadas à gestão do próprio negócio.
