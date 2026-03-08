@@ -1,10 +1,5 @@
 # Especificações do Projeto
 
-<span style="color:red">Pré-requisitos: <a href="1-Documentação de Contexto.md"> Documentação de Contexto</a></span>
-
-Definição do problema e ideia de solução a partir da perspectiva do usuário. É composta pela definição do  diagrama de personas, histórias de usuários, requisitos funcionais e não funcionais além das restrições do projeto.
-
-Apresente uma visão geral do que será abordado nesta parte do documento, enumerando as técnicas e/ou ferramentas utilizadas para realizar a especificações do projeto
 
 ## Personas
 
@@ -149,20 +144,25 @@ O projeto está restrito pelos itens apresentados na tabela a seguir.
 
 ## Diagrama de Casos de Uso
 
-O diagrama de casos de uso é o próximo passo após a elicitação de requisitos, que utiliza um modelo gráfico e uma tabela com as descrições sucintas dos casos de uso e dos atores. Ele contempla a fronteira do sistema e o detalhamento dos requisitos funcionais com a indicação dos atores, casos de uso e seus relacionamentos. 
+### Fluxo 1 - Processo de Venda
+<img src="img/DiagramaCasodeUso1.png" width="80%">
 
-As referências abaixo irão auxiliá-lo na geração do artefato “Diagrama de Casos de Uso”.
+### Fluxo 2 - Gerenciamento do Negócio
+<img src="img/DiagramaCasodeUso2.png">
 
-> **Links Úteis**:
-> - [Criando Casos de Uso](https://www.ibm.com/docs/pt-br/elm/6.0?topic=requirements-creating-use-cases)
-> - [Como Criar Diagrama de Caso de Uso: Tutorial Passo a Passo](https://gitmind.com/pt/fazer-diagrama-de-caso-uso.html/)
-> - [Lucidchart](https://www.lucidchart.com/)
-> - [Astah](https://astah.net/)
-> - [Diagrams](https://app.diagrams.net/)
 
 # Matriz de Rastreabilidade
 ![Matriz de Rastreabilidade](img/MATRIZ_pages-to-jpg-0001.png)
 Observação: Visando a redução da tabela para facilitar a leitura, os requisitos não funcionais foram selecionados pelo time de analistas responsável de acordo com sua relevância para as relações estabelecidas.
+
+#### Legenda da Matriz de Rastreabilidade
+
+| Sigla | Significado |
+|------|-------------|
+| **RF** | Requisito Funcional |
+| **RNF** | Requisito Não Funcional |
+| **DCU** | Diagrama de Caso de Uso |
+| **Stakeholders** | Partes interessadas no sistema |
 
 # Gerenciamento de Projeto
 
