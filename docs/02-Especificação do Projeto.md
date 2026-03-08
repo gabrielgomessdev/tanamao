@@ -125,8 +125,13 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 |ID     | Descrição do Requisito  |Prioridade |
 |-------|-------------------------|----|
 |RNF-001| O sistema deve ser responsivo para rodar em diferentes telas de dispositivos móveis | MÉDIA | 
-|RNF-002| Deve processar requisições do usuário em no máximo 3s |  BAIXA |
-|RNF-003|  |  |
+|RNF-002| O sistema deve processar requisições do usuário em no máximo 3s, em condições normais de uso |  BAIXA |
+|RNF-003| O sistema deve armazenar dados pessoais e empresariais de forma segura, adotando criptografia e seguindo as diretrizes da LGPD | ALTA |
+|RNF-004| O sistema deve exigir autenticação por meio de login e senha para acesso às funcionalidades que não sejam de cadastro de usuário | ALTA |
+|RNF-005| A interface do sistema deve ser intuitiva e permitir que usuários realizem as operações sem dificuldades e sem a ajuda de terceiros | ALTA |
+|RNF-006| O sistema deve estar disponível 99% do tempo | ALTA |
+|RNF-007| O sistema deve seguir boas práticas de acessibilidade | ALTA |
+|RNF-008| O sistema deve exibir mensagens de erro claras e amigáveis ao usuário | ALTA |
 
 
 ## Restrições
@@ -138,8 +143,9 @@ O projeto está restrito pelos itens apresentados na tabela a seguir.
 |01| O projeto deverá ser entregue até o final do semestre |
 |02| Não pode ser desenvolvido um módulo de backend        |
 |03| A solução deve ser desenvolvida em React Native       |
+|04| O sistema deve atender às regras definidas no documento de requisitos |
+|05| O desenvolvimento será realizado com as ferramentas indicadas pela instituição |
 
-Enumere as restrições à sua solução. Lembre-se de que as restrições geralmente limitam a solução candidata.
 
 ## Diagrama de Casos de Uso
 
