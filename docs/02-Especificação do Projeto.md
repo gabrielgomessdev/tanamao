@@ -184,10 +184,7 @@ A figura a seguir apresenta o diagrama de atividades do projeto e o cronograma p
 
 ## Gerenciamento de Equipe
 
-O gerenciamento adequado de tarefas contribuirá para que o projeto alcance altos níveis de produtividade. Por isso, é fundamental que ocorra a gestão de tarefas e de pessoas, de modo que os times envolvidos no projeto possam ser facilmente gerenciados. 
-
-![Simple Project Timeline](img/02-project-timeline.png)
-
+![Simple Project Timeline](img/CronogramaGerenciamentoEquipe.jpg)
 ## Gestão de Orçamento
 
 ### Custos de Recursos Humanos (Auxílios/Bolsas)
