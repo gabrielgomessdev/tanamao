@@ -21,6 +21,27 @@ As referências abaixo irão auxiliá-lo na geração do artefato “Diagramas d
 > - [Fluxograma online: seis sites para fazer gráfico sem instalar nada | Produtividade | TechTudo](https://www.techtudo.com.br/listas/2019/03/fluxograma-online-seis-sites-para-fazer-grafico-sem-instalar-nada.ghtml)
 
 ## Wireframes
+### Solicitações de Serviço
+**Visualização**
+
+<table align="center">
+<tr>
+<td align="center">
+
+<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4/blob/main/docs/img/%5BMEI%5DSolicita%C3%A7%C3%B5es-de-Servi%C3%A7o.png" width="400"><br>
+<b>Interface do Profissional (MEI / Autônomo)</b>
+
+</td>
+
+<td align="center">
+
+<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4/blob/main/docs/img/%5BCliente%5DSolicita%C3%A7%C3%B5es-de-Servi%C3%A7o.png" width="400"><br>
+<b>Interface do Cliente</b>
+
+</td>
+</tr>
+</table>
+
 
 ![Exemplo de Wireframe](img/wireframe-example.png)
 
