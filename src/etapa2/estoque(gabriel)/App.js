@@ -9,9 +9,10 @@ import Navbar from './components/navbar';
 const Estoque = () => {
   return (
     <>
-      <Header title={'Estoque'} />
+      <Header title={'APP MEI'} />
       <Container>
-        <Text style={styles.text}>Nome do estabelecimento</Text>
+      <Text style={styles.title}>Estoque</Text>
+        <Text style={styles.subtitle}>Nome do estabelecimento</Text>
         <Body />
       </Container>
       <Navbar />
@@ -20,13 +21,22 @@ const Estoque = () => {
 };
 
 const styles = StyleSheet.create({
-  text: {
-    fontSize: 18,
+  title: {
+    fontSize: 25,
     textAlign: 'center',
     margin: 18,
     fontWeight: 'bold',
-    padding: 12,
+    paddingTop: 12,
+    paddingBottom: 0,
   },
+  subtitle: {
+    fontSize: 18,
+    textAlign: 'center',
+    margin: 12,
+    fontWeight: '',
+    paddingBottom: 12,
+  },
+  
 });
 
 export default Estoque;
