@@ -42,8 +42,29 @@ As referências abaixo irão auxiliá-lo na geração do artefato “Diagramas d
 </tr>
 </table>
 
+### Contas a pagar e receber
 
-![Exemplo de Wireframe](img/wireframe-example.png)
+<table align="center">
+<tr>
+<td align="center">
+
+<img src="img/Wireframe%20-%20Contas%20a%20pagar%20e%20receber%201.png" width="400">
+
+
+<b>Contas a pagar e Receber</b>
+
+</td>
+
+<td align="center">
+
+<img src="img/Wireframe%20-%20Contas%20a%20pagar%20e%20receber%202.png" width="400">
+
+
+<b>Modal Contas a pagar e receber</b>
+
+</td>
+</tr>
+</table>
 
 São protótipos usados em design de interface para sugerir a estrutura de um site web e seu relacionamentos entre suas páginas. Um wireframe web é uma ilustração semelhante do layout de elementos fundamentais na interface.
  
