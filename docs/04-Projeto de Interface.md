@@ -15,6 +15,31 @@ As referências abaixo irão auxiliá-lo na geração do artefato “Diagramas d
 > - [Fluxograma online: seis sites para fazer gráfico sem instalar nada | Produtividade | TechTudo](https://www.techtudo.com.br/listas/2019/03/fluxograma-online-seis-sites-para-fazer-grafico-sem-instalar-nada.ghtml)
 
 ## Wireframes
+
+### Cadastro
+<table align="center">
+<tr>
+<td align="center">
+
+<img src="img/estoque.png" width="400">
+
+
+<b>Cadastro de Cliente</b>
+
+</td>
+
+<td align="center">
+
+<img src="img/movimentar-estoque.png" width="400">
+
+
+<b>Cadastro de Prestador</b>
+
+</td>
+</tr>
+</table>
+
+
 ### Solicitações de Serviço
 **Visualização**
 
