@@ -31,7 +31,7 @@ RF-002 - Permitir que o usuário cadastre seu negócio como MEI/Autônomo.
 
 <td align="center">
 
-<img src="img/" width="400">
+<img src="img/Cadastro Prestador.png" width="400">
 
 
 <b>Cadastro de Prestador</b>
