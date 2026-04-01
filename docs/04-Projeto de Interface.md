@@ -22,8 +22,6 @@ As referências abaixo irão auxiliá-lo na geração do artefato “Diagramas d
 <td align="center">
 
 <img src="img/Cadastro Cliente.png" width="400">
-RF-001 - Permitir que o usuário se cadastre como cliente na plataforma;
-RF-002 - Permitir que o usuário cadastre seu negócio como MEI/Autônomo.
 
 <b>Cadastro de Cliente</b>
 
