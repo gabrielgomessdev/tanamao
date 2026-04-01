@@ -30,7 +30,7 @@ As referências abaixo irão auxiliá-lo na geração do artefato “Diagramas d
 
 <td align="center">
 
-<img src="img/movimentar-estoque.png" width="400">
+<img src="img/" width="400">
 
 
 <b>Cadastro de Prestador</b>
