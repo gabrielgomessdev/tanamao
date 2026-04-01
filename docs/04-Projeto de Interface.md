@@ -17,6 +17,10 @@ As referências abaixo irão auxiliá-lo na geração do artefato “Diagramas d
 ## Wireframes
 
 ### Cadastro
+
+RF-001 - Permitir que o usuário se cadastre como cliente na plataforma
+RF-002 - Permitir que o usuário cadastre seu negócio como MEI/Autônomo
+
 <table align="center">
 <tr>
 <td align="center">
