@@ -21,7 +21,7 @@ As referências abaixo irão auxiliá-lo na geração do artefato “Diagramas d
 <tr>
 <td align="center">
 
-<img src="img/Wireframe - Cadastro de Cliente.png" width="400">
+<img src="img/Cadastro Cliente.png" width="400">
 
 
 <b>Cadastro de Cliente</b>
