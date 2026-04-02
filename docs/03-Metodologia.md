@@ -9,6 +9,13 @@ Para o desenvolvimento do sistema, adotaremos a metodologia ágil SCRUM como bas
 
 Os artefatos do projeto são desenvolvidos a partir de diversas plataformas e a relação dos ambientes com seu respectivo propósito é apresentada na tabela que se segue.
 
+|Ambiente| Plataforma  | Link de Acesso|
+|------|--------------------|----|
+|Repositório do projeto e código fonte|Github |  | 
+|Framework| React Native |  |
+|Ambiente de Desenvolvimento|  |  |
+|Gerenciamento do Projeto| Github Projects |  |
+
 ## Controle de Versão
 
 A ferramenta de controle de versão adotada no projeto foi o
