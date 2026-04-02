@@ -3,7 +3,7 @@
 
 <span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Documentação de Especificação</a></span>
 
-Descreva aqui a metodologia de trabalho do grupo para atacar o problema. Definições sobre os ambiente de trabalho utilizados pela  equipe para desenvolver o projeto. Abrange a relação de ambientes utilizados, a estrutura para gestão do código fonte, além da definição do processo e ferramenta através dos quais a equipe se organiza (Gestão de Times).
+Para o desenvolvimento do sistema, adotaremos a metodologia ágil SCRUM como base do nosso processo de trabalho. O projeto será organizado em sprints - ciclos curtos e iterativos - que permitirão entregas incrementais e revisões periódicas por parte da equipe. Nosso compromisso é garantir que todas as funcionalidades sejam implementadas com qualidade, dentro dos prazos estabelecidos, mantendo flexibilidade para responder a mudanças nos requisitos ou na direção do projeto.
 
 ## Relação de Ambientes de Trabalho
 
