@@ -3,16 +3,20 @@
 
 ## Diagrama de Fluxo
 
-O diagrama apresenta o estudo do fluxo de interação do usuário com o sistema interativo e  muitas vezes sem a necessidade do desenho do design das telas da interface. Isso permite que o design das interações seja bem planejado e gere impacto na qualidade no design do wireframe interativo que será desenvolvido logo em seguida.
+Os diagramas de fluxo apresentados a seguir representam o comportamento e a navegação dos usuários dentro da aplicação, descrevendo as principais interações entre **Cliente**, **MEI** e o processo de **login**.
 
-O diagrama de fluxo pode ser desenvolvido com “boxes” que possuem internamente a indicação dos principais elementos de interface - tais como menus e acessos - e funcionalidades, tais como editar, pesquisar, filtrar, configurar - e a conexão entre esses boxes a partir do processo de interação. Você pode ver mais explicações e exemplos https://www.lucidchart.com/blog/how-to-make-a-user-flow-diagram.
+O objetivo desses fluxos é visualizar de forma clara o percurso do usuário no sistema, auxiliando no planejamento da interface, na definição das funcionalidades e na organização da experiência do usuário antes da implementação das telas.
 
-![Exemplo de Diagrama de Fluxo](img/diagramafluxo2.jpg)
+- **Fluxo de Login** — cadastro, autenticação, recuperação de senha e definição do tipo de usuário;
+- **Fluxo do Cliente** — busca de produtos/serviços, solicitação de orçamentos, compras e acompanhamento de pedidos;
+- **Fluxo do MEI** — gerenciamento financeiro, cadastro de produtos/serviços, controle de estoque e atendimento de solicitações.
 
-As referências abaixo irão auxiliá-lo na geração do artefato “Diagramas de Fluxo”.
+<img src="img/Fluxo Login.png" width="1000">
 
-> **Links Úteis**:
-> - [Fluxograma online: seis sites para fazer gráfico sem instalar nada | Produtividade | TechTudo](https://www.techtudo.com.br/listas/2019/03/fluxograma-online-seis-sites-para-fazer-grafico-sem-instalar-nada.ghtml)
+<img src="img/Fluxo Cliente.png" width="1000">
+
+<img src="img/Fluxo MEI.png" width="1000">
+
 
 ## Wireframes
 
