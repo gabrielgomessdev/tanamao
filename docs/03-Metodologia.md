@@ -73,14 +73,16 @@ Coloque  informações sobre detalhes da implementação do Scrum seguido pelo g
 
 As ferramentas empregadas no projeto são:
 
-- Editor de código.
-- Ferramentas de comunicação
-- Ferramentas de desenho de tela (_wireframing_)
+- Editor de código: **Expo Dev (React Native)**
+- Ferramentas de comunicação: **Microsoft Teams** e **WhatsApp**
+- Ferramentas de desenho de tela (_wireframing_): **Figma**
+- Ferramentas de modelagem e diagramas: **draw.io (diagrams.net)**
 
-O editor de código foi escolhido porque ele possui uma integração com o sistema de versão. As ferramentas de comunicação utilizadas possuem integração semelhante e por isso foram selecionadas. Por fim, para criar diagramas utilizamos essa ferramenta por melhor captar as necessidades da nossa solução.
+O editor de código foi escolhido porque permite o desenvolvimento rápido de aplicações mobile, com atualização em tempo real e fácil integração com diversas bibliotecas, além de facilitar os testes diretamente no dispositivo.
 
-Liste quais ferramentas foram empregadas no desenvolvimento do projeto, justificando a escolha delas, sempre que possível.
+As ferramentas de comunicação foram selecionadas por possibilitarem uma interação eficiente entre os membros da equipe. O Microsoft Teams permite reuniões, organização e compartilhamento de arquivos, enquanto o WhatsApp oferece uma comunicação rápida e prática no dia a dia.
+
+Para o desenho de telas, foi utilizado o Figma, pois é uma ferramenta colaborativa, de fácil uso e que permite representar visualmente as interfaces do sistema, facilitando o entendimento e validação da solução proposta.
+
+Já para a criação de diagramas, foi utilizado o draw.io (diagrams.net), por ser uma ferramenta prática, gratuita e amplamente utilizada para modelagem de sistemas, permitindo a construção de diferentes tipos de diagramas de forma simples e organizada.
  
-> **Possíveis Ferramentas que auxiliarão no gerenciamento**: 
-> - [Slack](https://slack.com/)
-> - [Github](https://github.com/)
