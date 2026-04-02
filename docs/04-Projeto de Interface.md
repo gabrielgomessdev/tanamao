@@ -71,7 +71,7 @@ RF-002 - Permitir que o usuário cadastre seu negócio como MEI/Autônomo
 <tr>
 <td align="center">
 
-<img src="img/Wireframe%20-%20Contas%20a%20pagar%20e%20receber%201.png" width="400">
+<img src="img/Wireframe - Gestão financeira.png" width="400">
 
 
 <b>Contas a pagar e Receber</b>
@@ -80,7 +80,7 @@ RF-002 - Permitir que o usuário cadastre seu negócio como MEI/Autônomo
 
 <td align="center">
 
-<img src="img/Wireframe%20-%20Contas%20a%20pagar%20e%20receber%202.png" width="400">
+<img src="img/Wireframe - Gestão financeira modal.png" width="400">
 
 
 <b>Modal Contas a pagar e receber</b>
