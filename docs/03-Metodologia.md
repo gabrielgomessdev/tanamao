@@ -75,7 +75,7 @@ As ferramentas empregadas no projeto são:
 
 - Editor de código: **Expo Dev (React Native)**
 - Ferramentas de comunicação: **Microsoft Teams** e **WhatsApp**
-- Ferramentas de desenho de tela (_wireframing_): **Figma**
+- Ferramentas de desenho de tela (_wireframe_): **Figma**
 - Ferramentas de modelagem e diagramas: **draw.io (diagrams.net)**
 
 O editor de código foi escolhido porque permite o desenvolvimento rápido de aplicações mobile, com atualização em tempo real e fácil integração com diversas bibliotecas, além de facilitar os testes diretamente no dispositivo.
