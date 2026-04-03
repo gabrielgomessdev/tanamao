@@ -69,6 +69,20 @@ RF-002 - Permitir que o usuário cadastre seu negócio como MEI/Autônomo
 </tr>
 </table>
 
+### Cadastro de Serviços/Produto
+
+RF-X - 
+
+RF-X - 
+
+<table align="center">
+<tr>
+<td align="center">
+
+<img src="img/Wireframe - CadastroProdutoServiços.png" width="400">
+
+<b>Cadastro de Produto e Serviços</b>
+
 ### Contas a pagar e receber
 
 <table align="center">
