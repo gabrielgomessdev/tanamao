@@ -10,7 +10,7 @@ Os artefatos do projeto são desenvolvidos a partir de diversas plataformas e a 
 |Ambiente| Plataforma  | Link de Acesso|
 |------|--------------------|----|
 |Repositório do projeto e código fonte|Github |  | 
-|Framework| React Native |  |
+|Framework| React Native | https://reactnative.dev/ |
 |Ambiente de Desenvolvimento|  |  |
 |Gerenciamento do Projeto| Github Projects |  |
 
