@@ -71,9 +71,7 @@ RF-002 - Permitir que o usuário cadastre seu negócio como MEI/Autônomo
 
 ### Cadastro de Serviços/Produto
 
-RF-X - 
-
-RF-X - 
+RF-003 - Permitir que o prestador de serviço cadastre um produto ou serviço prestado, indicando detalhes.
 
 <table align="center">
 <tr>
