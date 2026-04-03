@@ -79,7 +79,7 @@ RF-X -
 <tr>
 <td align="center">
 
-<img src="img/Wireframe - CadastroProdutoServiços.png" width="400">
+<img src="img/Wireframe - Cadastro ProdutoServiços.png" width="400">
 
 <b>Cadastro de Produto e Serviços</b>
 
