@@ -76,7 +76,7 @@ As ferramentas empregadas no projeto são:
 - Editor de código: **Expo Dev (React Native)**
 - Ferramentas de comunicação: **Microsoft Teams** e **WhatsApp**
 - Ferramentas de desenho de tela (_wireframe_): **Figma**
-- Ferramentas de modelagem e diagramas: **draw.io (diagrams.net)**
+- Ferramentas de modelagem e diagramas: **draw.io (diagrams.net) e Lucid**
 
 O editor de código foi escolhido porque permite o desenvolvimento rápido de aplicações mobile, com atualização em tempo real e fácil integração com diversas bibliotecas, além de facilitar os testes diretamente no dispositivo.
 
@@ -85,4 +85,5 @@ As ferramentas de comunicação foram selecionadas por possibilitarem uma intera
 Para o desenho de telas, foi utilizado o Figma, pois é uma ferramenta colaborativa, de fácil uso e que permite representar visualmente as interfaces do sistema, facilitando o entendimento e validação da solução proposta.
 
 Já para a criação de diagramas, foi utilizado o draw.io (diagrams.net), por ser uma ferramenta prática, gratuita e amplamente utilizada para modelagem de sistemas, permitindo a construção de diferentes tipos de diagramas de forma simples e organizada.
- 
+
+ Já para a construção dos fluxogramas, foi utilizado o Lucid, por ser uma ferramenta intuitiva e colaborativa, voltada especificamente para a criação de diagramas de fluxo, facilitando a visualização dos processos do sistema de forma clara e organizada.
