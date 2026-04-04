@@ -53,28 +53,150 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 |Cliente contratante	  | Visualizar avaliações e preços antes de contratar | Tomar decisões seguras e sem surpresas na cobrança |
 |Cliente contratante	  | Acumular pontos a cada serviço contratado | Obter descontos em contratações futuras |
 
+<br>
 
 ## Modelagem do Processo de Negócio 
 
 ### Análise da Situação Atual
 
-Apresente aqui os problemas existentes que viabilizam sua proposta. Apresente o modelo do sistema como ele funciona hoje. Caso sua proposta seja inovadora e não existam processos claramente definidos, apresente como as tarefas que o seu sistema pretende implementar são executadas atualmente, mesmo que não se utilize tecnologia computacional. 
+Atualmente, a contratação de serviços e a venda de produtos por pequenos negócios e profissionais autônomos são realizadas, em grande parte, de forma manual e descentralizada. Clientes utilizam aplicativos de mensagens ou redes sociais para encontrar prestadores ou comprar produtos, enquanto os responsáveis pelos negócios organizam suas atividades por meio de anotações, cadernos ou planilhas simples.
+
+Muitas pequenas lojas não utilizam sistemas para registrar vendas, controlar estoque ou gerenciar o financeiro, o que gera diversos problemas, como:
+
+- Falta de controle sobre vendas realizadas;
+- Desorganização no estoque de produtos;
+- Comunicação ineficiente com clientes;
+- Ausência de registro formal de serviços e pagamentos;
+- Falta de controle financeiro do negócio;
+- Perda de informações importantes e retrabalho.
+
+Nesse cenário, os processos ocorrem de forma informal: o cliente entra em contato, negocia diretamente, realiza a compra ou solicita o serviço, e o registro dessas atividades muitas vezes não é feito ou é feito de forma manual, dificultando o controle e a gestão do negócio.
+
 
 ### Descrição Geral da Proposta
 
-Apresente aqui uma descrição da sua proposta abordando seus limites e suas ligações com as estratégias e objetivos do negócio. Apresente aqui as oportunidades de melhorias.
+A proposta consiste no desenvolvimento de um sistema que tem como objetivo conectar clientes a prestadores de serviços e também permitir que pequenos negócios gerenciem a venda de produtos e suas operações em uma plataforma digital integrada.
 
-### Processo 1 – NOME DO PROCESSO
+O sistema permitirá:
 
-Apresente aqui o nome e as oportunidades de melhorias para o processo 1. Em seguida, apresente o modelo do processo 1, descrito no padrão BPMN. 
+- Busca de prestadores de serviços e produtos disponíveis;
+- Solicitação e acompanhamento de serviços;
+- Registro e controle de vendas de produtos;
+- Controle de estoque;
+- Gestão financeira do negócio;
+- Emissão de recibos;
+- Avaliação entre clientes e prestadores/vendedores.
 
-![Processo 1](img/02-bpmn-proc1.png)
+A solução busca melhorar a organização, aumentar a eficiência e proporcionar maior controle sobre as atividades, contribuindo para a profissionalização de serviços e pequenos comércios.
 
-### Processo 2 – NOME DO PROCESSO
+**Limites da proposta:**
+- Dependência do uso correto da plataforma pelos usuários;
+- Não substitui sistemas contábeis formais;
+- Foco em pequenos negócios e prestadores locais.
 
-Apresente aqui o nome e as oportunidades de melhorias para o processo 2. Em seguida, apresente o modelo do processo 2, descrito no padrão BPMN.
+**Oportunidades de melhoria:**
+- Centralização das informações em um único sistema;
+- Melhor controle de vendas e estoque;
+- Redução de erros e falhas de comunicação;
+- Maior controle financeiro;
+- Melhoria na experiência do cliente;
+- Apoio na tomada de decisões com base em dados.
 
-![Processo 2](img/02-bpmn-proc2.png)
+
+## Processo 1 – Venda, solicitação e atendimento de serviço
+
+### Oportunidades de melhoria
+
+O processo de solicitação e atendimento de serviços apresenta pontos que podem ser aprimorados para aumentar a eficiência e a experiência do usuário:
+
+- Automatização do fluxo de solicitação e resposta entre cliente e prestador;
+- Melhoria na comunicação;
+- Controle mais eficiente do andamento da solicitação;
+- Registro estruturado de pagamentos e emissão de recibos;
+- Maior transparência no status do atendimento.
+
+
+### Modelo do Processo 1 
+
+O processo se inicia com a necessidade do cliente e percorre todo o ciclo até a finalização do atendimento:
+
+1. **Evento de início**: Cliente identifica a necessidade de um serviço;
+2. **Atividade**: Acessar a aplicação;
+3. **Gateway**: Já é usuário?  
+   - **Não** → Realizar cadastro;  
+   - **Sim** → Acessar com credenciais;
+
+4. **Atividade**: Buscar prestador de serviço disponível;
+5. **Atividade**: Solicitar uma compra ou orçamento;
+
+**Interação com o prestador:**
+
+6. **Atividade (prestador)**: Visualizar solicitação;
+7. **Gateway**: Solicitação será atendida?  
+   - **Não** → Sistema envia notificação de recusa ao cliente → Encerramento;  
+   - **Sim** → Enviar notificação de aceite;
+
+8. **Evento intermediário**: Tempo de atendimento da demanda;
+9. **Atividade**: Confirmar conclusão da solicitação;
+10. **Atividade**: Confirmar pagamento;
+11. **Atividade**: Confirmar recebimento do pagamento;
+
+**Pós-pagamento:**
+
+12. **Atividade**: Emissão de recibo;
+13. **Atividade**: Disponibilização do recibo ao cliente;
+
+**Avaliações:**
+
+14. **Gateway**: Avaliar prestador?  
+   - **Sim** → Cliente avalia prestador;
+
+15. **Gateway**: Avaliar cliente?  
+   - **Sim** → Prestador avalia cliente;
+
+16. **Evento de fim**: Atendimento finalizado.
+
+![Processo 1](img/)
+
+
+##  Processo 2 – Gerenciamento de negócio
+
+### Oportunidades de melhoria
+
+O processo de gereciamento do negócio na plataforma pode ser aprimorado com:
+
+- Maior flexibilidade no preenchimento das informações do negócio;
+- Possibilidade de atualização contínua dos dados;
+- Interface intuitiva para facilitar o cadastro;
+- Redução de erros por meio de validação de dados;
+- Centralização das informações do negócio em um único sistema;
+- Agilidade na preparação do ambiente para uso da plataforma.
+
+
+### Modelo do Processo 2 
+
+O processo representa a preparação do prestador para utilizar o sistema:
+
+1. **Evento de início**: Prestador identifica a necessidade de gerenciar a gestão do negócio;
+2. **Atividade**: Acessar a aplicação;
+3. **Gateway**: Já é usuário?  
+   - **Não** → Realizar cadastro;  
+   - **Sim** → Acessar com credenciais válidas;
+
+4. **Atividade**: Acessar o sistema;
+
+**Configuração do negócio:**
+
+Após o acesso, o prestador pode realizar diferentes ações em qualquer ordem e a qualquer momento:
+
+- Inserir dados financeiros do negócio;
+- Inserir dados de estoque;
+- Cadastrar produtos e serviços;
+
+5. **Evento de fim**: Negócio pronto para ser gerenciado pelo aplicativo.
+
+![Processo 2](img/)
+
 
 ## Indicadores de Desempenho
 
