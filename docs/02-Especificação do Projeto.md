@@ -37,6 +37,8 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 
 |EU COMO... `PERSONA`| QUERO/PRECISO ... `FUNCIONALIDADE` |PARA ... `MOTIVO/VALOR`                 |
 |--------------------|------------------------------------|----------------------------------------|
+|Pessoa interessada em contratar serviços | Me cadastrar na plataforma como cliente | Acessar prestadores disponíveis e solicitar serviços de forma prática e segura |
+|Profissional autônomo | Cadastrar meu negócio na plataforma como MEI/Autônomo | Divulgar meus serviços e gerenciar minha operação em um único ambiente digital |
 |Profissional autônomo | Cadastrar clientes e visualizar seu histórico de serviços | Ter controle do relacionamento e facilitar atendimentos futuros |
 |Profissional autônomo | Classificar clientes por perfil (inadimplente, frequente, rentável) | Priorizar atendimentos e tomar decisões estratégicas |
 |Profissional autônomo | Registrar e gerenciar minha agenda de serviços | Não perder compromissos e organizar minha rotina |
@@ -45,13 +47,16 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 |Profissional autônomo | Emitir recibos e contratos com assinatura digital | Formalizar cobranças e acordos de forma prática |
 |Profissional autônomo | Controlar despesas, investimentos e visualizar relatórios financeiros | Entender minha margem de lucro e planejar melhor |
 |Profissional autônomo | Gerenciar meu estoque e receber alertas de reposição | Evitar falta de insumos durante os atendimentos |
+|Profissional autônomo | Ter o estoque atualizado automaticamente a cada venda ou serviço concluído | Evitar retrabalho e manter o controle de insumos em tempo real |
+|Profissional autônomo | Visualizar o histórico completo de serviços e vendas realizados | Acompanhar meu desempenho e ter registro organizado das transações |
 |Profissional autônomo | Visualizar relatórios de rentabilidade e horários mais lucrativos | Focar esforços onde o retorno é maior |
 |Profissional autônomo | Cadastrar meus serviços no marketplace da plataforma | Atrair novos clientes além da minha rede atual |
 |Profissional autônomo | Criar programas de pontos e cupons para clientes | Fidelizar e reativar clientes inativos |
 |Profissional autônomo | Visualizar no mapa a localização dos meus clientes | Planejar a rota mais econômica para atendimentos a domicílio |
-|Cliente contratante	  | Buscar e contratar profissionais disponíveis na minha região | Encontrar serviços de confiança de forma rápida |
-|Cliente contratante	  | Visualizar avaliações e preços antes de contratar | Tomar decisões seguras e sem surpresas na cobrança |
-|Cliente contratante	  | Acumular pontos a cada serviço contratado | Obter descontos em contratações futuras |
+|Cliente contratante | Buscar e contratar profissionais disponíveis na minha região | Encontrar serviços de confiança de forma rápida |
+|Cliente contratante | Visualizar avaliações e preços antes de contratar | Tomar decisões seguras e sem surpresas na cobrança |
+|Cliente contratante | Anexar o comprovante de pagamento ao histórico do pedido | Ter registro organizado das minhas contratações |
+|Cliente contratante | Acumular pontos a cada serviço contratado | Obter descontos em contratações futuras |
 
 <br>
 
