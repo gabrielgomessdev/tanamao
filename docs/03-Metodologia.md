@@ -55,7 +55,7 @@ Exemplificação: A equipe utiliza metodologias ágeis, tendo escolhido o Scrum 
 - Scrum Master: Gabriel Gomes;
 - Product Owner: Ana Gabriela;
 - Equipe de Desenvolvimento: Gabriel Eduardo, Henrique Santos, Karolainy Gomes e Wesley Rodrigues;
-- Equipe de Design: Suellen Cardoso.
+- Equipe de Design: Suellen da Silva.
 
 ### Processo
 
