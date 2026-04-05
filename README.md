@@ -11,6 +11,7 @@ O projeto consiste no desenvolvimento de um aplicativo mobile voltado para Micro
 Além das ferramentas de gestão, o aplicativo conta com um marketplace de serviços onde usuários podem buscar e contratar profissionais cadastrados na plataforma. Com recursos como relatórios de desempenho, integração com meios de pagamento e sistema de fidelidade, o app busca reduzir a burocracia do dia a dia e conectar profissionais a novos clientes, impulsionando o crescimento do negócio.
 
 ## Pitch
+Assista ao pitch de apresentação da aplicação clicando abaixo:
 [![Assista ao Pitch da aplicação](https://img.youtube.com/vi/_7LotcXXYVA/0.jpg)](https://youtu.be/_7LotcXXYVA)
 
 ## Integrantes
