@@ -47,6 +47,23 @@ RF-002 - Permitir que o usuário cadastre seu negócio como MEI/Autônomo
 </tr>
 </table>
 
+### Login
+
+RNF-004 O sistema deve exigir autenticação por meio de login e senha para acesso às funcionalidades que não sejam de cadastro de usuário 
+
+<table align="center">
+<tr>
+<td align="center">
+
+<img width="400" alt="wireframe login" src="https://github.com/user-attachments/assets/64c369bb-6646-4396-a0ac-7c3b3e16733a" />
+
+<b>Login</b>
+
+</td>
+</tr>
+</table>
+
+
 
 ### Solicitações de Serviço
 **Visualização**
