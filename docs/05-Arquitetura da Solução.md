@@ -14,8 +14,6 @@ O Diagrama de Classes referente ao Software "Tá na mão!" pode ser visualizado 
 
 [Diagrama de Classes](img/DiagramaDeClasses.pdf)
 
-As referências abaixo irão auxiliá-lo na geração do artefato “Diagrama de Classes”.
-
 ## Modelo ER
 
 O Modelo ER representa através de um diagrama como as entidades (coisas, objetos) se relacionam entre si na aplicação interativa.]
