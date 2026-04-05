@@ -156,7 +156,7 @@ O processo se inicia com a necessidade do cliente e percorre todo o ciclo até a
 
 16. **Evento de fim**: Atendimento finalizado.
 
-![Processo 1](img/)
+![Processo 1](img/Processo1.svg)
 
 
 ##  Processo 2 – Gerenciamento de negócio
@@ -195,7 +195,7 @@ Após o acesso, o prestador pode realizar diferentes ações em qualquer ordem e
 
 5. **Evento de fim**: Negócio pronto para ser gerenciado pelo aplicativo.
 
-![Processo 2](img/)
+![Processo 2](img/Processo2.svg)
 
 
 ## Indicadores de Desempenho
