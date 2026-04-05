@@ -200,12 +200,17 @@ Após o acesso, o prestador pode realizar diferentes ações em qualquer ordem e
 
 ## Indicadores de Desempenho
 
-Apresente aqui os principais indicadores de desempenho e algumas metas para o processo. Atenção: as informações necessárias para gerar os indicadores devem estar contempladas no diagrama de classe. Colocar no mínimo 5 indicadores. 
+Os indicadores de desempenho a seguir foram definidos com base nos processos de negócio mapeados para a aplicação e estão diretamente relacionados às entidades e atributos presentes no modelo de dados do sistema. As perspectivas adotadas seguem a abordagem do Balanced Scorecard (BSC), que avalia o desempenho sob quatro dimensões: Financeira, Clientes, Processos Internos e Aprendizado e Crescimento.
 
-Usar o seguinte modelo: 
-
-![Indicadores de Desempenho](img/02-indic-desemp.png)
-Obs.: todas as informações para gerar os indicadores devem estar no diagrama de classe a ser apresentado a posteriori. 
+| Indicador | Objetivos | Descrição | Cálculo | Fonte de dados | Perspectiva |
+|-----------|-----------|-----------|---------|----------------|-------------|
+| Taxa de conversão de solicitações | Avaliar a efetividade do prestador em aceitar e atender as demandas recebidas pelos clientes | Mede o percentual de solicitações recebidas que evoluem para os status "em atendimento" ou "finalizado" | (solicitações aceitas / total de solicitações recebidas) × 100 | Tabela Solicitacao (campo: status) | Processos Internos |
+| Tempo médio de resposta ao cliente | Melhorar a agilidade no atendimento e a experiência do cliente na plataforma | Mede o intervalo médio de tempo entre o registro da solicitação pelo cliente e a primeira resposta do prestador | Σ (data de resposta − data do pedido) / total de solicitações respondidas | Tabela Solicitacao (campos: datapedido, dataentrega, status) | Clientes |
+| Índice de inadimplência | Monitorar a saúde financeira do negócio e a eficácia do controle de cobranças | Mede o percentual de serviços e vendas finalizados em que o pagamento não foi confirmado | (serviços finalizados com pagamento pendente / total de serviços finalizados) × 100 | Tabela Solicitacao (status) e Tabela Pagamento (status_pagamento) | Financeira |
+| Avaliação média do prestador | Acompanhar o nível de satisfação dos clientes e a reputação do profissional no marketplace | Mede a nota média atribuída pelos clientes ao prestador após cada serviço ou venda concluídos | Σ (notas recebidas) / total de avaliações registradas | Tabela Avaliacao (campo: nota) | Clientes |
+| Giro de estoque | Manter controle sobre os insumos cadastrados e evitar rupturas ou excessos no estoque | Mede a frequência com que os itens do estoque são renovados no período | quantidade de itens com movimentação de saída no período / estoque médio do período | Tabela ItemEstoque (campos: quantidade_atual, quantidade_minima) e registros de movimentação | Processos Internos |
+| Margem de lucro operacional | Oferecer ao prestador uma visão clara da rentabilidade do negócio com base nos dados registrados | Mede o percentual de lucro obtido após a dedução das despesas e investimentos registrados na plataforma | ((total de receitas − total de despesas) / total de receitas) × 100 | Tabela Financeiro (campos: valor_receita, valor_despesa, tipo_lancamento) | Financeira |
+| Taxa de retenção de clientes | Avaliar o nível de fidelização dos clientes e a recorrência de contratações na plataforma | Mede o percentual de clientes que retornam para realizar novas solicitações ao mesmo prestador | (clientes com mais de 1 solicitação no período / total de clientes únicos no período) × 100 | Tabela Solicitacao (campos: id_cliente, datapedido) | Aprendizado e Crescimento |
 
 ## Requisitos
 
