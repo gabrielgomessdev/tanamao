@@ -11,8 +11,8 @@ Os artefatos do projeto são desenvolvidos a partir de diversas plataformas e a 
 |------|--------------------|----|
 |Repositório do projeto e código fonte|Github | https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4 | 
 |Framework| React Native | https://reactnative.dev/ |
-|Ambiente de Desenvolvimento|  |  |
-|Gerenciamento do Projeto| Github Projects |  |
+|Ambiente de Desenvolvimento| Visual Studio Code e Expo Dev (React Native) | https://code.visualstudio.com/, https://expo.dev/ |
+|Gerenciamento do Projeto| Github Projects | https://github.com/orgs/ICEI-PUC-Minas-PMV-ADS/projects/2595/views/1 |
 
 ## Controle de Versão
 
@@ -73,7 +73,7 @@ Coloque  informações sobre detalhes da implementação do Scrum seguido pelo g
 
 As ferramentas empregadas no projeto são:
 
-- Editor de código: **Expo Dev (React Native)**
+- Editor de código: **Expo Dev (React Native) e Visual Studio Code**
 - Ferramentas de comunicação: **Microsoft Teams** e **WhatsApp**
 - Ferramentas de desenho de tela (_wireframe_): **Figma**
 - Ferramentas de modelagem e diagramas: **draw.io (diagrams.net) e Lucid**
