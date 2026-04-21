@@ -9,6 +9,7 @@ import SolicitacoesRecebidas from '../pages/prestadores/Solicitacoes';
 import Negocio from '../pages/prestadores/Negocio';
 import Favoritos from '../pages/clientes/Favoritos';
 import SolicitacoesFeitas from '../pages/clientes/Solicitacoes';
+import CadastroCliente from '../pages/clientes/CadastroCliente';
 
 const MenuInferior = () => {
 
@@ -17,6 +18,7 @@ const MenuInferior = () => {
     {key: 'homeC', title: 'Início', icon: 'home'},
     {key: 'solicitacoesFeitas', title: "Minhas Solicitações", icon: 'cart'},
     {key: 'favoritos', title: 'Favoritos', icon: 'heart'},
+    {key: 'cadastro', title: 'Cadastro de Cliente', icon: 'account'},
 
 
     {key: 'homeP', title: 'Início', icon: 'home'},
@@ -32,7 +34,8 @@ const MenuInferior = () => {
     gerenciar: Gerenciar,
     solicitacoesRecebidas: SolicitacoesRecebidas,
     solicitacoesFeitas: SolicitacoesFeitas,
-    negocio: Negocio
+    negocio: Negocio,
+    cadastro: CadastroCliente
   });
 
   return(
