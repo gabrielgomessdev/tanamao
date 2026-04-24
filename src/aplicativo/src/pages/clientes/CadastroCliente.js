@@ -13,6 +13,9 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
+import Titulo from '../../components/Titulo';
+import Header from '../../components/Header';
+
 const ESTADOS_BRASIL = [
   { sigla: 'AC', nome: 'Acre' },
   { sigla: 'AL', nome: 'Alagoas' },
@@ -281,10 +284,9 @@ export default function App() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
+    <Header />
+      <Titulo title="Cadastro" />
       <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
-        <TouchableOpacity style={styles.voltarBtn}>
-          <Text style={styles.voltarTexto}>{'< Voltar'}</Text>
-        </TouchableOpacity>
 
         <Text style={styles.titulo}>Cadastro de Cliente</Text>
 

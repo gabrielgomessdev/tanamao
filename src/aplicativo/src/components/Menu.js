@@ -1,61 +1,110 @@
-import React, { useState } from 'react';
-import { StyleSheet } from 'react-native';
-import { BottomNavigation } from 'react-native-paper';
+import React from 'react';
+import { View, Text } from 'react-native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import HomeCliente from '../pages/clientes/Home';
-import HomePrestador from '../pages/prestadores/Home';
-import Gerenciar from '../pages/prestadores/Gerenciamento';
-import SolicitacoesRecebidas from '../pages/prestadores/Solicitacoes';
-import Negocio from '../pages/prestadores/Negocio';
 import Favoritos from '../pages/clientes/Favoritos';
 import SolicitacoesFeitas from '../pages/clientes/Solicitacoes';
 import CadastroCliente from '../pages/clientes/CadastroCliente';
 
-const MenuInferior = () => {
 
-  const [index, setIndex] = useState(0);
-  const [routes] = useState([
-    {key: 'homeC', title: 'Início', icon: 'home'},
-    {key: 'solicitacoesFeitas', title: "Minhas Solicitações", icon: 'cart'},
-    {key: 'favoritos', title: 'Favoritos', icon: 'heart'},
-    {key: 'cadastro', title: 'Cadastro de Cliente', icon: 'account'},
+import HomePrestador from '../pages/prestadores/Home';
+import Gerenciar from '../pages/prestadores/Gerenciamento';
+import SolicitacoesRecebidas from '../pages/prestadores/Solicitacoes';
+import Negocio from '../pages/prestadores/Negocio';
+import Estoque from '../pages/prestadores/Estoque';
+import LocaisEstoque from '../pages/prestadores/LocaisEstoque';
+import MovimentarEstoque from '../pages/prestadores/MovimentarEstoque';
 
 
-    {key: 'homeP', title: 'Início', icon: 'home'},
-    {key: 'gerenciar', title: 'Gerenciar', icon: 'chart-pie'},
-    {key: 'solicitacoesRecebidas', title: 'Solicitações', icon: 'note-text'},
-    {key: 'negocio', title: 'Meu negócio', icon: 'store'},
-  ]);
 
-  const renderScene = BottomNavigation.SceneMap({
-    favoritos: Favoritos,
-    homeC: HomeCliente,
-    homeP: HomePrestador,
-    gerenciar: Gerenciar,
-    solicitacoesRecebidas: SolicitacoesRecebidas,
-    solicitacoesFeitas: SolicitacoesFeitas,
-    negocio: Negocio,
-    cadastro: CadastroCliente
-  });
+const Stack = createNativeStackNavigator();
+const Tab = createBottomTabNavigator();
 
-  return(
-    <BottomNavigation 
-      navigationState = {{index, routes}}
-      onIndexChange={setIndex}
-      renderScene={renderScene}
-      barStyle={styles.nav}
-    />
+function NegocioStack() {
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="NegocioHome" component={Negocio} />
+      <Stack.Screen name="Estoque" component={Estoque} />
+      <Stack.Screen name="LocaisEstoque" component={LocaisEstoque} />
+      <Stack.Screen name="MovimentarEstoque" component={MovimentarEstoque} />
+    </Stack.Navigator>
   );
+}
 
+const tabConfig = {
+  HomeCliente: { icon: 'home', label: 'Início' },
+  SolicitacoesFeitas: { icon: 'cart', label: 'Solicitações' },
+  Favoritos: { icon: 'heart', label: 'Favoritos' },
+  HomePrestador: { icon: 'home', label: 'Início' },
+  Gerenciar: { icon: 'chart-pie', label: 'Gerenciar' },
+  SolicitacoesRecebidas: { icon: 'note-text', label: 'Solicitações' },
+  Negocio: { icon: 'store', label: 'Negócio' },
+  CadastroCliente: { icon: 'account-circle', label: 'CadastroCliente' },
 };
 
-const styles = StyleSheet.create({
+const MenuInferior = () => {
+  return (
+    <Tab.Navigator
+      screenOptions={({ route }) => {
+        const config = tabConfig[route.name] || {
+          icon: 'circle',
+          label: route.name,
+        };
 
-  nav:{
-    backgroundColor: "#093A6B",
-    paddingBottom: 35
-  }
+        return {
+          headerShown: false,
 
-});
+          tabBarStyle: {
+            backgroundColor: '#093A6B',
+            height: 60,
+          },
+
+          tabBarItemStyle: {
+            justifyContent: 'center',
+            alignItems: 'center',
+          },
+
+          tabBarIconStyle: {
+            marginTop: 9,
+          },
+
+          tabBarActiveTintColor: '#fff',
+          tabBarInactiveTintColor: '#B0C4DE',
+          tabBarShowLabel: false,
+
+          tabBarIcon: ({ focused }) => (
+            <View style={{ alignItems: 'center' }}>
+              <MaterialCommunityIcons
+                name={config.icon}
+                size={focused ? 32 : 26}
+                color={focused ? '#fff' : '#B0C4DE'}
+              />
+
+              {focused && (
+                <Text style={{ color: '#fff', fontSize: 11 }}>
+                  {config.label}
+                </Text>
+              )}
+            </View>
+          ),
+        };
+      }}
+    >
+      <Tab.Screen name="HomeCliente" component={HomeCliente} />
+      <Tab.Screen name="SolicitacoesFeitas" component={SolicitacoesFeitas} />
+      <Tab.Screen name="Favoritos" component={Favoritos} />
+      <Tab.Screen name="CadastroCliente" component={CadastroCliente} />
+
+
+      <Tab.Screen name="HomePrestador" component={HomePrestador} />
+      <Tab.Screen name="Gerenciar" component={Gerenciar} />
+      <Tab.Screen name="SolicitacoesRecebidas" component={SolicitacoesRecebidas} />
+      <Tab.Screen name="Negocio" component={NegocioStack} />
+    </Tab.Navigator>
+  );
+};
 
 export default MenuInferior;
