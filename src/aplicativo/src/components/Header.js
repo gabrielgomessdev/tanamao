@@ -1,31 +1,41 @@
 import React from 'react';
 import { StyleSheet } from 'react-native';
-import {Appbar, Avatar} from 'react-native-paper';
+import { Appbar, Avatar } from 'react-native-paper';
+import { useNavigation } from '@react-navigation/native';
 
-const Header = () => {
+const Header = ({ mostrarVoltar = false }) => {
+  const navigation = useNavigation();
 
-  return(
-
+  return (
     <Appbar.Header style={styles.header}>
-      <Appbar.Content titleStyle={{fontWeight: 'bold'}} title="Tá na Mão!" />
-      <Avatar.Image style={styles.imgPerfil} size={25} source={require('../images/shop.jpg')} />
+
+      {mostrarVoltar && (
+        <Appbar.BackAction onPress={() => navigation.goBack()} />
+      )}
+
+      <Appbar.Content
+        title="Tá na Mão!"
+        titleStyle={{ fontWeight: 'bold' }}
+      />
+
+      <Avatar.Image
+        style={styles.imgPerfil}
+        size={25}
+        source={require('../images/shop.jpg')}
+      />
+
     </Appbar.Header>
   );
-
-}
+};
 
 const styles = StyleSheet.create({
-
-  header:{
+  header: {
     backgroundColor: '#093A6B',
-    fontWeight: 'bolder',
     marginTop: 20,
   },
-
-  imgPerfil:{
+  imgPerfil: {
     marginRight: 10,
   }
-
 });
 
 export default Header;

@@ -2,10 +2,13 @@ import React, { useState } from 'react';
 import { View, Text } from 'react-native';
 
 import Titulo from '../../components/Titulo';
+import Header from '../../components/Header';
+
 
 const Favoritos = () => {
   return (
     <View>
+    <Header/>
       <Titulo title="Favoritos" />
       <Text> Olá, cliente! Seja bem-vindo à tela "Favoritos". </Text>
       <Text>

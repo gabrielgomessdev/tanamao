@@ -1,23 +1,19 @@
-import React, { useState } from 'react';
-import { Text } from 'react-native';
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
 import { Provider } from 'react-native-paper';
 
-import MenuInferior from './src/components/Menu';
-import Header from './src/components/Header';
-import Container from './src/components/Container';
+import Main from './src/navigations/Main';
+
 
 const App = () => {
 
-  return(
+ return (
     <Provider>
-    <Container>
-      <Header />
-      <MenuInferior />
-    </Container>
+      <NavigationContainer>
+        <Main />
+      </NavigationContainer>
     </Provider>
-
   );
-
 }
 
 export default App;

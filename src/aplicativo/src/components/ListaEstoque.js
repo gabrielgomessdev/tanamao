@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   View,
   Text,
@@ -7,9 +7,7 @@ import {
   StyleSheet,
 } from 'react-native';
 
-const ListaEstoque = () => {
-  const [selecionados, setSelecionados] = useState([]);
-
+const ListaEstoque = ({ selecionados, onSelecionar }) => {
   const produtos = [
     { id: '1', codigo: '00000', nome: 'Exemplo 1', estoque: 301, valor: 0.01 },
     {
@@ -28,20 +26,7 @@ const ListaEstoque = () => {
     },
     { id: '4', codigo: '015154', nome: 'Exemplo 4', estoque: 200, valor: 10.0 },
     { id: '5', codigo: '540255', nome: 'Exemplo 5', estoque: 50, valor: 5.9 },
-    { id: '6', codigo: 'CATDOG14', nome: 'Exemplo 6', estoque: 10, valor: 99.9 },
-    { id: '7', codigo: '872024', nome: 'Exemplo 7', estoque: 5, valor: 579.45 },
-    { id: '8', codigo: '42052', nome: 'Exemplo 8', estoque: 0, valor: 199.9 },
-    { id: '9', codigo: '97005', nome: 'Exemplo 9', estoque: 68, valor: 79.9 },
-
   ];
-
-  const toggleSelect = (id) => {
-    if (selecionados.includes(id)) {
-      setSelecionados(selecionados.filter((item) => item !== id));
-    } else {
-      setSelecionados([...selecionados, id]);
-    }
-  };
 
   const renderItem = ({ item }) => {
     const isSelected = selecionados.includes(item.id);
@@ -49,19 +34,23 @@ const ListaEstoque = () => {
     return (
       <TouchableOpacity
         style={styles.card}
-        onPress={() => toggleSelect(item.id)}>
+        onPress={() => onSelecionar(item.id)}>
         <View style={styles.row}>
-          <Text style={styles.checkbox}>{isSelected ? '☑️' : '⬜'}</Text>{' '}{/*mudar o icon*/}
+          <Text style={styles.checkbox}>{isSelected ? '☑️' : '⬜'}</Text>
+
           <View style={styles.imgBox}>
-            <Text>img aqui</Text>
+            <Text>img</Text>
           </View>
+
           <View style={styles.content}>
             <Text style={styles.nome}>{item.nome}</Text>
             <Text style={styles.codigo}>Cód: {item.codigo}</Text>
             <Text style={styles.info}>Estoque: {item.estoque}</Text>
             <Text style={styles.info}>
-              Valor unitário: R$ {item.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+              R${' '}
+              {item.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
             </Text>
+            <Text style={styles.info}>Local do estoque: {item.estoqueId}</Text>
           </View>
         </View>
       </TouchableOpacity>
@@ -78,12 +67,13 @@ const ListaEstoque = () => {
         data={produtos}
         renderItem={renderItem}
         keyExtractor={(item) => item.id}
-        showsVerticalScrollIndicator={true}
         ListFooterComponent={
           <View style={styles.footer}>
+            {' '}
             <Text style={styles.footerText}>
-              {produtos.length} produtos em estoque
-            </Text>
+              {' '}
+              {produtos.length} produtos em estoque{' '}
+            </Text>{' '}
           </View>
         }
       />
@@ -95,7 +85,6 @@ export default ListaEstoque;
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     paddingHorizontal: 15,
     paddingBottom: 90,
   },
@@ -136,30 +125,28 @@ const styles = StyleSheet.create({
   nome: {
     fontSize: 15,
     fontWeight: 'bold',
-    color: '#000',
   },
 
   codigo: {
     color: '#777',
     fontSize: 12,
-    marginBottom: 12,
+    marginBottom: 8,
   },
 
   info: {
-    color: '#444',
     fontSize: 13,
   },
 
-  footer: {
-    backgroundColor: '#e0e0e0',
-    padding: 14,
-    borderRadius: 12,
-    alignItems: 'center',
-    marginTop: 10,
-    marginBottom: 10,
-  },
+  footer: { 
+    backgroundColor: '#e0e0e0', 
+    padding: 14, 
+    borderRadius: 12, 
+    alignItems: 'center', 
+    marginTop: 10, 
+    marginBottom: 30, 
+  }, 
 
-  footerText: {
-    fontWeight: 'bold',
+  footerText: { 
+    fontWeight: 'bold', 
   },
 });
