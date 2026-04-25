@@ -14,6 +14,12 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
+
+import Titulo from '../../components/Titulo';
+import Header from '../../components/Header';
+
+
+
 function Checkbox({ label, value, onToggle }) {
   return (
     <TouchableOpacity style={styles.checkboxRow} onPress={onToggle}>
@@ -197,11 +203,10 @@ export default function CadastroServicoProduto() {
   };
   return (
     <SafeAreaView style={styles.safeArea}>
+    <Header mostrarVoltar />
+      <Titulo title="Cadastro de Serviço ou Produto" />
       <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
-        <TouchableOpacity style={styles.voltarBtn}>
-          <Text style={styles.voltarTexto}>{'< Voltar'}</Text>
-        </TouchableOpacity>
-        <Text style={styles.titulo}>Cadastro de Servico/Produto</Text>
+        <Text style={styles.titulo}>Cadastro de Serviço/Produto</Text>
         <View style={styles.secao}>
           <Text style={styles.secaoTitulo}>Informacoes basicas</Text>
           <View style={styles.inputRow}>
