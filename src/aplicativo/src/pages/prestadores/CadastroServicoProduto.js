@@ -13,12 +13,9 @@ import {
   FlatList,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import * as ImagePicker from 'expo-image-picker';
-
 import Titulo from '../../components/Titulo';
 import Header from '../../components/Header';
-
-
+import * as ImagePicker from 'expo-image-picker';
 
 function Checkbox({ label, value, onToggle }) {
   return (
@@ -203,10 +200,9 @@ export default function CadastroServicoProduto() {
   };
   return (
     <SafeAreaView style={styles.safeArea}>
-    <Header mostrarVoltar />
-      <Titulo title="Cadastro de Serviço ou Produto" />
+    <Header />
+      <Titulo title="Cadastro de Produtos e Serviços" />
       <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
-        <Text style={styles.titulo}>Cadastro de Serviço/Produto</Text>
         <View style={styles.secao}>
           <Text style={styles.secaoTitulo}>Informacoes basicas</Text>
           <View style={styles.inputRow}>

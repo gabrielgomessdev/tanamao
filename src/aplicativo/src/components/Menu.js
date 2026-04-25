@@ -8,8 +8,6 @@ import HomeCliente from '../pages/clientes/Home';
 import Favoritos from '../pages/clientes/Favoritos';
 import SolicitacoesFeitas from '../pages/clientes/Solicitacoes';
 import CadastroCliente from '../pages/clientes/CadastroCliente';
-
-
 import HomePrestador from '../pages/prestadores/Home';
 import Gerenciar from '../pages/prestadores/Gerenciamento';
 import SolicitacoesRecebidas from '../pages/prestadores/Solicitacoes';
@@ -19,10 +17,17 @@ import LocaisEstoque from '../pages/prestadores/LocaisEstoque';
 import MovimentarEstoque from '../pages/prestadores/MovimentarEstoque';
 import CadastroServicoProduto from '../pages/prestadores/CadastroServicoProduto';
 
-
-
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
+
+function HomePrestadorStack() {
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+    <Stack.Screen name="HomePrestadorInicial" component={HomePrestador} /> 
+    <Stack.Screen name="CadastroServicoProduto" component={CadastroServicoProduto} />
+    </Stack.Navigator>
+  );
+}
 
 function NegocioStack() {
   return (
@@ -58,25 +63,20 @@ const MenuInferior = () => {
 
         return {
           headerShown: false,
-
           tabBarStyle: {
             backgroundColor: '#093A6B',
             height: 60,
           },
-
           tabBarItemStyle: {
             justifyContent: 'center',
             alignItems: 'center',
           },
-
           tabBarIconStyle: {
             marginTop: 9,
           },
-
           tabBarActiveTintColor: '#fff',
           tabBarInactiveTintColor: '#B0C4DE',
           tabBarShowLabel: false,
-
           tabBarIcon: ({ focused }) => (
             <View style={{ alignItems: 'center' }}>
               <MaterialCommunityIcons
@@ -84,7 +84,6 @@ const MenuInferior = () => {
                 size={focused ? 32 : 26}
                 color={focused ? '#fff' : '#B0C4DE'}
               />
-
               {focused && (
                 <Text style={{ color: '#fff', fontSize: 11 }}>
                   {config.label}
@@ -99,9 +98,12 @@ const MenuInferior = () => {
       <Tab.Screen name="SolicitacoesFeitas" component={SolicitacoesFeitas} />
       <Tab.Screen name="Favoritos" component={Favoritos} />
       <Tab.Screen name="CadastroCliente" component={CadastroCliente} />
-
-
-      <Tab.Screen name="HomePrestador" component={HomePrestador} />
+      <Tab.Screen name="HomePrestador" component={HomePrestadorStack}
+      listeners={({ navigation }) => ({
+      tabPress: () => {
+      navigation.navigate('HomePrestador', { screen: 'HomePrestadorInicial' });
+    },
+  })} />      
       <Tab.Screen name="Gerenciar" component={Gerenciar} />
       <Tab.Screen name="SolicitacoesRecebidas" component={SolicitacoesRecebidas} />
       <Tab.Screen name="Negocio" component={NegocioStack} />
