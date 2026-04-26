@@ -2,16 +2,22 @@ import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import MenuInferior from '../components/Menu';
+import Login from '../pages/Login';
 import CadastroServicoProduto from '../pages/prestadores/CadastroServicoProduto';
 import FinanceiroHome from '../pages/prestadores/financeiro/FinanceiroHome';
-import NovaMovimentacao from "../pages/prestadores/financeiro/NovaMovimentacao";
-import Gerenciamento from "../pages/prestadores/Gerenciamento";
+import NovaMovimentacao from '../pages/prestadores/financeiro/NovaMovimentacao';
+import Gerenciamento from '../pages/prestadores/Gerenciamento';
 
 const Stack = createNativeStackNavigator();
 
 const Main = () => {
   return (
-    <Stack.Navigator screenOptions={{ headerShown: false }}>
+    <Stack.Navigator initialRouteName="Login" screenOptions={{ headerShown: false }}>
+
+      <Stack.Screen
+        name="Login"
+        component={Login}
+      />
 
       <Stack.Screen
         name="Tabs"
