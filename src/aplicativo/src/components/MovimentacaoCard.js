@@ -1,12 +1,13 @@
 import React, { useState } from "react";
-import { View, Text, StyleSheet, TouchableOpacity, Modal, Alert } from "react-native";
-
+import { View, Text, StyleSheet, TouchableOpacity, Modal } from "react-native";
 import { salvarMovimentacao, excluirMovimentacao } from "../pages/prestadores/financeiro/ServicoFinanceiro";
 
-export default function MovimentacaoCard({ item, navigation }) {
+export default function MovimentacaoCard({ item, navigation, onRemover, onAtualizar }) {
 
   const corTipo = item.tipo === "receber" ? "#4CAF50" : "#E53935";
-  const [modalVisible, setModalVisible] = useState(false);
+
+  const [modalExcluir, setModalExcluir] = useState(false);
+  const [modalDetalhes, setModalDetalhes] = useState(false);
 
   return (
     <View style={[styles.card, { borderLeftColor: corTipo }]}>
@@ -42,7 +43,7 @@ export default function MovimentacaoCard({ item, navigation }) {
             };
 
             await salvarMovimentacao(atualizado);
-            navigation.goBack();
+            onAtualizar(atualizado);
           }}
         >
           <Text style={[styles.btn, { backgroundColor: "#c8e6c9" }]}>
@@ -50,31 +51,13 @@ export default function MovimentacaoCard({ item, navigation }) {
           </Text>
         </TouchableOpacity>
 
-        <TouchableOpacity onPress={() => setModalVisible(true)}>
+        <TouchableOpacity onPress={() => setModalDetalhes(true)}>
           <Text style={[styles.btn, { backgroundColor: "#bbdefb" }]}>
             DETALHES
           </Text>
         </TouchableOpacity>
 
-        <TouchableOpacity
-          onPress={() => {
-            Alert.alert(
-              "Excluir",
-              "Tem certeza que deseja excluir esta conta?",
-              [
-                { text: "Cancelar", style: "cancel" },
-                {
-                  text: "Excluir",
-                  style: "destructive",
-                  onPress: async () => {
-                    await excluirMovimentacao(item.id);
-                    navigation.goBack();
-                  }
-                }
-              ]
-            );
-          }}
-        >
+        <TouchableOpacity onPress={() => setModalExcluir(true)}>
           <Text style={[styles.btn, { backgroundColor: "#ffcdd2", color: "#b71c1c" }]}>
             EXCLUIR
           </Text>
@@ -82,13 +65,8 @@ export default function MovimentacaoCard({ item, navigation }) {
 
       </View>
 
-      <Modal
-        visible={modalVisible}
-        transparent={true}
-        animationType="slide"
-      >
+      <Modal visible={modalDetalhes} transparent animationType="slide">
         <View style={styles.modalContainer}>
-
           <View style={styles.modalContent}>
 
             <Text style={styles.modalTitulo}>{item.titulo}</Text>
@@ -100,13 +78,48 @@ export default function MovimentacaoCard({ item, navigation }) {
 
             <TouchableOpacity
               style={styles.btnFechar}
-              onPress={() => setModalVisible(false)}
+              onPress={() => setModalDetalhes(false)}
             >
               <Text style={{ color: "#fff" }}>FECHAR</Text>
             </TouchableOpacity>
 
           </View>
+        </View>
+      </Modal>
 
+      <Modal visible={modalExcluir} transparent animationType="fade">
+        <View style={styles.modalContainer}>
+          <View style={styles.modalContent}>
+
+            <Text style={styles.modalTitulo}>Excluir conta</Text>
+
+            <Text style={{ marginBottom: 15 }}>
+              Tem certeza que deseja excluir?
+            </Text>
+
+            <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+
+              <TouchableOpacity
+                style={[styles.btnModal, { backgroundColor: "#ccc" }]}
+                onPress={() => setModalExcluir(false)}
+              >
+                <Text>Cancelar</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={[styles.btnModal, { backgroundColor: "#e53935" }]}
+                onPress={async () => {
+                  await excluirMovimentacao(item.id);
+                  onRemover(item.id);
+                  setModalExcluir(false);
+                }}
+              >
+                <Text style={{ color: "#fff" }}>Excluir</Text>
+              </TouchableOpacity>
+
+            </View>
+
+          </View>
         </View>
       </Modal>
 
@@ -122,25 +135,21 @@ const styles = StyleSheet.create({
     marginVertical: 8,
     padding: 15,
     borderRadius: 12,
-    borderLeftWidth: 6,
-    elevation: 2
+    borderLeftWidth: 6
   },
 
   titulo: {
     fontWeight: "bold",
-    marginBottom: 5,
-    color: "#333"
+    marginBottom: 5
   },
 
   tituloItem: {
     fontWeight: "bold",
-    fontSize: 15,
-    marginBottom: 5
+    fontSize: 15
   },
 
   info: {
-    color: "#555",
-    marginBottom: 2
+    color: "#555"
   },
 
   status: {
@@ -151,17 +160,14 @@ const styles = StyleSheet.create({
   botoes: {
     flexDirection: "row",
     justifyContent: "space-between",
-    marginTop: 10,
-    flexWrap: "wrap"
+    marginTop: 10
   },
 
   btn: {
     backgroundColor: "#ddd",
-    paddingVertical: 6,
-    paddingHorizontal: 10,
+    padding: 6,
     borderRadius: 8,
-    fontSize: 12,
-    marginBottom: 5
+    fontSize: 12
   },
 
   modalContainer: {
@@ -172,15 +178,14 @@ const styles = StyleSheet.create({
   },
 
   modalContent: {
-    width: "85%",
+    width: "80%",
     backgroundColor: "#fff",
-    borderRadius: 15,
-    padding: 20
+    padding: 20,
+    borderRadius: 10
   },
 
   modalTitulo: {
     fontWeight: "bold",
-    fontSize: 16,
     marginBottom: 10
   },
 
@@ -195,6 +200,13 @@ const styles = StyleSheet.create({
     alignItems: "center",
     borderRadius: 8,
     marginTop: 15
+  },
+
+  btnModal: {
+    padding: 10,
+    borderRadius: 8,
+    width: "45%",
+    alignItems: "center"
   }
 
 });
