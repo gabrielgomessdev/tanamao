@@ -1,0 +1,133 @@
+import React, { useState } from 'react';
+import { View, Text, StyleSheet, TextInput, TouchableOpacity, Alert, ActivityIndicator, KeyboardAvoidingView, Platform } from 'react-native';
+import Header from '../components/Header';
+
+const Login = ({ navigation }) => {
+  const [email, setEmail] = useState('');
+  const [senha, setSenha] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const handleLogin = () => {
+    if (email.trim() === '' || senha.trim() === '') {
+      Alert.alert('Atenção', 'Por favor, preencha e-mail e senha.');
+      return;
+    }
+
+    setLoading(true);
+
+    setTimeout(() => {
+      setLoading(false);
+      navigation.replace('Tabs');
+    }, 1200);
+  };
+
+  return (
+    <View style={styles.screen}>
+      <Header />
+
+      <KeyboardAvoidingView
+        style={styles.content}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
+        <View style={styles.card}>
+          <Text style={styles.title}>Bem-vindo</Text>
+          <Text style={styles.subtitle}>Faça login</Text>
+
+          <TextInput
+            style={styles.input}
+            placeholder="E-mail"
+            keyboardType="email-address"
+            autoCapitalize="none"
+            value={email}
+            onChangeText={setEmail}
+            placeholderTextColor="#7a7a7a"
+          />
+
+          <TextInput
+            style={styles.input}
+            placeholder="Senha"
+            secureTextEntry
+            value={senha}
+            onChangeText={setSenha}
+            placeholderTextColor="#7a7a7a"
+          />
+
+          <TouchableOpacity
+            style={[styles.button, loading && styles.buttonDisabled]}
+            onPress={handleLogin}
+            disabled={loading}
+          >
+            {loading ? (
+              <ActivityIndicator color="#fff" />
+            ) : (
+              <Text style={styles.buttonText}>Entrar</Text>
+            )}
+          </TouchableOpacity>
+        </View>
+      </KeyboardAvoidingView>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    backgroundColor: '#f2f4f8',
+  },
+  content: {
+    flex: 1,
+    justifyContent: 'center',
+    paddingHorizontal: 24,
+  },
+  card: {
+    backgroundColor: '#fff',
+    borderRadius: 20,
+    padding: 24,
+    shadowColor: '#000',
+    shadowOpacity: 0.08,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 12,
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: '700',
+    color: '#093A6B',
+    marginBottom: 8,
+  },
+  subtitle: {
+    fontSize: 14,
+    color: '#5b6470',
+    marginBottom: 24,
+  },
+  input: {
+    width: '100%',
+    height: 50,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#d9dbe1',
+    backgroundColor: '#f8fafc',
+    paddingHorizontal: 16,
+    marginBottom: 16,
+    color: '#212121',
+  },
+  button: {
+    width: '100%',
+    height: 52,
+    borderRadius: 12,
+    backgroundColor: '#093A6B',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 4,
+  },
+  buttonDisabled: {
+    backgroundColor: '#6b84a6',
+  },
+  buttonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '700',
+  },
+});
+
+export default Login;
