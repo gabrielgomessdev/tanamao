@@ -18,7 +18,9 @@ export default function MovimentacaoCard({ item, navigation, onRemover, onAtuali
 
       <Text style={styles.tituloItem}>{item.titulo}</Text>
       <Text style={styles.info}>Valor: R$ {item.valor}</Text>
-      <Text style={styles.info}>Vencimento: {item.vencimento}</Text>
+      <Text>
+        Vencimento: {new Date(item.vencimento).toLocaleDateString('pt-BR')}
+      </Text>
 
       <Text style={[
         styles.status,
@@ -72,7 +74,9 @@ export default function MovimentacaoCard({ item, navigation, onRemover, onAtuali
             <Text style={styles.modalTitulo}>{item.titulo}</Text>
 
             <Text style={styles.modalItem}>Valor: R$ {item.valor}</Text>
-            <Text style={styles.modalItem}>Vencimento: {item.vencimento}</Text>
+            <Text>
+              Vencimento: {new Date(item.vencimento).toLocaleDateString('pt-BR')}
+            </Text>
             <Text style={styles.modalItem}>Status: {item.status}</Text>
             <Text style={styles.modalItem}>Categoria: {item.categoria}</Text>
 

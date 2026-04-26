@@ -6,18 +6,28 @@ import {
   TouchableOpacity,
   StyleSheet,
   Alert,
+  Platform
 } from 'react-native';
 
+import DateTimePicker from '@react-native-community/datetimepicker';
 import { salvarMovimentacao } from './ServicoFinanceiro';
 
 export default function NovaMovimentacao({ navigation, route }) {
+
   const movimentacao = route?.params?.movimentacao;
 
   const [titulo, setTitulo] = useState(movimentacao?.titulo || '');
   const [valor, setValor] = useState(movimentacao?.valor?.toString() || '');
   const [tipo, setTipo] = useState(movimentacao?.tipo || 'receber');
   const [categoria, setCategoria] = useState(movimentacao?.categoria || '');
-  const [vencimento, setVencimento] = useState(movimentacao?.vencimento || '');
+
+  const [data, setData] = useState(
+    movimentacao?.vencimento
+      ? new Date(movimentacao.vencimento)
+      : new Date()
+  );
+
+  const [mostrarPicker, setMostrarPicker] = useState(false);
 
   async function salvar() {
     if (!titulo || !valor) {
@@ -31,7 +41,7 @@ export default function NovaMovimentacao({ navigation, route }) {
       valor: parseFloat(valor),
       tipo,
       categoria,
-      vencimento,
+      vencimento: data.toISOString(),
       status: movimentacao?.status || 'Pendente',
     };
 
@@ -42,18 +52,21 @@ export default function NovaMovimentacao({ navigation, route }) {
 
   return (
     <View style={styles.container}>
+
       <Text style={styles.label}>Tipo</Text>
 
       <View style={styles.row}>
         <TouchableOpacity
           style={[styles.tipoBtn, tipo === 'receber' && styles.selectedReceber]}
-          onPress={() => setTipo('receber')}>
+          onPress={() => setTipo('receber')}
+        >
           <Text>Receber</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
           style={[styles.tipoBtn, tipo === 'pagar' && styles.selectedPagar]}
-          onPress={() => setTipo('pagar')}>
+          onPress={() => setTipo('pagar')}
+        >
           <Text>Pagar</Text>
         </TouchableOpacity>
       </View>
@@ -79,17 +92,39 @@ export default function NovaMovimentacao({ navigation, route }) {
         value={categoria}
         onChangeText={setCategoria}
       />
-
-      <TextInput
-        placeholder="Data de vencimento (dd/mm/aaaa)"
+      
+      <TouchableOpacity
         style={styles.input}
-        value={vencimento}
-        onChangeText={setVencimento}
-      />
+        onPress={() => {
+          if (!movimentacao) {
+            setData(new Date());
+          }
+          setMostrarPicker(true);
+        }}
+      >
+        <Text>
+          {data ? data.toLocaleDateString('pt-BR') : "Selecionar data"}
+        </Text>
+      </TouchableOpacity>
+
+      {mostrarPicker && (
+        <DateTimePicker
+          value={data}
+          mode="date"
+          display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+          onChange={(event, selectedDate) => {
+            setMostrarPicker(false);
+            if (selectedDate) {
+              setData(selectedDate);
+            }
+          }}
+        />
+      )}
 
       <TouchableOpacity
         style={{ marginBottom: 10, alignItems: 'center' }}
-        onPress={() => navigation.goBack()}>
+        onPress={() => navigation.goBack()}
+      >
         <Text style={{ color: 'red' }}>Cancelar</Text>
       </TouchableOpacity>
 
@@ -98,6 +133,7 @@ export default function NovaMovimentacao({ navigation, route }) {
           {movimentacao ? 'ATUALIZAR' : 'SALVAR'}
         </Text>
       </TouchableOpacity>
+
     </View>
   );
 }
@@ -134,9 +170,10 @@ const styles = StyleSheet.create({
 
   input: {
     backgroundColor: '#eee',
-    padding: 10,
+    padding: 12,
     borderRadius: 8,
     marginBottom: 10,
+    justifyContent: 'center'
   },
 
   salvarBtn: {
