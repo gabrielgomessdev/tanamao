@@ -19,6 +19,22 @@ export default function FinanceiroHome({ navigation }) {
     }, [])
   );
 
+  function removerMovimentacaoLocal(id) {
+    setMovimentacoes(prev =>
+      prev.filter(item => String(item.id) !== String(id))
+    );
+  }
+
+  function atualizarMovimentacaoLocal(movAtualizada) {
+    setMovimentacoes(prev =>
+      prev.map(item =>
+        String(item.id) === String(movAtualizada.id)
+          ? movAtualizada
+          : item
+      )
+    );
+  }
+
   function formatarMoeda(valor) {
     return Number(valor || 0).toLocaleString("pt-BR", {
       style: "currency",
@@ -33,11 +49,8 @@ export default function FinanceiroHome({ navigation }) {
     movimentacoes.forEach((item) => {
       const valor = Number(item.valor) || 0;
 
-      if (item.tipo === "receber") {
-        totalReceber += valor;
-      } else if (item.tipo === "pagar") {
-        totalPagar += valor;
-      }
+      if (item.tipo === "receber") totalReceber += valor;
+      if (item.tipo === "pagar") totalPagar += valor;
     });
 
     return {
@@ -53,7 +66,6 @@ export default function FinanceiroHome({ navigation }) {
     <View style={styles.container}>
 
       <View style={styles.resumoContainer}>
-
         <View style={styles.cardReceber}>
           <Text style={styles.valor}>{formatarMoeda(totais.receber)}</Text>
           <Text style={styles.label}>A RECEBER</Text>
@@ -63,11 +75,10 @@ export default function FinanceiroHome({ navigation }) {
           <Text style={styles.valor}>{formatarMoeda(totais.pagar)}</Text>
           <Text style={styles.label}>A PAGAR</Text>
         </View>
-
       </View>
 
       <View style={styles.saldoContainer}>
-        <Text style={styles.saldoLabel}>SALDO</Text>
+        <Text style={styles.saldoLabel}>SALDO DO MÊS</Text>
         <Text style={[
           styles.saldoValor,
           { color: totais.saldo >= 0 ? "#2e7d32" : "#c62828" }
@@ -81,7 +92,12 @@ export default function FinanceiroHome({ navigation }) {
         keyExtractor={(item) => String(item.id)}
         contentContainerStyle={{ paddingBottom: 100 }}
         renderItem={({ item }) => (
-          <MovimentacaoCard item={item} navigation={navigation} />
+          <MovimentacaoCard
+            item={item}
+            navigation={navigation}
+            onRemover={removerMovimentacaoLocal}
+            onAtualizar={atualizarMovimentacaoLocal}
+          />
         )}
       />
 
@@ -97,11 +113,7 @@ export default function FinanceiroHome({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-
-  container: {
-    flex: 1,
-    backgroundColor: "#f0f2f5"
-  },
+  container: { flex: 1, backgroundColor: "#f0f2f5" },
 
   resumoContainer: {
     flexDirection: "row",
@@ -114,8 +126,7 @@ const styles = StyleSheet.create({
     padding: 15,
     borderRadius: 10,
     width: "42%",
-    alignItems: "center",
-    elevation: 2
+    alignItems: "center"
   },
 
   cardPagar: {
@@ -123,20 +134,12 @@ const styles = StyleSheet.create({
     padding: 15,
     borderRadius: 10,
     width: "42%",
-    alignItems: "center",
-    elevation: 2
+    alignItems: "center"
   },
 
-  valor: {
-    fontWeight: "bold",
-    fontSize: 16
-  },
+  valor: { fontWeight: "bold", fontSize: 16 },
 
-  label: {
-    fontSize: 12,
-    color: "#555",
-    marginTop: 5
-  },
+  label: { fontSize: 12, color: "#555", marginTop: 5 },
 
   saldoContainer: {
     alignItems: "center",
@@ -147,16 +150,9 @@ const styles = StyleSheet.create({
     borderColor: "#ddd"
   },
 
-  saldoLabel: {
-    fontSize: 11,
-    color: "#777"
-  },
+  saldoLabel: { fontSize: 11, color: "#777" },
 
-  saldoValor: {
-    fontSize: 18,
-    fontWeight: "bold",
-    marginTop: 2
-  },
+  saldoValor: { fontSize: 18, fontWeight: "bold", marginTop: 2 },
 
   botaoAdd: {
     position: "absolute",
@@ -167,14 +163,8 @@ const styles = StyleSheet.create({
     height: 60,
     borderRadius: 30,
     justifyContent: "center",
-    alignItems: "center",
-    elevation: 5
+    alignItems: "center"
   },
 
-  textoAdd: {
-    color: "#fff",
-    fontSize: 28,
-    fontWeight: "bold"
-  }
-
+  textoAdd: { color: "#fff", fontSize: 28, fontWeight: "bold" }
 });
