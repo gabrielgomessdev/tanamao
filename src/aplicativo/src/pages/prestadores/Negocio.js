@@ -60,9 +60,9 @@ const Negocio = () => {
         />
 
         <BotaoOpcoes
-          titulo="Financeiro"
+          titulo="Gerenciamento"
           opcoes={[
-            { label: '', onPress: () => navigation.navigate('') },
+            { label: 'Financeiro', onPress: () => navigation.navigate('Gerenciamento') },
           ]}
         />
 

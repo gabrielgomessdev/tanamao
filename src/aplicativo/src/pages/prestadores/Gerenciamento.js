@@ -1,18 +1,23 @@
-import React, { useState } from 'react';
-import { View, Text } from  'react-native';
+import React from 'react';
+import { View, Text } from 'react-native';
 
 import Titulo from '../../components/Titulo';
 import Header from '../../components/Header';
+import FinanceiroHome from './financeiro/FinanceiroHome';
 
+const Gerenciamento = ({ navigation }) => {
 
-const Gerenciamento = () => {
+  return (
+    <View style={{ flex: 1 }}>
+      
+      <Header />
 
-  return(
-    <View>
-    <Header/>
-      <Titulo title="Gerenciamento" />
-      <Text> Olá, prestador! Seja bem-vindo à tela "Gerenciamento". </Text>
-      <Text> Aqui você terá acesso aos detalhes financeiros do seu negócio. </Text>
+      <Titulo title="Financeiro" />
+
+      <View style={{ flex: 1 }}>
+        <FinanceiroHome navigation={navigation} />
+      </View>
+
     </View>
   );
 
