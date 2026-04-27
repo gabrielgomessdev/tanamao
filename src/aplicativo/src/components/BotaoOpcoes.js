@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, FlatList } from 'react-native';
 
 const BotaoOpcoes = ({ titulo, opcoes }) => {
   const [aberto, setAberto] = useState(false);
@@ -16,15 +16,21 @@ const BotaoOpcoes = ({ titulo, opcoes }) => {
 
       {aberto && (
         <View style={styles.lista}>
-          {opcoes.map((item, index) => (
-            <TouchableOpacity
-              key={index}
-              style={styles.item}
-              onPress={item.onPress}
-            >
-              <Text>{item.label}</Text>
-            </TouchableOpacity>
-          ))}
+          <FlatList
+            data={opcoes}
+            keyExtractor={(_, index) => index.toString()}
+            renderItem={({ item }) => (
+              <TouchableOpacity
+                style={styles.item}
+                onPress={() => {
+                  item.onPress();
+                  setAberto(false); 
+                }}
+              >
+                <Text style={styles.itemTexto}>{item.label}</Text>
+              </TouchableOpacity>
+            )}
+          />
         </View>
       )}
       
@@ -39,21 +45,27 @@ const styles = StyleSheet.create({
     marginTop: 15,
   },
   botao: {
-    backgroundColor: '#ccc',
+    backgroundColor: '#093A6B',
     padding: 15,
     borderRadius: 10,
     alignItems: 'center',
+    
   },
   texto: {
     fontWeight: 'bold',
+    color: '#fff'
   },
   lista: {
     marginTop: 5,
-    backgroundColor: '#eee',
+    backgroundColor: '#ef9e31',
     borderRadius: 10,
     padding: 10,
+    maxHeight: 200,
   },
   item: {
-    padding: 10,
+    padding: 12,
   },
+  itemTexto: {
+  color: '#fff',
+},
 });
