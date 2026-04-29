@@ -20,19 +20,57 @@ const Estoque = () => {
   const [selecionados, setSelecionados] = useState([]);
   const [menuAberto, setMenuAberto] = useState(false);
 
+  const [filtro, setFiltro] = useState({
+    busca: '',
+    ordenacao: null,
+  });
+
   const produtos = [
-    { id: '1', codigo: '00000', nome: 'Exemplo 1', estoque: 301, valor: 0.01 },
-    { id: '2', codigo: 'PET014', nome: 'Exemplo 2', estoque: 0, valor: 1000.47 },
-    { id: '3', codigo: '000647', nome: 'Exemplo 3', estoque: 1001, valor: 56.47 },
-    { id: '4', codigo: '015154', nome: 'Exemplo 4', estoque: 200, valor: 10.0 },
-    { id: '5', codigo: '540255', nome: 'Exemplo 5', estoque: 50, valor: 5.9 },
+    {
+      id: '1',
+      codigo: '00000',
+      nome: 'Exemplo 1',
+      estoque: 301,
+      valor: 0.01,
+      local: 'Online',
+    },
+    {
+      id: '2',
+      codigo: 'PET014',
+      nome: 'Exemplo 2',
+      estoque: 0,
+      valor: 1000.47,
+      local: 'Não definido',
+    },
+    {
+      id: '3',
+      codigo: '000647',
+      nome: 'Exemplo 3',
+      estoque: 1001,
+      valor: 56.47,
+      local: 'Loja - Centro',
+    },
+    {
+      id: '4',
+      codigo: '015154',
+      nome: 'Exemplo 4',
+      estoque: 200,
+      valor: 10.0,
+      local: 'Não definido',
+    },
+    {
+      id: '5',
+      codigo: '540255',
+      nome: 'Exemplo 5',
+      estoque: 50,
+      valor: 5.9,
+      local: 'CD - Contagem',
+    },
   ];
 
   const toggleSelecionado = (id) => {
     setSelecionados((prev) =>
-      prev.includes(id)
-        ? prev.filter((item) => item !== id)
-        : [...prev, id]
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
   };
 
@@ -41,14 +79,31 @@ const Estoque = () => {
   const handleMovimentar = () => {
     if (!podeMovimentar) return;
 
-    const produtoSelecionado = produtos.find(
-      (p) => p.id === selecionados[0]
-    );
+    const produtoSelecionado = produtos.find((p) => p.id === selecionados[0]);
 
     navigation.navigate('MovimentarEstoque', {
       produto: produtoSelecionado,
     });
   };
+
+  const produtosFiltrados = produtos
+    .filter((p) =>
+      (p.nome + p.codigo + (p.local || ''))
+        .toLowerCase()
+        .includes(filtro.busca.toLowerCase())
+    )
+    .sort((a, b) => {
+      switch (filtro.ordenacao) {
+        case 'az':
+          return a.nome.localeCompare(b.nome);
+        case 'estoque':
+          return b.estoque - a.estoque;
+        case 'local':
+          return (a.local || '').localeCompare(b.local || '');
+        default:
+          return 0;
+      }
+    });
 
   return (
     <View style={styles.container}>
@@ -63,8 +118,7 @@ const Estoque = () => {
           style={styles.botao}
           labelStyle={styles.text}
           disabled={!podeMovimentar}
-          onPress={handleMovimentar}
-        >
+          onPress={handleMovimentar}>
           Movimentar
         </Button>
 
@@ -72,38 +126,28 @@ const Estoque = () => {
           mode="contained"
           style={styles.botao}
           labelStyle={styles.text}
-          onPress={() => setMenuAberto(!menuAberto)}
-        >
+          onPress={() => setMenuAberto(!menuAberto)}>
           Mais ações
         </Button>
       </View>
 
       {menuAberto && (
         <View style={styles.menu}>
-          <TouchableOpacity
-            onPress={() => {
-              console.log('Exportar dados');
-              setMenuAberto(false);
-            }}
-          >
+          <TouchableOpacity onPress={() => setMenuAberto(false)}>
             <Text style={styles.menuItem}>Exportar dados</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity
-            onPress={() => {
-              console.log('Ver histórico');
-              setMenuAberto(false);
-            }}
-          >
+          <TouchableOpacity onPress={() => setMenuAberto(false)}>
             <Text style={styles.menuItem}>Ver histórico</Text>
           </TouchableOpacity>
         </View>
       )}
 
-      <PesquisaFiltro />
+      <PesquisaFiltro onFiltrar={setFiltro} />
 
       <ScrollView contentContainerStyle={styles.content}>
         <ListaEstoque
+          dados={produtosFiltrados}
           selecionados={selecionados}
           onSelecionar={toggleSelecionado}
         />

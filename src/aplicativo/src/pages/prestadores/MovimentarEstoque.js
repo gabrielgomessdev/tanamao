@@ -9,6 +9,7 @@ import {
   ScrollView,
   Platform,
 } from 'react-native';
+
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { Button } from 'react-native-paper';
 
@@ -19,18 +20,21 @@ const Select = ({ label, value, options, onChange }) => {
   const [open, setOpen] = useState(false);
 
   return (
-    <View style={styles.field}>
+    <View style={[styles.field, { justifyContent: 'flex-end' }]}>
       <Text style={styles.label}>{label}</Text>
 
       <TouchableOpacity style={styles.input} onPress={() => setOpen(true)}>
-        <Text style={{ color: value ? '#000' : '#777' }}>{value || label}</Text>
+        <Text style={{ color: value ? '#000' : '#777' }}>
+          {value || 'Selecionar'}
+        </Text>
       </TouchableOpacity>
 
       <Modal transparent visible={open} animationType="fade">
         <TouchableOpacity
           style={styles.overlay}
           activeOpacity={1}
-          onPressOut={() => setOpen(false)}>
+          onPressOut={() => setOpen(false)}
+        >
           <View style={styles.modal}>
             {options.map((item, index) => (
               <TouchableOpacity
@@ -39,7 +43,8 @@ const Select = ({ label, value, options, onChange }) => {
                 onPress={() => {
                   onChange(item.label);
                   setOpen(false);
-                }}>
+                }}
+              >
                 <Text>{item.label}</Text>
               </TouchableOpacity>
             ))}
@@ -82,9 +87,13 @@ const MovimentarEstoque = ({ route, navigation }) => {
       <Titulo title="Movimentar estoque" />
 
       <ScrollView
-        contentContainerStyle={styles.container}
-        showsVerticalScrollIndicator={false}>
-        <Text style={styles.subtitle}>Registre a movimentação do estoque:</Text>
+        contentContainerStyle={[styles.container, { flexGrow: 1 }]}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <Text style={styles.subtitle}>
+          Registre a movimentação do estoque:
+        </Text>
 
         <View style={styles.row}>
           <Select
@@ -99,7 +108,8 @@ const MovimentarEstoque = ({ route, navigation }) => {
 
             <TouchableOpacity
               style={styles.input}
-              onPress={() => setShowDate(true)}>
+              onPress={() => setShowDate(true)}
+            >
               <Text>{data.toLocaleDateString('pt-BR')}</Text>
             </TouchableOpacity>
 
@@ -176,7 +186,6 @@ const MovimentarEstoque = ({ route, navigation }) => {
           </View>
         </View>
 
-        {/* CLASSIFICAÇÃO + SITUAÇÃO */}
         <View style={styles.row}>
           <Select
             label="Produto ou Serviço"
@@ -193,7 +202,6 @@ const MovimentarEstoque = ({ route, navigation }) => {
           />
         </View>
 
-        {/* LOCAL + ESTOQUE */}
         <View style={styles.row}>
           <View style={styles.field}>
             <Text style={styles.label}>Local</Text>
@@ -215,7 +223,6 @@ const MovimentarEstoque = ({ route, navigation }) => {
           </View>
         </View>
 
-        {/* OBS */}
         <View style={styles.fieldFull}>
           <Text style={styles.label}>Observação</Text>
           <TextInput
@@ -226,16 +233,23 @@ const MovimentarEstoque = ({ route, navigation }) => {
           />
         </View>
 
-        {/* BOTÕES */}
         <View style={styles.footer}>
           <Button
             mode="contained"
             style={styles.btnCancel}
-            onPress={() => navigation.goBack()}>
+            contentStyle={{ height: 45 }}
+            labelStyle={{ color: '#000', fontWeight: 'bold' }}
+            onPress={() => navigation.goBack()}
+          >
             Cancelar
           </Button>
 
-          <Button mode="contained" style={styles.btnOk}>
+          <Button
+            mode="contained"
+            style={styles.btnOk}
+            contentStyle={{ height: 45 }}
+            labelStyle={{ color: '#fff', fontWeight: 'bold' }}
+          >
             Movimentar
           </Button>
         </View>
@@ -261,6 +275,7 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     marginBottom: 10,
+    alignItems: 'center',
   },
 
   field: {
@@ -302,11 +317,13 @@ const styles = StyleSheet.create({
   btnCancel: {
     backgroundColor: '#ccc',
     width: '48%',
+    borderRadius: 10,
   },
 
   btnOk: {
     backgroundColor: '#093A6B',
     width: '48%',
+    borderRadius: 10,
   },
 
   overlay: {
