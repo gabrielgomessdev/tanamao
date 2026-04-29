@@ -7,27 +7,7 @@ import {
   StyleSheet,
 } from 'react-native';
 
-const ListaEstoque = ({ selecionados, onSelecionar }) => {
-  const produtos = [
-    { id: '1', codigo: '00000', nome: 'Exemplo 1', estoque: 301, valor: 0.01 },
-    {
-      id: '2',
-      codigo: 'PET014',
-      nome: 'Exemplo 2',
-      estoque: 0,
-      valor: 1000.47,
-    },
-    {
-      id: '3',
-      codigo: '000647',
-      nome: 'Exemplo 3',
-      estoque: 1001,
-      valor: 56.47,
-    },
-    { id: '4', codigo: '015154', nome: 'Exemplo 4', estoque: 200, valor: 10.0 },
-    { id: '5', codigo: '540255', nome: 'Exemplo 5', estoque: 50, valor: 5.9 },
-  ];
-
+const ListaEstoque = ({ dados, selecionados, onSelecionar }) => {
   const renderItem = ({ item }) => {
     const isSelected = selecionados.includes(item.id);
 
@@ -48,9 +28,13 @@ const ListaEstoque = ({ selecionados, onSelecionar }) => {
             <Text style={styles.info}>Estoque: {item.estoque}</Text>
             <Text style={styles.info}>
               R${' '}
-              {item.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+              {item.valor.toLocaleString('pt-BR', {
+                minimumFractionDigits: 2,
+              })}
             </Text>
-            <Text style={styles.info}>Local do estoque: {item.estoqueId}</Text>
+            <Text style={styles.info}>
+              Local: {item.local || 'Não informado'}
+            </Text>
           </View>
         </View>
       </TouchableOpacity>
@@ -60,20 +44,19 @@ const ListaEstoque = ({ selecionados, onSelecionar }) => {
   return (
     <View style={styles.container}>
       <Text style={styles.topo}>
-        {selecionados.length} selecionados de {produtos.length}
+        {selecionados.length} selecionados de {dados.length}
       </Text>
 
       <FlatList
-        data={produtos}
+        data={dados}
         renderItem={renderItem}
         keyExtractor={(item) => item.id}
+        scrollEnabled={false}
         ListFooterComponent={
           <View style={styles.footer}>
-            {' '}
             <Text style={styles.footerText}>
-              {' '}
-              {produtos.length} produtos em estoque{' '}
-            </Text>{' '}
+              {dados.length} produtos em estoque
+            </Text>
           </View>
         }
       />
@@ -137,16 +120,16 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
 
-  footer: { 
-    backgroundColor: '#e0e0e0', 
-    padding: 14, 
-    borderRadius: 12, 
-    alignItems: 'center', 
-    marginTop: 10, 
-    marginBottom: 30, 
-  }, 
+  footer: {
+    backgroundColor: '#e0e0e0',
+    padding: 14,
+    borderRadius: 12,
+    alignItems: 'center',
+    marginTop: 10,
+    marginBottom: 30,
+  },
 
-  footerText: { 
-    fontWeight: 'bold', 
+  footerText: {
+    fontWeight: 'bold',
   },
 });
