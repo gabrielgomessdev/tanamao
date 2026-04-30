@@ -16,6 +16,7 @@ import Negocio from '../pages/prestadores/Negocio';
 import Estoque from '../pages/prestadores/Estoque';
 import LocaisEstoque from '../pages/prestadores/LocaisEstoque';
 import MovimentarEstoque from '../pages/prestadores/MovimentarEstoque';
+import HistoricoMovimentacoes from '../pages/prestadores/HistoricoMovimentacoes';
 import CadastroServicoProduto from '../pages/prestadores/CadastroServicoProduto';
 
 const Stack = createNativeStackNavigator();
@@ -37,6 +38,7 @@ function NegocioStack() {
       <Stack.Screen name="Estoque" component={Estoque} />
       <Stack.Screen name="LocaisEstoque" component={LocaisEstoque} />
       <Stack.Screen name="MovimentarEstoque" component={MovimentarEstoque} />
+      <Stack.Screen name="HistoricoMovimentacoes" component={HistoricoMovimentacoes} />
       <Stack.Screen name="CadastroServicoProduto" component={CadastroServicoProduto} />
     </Stack.Navigator>
   );

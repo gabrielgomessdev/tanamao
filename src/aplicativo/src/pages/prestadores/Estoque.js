@@ -137,7 +137,11 @@ const Estoque = () => {
             <Text style={styles.menuItem}>Exportar dados</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity onPress={() => setMenuAberto(false)}>
+          <TouchableOpacity
+            onPress={() => {
+              setMenuAberto(false);
+              navigation.navigate('HistoricoMovimentacoes');
+            }}>
             <Text style={styles.menuItem}>Ver histórico</Text>
           </TouchableOpacity>
         </View>
@@ -182,13 +186,13 @@ const styles = StyleSheet.create({
   },
 
   botao: {
-    backgroundColor: '#D9D9D9',
+    backgroundColor: '#006fcc',
     marginHorizontal: 5,
     borderRadius: 8,
   },
 
   text: {
-    color: '#000',
+    color: '#fff',
     fontSize: 13,
     fontWeight: 'bold',
   },

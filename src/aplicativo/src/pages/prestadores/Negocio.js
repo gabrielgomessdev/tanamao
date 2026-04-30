@@ -42,7 +42,7 @@ const Negocio = () => {
             },
             {
               label: 'Histórico de Movimentações',
-              onPress: () => console.log('Listar'),
+              onPress: () => navigation.navigate('HistoricoMovimentacoes'),
             },
           ]}
         />

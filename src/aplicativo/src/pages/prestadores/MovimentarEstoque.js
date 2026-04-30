@@ -321,7 +321,7 @@ const styles = StyleSheet.create({
   },
 
   btnOk: {
-    backgroundColor: '#093A6B',
+    backgroundColor: '#006fcc',
     width: '48%',
     borderRadius: 10,
   },

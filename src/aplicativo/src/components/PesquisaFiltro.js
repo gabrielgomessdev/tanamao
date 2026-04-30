@@ -5,24 +5,32 @@ import {
   Modal,
   Text,
   TouchableOpacity,
+  Platform,
 } from 'react-native';
 import { Searchbar, Button } from 'react-native-paper';
+import DateTimePicker from '@react-native-community/datetimepicker';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 const PesquisaFiltro = ({ onFiltrar }) => {
   const [busca, setBusca] = useState('');
   const [modalVisible, setModalVisible] = useState(false);
   const [ordenacao, setOrdenacao] = useState(null);
+  const [tipo, setTipo] = useState(null);
+
+  const [data, setData] = useState(null);
+  const [showDate, setShowDate] = useState(false);
 
   const aplicarFiltro = () => {
-    onFiltrar({ busca, ordenacao });
+    onFiltrar({ busca, ordenacao, tipo, data });
     setModalVisible(false);
   };
 
   const limparFiltro = () => {
     setBusca('');
     setOrdenacao(null);
-    onFiltrar({ busca: '', ordenacao: null });
+    setTipo(null);
+    setData(null);
+    onFiltrar({ busca: '', ordenacao: null, tipo: null, data: null });
     setModalVisible(false);
   };
 
@@ -36,7 +44,7 @@ const PesquisaFiltro = ({ onFiltrar }) => {
         inputStyle={{ color: '#000' }}
         onChangeText={(text) => {
           setBusca(text);
-          onFiltrar({ busca: text, ordenacao });
+          onFiltrar({ busca: text, ordenacao, tipo, data });
         }}
       />
 
@@ -64,6 +72,41 @@ const PesquisaFiltro = ({ onFiltrar }) => {
             <TouchableOpacity onPress={() => setOrdenacao('local')}>
               <Text style={styles.item}>Local</Text>
             </TouchableOpacity>
+
+            {/* TIPO */}
+            <Text style={styles.titulo}>Tipo</Text>
+
+            <TouchableOpacity onPress={() => setTipo('Entrada')}>
+              <Text style={styles.item}>Entrada</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity onPress={() => setTipo('Saída')}>
+              <Text style={styles.item}>Saída</Text>
+            </TouchableOpacity>
+
+            {/* DATA */}
+            <Text style={styles.titulo}>Data</Text>
+
+            <TouchableOpacity
+              style={styles.inputData}
+              onPress={() => setShowDate(true)}
+            >
+              <Text style={{ color: data ? '#000' : '#777' }}>
+                {data ? data.toLocaleDateString('pt-BR') : 'Selecionar data'}
+              </Text>
+            </TouchableOpacity>
+
+            {showDate && Platform.OS !== 'web' && (
+              <DateTimePicker
+                value={data || new Date()}
+                mode="date"
+                display="default"
+                onChange={(event, selectedDate) => {
+                  setShowDate(false);
+                  if (selectedDate) setData(selectedDate);
+                }}
+              />
+            )}
 
             <View style={styles.botoes}>
               <Button textColor="#000" onPress={limparFiltro}>
@@ -123,7 +166,8 @@ const styles = StyleSheet.create({
 
   titulo: {
     fontWeight: 'bold',
-    marginBottom: 10,
+    marginTop: 10,
+    marginBottom: 5,
     color: '#000',
   },
 
@@ -131,6 +175,13 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     fontSize: 16,
     color: '#000',
+  },
+
+  inputData: {
+    backgroundColor: '#D9D9D9',
+    borderRadius: 8,
+    padding: 10,
+    marginTop: 5,
   },
 
   botoes: {
