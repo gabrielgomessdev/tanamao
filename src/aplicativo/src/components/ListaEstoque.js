@@ -121,7 +121,7 @@ const styles = StyleSheet.create({
   },
 
   footer: {
-    backgroundColor: '#e0e0e0',
+    backgroundColor: '#006fcc',
     padding: 14,
     borderRadius: 12,
     alignItems: 'center',
@@ -131,5 +131,6 @@ const styles = StyleSheet.create({
 
   footerText: {
     fontWeight: 'bold',
+    color: '#fff'
   },
 });
