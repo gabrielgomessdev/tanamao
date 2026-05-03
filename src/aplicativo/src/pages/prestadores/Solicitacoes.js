@@ -241,7 +241,7 @@ const DATA = [
 ]
 
 
-const SolicitacoesRecebidas = () => {
+const SolicitacoesRecebidas = ({navigation}) => {
 
   const [dadosFiltrados, setDadosFiltrados] = useState(DATA);
   const handleFiltrar = (filtros) => {
