@@ -7,6 +7,8 @@ import CadastroServicoProduto from '../pages/prestadores/CadastroServicoProduto'
 import FinanceiroHome from '../pages/prestadores/financeiro/FinanceiroHome';
 import NovaMovimentacao from '../pages/prestadores/financeiro/NovaMovimentacao';
 import Gerenciamento from '../pages/prestadores/Gerenciamento';
+import SolicitacoesPrestador from '../pages/prestadores/Solicitacoes';
+import DetalhesSolicitacoesPrestador from '../pages/prestadores/DetalhesSolRec';
 
 const Stack = createNativeStackNavigator();
 
@@ -42,6 +44,16 @@ const Main = () => {
       <Stack.Screen
         name="Gerenciamento"
         component={Gerenciamento}
+      />
+
+      <Stack.Screen
+        name="Solicitacoes"
+        component={SolicitacoesPrestador}
+      />
+
+      <Stack.Screen
+        name="DetalhesSolRec"
+        component={DetalhesSolicitacoesPrestador}
       />
 
     </Stack.Navigator>
