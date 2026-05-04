@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 import { Appbar, Avatar } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
 
-const Header = ({ mostrarVoltar = false }) => {
+const Header = ({ mostrarVoltar = false, mostrarAvatar = true }) => {
   const navigation = useNavigation();
 
   return (
@@ -18,11 +18,13 @@ const Header = ({ mostrarVoltar = false }) => {
         titleStyle={{ fontWeight: 'bold' }}
       />
 
-      <Avatar.Image
-        style={styles.imgPerfil}
-        size={25}
-        source={require('../images/shop.jpg')}
-      />
+      {mostrarAvatar && (
+        <Avatar.Image
+          style={styles.imgPerfil}
+          size={25}
+          source={require('../images/shop.jpg')}
+        />
+      )}
 
     </Appbar.Header>
   );

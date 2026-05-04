@@ -23,7 +23,7 @@ const Login = ({ navigation }) => {
 
   return (
     <View style={styles.screen}>
-      <Header />
+      <Header mostrarAvatar={false}/>
 
       <KeyboardAvoidingView
         style={styles.content}
