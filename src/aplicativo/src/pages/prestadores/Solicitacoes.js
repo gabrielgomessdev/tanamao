@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, FlatList, StyleSheet, TouchableOpacity } from  'react-native';
-import { Card, IconButton, Divider, Searchbar } from 'react-native-paper';
+import { Card, IconButton, Divider } from 'react-native-paper';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
 import Titulo from '../../components/Titulo';
@@ -13,232 +13,218 @@ const DATA = [
   {
     id: 1,
     tipo: 'orçamento',
+    status: 'em análise',
     data_solicitacao: '28/07/2026',
     data_atendimento: '03/05/2026',
-    status: 'em análise',
-    observacao: 'Preferência de retirada no período da manhã.',
+    horario_entrega_retirada: '10:30',
     id_cliente: 'Mariana Costa',
-    id_prestador: 'Doce Encanto Confeitaria',
+    contato: '(11) 98888-1111',
+    modalidade: 'retirada',
+    endereco_completo: '',
+    taxa_entrega: 0.0,
+    status_pagamento: 'pendente',
+    forma_pagamento: 'Crédito',
+    observacao: '',
     itens: [
-      {
-        id_item: 1,
-        nome_item: 'Bolo de aniversário 2kg',
-        quantidade: 1,
-        preco_un: 95.0,
-        observacao_item: 'Tema floral em tons lilás'
-      },
-      {
-        id_item: 2,
-        nome_item: 'Docinho gourmet',
-        quantidade: 50,
-        preco_un: 2.5,
-        observacao_item: 'Metade brigadeiro, metade beijinho'
-      }
+      { id_item: 1, nome_item: 'Bolo de aniversário 2kg', quantidade: 1, preco_un: 95.0, observacao_item: 'Tema floral em tons lilás' },
+      { id_item: 2, nome_item: 'Docinho gourmet', quantidade: 50, preco_un: 2.5, observacao_item: 'Metade brigadeiro, metade beijinho' }
     ],
     valor_total: 220.0
   },
   {
     id: 2,
     tipo: 'pedido',
+    status: 'aceito',
     data_solicitacao: '27/04/2026',
     data_atendimento: '30/04/2026',
-    status: 'aceito',
-    observacao: 'Entregar direto na recepção do prédio.',
+    horario_entrega_retirada: '15:00',
     id_cliente: 'Carlos Henrique',
-    id_prestador: 'Doce Encanto Confeitaria',
+    contato: '(11) 97777-2222',
+    modalidade: 'entrega',
+    endereco_completo: 'Rua das Flores, 123, Centro - Itaúna/MG',
+    taxa_entrega: 15.0,
+    status_pagamento: 'pago',
+    forma_pagamento: 'Dinheiro',
+    observacao: 'Entregar direto na recepção.',
     itens: [
-      {
-        id_item: 3,
-        nome_item: 'Bolo caseiro',
-        quantidade: 3,
-        preco_un: 28.0,
-        observacao_item: 'Sabores variados'
-      },
-      {
-        id_item: 4,
-        nome_item: 'Suco natural 500ml',
-        quantidade: 10,
-        preco_un: 8.0,
-        observacao_item: 'Sabores variados'
-      }
+      { id_item: 3, nome_item: 'Bolo caseiro', quantidade: 3, preco_un: 28.0, observacao_item: 'Sabores variados' },
+      { id_item: 4, nome_item: 'Suco natural 500ml', quantidade: 10, preco_un: 8.0, observacao_item: '' }
     ],
-    valor_total: 164.0
+    valor_total: 179.0
   },
   {
     id: 3,
     tipo: 'orçamento',
+    status: 'recusado',
+    justificativa_recusa: 'Não trabalhamos com linha diet aos finais de semana.',
     data_solicitacao: '29/04/2026',
     data_atendimento: '05/05/2026',
-    status: 'recusado',
-    observacao: 'Preciso de opção sem açúcar.',
+    horario_entrega_retirada: '09:00',
     id_cliente: 'Fernanda Alves',
-    id_prestador: 'Doce Encanto Confeitaria',
+    contato: '(11) 96666-3333',
+    modalidade: 'entrega',
+    endereco_completo: 'Av. Brasil, 500, Graças - Itaúna/MG',
+    taxa_entrega: 10.0,
+    status_pagamento: 'pendente',
+    forma_pagamento: 'PIX',
+    observacao: 'Preciso de opção sem açúcar.',
     itens: [
-      {
-        id_item: 5,
-        nome_item: 'Torta integral',
-        quantidade: 2,
-        preco_un: 45.0,
-        observacao_item: 'Sem açúcar e sem lactose'
-      }
+      { id_item: 5, nome_item: 'Torta integral', quantidade: 2, preco_un: 45.0, observacao_item: 'Sem açúcar' }
     ],
-    valor_total: 90.0
+    valor_total: 100.0
   },
   {
     id: 4,
     tipo: 'pedido',
+    status: 'finalizado',
+    avaliacao: 5.0,
+    comentario: 'Entrega rápida e cupcakes deliciosos.',
     data_solicitacao: '30/04/2026',
     data_atendimento: '02/05/2026',
-    status: 'aceito',
-    observacao: 'Retirada por aplicativo de entrega.',
+    horario_entrega_retirada: '14:00',
     id_cliente: 'Juliana Martins',
-    id_prestador: 'Doce Encanto Confeitaria',
+    contato: '(11) 95555-4444',
+    modalidade: 'retirada',
+    endereco_completo: '',
+    taxa_entrega: 0.0,
+    status_pagamento: 'pago',
+    forma_pagamento: 'Débito',
+    observacao: 'Retirada por aplicativo.',
     itens: [
-      {
-        id_item: 6,
-        nome_item: 'Caixa de cupcakes',
-        quantidade: 2,
-        preco_un: 48.0,
-        observacao_item: 'Sabores chocolate e baunilha'
-      }
+      { id_item: 6, nome_item: 'Caixa de cupcakes', quantidade: 2, preco_un: 48.0, observacao_item: '' }
     ],
     valor_total: 96.0
   },
   {
     id: 5,
     tipo: 'pedido',
+    status: 'finalizado',
+    avaliacao: 4.5,
+    comentario: 'O pão de mel estava incrível, mas a embalagem amassou um pouco.',
     data_solicitacao: '26/04/2026',
     data_atendimento: '01/05/2026',
-    status: 'em análise',
-    observacao: 'Entrar em contato antes da entrega.',
+    horario_entrega_retirada: '18:00',
     id_cliente: 'Ricardo Souza',
-    id_prestador: 'Doce Encanto Confeitaria',
+    contato: '(11) 94444-5555',
+    modalidade: 'entrega',
+    endereco_completo: 'Rua São Paulo, 88, Bairro Novo - Itaúna/MG',
+    taxa_entrega: 12.0,
+    status_pagamento: 'pago',
+    forma_pagamento: 'PIX',
+    observacao: 'Entrar em contato antes da entrega.',
     itens: [
-      {
-        id_item: 7,
-        nome_item: 'Pão de mel',
-        quantidade: 12,
-        preco_un: 6.5,
-        observacao_item: 'Embalados individualmente'
-      },
-      {
-        id_item: 8,
-        nome_item: 'Biscoito amanteigado',
-        quantidade: 6,
-        preco_un: 12.5,
-        observacao_item: 'Sabores sortidos'
-      }
+      { id_item: 7, nome_item: 'Pão de mel', quantidade: 12, preco_un: 6.5, observacao_item: '' },
+      { id_item: 8, nome_item: 'Biscoito amanteigado', quantidade: 6, preco_un: 12.5, observacao_item: '' }
     ],
-    valor_total: 153.0
+    valor_total: 165.0
   },
   {
     id: 6,
     tipo: 'orçamento',
+    status: 'em análise',
     data_solicitacao: '30/04/2026',
     data_atendimento: '08/05/2026',
-    status: 'em análise',
-    observacao: 'Evento corporativo com 30 pessoas.',
+    horario_entrega_retirada: '11:00',
     id_cliente: 'Patrícia Lima',
-    id_prestador: 'Doce Encanto Confeitaria',
+    contato: '(11) 93333-6666',
+    modalidade: 'entrega',
+    endereco_completo: 'Rua Amazonas, 20, Distrito Industrial - Itaúna/MG',
+    taxa_entrega: 20.0,
+    status_pagamento: 'pendente',
+    forma_pagamento: 'Boleto',
+    observacao: 'Evento corporativo.',
     itens: [
-      {
-        id_item: 9,
-        nome_item: 'Coffee break doce',
-        quantidade: 30,
-        preco_un: 16.0,
-        observacao_item: 'Incluir opções sem açúcar'
-      }
+      { id_item: 9, nome_item: 'Coffee break doce', quantidade: 30, preco_un: 16.0, observacao_item: '' }
     ],
-    valor_total: 480.0
+    valor_total: 500.0
   },
   {
     id: 7,
     tipo: 'pedido',
+    status: 'recusado',
+    justificativa_recusa: 'Não aceitamos pedidos para o mesmo dia após as 14h.',
     data_solicitacao: '25/04/2026',
     data_atendimento: '29/04/2026',
-    status: 'recusado',
-    observacao: 'Pagamento via PIX.',
+    horario_entrega_retirada: '17:00',
     id_cliente: 'Lucas Ferreira',
-    id_prestador: 'Doce Encanto Confeitaria',
+    contato: '(11) 92222-7777',
+    modalidade: 'entrega',
+    endereco_completo: 'Rua Goiás, 45, Graças - Itaúna/MG',
+    taxa_entrega: 8.0,
+    status_pagamento: 'pendente',
+    forma_pagamento: 'PIX',
+    observacao: 'Urgente.',
     itens: [
-      {
-        id_item: 10,
-        nome_item: 'Mini tortinhas',
-        quantidade: 20,
-        preco_un: 7.5,
-        observacao_item: 'Sabores limão e morango'
-      }
+      { id_item: 10, nome_item: 'Mini tortinhas', quantidade: 20, preco_un: 7.5, observacao_item: '' }
     ],
-    valor_total: 150.0
+    valor_total: 158.0
   },
   {
     id: 8,
     tipo: 'orçamento',
+    status: 'aceito',
     data_solicitacao: '29/04/2026',
     data_atendimento: '06/05/2026',
-    status: 'aceito',
-    observacao: 'Aniversário infantil com decoração temática.',
+    horario_entrega_retirada: '13:30',
     id_cliente: 'Aline Rocha',
-    id_prestador: 'Doce Encanto Confeitaria',
+    contato: '(11) 91111-8888',
+    modalidade: 'retirada',
+    endereco_completo: '',
+    taxa_entrega: 0.0,
+    status_pagamento: 'pendente',
+    forma_pagamento: 'Dinheiro',
+    observacao: 'Tema safari.',
     itens: [
-      {
-        id_item: 11,
-        nome_item: 'Bolo temático 3kg',
-        quantidade: 1,
-        preco_un: 180.0,
-        observacao_item: 'Tema safari'
-      },
-      {
-        id_item: 12,
-        nome_item: 'Cupcake decorado',
-        quantidade: 30,
-        preco_un: 6.0,
-        observacao_item: 'Tema safari'
-      }
+      { id_item: 11, nome_item: 'Bolo temático 3kg', quantidade: 1, preco_un: 180.0, observacao_item: '' },
+      { id_item: 12, nome_item: 'Cupcake decorado', quantidade: 30, preco_un: 6.0, observacao_item: '' }
     ],
     valor_total: 360.0
   },
   {
     id: 9,
     tipo: 'pedido',
+    status: 'finalizado',
+    avaliacao: 4.8,
+    comentario: 'Muito pontual e produtos bem frescos.',
     data_solicitacao: '28/04/2026',
     data_atendimento: '01/05/2026',
-    status: 'aceito',
-    observacao: 'Entregar no portão lateral.',
+    horario_entrega_retirada: '08:00',
     id_cliente: 'Bruno Nogueira',
-    id_prestador: 'Doce Encanto Confeitaria',
+    contato: '(11) 90000-9999',
+    modalidade: 'entrega',
+    endereco_completo: 'Av. Jove Soares, 1000, Centro - Itaúna/MG',
+    taxa_entrega: 12.0,
+    status_pagamento: 'pago',
+    forma_pagamento: 'PIX',
+    observacao: 'Entregar no portão lateral.',
     itens: [
-      {
-        id_item: 13,
-        nome_item: 'Cesta de café da manhã',
-        quantidade: 3,
-        preco_un: 65.0,
-        observacao_item: 'Itens variados e frescos'
-      }
+      { id_item: 13, nome_item: 'Cesta de café da manhã', quantidade: 3, preco_un: 65.0, observacao_item: '' }
     ],
-    valor_total: 195.0
+    valor_total: 207.0
   },
   {
     id: 10,
     tipo: 'orçamento',
+    status: 'finalizado',
+    avaliacao: 5.0,
+    comentario: 'A embalagem personalizada ficou divina!',
     data_solicitacao: '30/04/2026',
     data_atendimento: '07/05/2026',
-    status: 'em análise',
-    observacao: 'Gostaria de embalagem para presente.',
+    horario_entrega_retirada: '19:00',
     id_cliente: 'Camila Duarte',
-    id_prestador: 'Doce Encanto Confeitaria',
+    contato: '(11) 99999-0000',
+    modalidade: 'retirada',
+    endereco_completo: '',
+    taxa_entrega: 0.0,
+    status_pagamento: 'pago',
+    forma_pagamento: 'Crédito',
+    observacao: 'Cores neutras e laço dourado.',
     itens: [
-      {
-        id_item: 14,
-        nome_item: 'Caixa personalizada de doces',
-        quantidade: 10,
-        preco_un: 18.5,
-        observacao_item: 'Cores neutras e laço dourado'
-      }
+      { id_item: 14, nome_item: 'Caixa personalizada de doces', quantidade: 10, preco_un: 18.5, observacao_item: '' }
     ],
     valor_total: 185.0
   }
-]
+];
 
 
 const SolicitacoesRecebidas = ({navigation}) => {
@@ -253,6 +239,10 @@ const SolicitacoesRecebidas = ({navigation}) => {
           item.id.toString().includes(busca) ||
           item.itens.some(produto => 
             produto.nome_item.toLowerCase().includes(busca.toLowerCase())
+          ) ||
+          item.observacao.toLowerCase().includes(busca.toLowerCase()) ||
+          item.itens.some(produto =>
+            produto.observacao_item.toLocaleLowerCase().includes(busca.toLowerCase())
           );
         
         const matchTipo = !tipo || item.tipo.toLowerCase() === tipo.toLowerCase();
@@ -273,7 +263,7 @@ const SolicitacoesRecebidas = ({navigation}) => {
 
   const renderItem = ({ item }) => (
     <Card style={styles.card}>
-      <TouchableOpacity>
+      <TouchableOpacity onPress={() => navigation.navigate('DetalhesSolRec', { item: item })}>
         <View style={styles.row}>
           
           <IconButton
@@ -330,7 +320,7 @@ const SolicitacoesRecebidas = ({navigation}) => {
             ? 'solicitação total recebida'
             : 'solicitações totais recebidas'}
         </Text>
-        <Divider style={styles.divisor} />
+        <Divider />
         <FlatList
           data={dadosFiltrados}
           keyExtractor={(item) => item.id.toString()}
