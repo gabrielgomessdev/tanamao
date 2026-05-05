@@ -20,30 +20,39 @@ A ferramenta de controle de versão adotada no projeto foi o
 [Git](https://git-scm.com/), sendo que o [Github](https://github.com)
 foi utilizado para hospedagem do repositório.
 
-O projeto segue a seguinte convenção para o nome de branches:
+### Estratégia de Branches
 
-- `main`: versão estável já testada do software
-- `unstable`: versão já testada do software, porém instável
-- `testing`: versão em testes do software
-- `dev`: versão de desenvolvimento do software
+A configuração do versionamento foi baseada em uma estratégia de múltiplas branches, organizada de acordo com os níveis de estabilidade e progresso do software. As branches seguem a seguinte convenção:
 
-Quanto à gerência de issues, o projeto adota a seguinte convenção para
-etiquetas:
+- `main`: contém a versão estável do sistema, já testada e pronta para uso ou entrega;
+- `testing`: utilizada para validação de novas funcionalidades e correções antes de serem disponibilizadas;
+- `dev`: destinada ao desenvolvimento ativo, onde novas funcionalidades são implementadas.
 
-- `documentation`: melhorias ou acréscimos à documentação
-- `bug`: uma funcionalidade encontra-se com problemas
-- `enhancement`: uma funcionalidade precisa ser melhorada
-- `feature`: uma nova funcionalidade precisa ser introduzida
+O fluxo de trabalho segue uma progressão entre essas branches, onde as alterações são inicialmente desenvolvidas na **dev**, passam por validação na **testing**,  e por fim são integradas à **main** após estabilização.
 
-Discuta como a configuração do projeto foi feita na ferramenta de versionamento escolhida. Exponha como a gerência de tags, merges, commits e branchs é realizada. Discuta como a gerência de issues foi realizada.
+### Gerência de Commits
 
-> **Links Úteis**:
-> - [Microfundamento: Gerência de Configuração](https://pucminas.instructure.com/courses/87878/)
-> - [Tutorial GitHub](https://guides.github.com/activities/hello-world/)
-> - [Git e Github](https://www.youtube.com/playlist?list=PLHz_AreHm4dm7ZULPAmadvNhH6vk9oNZA)
->  - [Comparando fluxos de trabalho](https://www.atlassian.com/br/git/tutorials/comparing-workflows)
-> - [Understanding the GitHub flow](https://guides.github.com/introduction/flow/)
-> - [The gitflow workflow - in less than 5 mins](https://www.youtube.com/watch?v=1SXpE08hvGs)
+A gerência de **commits** é feita de forma descritiva e objetiva, buscando registrar claramente as alterações realizadas, facilitando o rastreamento e entendimento do histórico do projeto. Sempre que possível, os commits são pequenos e focados em uma única mudança.
+
+### Gerência de Merges
+
+Os **merges** são realizados de forma controlada entre as branches, respeitando o fluxo definido. Antes de qualquer merge para branches mais estáveis, são realizados testes para garantir a integridade do sistema. Quando necessário, são utilizados *pull requests* para revisão de código, promovendo maior qualidade e colaboração.
+
+### Gerência de Tags
+
+A utilização de **tags** é aplicada para marcar versões importantes do sistema, como *releases* ou marcos relevantes do desenvolvimento, permitindo fácil identificação e recuperação de versões específicas.
+
+### Gerência de Issues
+
+Quanto à gerência de **issues**, o projeto adota um sistema de categorização por meio de etiquetas (*labels*), facilitando a organização e priorização das demandas. As etiquetas utilizadas são:
+
+- `documentation`: melhorias ou acréscimos à documentação;
+- `bug`: identificação de falhas ou comportamentos incorretos;
+- `enhancement`: melhorias em funcionalidades existentes;
+- `feature`: desenvolvimento de novas funcionalidades.
+
+As issues são utilizadas para registrar tarefas, problemas e sugestões, permitindo o acompanhamento do progresso e a distribuição de responsabilidades entre os membros da equipe. Esse processo contribui para uma gestão mais eficiente do projeto e maior transparência no desenvolvimento.
+
 
 ## Gerenciamento de Projeto
 
