@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, TouchableOpacity } from 'react-native';
 import { Appbar, Avatar } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
 
@@ -19,11 +19,13 @@ const Header = ({ mostrarVoltar = false, mostrarAvatar = true }) => {
       />
 
       {mostrarAvatar && (
+        <TouchableOpacity onPress={() => navigation.navigate('MeuPerfil')}>
         <Avatar.Image
           style={styles.imgPerfil}
           size={25}
           source={require('../images/shop.jpg')}
         />
+        </TouchableOpacity>
       )}
 
     </Appbar.Header>
