@@ -14,6 +14,7 @@ const DATA = [
     id: 1,
     tipo: 'orçamento',
     status: 'em análise',
+    id_prestador: 'Doce Beagá',
     data_solicitacao: '28/07/2026',
     data_atendimento: '03/05/2026',
     horario_entrega_retirada: '10:30',
@@ -35,13 +36,14 @@ const DATA = [
     id: 2,
     tipo: 'pedido',
     status: 'aceito',
+    id_prestador: 'Doce Beagá',
     data_solicitacao: '27/04/2026',
     data_atendimento: '30/04/2026',
     horario_entrega_retirada: '15:00',
     id_cliente: 'Carlos Henrique',
     contato: '(11) 97777-2222',
     modalidade: 'entrega',
-    endereco_completo: 'Rua das Flores, 123, Centro - Itaúna/MG',
+    endereco_completo: 'Rua Pernambuco, 1250, Apto 402, Savassi - Belo Horizonte/MG',
     taxa_entrega: 15.0,
     status_pagamento: 'pago',
     forma_pagamento: 'Dinheiro',
@@ -56,6 +58,7 @@ const DATA = [
     id: 3,
     tipo: 'orçamento',
     status: 'recusado',
+    id_prestador: 'Doce Beagá',
     justificativa_recusa: 'Não trabalhamos com linha diet aos finais de semana.',
     data_solicitacao: '29/04/2026',
     data_atendimento: '05/05/2026',
@@ -63,7 +66,7 @@ const DATA = [
     id_cliente: 'Fernanda Alves',
     contato: '(11) 96666-3333',
     modalidade: 'entrega',
-    endereco_completo: 'Av. Brasil, 500, Graças - Itaúna/MG',
+    endereco_completo: 'Rua Santa Catarina, 1020, Lourdes - Belo Horizonte/MG',
     taxa_entrega: 10.0,
     status_pagamento: 'pendente',
     forma_pagamento: 'PIX',
@@ -77,6 +80,7 @@ const DATA = [
     id: 4,
     tipo: 'pedido',
     status: 'finalizado',
+    id_prestador: 'Doce Beagá',
     avaliacao: 5.0,
     comentario: 'Entrega rápida e cupcakes deliciosos.',
     data_solicitacao: '30/04/2026',
@@ -99,6 +103,7 @@ const DATA = [
     id: 5,
     tipo: 'pedido',
     status: 'finalizado',
+    id_prestador: 'Doce Beagá',
     avaliacao: 4.5,
     comentario: 'O pão de mel estava incrível, mas a embalagem amassou um pouco.',
     data_solicitacao: '26/04/2026',
@@ -107,7 +112,7 @@ const DATA = [
     id_cliente: 'Ricardo Souza',
     contato: '(11) 94444-5555',
     modalidade: 'entrega',
-    endereco_completo: 'Rua São Paulo, 88, Bairro Novo - Itaúna/MG',
+    endereco_completo: 'Rua Padre Eustáquio, 2500, Pe. Eustáquio - Belo Horizonte/MG',
     taxa_entrega: 12.0,
     status_pagamento: 'pago',
     forma_pagamento: 'PIX',
@@ -122,13 +127,14 @@ const DATA = [
     id: 6,
     tipo: 'orçamento',
     status: 'em análise',
+    id_prestador: 'Doce Beagá',
     data_solicitacao: '30/04/2026',
     data_atendimento: '08/05/2026',
     horario_entrega_retirada: '11:00',
     id_cliente: 'Patrícia Lima',
     contato: '(11) 93333-6666',
     modalidade: 'entrega',
-    endereco_completo: 'Rua Amazonas, 20, Distrito Industrial - Itaúna/MG',
+    endereco_completo: 'Rua Bandeirantes, 415, Bloco B, Sion - Belo Horizonte/MG',
     taxa_entrega: 20.0,
     status_pagamento: 'pendente',
     forma_pagamento: 'Boleto',
@@ -142,6 +148,7 @@ const DATA = [
     id: 7,
     tipo: 'pedido',
     status: 'recusado',
+    id_prestador: 'Doce Beagá',
     justificativa_recusa: 'Não aceitamos pedidos para o mesmo dia após as 14h.',
     data_solicitacao: '25/04/2026',
     data_atendimento: '29/04/2026',
@@ -149,7 +156,7 @@ const DATA = [
     id_cliente: 'Lucas Ferreira',
     contato: '(11) 92222-7777',
     modalidade: 'entrega',
-    endereco_completo: 'Rua Goiás, 45, Graças - Itaúna/MG',
+    endereco_completo: 'Rua Uberaba, 40, Prado - Belo Horizonte/MG',
     taxa_entrega: 8.0,
     status_pagamento: 'pendente',
     forma_pagamento: 'PIX',
@@ -163,6 +170,7 @@ const DATA = [
     id: 8,
     tipo: 'orçamento',
     status: 'aceito',
+    id_prestador: 'Doce Beagá',
     data_solicitacao: '29/04/2026',
     data_atendimento: '06/05/2026',
     horario_entrega_retirada: '13:30',
@@ -184,6 +192,7 @@ const DATA = [
     id: 9,
     tipo: 'pedido',
     status: 'finalizado',
+    id_prestador: 'Doce Beagá',
     avaliacao: 4.8,
     comentario: 'Muito pontual e produtos bem frescos.',
     data_solicitacao: '28/04/2026',
@@ -192,7 +201,7 @@ const DATA = [
     id_cliente: 'Bruno Nogueira',
     contato: '(11) 90000-9999',
     modalidade: 'entrega',
-    endereco_completo: 'Av. Jove Soares, 1000, Centro - Itaúna/MG',
+    endereco_completo: 'Rua Bahia, 900, Centro - Belo Horizonte/MG',
     taxa_entrega: 12.0,
     status_pagamento: 'pago',
     forma_pagamento: 'PIX',
@@ -206,6 +215,7 @@ const DATA = [
     id: 10,
     tipo: 'orçamento',
     status: 'finalizado',
+    id_prestador: 'Doce Beagá',
     avaliacao: 5.0,
     comentario: 'A embalagem personalizada ficou divina!',
     data_solicitacao: '30/04/2026',
@@ -292,11 +302,15 @@ const SolicitacoesRecebidas = ({navigation}) => {
                 <Text style={styles.rotulo}>Valor: </Text>
                 <Text>R${item.valor_total.toFixed(2)}</Text>
               </View>
-              <View style={styles.info}>
-                <MaterialCommunityIcons name="comment-processing" size={14} color="black" style={styles.icon} />            
-                <Text style={styles.rotulo}>Observação: </Text>
-              </View>
+              {item.observacao !== '' &&(
+              <View>
+                <View style={styles.info}>
+                  <MaterialCommunityIcons name="comment-processing" size={14} color="black" style={styles.icon} />            
+                  <Text style={styles.rotulo}>Observação: </Text>
+                </View>
                 <Text>{item.observacao}</Text>
+              </View>
+              )}
             
           </View>
 
