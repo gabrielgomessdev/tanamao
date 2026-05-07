@@ -3,6 +3,8 @@ import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { Button, Divider } from 'react-native-paper';
 import { useRoute } from '@react-navigation/native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import * as Print from 'expo-print';
+import * as Sharing from 'expo-sharing';
 
 import Titulo from '../../components/Titulo';
 import Header from '../../components/Header';
@@ -22,6 +24,199 @@ const DetalhesScreen = ({ navigation }) => {
     );
   }
 
+  const handleExport = async () => {
+  const isOS = item.status === 'aceito' || item.status === 'finalizado';
+  const logoHTML = `https://lh3.googleusercontent.com/u/0/d/1wkGn8V9oXp8SIUqOSj3imrB5MPTgDrp5`;
+
+  const tituloPagina = isOS ? `Ordem de Serviço #${item.id}` : `Solicitação de Serviço #${item.id}`;
+
+  const htmlContent = `
+    <!DOCTYPE html>
+    <html lang="pt-br">
+    <head>
+      <meta charset="UTF-8">
+      <style>
+
+        @page { margin: 8mm; }
+
+        table td { padding: 4px; } /* Itens da tabela bem compactos */
+
+        .total-box { margin: 10px auto; } /* Menos espaço no totalizador */
+
+        body { font-family: 'Helvetica', sans-serif; color: #333; padding: 20px; font-size: 12px; line-height: 1.2;}
+        .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #00A2AD; padding-bottom: 10px; }
+        .header h1 { color: #00A2AD; margin: 0; font-size: 24px; }
+        
+        .section-marker { 
+          background-color: #00A2AD; 
+          color: white; 
+          padding: 4px 10px; 
+          border-radius: 20px; 
+          font-weight: bold; 
+          font-size: 14px; 
+          margin-top: 8px;
+          margin-bottom: 10px;
+          text-align: center;
+        }
+
+        .row { display: flex; flex-direction: row; justify-content: space-between; margin-bottom: 10px; }
+        .col { flex: 1; }
+        
+        .elemento { margin-bottom: 5px; font-size: 13px; }
+        .label { color: #00A2AD; font-weight: bold; margin-right: 5px; }
+        .valor { color: #000; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th { color: #00A2AD; border-bottom: 2px solid #c0e8ea; padding: 8px; text-align: left; font-size: 13px; }
+        td { padding: 8px; border-bottom: 1px solid #eee; font-size: 13px; }
+        
+        .obs-item { font-style: italic; color: #666; font-size: 11px; margin-left: 10px; }
+        
+        .total-box { 
+          background-color: #c0e8ea; 
+          width: fit-content; 
+          margin: 20px auto; 
+          padding: 10px 20px; 
+          border-radius: 15px; 
+          font-weight: bold; 
+          color: #333;
+        }
+
+        .footer { margin-top: 15px; text-align: center; font-size: 10px; color: #999; }
+      </style>
+    </head>
+    <body>
+
+      <div class="header">
+          <img src="${logoHTML}" style="width: 400px; height: auto; margin-bottom: 10px;" />
+          <div style="display: flex; justify-content: center; width: 100%; margin-bottom: 20px;">
+  
+            <div style="display: flex; align-items: center;">
+              <img src='https://lh3.googleusercontent.com/d/1sTeoAOM55RWgy8w2LzakyU3AIG5Nonzh' 
+                  style="width: 60px; height: 60px; margin-right: 15px; border-radius: 50%;">
+              <h1 style="margin: 0;">${item.id_prestador}</h1>
+            </div>
+
+          </div>
+        </div>
+
+      <div class="header">
+        <h1>${tituloPagina}</h1>
+      </div>
+
+      <div class="section-marker">
+        ${item.status === 'em análise' || item.status === 'recusado' ? "DADOS DA SOLICITAÇÃO" : "DADOS DA ORDEM DE SERVIÇO"}
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <div class="elemento"><span class="label">ID:</span> <span class="valor">${item.id}</span></div>
+          <div class="elemento"><span class="label">Tipo:</span> <span class="valor" style="text-transform: capitalize;">${item.tipo}</span></div>
+        </div>
+        <div class="col">
+          <div class="elemento"><span class="label">Recebimento:</span> <span class="valor">${item.data_solicitacao}</span></div>
+          <div class="elemento"><span class="label">Status:</span> <span class="valor" style="text-transform: capitalize;">${item.status}</span></div>
+        </div>
+      </div>
+
+      ${item.observacao ? `
+        <div class="elemento"><span class="label">Observação:</span> <span class="valor">${item.observacao}</span></div>
+      ` : ''}
+
+      ${item.status === 'recusado' ? `
+        <div class="elemento" style="margin-top:10px;"><span class="label">Justificativa:</span> <span class="valor">${item.justificativa_recusa}</span></div>
+      ` : ''}
+
+      <div class="section-marker">DADOS DO CLIENTE</div>
+      <div class="row">
+        <div class="col">
+          <div class="elemento"><span class="label">Nome:</span> <span class="valor">${item.id_cliente}</span></div>
+        </div>
+        <div class="col">
+          <div class="elemento"><span class="label">Contato:</span> <span class="valor">${item.contato}</span></div>
+        </div>
+      </div>
+
+      <div class="section-marker">DADOS DE ENTREGA OU RETIRADA</div>
+      <div class="row">
+        <div class="col">
+          <div class="elemento"><span class="label">Modalidade:</span> <span class="valor" style="text-transform: capitalize;">${item.modalidade}</span></div>
+          <div class="elemento"><span class="label">Prazo:</span> <span class="valor">${item.data_atendimento} às ${item.horario_entrega_retirada}h</span></div>
+        </div>
+        ${item.modalidade === 'entrega' ? `
+          <div class="col">
+            <div class="elemento"><span class="label">Taxa:</span> <span class="valor">R$ ${item.taxa_entrega.toFixed(2)}</span></div>
+          </div>
+        ` : ''}
+      </div>
+      ${item.modalidade === 'entrega' ? `
+        <div class="elemento"><span class="label">Endereço:</span> <span class="valor">${item.endereco_completo}</span></div>
+      ` : ''}
+
+      <div class="section-marker">DADOS DO SERVIÇO</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Qtd</th>
+            <th>Item</th>
+            <th style="text-align: right;">Preço</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${item.itens.map(prod => `
+            <tr>
+              <td>${prod.quantidade.toString().padStart(2, '0')}</td>
+              <td>
+                ${prod.nome_item}
+                ${prod.observacao_item ? `<br/><span class="obs-item">Obs: ${prod.observacao_item}</span>` : ''}
+              </td>
+              <td style="text-align: right;">R$ ${(prod.quantidade * prod.preco_un).toFixed(2)}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+
+      <div class="total-box">
+        Total em itens: R$ ${(item.valor_total - item.taxa_entrega).toFixed(2)}
+      </div>
+
+
+      ${item.status === 'finalizado' ? `
+        <div class="section-marker">AVALIAÇÃO</div>
+        <div class="elemento"><span class="label">Nota:</span> <span class="valor">${item.avaliacao.toFixed(2)}</span></div>
+        <div class="elemento"><span class="label">Comentário:</span> <span class="valor">${item.comentario}</span></div>
+      ` : ''}
+
+
+      <div class="section-marker">DADOS DE PAGAMENTO</div>
+      <div class="row">
+        <div class="col">
+          <div class="elemento"><span class="label">Status:</span> <span class="valor" style="text-transform: capitalize;">${item.status_pagamento}</span></div>
+          <div class="elemento"><span class="label">Valor Total:</span> <span class="valor">R$ ${item.valor_total.toFixed(2)}</span></div>
+        </div>
+        <div class="col">
+          <div class="elemento"><span class="label">Forma:</span> <span class="valor">${item.forma_pagamento}</span></div>
+        </div>
+      </div>
+
+      <div style="min-height: 90%; display: flex; flex-direction: column; justify-content: space-between;">
+        <div class="footer" style="page-break-inside: avoid;">
+          TÁ NA MÃO!® • Gerado em ${new Date().toLocaleDateString('pt-BR')} às ${new Date().toLocaleTimeString('pt-BR')}
+        </div>
+      </div>
+
+    </body>
+    </html>
+  `;
+
+  try {
+    const { uri } = await Print.printToFileAsync({ html: htmlContent });
+    await Sharing.shareAsync(uri, { UTI: '.pdf', mimeType: 'application/pdf' });
+  } catch (error) {
+    console.error("Erro ao gerar PDF:", error);
+  }
+};
+
   return (
     <Container>
       <Header />
@@ -37,59 +232,54 @@ const DetalhesScreen = ({ navigation }) => {
         onPressRight={() => handleExport()}
       />
       <Body>
-        <View style={styles.options}>
           {item.status == 'em análise' && (
-            <Button
-              style={styles.btnAceitar}
-              mode="contained"
-              uppercase={false}
-              onPress={() => console.log('Pressed')}>
-              <MaterialCommunityIcons
-                name="receipt-text-check"
-                size={15}
-                color="#15777E"
-                style={styles.icon}
-              />
-              <Text style={styles.textoBotaoAceitar}>Aceitar</Text>
-            </Button>
-          )}
+            <View>
+              <View style={styles.options}>
+                <Button
+                  style={styles.btnAceitar}
+                  mode="contained"
+                  uppercase={false}
+                  onPress={() => console.log('Pressed')}>
+                  <MaterialCommunityIcons
+                    name="receipt-text-check"
+                    size={15}
+                    color="#15777E"
+                    style={styles.icon}
+                  />
+                  <Text style={styles.textoBotaoAceitar}>Aceitar</Text>
+                </Button>
 
-          {item.status == 'em análise' && (
-            <Button
-              style={styles.btnNegociar}
-              mode="contained"
-              uppercase={false}
-              onPress={() => console.log('Pressed')}>
-              <MaterialCommunityIcons
-                name="handshake"
-                size={15}
-                color="#0F60A5"
-                style={styles.icon}
-              />
-              <Text style={styles.textoBotaoNegociar}>Negociar</Text>
-            </Button>
-          )}
+                <Button
+                style={styles.btnNegociar}
+                mode="contained"
+                uppercase={false}
+                onPress={() => console.log('Pressed')}>
+                <MaterialCommunityIcons
+                  name="handshake"
+                  size={15}
+                  color="#0F60A5"
+                  style={styles.icon}
+                />
+                <Text style={styles.textoBotaoNegociar}>Negociar</Text>
+              </Button>
 
-          {item.status == 'em análise' && (
-            <Button
-              style={styles.btnRecusar}
-              mode="contained"
-              uppercase={false}
-              onPress={() => console.log('Pressed')}>
-              <MaterialCommunityIcons
-                name="close-circle-outline"
-                size={15}
-                color="#DF4519"
-                style={styles.icon}
-              />
-              <Text style={styles.textoBotaoRecusar}>Recusar</Text>
-            </Button>
+              <Button
+                style={styles.btnRecusar}
+                mode="contained"
+                uppercase={false}
+                onPress={() => console.log('Pressed')}>
+                <MaterialCommunityIcons
+                  name="close-circle-outline"
+                  size={15}
+                  color="#DF4519"
+                  style={styles.icon}
+                />
+                <Text style={styles.textoBotaoRecusar}>Recusar</Text>
+              </Button>
+            </View>
+            <Divider style={[styles.divisor, { height: 1, marginBottom: 10 }]} />
+          </View>
           )}
-
-          {item.status == 'em análise' && (
-            <Divider style={styles.divisor} horizontalInset={true} />
-          )}
-        </View>
 
         <ScrollView style={{marginBottom: 50}}>
           <View style={styles.sectionMarker}>
@@ -183,6 +373,24 @@ const DetalhesScreen = ({ navigation }) => {
               <Text style={{ paddingVertical: 5, fontSize: 14 }}>
                 {item.observacao}
               </Text>
+            </View>
+          )}
+
+          {item.status == 'recusado' && (
+            <View>
+              <Divider style={styles.divisor}/>
+              <View style={styles.elemento}>
+                <View style={styles.label}>
+                  <MaterialCommunityIcons
+                    name="marker-cancel" size={14} color="black" style={styles.iconDetail}
+                  />
+                  <Text style={styles.textLabel}>Justificativa:</Text>
+                </View>
+                <Text
+                  style={{paddingVertical: 5, fontSize: 14, width: "70%"}}>
+                  {item.justificativa_recusa}
+                </Text>
+              </View>
             </View>
           )}
 
@@ -311,15 +519,84 @@ const DetalhesScreen = ({ navigation }) => {
           <View style={[styles.sectionMarker, { marginTop: 15 }]}>
             <Text style={styles.tituloSecao}>DADOS DO SERVIÇO</Text>
           </View>
-          
-          <View>Lista dos itens</View>
 
-          <View style={[styles.sectionMarker, {backgroundColor: '#c0e8ea', width: "60%", alignSelf: 'center'}]}>
+          <View style={[styles.linhaPrincipal, {marginBottom: 3}]}>
+          
+            <Text style={styles.textLabel}>Qtd</Text>
+            <Text style={styles.textLabel}>Item</Text>
+            <Text style={styles.textLabel}>Preço</Text>
+          
+          </View>
+          
+          {item.itens.map((produto, index) => (
+            <View key={produto.id_item} style={{marginHorizontal: 5}}>
+            
+              <View style={styles.linhaPrincipal}>
+              
+                <Text style={{alignItems: 'center', marginVertical: 5}}>{produto.quantidade.toString().padStart(2, '0')}</Text>
+                <Text style={{alignItems: 'center', marginVertical: 5}}>{produto.nome_item}</Text>
+                <Text style={{alignItems: 'center', marginVertical: 5}}>R$ {(produto.quantidade * produto.preco_un).toFixed(2)}</Text>
+
+              </View>
+            
+              {produto.observacao_item !== "" && (
+                <View style={styles.campoOBS}>
+                  <Text style={[styles.textLabel, {fontStyle: 'italic'}]}>Obs:</Text>
+                  <Text style={{fontStyle: 'italic', marginLeft: 2}}>{produto.observacao_item}</Text>
+                </View>
+              )}
+
+              <Divider style={styles.divisor} />
+
+            </View>
+
+          ))}
+
+          <View style={[styles.sectionMarker, {backgroundColor: '#c0e8ea', width: "60%", alignSelf: 'center', marginTop: 20}]}>
             <Text>{`Total em itens: R$ ${(item.valor_total - item.taxa_entrega).toFixed(2)}`}</Text>
           </View>
 
 
+          {item.status == 'finalizado' && (
+            <View>
+              <View style={[styles.sectionMarker, { marginTop: 15 }]}>
+                <Text style={styles.tituloSecao}>AVALIAÇÃO</Text>
+              </View>
 
+              <View style={styles.espacoDados}>
+                <View style={styles.elemento}>
+                  <View style={styles.label}>
+                    <MaterialCommunityIcons
+                      name="star"
+                      size={14}
+                      color="black"
+                      style={styles.iconDetail}
+                    />
+                    <Text style={styles.textLabel}>Nota:</Text>
+                  </View>
+                  <Text style={{ paddingVertical: 5, fontSize: 14 }}>
+                    {item.avaliacao.toFixed(2)}
+                  </Text>
+                </View>
+
+                <View style={styles.elemento}>
+                  <View style={styles.label}>
+                    <MaterialCommunityIcons
+                      name="comment-processing"
+                      size={14}
+                      color="black"
+                      style={styles.iconDetail}
+                    />
+                    <Text style={styles.textLabel}>Comentário:</Text>
+                  </View>
+                  <Text style={{ paddingVertical: 5, fontSize: 14, width: '50%' }}>
+                    {item.comentario}
+                  </Text>
+                </View>
+
+              </View>
+            </View>
+          )}
 
 
           <View style={[styles.sectionMarker, { marginTop: 15 }]}>
@@ -327,37 +604,75 @@ const DetalhesScreen = ({ navigation }) => {
           </View>
 
             <View style={styles.espacoDados}>
-          
-              <View style={styles.elemento}>
-                <View style={styles.label}>
-                  <MaterialCommunityIcons
-                    name="store-clock"
-                    size={14}
-                    color="black"
-                    style={styles.iconDetail}
-                  />
-                  <Text style={styles.textLabel}>Status:</Text>
+              <View style={styles.coluna}>
+                <View style={styles.elemento}>
+                  <View style={styles.label}>
+                    <MaterialCommunityIcons
+                      name="store-clock"
+                      size={14}
+                      color="black"
+                      style={styles.iconDetail}
+                    />
+                    <Text style={styles.textLabel}>Status:</Text>
+                  </View>
+                  <Text style={{ paddingVertical: 5, fontSize: 14, textTransform: 'capitalize' }}>
+                    {item.status_pagamento}
+                  </Text>
                 </View>
-                <Text style={{ paddingVertical: 5, fontSize: 14 }}>
-                  {item.status_pagamento}
-                </Text>
+
+                <View style={styles.elemento}>
+                  <View style={styles.label}>
+                    <MaterialCommunityIcons
+                      name="cash"
+                      size={14}
+                      color="black"
+                      style={styles.iconDetail}
+                    />
+                    <Text style={styles.textLabel}>Valor:</Text>
+                  </View>
+                  <Text style={{ paddingVertical: 5, fontSize: 14}}>
+                    {item.valor_total.toFixed(2)}
+                  </Text>
+                </View>
+
               </View>
 
-              <View style={styles.elemento}>
-                <View style={styles.label}>
-                  <MaterialCommunityIcons
-                    name="cash-register"
-                    size={14}
-                    color="black"
-                    style={styles.iconDetail}
-                  />
-                  <Text style={styles.textLabel}>Pagamento:</Text>
+              <View style={styles.coluna}>
+                <View style={styles.elemento}>
+                  <View style={styles.label}>
+                    <MaterialCommunityIcons
+                      name="cash-register"
+                      size={14}
+                      color="black"
+                      style={styles.iconDetail}
+                    />
+                    <Text style={styles.textLabel}>Pagamento:</Text>
+                  </View>
+                  <Text style={{ paddingVertical: 5, fontSize: 14 }}>
+                    {item.forma_pagamento}
+                  </Text>
                 </View>
-                <Text style={{ paddingVertical: 5, fontSize: 14 }}>
-                  {item.forma_pagamento}
-                </Text>
               </View>
             </View>
+          
+          {item.status == 'aceito' && (
+            <View style={styles.options}>
+              <Button
+                style={styles.btnNegociar}
+                mode="contained"
+                uppercase={false}
+                onPress={() => console.log('Pressed')
+              }>
+                <MaterialCommunityIcons
+                  name="cash-sync"
+                  size={15}
+                  color="#0F60A5"
+                  style={styles.icon}
+                />
+                <Text style={styles.textoBotaoNegociar}>Informar pagamento</Text>
+              </Button>
+            </View>
+          )}
 
       </ScrollView>
 
@@ -372,80 +687,79 @@ const styles = StyleSheet.create({
     padding: 10,
     alignItems: 'center',
     marginBottom: 10,
-    borderRadius: 20,
+    borderRadius: 20
   },
 
   tituloSecao: {
     fontWeight: 'bold',
     fontSize: 15,
-    color: 'white',
+    color: 'white'
   },
 
   options: {
     flexDirection: 'row',
     marginTop: 10,
     marginBottom: 20,
-    justifyContent: 'space-evenly',
+    justifyContent: 'space-evenly'
   },
 
   icon: {
     marginRight: 3,
-    marginTop: 3,
+    marginTop: 3
   },
 
   btnAceitar: {
     backgroundColor: '#47D2DC',
     borderRadius: 10,
     margin: 5,
-    elevation: 5,
+    elevation: 5
   },
 
   textoBotaoAceitar: {
     color: '#15777E',
-    fontSize: 12,
+    fontSize: 12
   },
 
   btnNegociar: {
     backgroundColor: '#3795E4',
     borderRadius: 10,
     margin: 5,
-    elevation: 5,
+    elevation: 5
   },
 
   textoBotaoNegociar: {
     color: '#0F60A5',
-    fontSize: 12,
+    fontSize: 12
   },
 
   btnRecusar: {
     backgroundColor: '#FFA1A1',
     borderRadius: 10,
     margin: 5,
-    elevation: 5,
+    elevation: 5
   },
 
   textoBotaoRecusar: {
     color: '#DF4519',
-    fontSize: 12,
+    fontSize: 12
   },
 
   divisor: {
-    marginHorizontal: 10,
-    marginBottom: 20,
+    marginHorizontal: 10
   },
 
   elemento: {
     flexDirection: 'row',
     marginHorizontal: 5,
     marginBottom: 10,
-    alignItems: 'center',
+    alignItems: 'center'
   },
 
   label: {
     flexDirection: 'row',
     marginRight: 5,
     fontSize: 10,
-    alignItems: 'center',
+    alignItems: 'center'
   },
 
   iconDetail: {
@@ -453,25 +767,37 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     paddingHorizontal: 5,
     paddingVertical: 5,
-    alignItems: 'center',
+    alignItems: 'center'
   },
 
   textLabel: {
     fontWeight: 'bold',
     marginLeft: 5,
-    color: '#00A2AD',
+    color: '#00A2AD'
   },
 
   espacoDados: {
     flexDirection: 'row',
     marginTop: 5,
-    justifyContent: 'space-between',
+    justifyContent: 'space-between'
   },
 
   coluna: {
     flex: 1,
-    gap: 5,
+    gap: 5
   },
+
+  linhaPrincipal: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center'
+  },
+
+  campoOBS:{
+    marginTop: 1,
+    flexDirection: 'row',
+    marginVertical: 3
+  }
 });
 
 export default DetalhesScreen;
