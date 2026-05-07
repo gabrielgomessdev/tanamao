@@ -23,7 +23,7 @@ const Header = ({ mostrarVoltar = false, mostrarAvatar = true }) => {
         <Avatar.Image
           style={styles.imgPerfil}
           size={25}
-          source={require('../images/shop.jpg')}
+          source={require('../images/Doce_Beaga_Logo.png')}
         />
         </TouchableOpacity>
       )}
