@@ -1,216 +1,492 @@
 import React, { useState } from "react";
-import { View, Text, StyleSheet, TouchableOpacity, Modal } from "react-native";
-import { salvarMovimentacao, excluirMovimentacao } from "../pages/prestadores/financeiro/ServicoFinanceiro";
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  Modal,
+} from "react-native";
 
-export default function MovimentacaoCard({ item, navigation, onRemover, onAtualizar }) {
+import {
+  salvarMovimentacao,
+  excluirMovimentacao,
+} from "../pages/prestadores/financeiro/ServicoFinanceiro";
 
-  const corTipo = item.tipo === "receber" ? "#4CAF50" : "#E53935";
-
+export default function MovimentacaoCard({
+  item,
+  navigation,
+  onRemover,
+  onAtualizar,
+}) {
   const [modalExcluir, setModalExcluir] = useState(false);
   const [modalDetalhes, setModalDetalhes] = useState(false);
 
+  const contaReceber = item.tipo === "receber";
+
+  const corTipo = contaReceber
+    ? "#2EAD4B"
+    : "#E53935";
+
+  const statusFinal = contaReceber
+    ? "Recebido"
+    : "Pago";
+
+  const statusPendente =
+    item.status === "Pendente";
+
   return (
-    <View style={[styles.card, { borderLeftColor: corTipo }]}>
+    <View
+      style={[
+        styles.card,
+        {
+          borderLeftColor: corTipo,
+        },
+      ]}
+    >
+      <View style={styles.topo}>
+        <Text style={styles.titulo}>
+          {contaReceber
+            ? "CONTA A RECEBER"
+            : "CONTA A PAGAR"}
+        </Text>
 
-      <Text style={styles.titulo}>
-        {item.tipo === "receber" ? "CONTA A RECEBER" : "CONTA A PAGAR"}
+        <View
+          style={[
+            styles.badge,
+            {
+              backgroundColor:
+                statusPendente
+                  ? "#FFF3CD"
+                  : "#D4EDDA",
+            },
+          ]}
+        >
+          <Text
+            style={[
+              styles.badgeTexto,
+              {
+                color: statusPendente
+                  ? "#856404"
+                  : "#155724",
+              },
+            ]}
+          >
+            {statusPendente
+              ? "Pendente"
+              : statusFinal}
+          </Text>
+        </View>
+      </View>
+
+      <Text style={styles.tituloItem}>
+        {item.titulo}
       </Text>
 
-      <Text style={styles.tituloItem}>{item.titulo}</Text>
-      <Text style={styles.info}>Valor: R$ {item.valor}</Text>
-      <Text>
-        Vencimento: {new Date(item.vencimento).toLocaleDateString('pt-BR')}
-      </Text>
+      <View style={styles.infoArea}>
+        <Text style={styles.info}>
+          Valor:{" "}
+          <Text style={styles.valor}>
+            {Number(
+              item.valor
+            ).toLocaleString(
+              "pt-BR",
+              {
+                style: "currency",
+                currency: "BRL",
+              }
+            )}
+          </Text>
+        </Text>
 
-      <Text style={[
-        styles.status,
-        { color: item.status === "Pago" ? "#2e7d32" : "#c62828" }
-      ]}>
-        {item.status}
-      </Text>
+        <Text style={styles.info}>
+          Vencimento:{" "}
+          {new Date(
+            item.vencimento
+          ).toLocaleDateString(
+            "pt-BR"
+          )}
+        </Text>
+      </View>
 
       <View style={styles.botoes}>
-
         <TouchableOpacity
-          onPress={() => navigation.navigate("NovaMovimentacao", { movimentacao: item })}
+          style={[
+            styles.botao,
+            styles.botaoEditar,
+          ]}
+          onPress={() =>
+            navigation.navigate(
+              "NovaMovimentacao",
+              {
+                movimentacao: item,
+              }
+            )
+          }
         >
-          <Text style={styles.btn}>EDITAR</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          onPress={async () => {
-            const atualizado = {
-              ...item,
-              status: item.status === "Pendente" ? "Pago" : "Pendente"
-            };
-
-            await salvarMovimentacao(atualizado);
-            onAtualizar(atualizado);
-          }}
-        >
-          <Text style={[styles.btn, { backgroundColor: "#c8e6c9" }]}>
-            {item.status === "Pendente" ? "PAGAR" : "DESFAZER"}
+          <Text style={styles.textoBotao}>
+            EDITAR
           </Text>
         </TouchableOpacity>
 
-        <TouchableOpacity onPress={() => setModalDetalhes(true)}>
-          <Text style={[styles.btn, { backgroundColor: "#bbdefb" }]}>
+        <TouchableOpacity
+          style={[
+            styles.botao,
+            styles.botaoPagar,
+          ]}
+          onPress={async () => {
+            const atualizado = {
+              ...item,
+              status:
+                item.status ===
+                "Pendente"
+                  ? statusFinal
+                  : "Pendente",
+            };
+
+            await salvarMovimentacao(
+              atualizado
+            );
+
+            onAtualizar(atualizado);
+          }}
+        >
+          <Text style={styles.textoBotao}>
+            {statusPendente
+              ? contaReceber
+                ? "RECEBIDO"
+                : "PAGAR"
+              : "DESFAZER"}
+          </Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={[
+            styles.botao,
+            styles.botaoDetalhes,
+          ]}
+          onPress={() =>
+            setModalDetalhes(true)
+          }
+        >
+          <Text style={styles.textoBotao}>
             DETALHES
           </Text>
         </TouchableOpacity>
 
-        <TouchableOpacity onPress={() => setModalExcluir(true)}>
-          <Text style={[styles.btn, { backgroundColor: "#ffcdd2", color: "#b71c1c" }]}>
+        <TouchableOpacity
+          style={[
+            styles.botao,
+            styles.botaoExcluir,
+          ]}
+          onPress={() =>
+            setModalExcluir(true)
+          }
+        >
+          <Text
+            style={
+              styles.textoBotaoExcluir
+            }
+          >
             EXCLUIR
           </Text>
         </TouchableOpacity>
-
       </View>
 
-      <Modal visible={modalDetalhes} transparent animationType="slide">
+      <Modal
+        visible={modalDetalhes}
+        transparent
+        animationType="slide"
+      >
         <View style={styles.modalContainer}>
           <View style={styles.modalContent}>
-
-            <Text style={styles.modalTitulo}>{item.titulo}</Text>
-
-            <Text style={styles.modalItem}>Valor: R$ {item.valor}</Text>
-            <Text>
-              Vencimento: {new Date(item.vencimento).toLocaleDateString('pt-BR')}
+            <Text style={styles.modalTitulo}>
+              {item.titulo}
             </Text>
-            <Text style={styles.modalItem}>Status: {item.status}</Text>
-            <Text style={styles.modalItem}>Categoria: {item.categoria}</Text>
+
+            <Text style={styles.modalItem}>
+              Valor:{" "}
+              {Number(
+                item.valor
+              ).toLocaleString(
+                "pt-BR",
+                {
+                  style: "currency",
+                  currency: "BRL",
+                }
+              )}
+            </Text>
+
+            <Text style={styles.modalItem}>
+              Vencimento:{" "}
+              {new Date(
+                item.vencimento
+              ).toLocaleDateString(
+                "pt-BR"
+              )}
+            </Text>
+
+            <Text style={styles.modalItem}>
+              Status:{" "}
+              {statusPendente
+                ? "Pendente"
+                : statusFinal}
+            </Text>
+
+            <Text style={styles.modalItem}>
+              Categoria:{" "}
+              {item.categoria}
+            </Text>
 
             <TouchableOpacity
               style={styles.btnFechar}
-              onPress={() => setModalDetalhes(false)}
+              onPress={() =>
+                setModalDetalhes(false)
+              }
             >
-              <Text style={{ color: "#fff" }}>FECHAR</Text>
+              <Text
+                style={{
+                  color: "#fff",
+                  fontWeight: "bold",
+                }}
+              >
+                FECHAR
+              </Text>
             </TouchableOpacity>
-
           </View>
         </View>
       </Modal>
 
-      <Modal visible={modalExcluir} transparent animationType="fade">
+      <Modal
+        visible={modalExcluir}
+        transparent
+        animationType="fade"
+      >
         <View style={styles.modalContainer}>
           <View style={styles.modalContent}>
-
-            <Text style={styles.modalTitulo}>Excluir conta</Text>
-
-            <Text style={{ marginBottom: 15 }}>
-              Tem certeza que deseja excluir?
+            <Text style={styles.modalTitulo}>
+              Excluir conta
             </Text>
 
-            <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+            <Text
+              style={{
+                marginBottom: 18,
+                color: "#444",
+              }}
+            >
+              Tem certeza que deseja
+              excluir?
+            </Text>
 
+            <View
+              style={
+                styles.areaBotoesModal
+              }
+            >
               <TouchableOpacity
-                style={[styles.btnModal, { backgroundColor: "#ccc" }]}
-                onPress={() => setModalExcluir(false)}
+                style={[
+                  styles.btnModal,
+                  {
+                    backgroundColor:
+                      "#E0E0E0",
+                  },
+                ]}
+                onPress={() =>
+                  setModalExcluir(false)
+                }
               >
                 <Text>Cancelar</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
-                style={[styles.btnModal, { backgroundColor: "#e53935" }]}
+                style={[
+                  styles.btnModal,
+                  {
+                    backgroundColor:
+                      "#E53935",
+                  },
+                ]}
                 onPress={async () => {
-                  await excluirMovimentacao(item.id);
+                  await excluirMovimentacao(
+                    item.id
+                  );
+
                   onRemover(item.id);
+
                   setModalExcluir(false);
                 }}
               >
-                <Text style={{ color: "#fff" }}>Excluir</Text>
+                <Text
+                  style={{
+                    color: "#fff",
+                    fontWeight: "bold",
+                  }}
+                >
+                  Excluir
+                </Text>
               </TouchableOpacity>
-
             </View>
-
           </View>
         </View>
       </Modal>
-
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-
   card: {
-    backgroundColor: "#f5f5f5",
+    backgroundColor: "#FFFFFF",
     marginHorizontal: 10,
-    marginVertical: 8,
-    padding: 15,
-    borderRadius: 12,
-    borderLeftWidth: 6
+    marginVertical: 6,
+    padding: 14,
+    borderRadius: 18,
+    borderLeftWidth: 5,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.06,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+
+  topo: {
+    flexDirection: "row",
+    justifyContent:
+      "space-between",
+    alignItems: "center",
+    marginBottom: 6,
   },
 
   titulo: {
     fontWeight: "bold",
-    marginBottom: 5
+    fontSize: 16,
+    color: "#111827",
+  },
+
+  badge: {
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 20,
+  },
+
+  badgeTexto: {
+    fontWeight: "bold",
+    fontSize: 11,
   },
 
   tituloItem: {
     fontWeight: "bold",
-    fontSize: 15
+    fontSize: 18,
+    color: "#0B1F3A",
+    marginBottom: 8,
+  },
+
+  infoArea: {
+    marginBottom: 10,
   },
 
   info: {
-    color: "#555"
+    color: "#555",
+    fontSize: 14,
+    marginBottom: 2,
   },
 
-  status: {
+  valor: {
     fontWeight: "bold",
-    marginTop: 5
+    color: "#111",
   },
 
   botoes: {
     flexDirection: "row",
-    justifyContent: "space-between",
-    marginTop: 10
+    justifyContent:
+      "space-between",
+    alignItems: "center",
+    marginTop: 4,
   },
 
-  btn: {
-    backgroundColor: "#ddd",
-    padding: 6,
-    borderRadius: 8,
-    fontSize: 12
+  botao: {
+    paddingVertical: 8,
+    paddingHorizontal: 10,
+    borderRadius: 10,
+    minWidth: 70,
+    alignItems: "center",
+  },
+
+  botaoEditar: {
+    backgroundColor: "#E0E0E0",
+  },
+
+  botaoPagar: {
+    backgroundColor: "#C8E6C9",
+  },
+
+  botaoDetalhes: {
+    backgroundColor: "#BBDEFB",
+  },
+
+  botaoExcluir: {
+    backgroundColor: "#FFCDD2",
+  },
+
+  textoBotao: {
+    fontSize: 11,
+    fontWeight: "600",
+    color: "#222",
+  },
+
+  textoBotaoExcluir: {
+    fontSize: 11,
+    fontWeight: "600",
+    color: "#C62828",
   },
 
   modalContainer: {
     flex: 1,
-    backgroundColor: "rgba(0,0,0,0.5)",
+    backgroundColor:
+      "rgba(0,0,0,0.5)",
     justifyContent: "center",
-    alignItems: "center"
+    alignItems: "center",
   },
 
   modalContent: {
-    width: "80%",
+    width: "85%",
     backgroundColor: "#fff",
-    padding: 20,
-    borderRadius: 10
+    padding: 22,
+    borderRadius: 18,
   },
 
   modalTitulo: {
     fontWeight: "bold",
-    marginBottom: 10
+    fontSize: 20,
+    color: "#0B1F3A",
+    marginBottom: 14,
   },
 
   modalItem: {
-    marginBottom: 5,
-    color: "#444"
+    marginBottom: 8,
+    color: "#444",
+    fontSize: 15,
   },
 
   btnFechar: {
-    backgroundColor: "#333",
-    padding: 10,
+    backgroundColor: "#0B1F3A",
+    padding: 12,
     alignItems: "center",
-    borderRadius: 8,
-    marginTop: 15
+    borderRadius: 12,
+    marginTop: 20,
+  },
+
+  areaBotoesModal: {
+    flexDirection: "row",
+    justifyContent:
+      "space-between",
   },
 
   btnModal: {
-    padding: 10,
-    borderRadius: 8,
-    width: "45%",
-    alignItems: "center"
-  }
-
+    padding: 12,
+    borderRadius: 10,
+    width: "47%",
+    alignItems: "center",
+  },
 });

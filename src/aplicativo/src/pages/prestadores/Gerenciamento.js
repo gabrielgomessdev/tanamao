@@ -1,6 +1,5 @@
 import React from 'react';
-import { View, Text } from 'react-native';
-import { SafeAreaView } from "react-native-safe-area-context";
+import { View, StyleSheet } from 'react-native';
 
 import Titulo from '../../components/Titulo';
 import Header from '../../components/Header';
@@ -9,19 +8,30 @@ import FinanceiroHome from './financeiro/FinanceiroHome';
 const Gerenciamento = ({ navigation }) => {
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
-      
+    <View style={styles.container}>
+
       <Header />
 
       <Titulo title="Financeiro" />
 
-      <SafeAreaView style={{ flex: 1 }}>
+      <View style={styles.content}>
         <FinanceiroHome navigation={navigation} />
-      </SafeAreaView>
+      </View>
 
-    </SafeAreaView>
+    </View>
   );
 
 };
 
 export default Gerenciamento;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F4F6F9',
+  },
+
+  content: {
+    flex: 1,
+  },
+});
