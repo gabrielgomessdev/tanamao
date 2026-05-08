@@ -1,24 +1,138 @@
 import React, { useState } from 'react';
-import { View, Text } from 'react-native';
+import { View, Text, StyleSheet, FlatList, TouchableOpacity, Alert } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 
 import Titulo from '../../components/Titulo';
 import Header from '../../components/Header';
 
+const FAVORITOS_INICIAIS = [
+  { id: '1', nome: 'Ana Souza', categoria: 'Manicure e Design', avaliacao: 4.8 },
+  { id: '2', nome: 'Rafael Torres', categoria: 'Eletricista', avaliacao: 4.9 },
+  { id: '3', nome: 'Márcia Oliveira', categoria: 'Confeitaria', avaliacao: 5.0 },
+  { id: '4', nome: 'Carlos Mendes', categoria: 'Desenvolvedor Freelancer', avaliacao: 4.7 },
+  { id: '5', nome: 'Juliana Castro', categoria: 'Diarista', avaliacao: 4.6 },
+];
 
 const Favoritos = () => {
+  const [favoritos, setFavoritos] = useState(FAVORITOS_INICIAIS);
+
+  const removerFavorito = (id) => {
+    Alert.alert(
+      'Remover Favorito',
+      'Deseja remover este prestador da sua lista?',
+      [
+        { text: 'Cancelar', style: 'cancel' },
+        { 
+          text: 'Remover', 
+          onPress: () => setFavoritos(prev => prev.filter(item => item.id !== id)),
+          style: 'destructive' 
+        },
+      ]
+    );
+  };
+
+  const renderItem = ({ item }) => (
+    <View style={styles.card}>
+      <View style={styles.cardInfo}>
+        <Text style={styles.cardTitle}>{item.nome}</Text>
+        <Text style={styles.cardSubtitle}>{item.categoria}</Text>
+        <View style={styles.ratingRow}>
+          <Ionicons name="star" size={14} color="#FFD700" />
+          <Text style={styles.ratingText}>{item.avaliacao}</Text>
+        </View>
+      </View>
+      <TouchableOpacity 
+        style={styles.favButton} 
+        onPress={() => removerFavorito(item.id)}
+      >
+        <Ionicons name="heart" size={28} color="#e53935" />
+      </TouchableOpacity>
+    </View>
+  );
+
   return (
-    <View>
-    <Header/>
+    <View style={styles.container}>
+      <Header mostrarVoltar />
       <Titulo title="Favoritos" />
-      <Text> Olá, cliente! Seja bem-vindo à tela "Favoritos". </Text>
-      <Text>
-        {' '}
-        Aqui você terá acesso rápido à lista de prestadores e de serviços e
-        produtos que você classificou como favoritos, podendo localizá-los mais
-        rápido.{' '}
-      </Text>
+      <FlatList
+        data={favoritos}
+        keyExtractor={(item) => item.id}
+        renderItem={renderItem}
+        contentContainerStyle={styles.listContent}
+        ListEmptyComponent={
+          <View style={styles.emptyContainer}>
+            <Ionicons name="heart-dislike-outline" size={64} color="#ccc" />
+            <Text style={styles.emptyText}>Sua lista de favoritos está vazia.</Text>
+          </View>
+        }
+      />
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#f2f4f8',
+  },
+  listContent: {
+    padding: 20,
+  },
+  card: {
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    flexDirection: 'row',
+    padding: 16,
+    marginBottom: 16,
+    alignItems: 'center',
+    elevation: 3,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+  },
+  cardInfo: {
+    flex: 1,
+  },
+  cardTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#093A6B',
+  },
+  cardSubtitle: {
+    fontSize: 14,
+    color: '#666',
+    marginVertical: 2,
+  },
+  ratingRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  ratingText: {
+    fontSize: 13,
+    marginLeft: 4,
+    color: '#444',
+  },
+  favButton: {
+    padding: 8,
+  },
+  description: {
+    fontSize: 14,
+    color: '#5b6470',
+    paddingHorizontal: 20,
+    marginBottom: 10,
+    textAlign: 'center',
+  },
+  emptyContainer: {
+    marginTop: 100,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  emptyText: {
+    fontSize: 16,
+    color: '#777',
+    marginTop: 16,
+  },
+});
 
 export default Favoritos;
