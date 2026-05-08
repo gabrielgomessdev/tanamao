@@ -25,7 +25,7 @@ const { width } =
   Dimensions.get("window");
 
 const CARD_WIDTH =
-  (width - 42) / 2;
+  (width - 32) / 2;
 
 export default function FinanceiroHome({
   navigation,
@@ -503,58 +503,60 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent:
       "space-between",
-    paddingHorizontal: 14,
-    marginTop: 6,
+    paddingHorizontal: 12,
+    marginTop: 4,
   },
 
   cardReceber: {
-    width: CARD_WIDTH,
-    backgroundColor: "#EAF7EC",
-    borderRadius: 16,
-    padding: 14,
-  },
+  width: CARD_WIDTH,
+  backgroundColor: "#EAF7EC",
+  borderRadius: 14,
+  paddingVertical: 10,
+  paddingHorizontal: 12,
+},
 
   cardPagar: {
-    width: CARD_WIDTH,
-    backgroundColor: "#FDECEC",
-    borderRadius: 16,
-    padding: 14,
-  },
+  width: CARD_WIDTH,
+  backgroundColor: "#FDECEC",
+  borderRadius: 14,
+  paddingVertical: 10,
+  paddingHorizontal: 12,
+},
 
   valorReceber: {
-    fontSize: 26,
-    fontWeight: "bold",
-    color: "#2EAD4B",
-  },
+  fontSize: 16,
+  fontWeight: "bold",
+  color: "#2EAD4B",
+},
 
   valorPagar: {
-    fontSize: 26,
-    fontWeight: "bold",
-    color: "#C62828",
-  },
+  fontSize: 16,
+  fontWeight: "bold",
+  color: "#C62828",
+},
 
   label: {
-    marginTop: 4,
-    color: "#666",
-    fontWeight: "600",
-    fontSize: 12,
-  },
+  marginTop: 2,
+  color: "#666",
+  fontWeight: "600",
+  fontSize: 11,
+},
 
   saldoContainer: {
-    alignItems: "center",
-    marginTop: 16,
-    marginBottom: 12,
-  },
+  alignItems: "center",
+  marginTop: 12,
+  marginBottom: 10,
+},
 
   saldoLabel: {
-    color: "#666",
-    fontSize: 12,
-  },
+  color: "#666",
+  fontSize: 11,
+},
 
   saldoValor: {
-    fontSize: 34,
-    fontWeight: "bold",
-  },
+  fontSize: 24,
+  fontWeight: "bold",
+},
 
   filtrosContainer: {
     marginTop: 4,

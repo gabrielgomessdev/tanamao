@@ -40,6 +40,7 @@ function NegocioStack() {
       <Stack.Screen name="MovimentarEstoque" component={MovimentarEstoque} />
       <Stack.Screen name="HistoricoMovimentacoes" component={HistoricoMovimentacoes} />
       <Stack.Screen name="CadastroServicoProduto" component={CadastroServicoProduto} />
+      <Stack.Screen name="Gerenciamento" component={Gerenciar} />
     </Stack.Navigator>
   );
 }
