@@ -221,7 +221,7 @@ function SeletorEstado({ value, onChange }) {
   );
 }
 
-export default function App() {
+  export default function CadastroCliente({ navigation }) {
   const [nome, setNome] = useState('');
   const [cpf, setCpf] = useState('');
   const [telefone, setTelefone] = useState('');
@@ -444,7 +444,7 @@ export default function App() {
           <Text style={styles.botaoTexto}>CADASTRAR</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity>
+        <TouchableOpacity onPress={() => navigation.goBack()}>
           <Text style={styles.loginTexto}>
             Já tem conta? <Text style={styles.loginLink}>Entrar</Text>
           </Text>

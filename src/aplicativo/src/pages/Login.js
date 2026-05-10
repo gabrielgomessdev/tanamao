@@ -63,6 +63,15 @@ const Login = ({ navigation }) => {
               <Text style={styles.buttonText}>Entrar</Text>
             )}
           </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.signupButton}
+            onPress={() => navigation.navigate('CadastroCliente')}
+          >
+            <Text style={styles.signupText}>
+              Não possui uma conta? <Text style={styles.signupLink}>Cadastre-se</Text>
+            </Text>
+          </TouchableOpacity>
         </View>
       </KeyboardAvoidingView>
     </View>
@@ -126,6 +135,18 @@ const styles = StyleSheet.create({
   buttonText: {
     color: '#fff',
     fontSize: 16,
+    fontWeight: '700',
+  },
+  signupButton: {
+    marginTop: 24,
+    alignItems: 'center',
+  },
+  signupText: {
+    fontSize: 14,
+    color: '#5b6470',
+  },
+  signupLink: {
+    color: '#093A6B',
     fontWeight: '700',
   },
 });

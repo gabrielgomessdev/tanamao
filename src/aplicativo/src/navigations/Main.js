@@ -3,6 +3,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import MenuInferior from '../components/Menu';
 import Login from '../pages/Login';
+import CadastroCliente from '../pages/clientes/CadastroCliente';
 import CadastroServicoProduto from '../pages/prestadores/CadastroServicoProduto';
 import FinanceiroHome from '../pages/prestadores/financeiro/FinanceiroHome';
 import NovaMovimentacao from '../pages/prestadores/financeiro/NovaMovimentacao';
@@ -22,6 +23,11 @@ const Main = () => {
       <Stack.Screen
         name="Login"
         component={Login}
+      />
+
+      <Stack.Screen
+        name="CadastroCliente"
+        component={CadastroCliente}
       />
 
       <Stack.Screen
