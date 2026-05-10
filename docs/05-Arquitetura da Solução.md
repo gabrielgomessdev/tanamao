@@ -19,7 +19,9 @@ O Diagrama de Classes referente ao Software "Tá na mão!" pode ser visualizado 
 
 ## Modelo Físico
 
-Entregar um arquivo banco.sql contendo os scripts de criação das tabelas do banco de dados. Este arquivo deverá ser incluído dentro da pasta src\bd.
+[Banco de Dados](src/bd/bd_tanamao.sql)
+
+Arquivo .sql contendo os scripts de criação das tabelas do banco de dados da aplicação "Tá na Mão!". O arquivo pode ser localizado dentro da pasta src/bd.
 
 ## Tecnologias Utilizadas
 
