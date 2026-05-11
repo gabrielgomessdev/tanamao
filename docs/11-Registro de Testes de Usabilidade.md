@@ -1,87 +1,113 @@
 # Registro de Testes de Usabilidade
 
-O registro de testes de usabilidade é um documento ou planilha onde são coletadas e organizadas as informações sobre a experiência dos usuários ao interagir com um sistema. Ele inclui dados como tempo de execução de tarefas, taxa de sucesso, dificuldades encontradas, erros cometidos e _feedback_ dos usuários. Esse registro permite identificar padrões de uso, obstáculos/dificuldades encontrados na interface e oportunidades de melhoria, fornecendo _insights_ quantitativos e qualitativos para otimizar a experiência do usuário. Além disso, serve como base para análises, correções e futuras iterações do sistema, garantindo que ele atenda às necessidades do público-alvo de forma eficiente.
+Testes de usabilidade possuem relação com a experiência do usuário em utilizar a aplicação "Tá na mão!", visando verificar o seu funcionamento por meio da observação de profissionais autônomos e clientes. Através da observação dos testes realizados é possível identificar diferentes comportamentos e reações dos participantes diante das telas navegadas. 
+
+Mediante dados coletados e métricas é feito uma análise dos resultados com o intuito de identificar melhorias e problemas. Os testes foram realizados de forma remota e moderada.
 
 ## Perfil dos usuários que participaram do teste
-- Usuário 1: 45 anos, nível básico incompleto, conhecimento básico tecnologia
-- Usuário 2: 18 anos, nível superior incompleto, conhecimento avançado tecnologia
-- Usuário 1: 70 anos, nível básico incompleto, conhecimento básico tecnologia
-- Usuário 2: 25 anos, nível superior completo, conhecimento avançado tecnologia
-- Usuário 2: 28 anos, nível superior completo, conhecimento avançado tecnologia
+> - **Usuario01**: Prestador com baixa afinidade tecnológica, 48 anos.
+> - **Usuario02**: Cliente Contratante, 24 anos.
+> - **Usuario03**: Profissional Freelancer, 35 anos.
+> - **Usuario04**: Prestador em campo, 40 anos.
+> - **Usuario05**: Consumidor, 30 anos.
 
-## Exemplo de tabela de registro dos testes de usabilidade  
+## Registros baseados em tarefas testes
 
-Para registrar os indicadores de cada cenário, é preciso manter a coerência com os critérios quantitativos e qualitativos que foram definidos no plano de testes de usabilidade.
+### CTU-01 – Cadastro de Usuário (Cliente/MEI)
 
-**Cenário 1**: O usuário deseja comprar um notebook para uso pessoal. Para isso, ele deverá entrar no site www.compras.com.br para buscar opções disponíveis, comparar preços, adicionar o produto ao carrinho e finalizar a compra com pagamento via cartão de crédito.         
-| **Usuário**   | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
-|-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-| Usuário 1    |                    |                                 |                 |                        |                              |                     |      
-| Usuário 2    |                    |                                 |                 |                        |                              |                     |      
-| Usuário 3    |                    |                                 |                 |                        |                              |                     |  
-| Usuário 4    |                    |                                 |                 |                        |                              |                     | 
-| Usuário 5    |                    |                                 |                 |                        |                              |                     | 
+| **Usuário** | **Resposta emocional** | **Execução** | **Tempo (seg)** | **Ações/Cliques** | **Cometeu erro?** | **Se recuperou?** | **Observações** |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Usuario01 | Neutro | Concluiu | 75 | 16 | Não | n/a | Teve um pequeno atraso para encontrar a opção de cadastro, mas preencheu os campos sem problemas. |
+| Usuario02 | Satisfeito | Concluiu | 40 | 11 | Não | n/a | Identificou o campo "Cadastre-se" rapidamente e completou o processo com facilidade. |
+| Usuario03 | Confiante | Concluiu | 45 | 12 | Não | n/a | Concluiu o cadastro de forma rápida e intuitiva. |
+| Usuario04 | Confiante | Concluiu | 65 | 14 | Não | n/a | Comentou que a tela de cadastro poderia ser centralizada para melhor visualização em telas maiores. |
+| Usuario05 | Neutro | Concluiu | 55 | 13 | Não | n/a | Preencheu as informações sem dificuldade, mas achou as letras do formulário muito grandes. |
 
-**Cenário 2**:         
-| **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
-|-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-| Usuário 1   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 2   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 3   |                    |                                 |                 |                        |                              |                     |  
-| Usuário 4   |                    |                                 |                 |                        |                              |                     | 
-| Usuário 5   |                    |                                 |                 |                        |                              |                     | 
+### CTU-02 – Cadastro de Produtos e/ou Serviços (MEI)
 
-**Cenário 3**:         
-| **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
-|-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-| Usuário 1   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 2   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 3   |                    |                                 |                 |                        |                              |                     |  
-| Usuário 4   |                    |                                 |                 |                        |                              |                     | 
-| Usuário 5   |                    |                                 |                 |                        |                              |                     | 
+| **Usuário** | **Resposta emocional** | **Execução** | **Tempo (seg)** | **Ações/Cliques** | **Cometeu erro?** | **Se recuperou?** | **Observações** |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Usuario01 | Confuso | Concluiu | 110 | 18 | Sim | Sim | Dificuldade em localizar o botão "Gerenciamento". Precisou de orientação leve para prosseguir. |
+| Usuario03 | Satisfeito | Concluiu | 45 | 8 | Não | n/a | Identificou a seção de cadastro de serviços rapidamente e preencheu os campos. |
+| Usuario04 | Neutro | Concluiu | 60 | 10 | Não | n/a | Realizou o cadastro do serviço e sugeriu a inclusão de um botão para upload de fotos mais visível. |
 
-**Cenário 4**:         
-| **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
-|-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-| Usuário 1   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 2   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 3   |                    |                                 |                 |                        |                              |                     |  
-| Usuário 4   |                    |                                 |                 |                        |                              |                     | 
-| Usuário 5   |                    |                                 |                 |                        |                              |                     | 
+### CTU-03 – Busca e Filtro no Marketplace (Cliente)
 
-**Cenário 5**:         
-| **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
-|-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-| Usuário 1   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 2   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 3   |                    |                                 |                 |                        |                              |                     |  
-| Usuário 4   |                    |                                 |                 |                        |                              |                     | 
-| Usuário 5   |                    |                                 |                 |                        |                              |                     | 
+| **Usuário** | **Resposta emocional** | **Execução** | **Tempo (seg)** | **Ações/Cliques** | **Cometeu erro?** | **Se recuperou?** | **Observações** |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Usuario02 | Satisfeito | Concluiu | 35 | 6 | Não | n/a | Encontrou o prestador desejado utilizando a barra de busca de forma imediata. |
+| Usuario05 | Neutro | Concluiu | 50 | 9 | Não | n/a | Navegou pelos filtros e conseguiu refinar a busca por categoria de serviço. |
 
-## Relatório dos testes de usabilidade 
+### CTU-04 – Gestão de Estoque e Alertas
 
-O relatório de testes de usabilidade deve ser um documento claro e estruturado, contendo análises dos testes realizados, identificação de problemas, propostas de correção, melhorias e sugestões para a evolução do sistema. 
-Ele servirá como base para refinamentos no sistema e futuras iterações de testes.
-Deve incluir: 
-- Taxa de sucesso por cenário
-- Tempo médio para completar cada cenário
-- Número médio de erros cometidos por tarefa
-- Taxa de abandono (usuários que não conseguiram concluir a tarefa do cenário)
-- Feedback qualitativo
-  
-A partir disso, organize os resultados e identifique padrões:
-- Principais dificuldades enfrentadas pelos usuários.
-- Quais tarefas foram concluídas sem problemas e quais apresentaram falhas.
-- Sugestões de melhorias para interface, navegação e acessibilidade.
+| **Usuário** | **Resposta emocional** | **Execução** | **Tempo (seg)** | **Ações/Cliques** | **Cometeu erro?** | **Se recuperou?** | **Observações** |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Usuario01 | Estressado | Concluiu | 150 | 22 | Sim | Sim | Confundiu-se ao tentar parametrizar a quantidade mínima de alerta. Recuperou-se após revisar a tela. |
+| Usuario03 | Confiante | Concluiu | 55 | 9 | Não | n/a | Configurou o estoque e os alertas de reposição sem qualquer dificuldade. |
+| Usuario04 | Satisfeito | Concluiu | 70 | 12 | Não | n/a | Achou a funcionalidade de alerta muito útil para o dia a dia em campo. |
 
-Dica: Agrupe problemas em níveis de prioridade:
-- Crítico: Impede o uso do sistema.
-- Moderado: Dificulta a experiência, mas não impede o uso.
-- Leve: Pode ser melhorado, mas não compromete a usabilidade.
+### CTU-05 – Registro Financeiro
 
-Apresente propostas de ações para corrigir os problemas críticos e recorrentes identificados e proponha melhorias incrementais para otimizar a experiência do usuário.
+| **Usuário** | **Resposta emocional** | **Execução** | **Tempo (seg)** | **Ações/Cliques** | **Cometeu erro?** | **Se recuperou?** | **Observações** |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Usuario01 | Neutro | Concluiu | 90 | 14 | Não | n/a | Registrou a despesa, mas comentou que o botão de "Nova Movimentação" poderia estar mais centralizado. |
+| Usuario03 | Satisfeito | Concluiu | 40 | 7 | Não | n/a | Lançamento de despesa realizado rapidamente com visualização imediata do saldo. |
+| Usuario04 | Confiante | Concluiu | 55 | 10 | Não | n/a | Concluiu a tarefa de registro financeiro de forma intuitiva. |
 
-As referências abaixo irão auxiliá-lo na geração do artefato “Registro de Testes de Usabilidade”.
+## Registros baseados em cenários
 
-> **Links Úteis**:
-> - [Ferramentas de Testes de Usabilidade](https://www.usability.gov/how-to-and-tools/resources/templates.html)
+### CTU-06 – A "Doceira" Organizando Insumos
+
+| **Usuário** | **Resposta emocional** | **Execução** | **Tempo (seg)** | **Ações/Cliques** | **Cometeu erro?** | **Se recuperou?** | **Observações** |
+|-------------|------------------------|--------------|------------------|-------------------|-------------------|---------------------------|------------------|
+| Usuario01 | Neutro | Concluiu | 210 | 25 | Sim | Sim | Demorou para entender a diferença entre "Quantidade Atual" e "Quantidade Mínima". |
+| Usuario04 | Satisfeito | Concluiu | 120 | 18 | Não | n/a | Completou o cenário de cadastro e alerta de estoque com sucesso. |
+
+### CTU-07 – Contratação de Eletricista de Emergência
+
+| **Usuário** | **Resposta emocional** | **Execução** | **Tempo (seg)** | **Ações/Cliques** | **Cometeu erro?** | **Se recuperou?** | **Observações** |
+|-------------|------------------------|--------------|------------------|-------------------|-------------------|---------------------------|------------------|
+| Usuario02 | Confiante | Concluiu | 95 | 14 | Não | n/a | Realizou a busca, filtragem e envio da solicitação de orçamento de forma fluida. |
+| Usuario05 | Satisfeito | Concluiu | 110 | 16 | Não | n/a | Identificou o prestador e enviou a solicitação sem dificuldades. |
+
+### CTU-08 – Formalização de Atendimento e Recibo
+
+| **Usuário** | **Resposta emocional** | **Execução** | **Tempo (seg)** | **Ações/Cliques** | **Cometeu erro?** | **Se recuperou?** | **Observações** |
+|-------------|------------------------|--------------|------------------|-------------------|-------------------|---------------------------|------------------|
+| Usuario03 | Satisfeito | Concluiu | 85 | 12 | Não | n/a | Conseguiu gerar o recibo PDF e visualizá-lo corretamente no dispositivo. |
+| Usuario04 | Confiante | Concluiu | 100 | 15 | Não | n/a | Validou o fluxo de conclusão de serviço e emissão de documento sem erros. |
+
+### CTU-09 – Análise de Lucratividade Mensal
+
+| **Usuário** | **Resposta emocional** | **Execução** | **Tempo (seg)** | **Ações/Cliques** | **Cometeu erro?** | **Se recuperou?** | **Observações** |
+|-------------|------------------------|--------------|------------------|-------------------|-------------------|---------------------------|------------------|
+| Usuario01 | Confuso | Concluiu | 180 | 12 | Não | n/a | Teve dificuldade em interpretar as legendas do gráfico de despesas. |
+| Usuario03 | Satisfeito | Concluiu | 75 | 8 | Não | n/a | Analisou o gráfico de lucratividade e conseguiu filtrar o período desejado. |
+
+## Avaliação
+
+De maneira geral, os participantes demonstraram reações positivas com respeito à aplicação "Tá na mão!" e a margem de erros foi baixa. Usuários com maior afinidade tecnológica concluíram as tarefas de forma ágil, enquanto usuários de perfil mais conservador conseguiram se recuperar rapidamente de pequenos erros de navegação.
+
+Foi possível identificar que as funcionalidades de Marketplace e Cadastro de Serviços são intuitivas. Entretanto, o gerenciamento de estoque e as telas de relatórios financeiros apresentaram pontos de atenção para perfis com baixa familiaridade digital.
+
+### Problemas de usabilidade
+
+Os principais problemas de usabilidade levantados a partir dos testes foram:
+
+- **Layout de Formulários**: Foi sugerido que os formulários de "Login" e "Cadastro" fossem centralizados verticalmente para melhorar o equilíbrio visual em telas de alta resolução.
+- **Navegação de Fluxo**: Durante o processo de movimentação de estoque e cadastro de serviços, os usuários sugeriram a inclusão de um botão "Voltar" ou "Cancelar" mais explícito, evitando que precisem usar o gesto nativo do sistema para retornar.
+- **Identificação de Itens**: Na seção de estoque e financeiro, foi aconselhada a inclusão de um cabeçalho fixo e a diferenciação visual (cores) entre entradas e saídas, otimizando o tempo de leitura dos dados.
+- **Legibilidade de Gráficos**: No módulo financeiro, as legendas dos gráficos foram consideradas pequenas, dificultando a análise rápida por usuários com idade mais avançada.
+
+### Plano de correção:
+
+As seguintes ações foram previstas para correção dos problemas de usabilidade listados acima:
+
+- **Centralização de Interface**: Ajustar o estilo dos containers de login e cadastro no arquivo `Login.js` e `CadastroCliente.js` para garantir centralização e melhor aproveitamento do espaço.
+- **Botões de Navegação**: Implementação de um botão de "Voltar" em todos os formulários de cadastro e modais de movimentação de estoque.
+- **Identidade Visual Financeira**: Aplicar cores distintas (Verde para entradas/lucro e Vermelho para saídas/despesas) nos registros do histórico financeiro e de estoque.
+- **Acessibilidade de Gráficos**: Aumentar o tamanho das fontes e legendas nos componentes de gráficos de finanças e simplificar a paleta de cores para maior contraste.
+
+### Conclusão
+
+Conclui-se que a execução dos testes demonstrou resultados satisfatórios para a usabilidade da aplicação. Os usuários conseguem navegar de forma fácil e realizar as operações principais (Cadastro, Marketplace, Vendas) sem bloqueios críticos. As melhorias propostas visam refinar a experiência para os microempreendedores que possuem menor afinidade com tecnologia, garantindo que o app cumpra seu papel de simplificador de gestão.
