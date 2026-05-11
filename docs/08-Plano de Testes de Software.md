@@ -1,3 +1,5 @@
+# Plano de Testes de Software
+Os testes funcionais a serem realizados na aplicação são descritos a seguir.
 
 | **Caso de Teste** 	| **CT01 – Cadastro e Login de clientes e MEIs** 	|
 |:---:	|:---:	|
