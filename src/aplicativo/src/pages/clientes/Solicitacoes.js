@@ -259,6 +259,7 @@ const SolicitacoesFeitas = ({navigation}) => {
         
         const matchBusca = !busca || 
           item.id_cliente.toLowerCase().includes(busca.toLowerCase()) || 
+          item.id_prestador.toLowerCase().includes(busca.toLowerCase()) ||
           item.id.toString().includes(busca) ||
           item.itens.some(produto => 
             produto.nome_item.toLowerCase().includes(busca.toLowerCase())
