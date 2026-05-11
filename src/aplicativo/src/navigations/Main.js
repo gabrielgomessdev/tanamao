@@ -10,6 +10,8 @@ import NovaMovimentacao from '../pages/prestadores/financeiro/NovaMovimentacao';
 import Gerenciamento from '../pages/prestadores/Gerenciamento';
 import SolicitacoesPrestador from '../pages/prestadores/Solicitacoes';
 import DetalhesSolicitacoesPrestador from '../pages/prestadores/DetalhesSolRec';
+import SolicitacoesClientes from '../pages/clientes/Solicitacoes';
+import DetalhesSolicitacoesClientes from '../pages/clientes/DetalhesSolFeitas';
 
 import MeuPerfil from '../pages/MeuPerfil';
 
@@ -68,6 +70,16 @@ const Main = () => {
       <Stack.Screen
         name="DetalhesSolRec"
         component={DetalhesSolicitacoesPrestador}
+      />
+
+      <Stack.Screen
+        name="SolicitacoesFeitas"
+        component={SolicitacoesClientes}
+      />
+
+      <Stack.Screen
+        name="DetalhesSolFeitas"
+        component={DetalhesSolicitacoesClientes}
       />
 
     </Stack.Navigator>
