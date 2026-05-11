@@ -1,71 +1,128 @@
 # Plano de Testes de Usabilidade
 
-Os testes de usabilidade permitem avaliar a qualidade da interface com o usuário da aplicação interativa.
+Testes de usabilidade possuem relação com a experiência do usuário em utilizar a aplicação "Tá na mão!", visando verificar o seu funcionamento por meio da observação de profissionais autônomos e clientes. Com esta técnica é possível controlar se a aplicação atende aos requisitos de gestão e marketplace, certificando a qualidade da interface.
 
-Um plano de teste de usabilidade deverá conter: 
+Através da observação dos testes realizados é possível identificar diferentes comportamentos e reações dos participantes (MEIs e Clientes) diante das diferentes telas navegadas da aplicação. Mediante dados coletados e métricas é feito uma análise dos resultados com o intuito de identificar melhorias na gestão de estoque, finanças e contratação de serviços.
 
-## Definição do(s) objetivo(s)
+Para este projeto será realizado o modelo de testes remoto e moderado com observação da execução das tarefas realizadas pelos participantes por meio da ferramenta Lookback ou Google Meet.
 
-Antes de iniciar os testes, é essencial definir o que se deseja avaliar na usabilidade do sistema. 
-Alguns exemplos de objetivos são:
-- Verificar se os usuários conseguem concluir tarefas essenciais sem dificuldades.
-- Identificar barreiras na navegação e interação com o sistema.
-- Avaliar a eficiência e a satisfação do usuário ao utilizar a interface.
-- Testar a acessibilidade para diferentes perfis de usuários.
+# 1. Objetivos
 
-## Seleção dos participantes
+Os seguintes objetivos foram definidos com a finalidade de possibilitar uma experiência positiva do usuário:
 
-Para garantir que o teste reflita o uso real do sistema, escolha participantes representativos do público-alvo.
+> - A aplicação deve possibilitar que o MEI gerencie seu negócio (estoque e finanças) de maneira intuitiva;
+> - As telas de marketplace devem permitir que o cliente encontre e solicite serviços de modo prático;
+> - A aplicação deve disponibilizar meios para que a formalização (PDFs e Recibos) seja factível e rápida.
 
-**Critérios para selecionar participantes:**
-- Perfis variados (experientes e iniciantes no sistema).
-- Diferentes níveis de familiaridade com tecnologia.
-- Pessoas com necessidades especiais (se aplicável).
+Questionamentos a serem respondidos:
 
-**Quantidade recomendada:**
-Mínimo: 5 participantes.
-Ideal: Entre 8 e 12 para maior diversidade.
+> - Prestadores com baixa afinidade tecnológica conseguem cadastrar produtos e gerenciar estoque sem auxílio?
+> - Clientes conseguem filtrar e solicitar orçamentos em menos de 3 minutos?
+> - Os usuários compreendem a diferença entre os perfis de "Cliente" e "MEI/Autônomo" no cadastro?
+> - Existem obstáculos na visualização de relatórios financeiros em telas menores?
 
-## Definição de cenários de teste
+# 2. Método e modelo utilizado
 
-Os cenários representam tarefas reais que os usuários executam no sistema. Neste projeto, cada grupo deverá definir, no mínimo, **CINCO cenários para a aplicação** e cada cenário deve incluir:
+Foi definido para aplicação dos testes o modelo remoto e moderado. Os usuários devem acessar a aplicação de seus próprios dispositivos móveis, simulando o uso cotidiano em seus locais de trabalho ou residências.
 
-- Objetivo: O que será avaliado.
-- Contexto: A situação que leva o usuário a interagir com o sistema.
-- Tarefa: A ação que o usuário deve realizar.
-- Critério de sucesso: Como determinar se a tarefa foi concluída corretamente.
+Este modelo proporciona testar a aplicação em um ambiente natural para o autônomo, não interfere na velocidade do desenvolvimento e valida a responsividade (RNF-001) em diversos modelos de smartphones.
 
-**Exemplo: Cenário 1**
+# 3. Participantes
 
-**Objetivo:** Avaliar a facilidade e eficiência do usuário em pesquisar, adicionar um produto ao carrinho e finalizar a compra sem dificuldades.
+Serão selecionados usuários para os testes de acordo com os perfis de público-alvo estabelecidos para a aplicação:
 
-**Contexto:** O usuário deseja comprar um notebook para uso pessoal. Para isso, ele deverá entrar no site www.compras.com.br para buscar opções disponíveis, comparar preços, adicionar o produto ao carrinho e finalizar a compra com pagamento via cartão de crédito.
+> - **Perfil 1 (Prestador com baixa afinidade tecnológica)**: Focado em organização de agenda e estoque, habituado a controles manuais ou em papel.
+> - **Perfil 2 (Prestador em campo)**: Atua com serviços externos e necessita de mobilidade para consulta de rotas e emissão de documentos no local do atendimento.
+> - **Perfil 3 (Profissional Freelancer)**: Usuário com maior afinidade tecnológica que busca ferramentas de gestão financeira e administrativa robustas.
+> - **Perfil 4 (Cliente Contratante)**: Usuário final habituado ao uso de aplicativos para busca, comparação e contratação de serviços.
 
-**Tarefa(s):** 
-- Acessar o site e localizar a barra de pesquisa.
-- Pesquisar por "notebook" e utilizar os filtros para refinar a busca (exemplo: marca, preço, processador).
-- Escolher um dos notebooks listados e acessar a página do produto.
-- Adicionar o produto ao carrinho.
-- Finalizar a compra, preenchendo os dados de pagamento e endereço de entrega.
-- Confirmar a transação e verificar a tela de pedido concluído.
+Características gerais:
+> - Pessoas entre 18 e 70 anos;
+> - Profissionais autônomos e consumidores de serviços;
+> - Possuem smartphone Android ou iOS com conexão estável à internet;
+> - Possuem e-mail válido.
 
-**Critério(s) de Sucesso(s):**
-- O usuário consegue encontrar e filtrar os produtos sem dificuldades.
-- O produto é adicionado ao carrinho corretamente.
-- O usuário consegue preencher as informações de pagamento e entrega sem erros.
-- A compra é finalizada com sucesso, e o usuário visualiza a confirmação do pedido.
-- Todo o processo ocorre em menos de 5 minutos, sem necessidade de assistência.
+# 4. Procedimento
 
 ## Métodos de coleta de dados
+> - Envio dos links de acesso (Expo Go) e orientações aos participantes;
+> - Inicialização das ferramentas de gravação;
+> - Recepção e esclarecimentos sobre a LGPD e privacidade;
+> - Execução das Tarefas Testes (Etapa 1 - Funcionalidades essenciais);
+> - Execução dos Cenários Testes (Etapa 2 - Simulação de rotina);
+> - Debriefing: Entrevista final sobre percepção de navegação da aplicação e facilidade.
 
-Os dados coletados devem ajudar a entender a experiência dos usuários e os dados podem ser coletados por observação direta incluindo métricas quantitativas (quantidade de cliques, número de erros, tempo gasto para cada tarefa etc.), métricas qualitativas (dificuldades, comentários etc.) e questionários pós-teste (A interface foi fácil de entender? Você encontrou dificuldades em alguma etapa? O que poderia ser melhorado?)
+# 5. Tarefas Testes
 
-Para cada voluntário do teste, é fundamental coletar e apresentar todos os dados/métricas previamente definidos, mas não se esqueça: atendendo à LGPD (Lei Geral de Proteção de Dados), nenhum dado sensível, que permita identificar o voluntário, deverá ser apresentado).
+| **Caso de Teste** 	| **CTU-01 – Cadastro de Usuário (Cliente/MEI)** 	|
+|:---:	|:---:	|
+|	Perfil 	| Todos |
+| Objetivo do Teste 	| Verificar se o fluxo de escolha de perfil é claro |
+| Ações necessárias 	| - Abrir o app <br> - Clicar em "Cadastre-se" <br> - Preencher dados e selecionar tipo de conta <br> - Clicar em "Cadastrar" |
 
-As referências abaixo irão auxiliá-lo na geração do artefato "Plano de Testes de Usabilidade".
+| **Caso de Teste** 	| **CTU-02 – Cadastro de Produtos e/ou Serviços (MEI)** 	|
+|:---:	|:---:	|
+|	Perfil 	| Usuário MEI |
+| Objetivo do Teste 	| Validar a facilidade de popular o catálogo de serviços |
+| Ações necessárias 	| - Fazer Login como MEI <br> - Acessar "Gerenciamento" <br> - Clicar em "Cadastrar Serviço/Produto" <br> - Preencher detalhes e valor |
 
-> **Links Úteis**:
-> - [Teste De Usabilidade: O Que É e Como Fazer Passo a Passo (neilpatel.com)](https://neilpatel.com/br/blog/teste-de-usabilidade/)
-> - [Teste de usabilidade: tudo o que você precisa saber! | by Jon Vieira | Aela.io | Medium](https://medium.com/aela/teste-de-usabilidade-o-que-voc%C3%AA-precisa-saber-39a36343d9a6/)
-> - [Planejando testes de usabilidade: o que (e o que não) fazer | iMasters](https://imasters.com.br/design-ux/planejando-testes-de-usabilidade-o-que-e-o-que-nao-fazer/)
-> - [Ferramentas de Testes de Usabilidade](https://www.usability.gov/how-to-and-tools/resources/templates.html)
+| **Caso de Teste** 	| **CTU-03 – Busca e Filtro no Marketplace (Cliente)** 	|
+|:---:	|:---:	|
+|	Perfil 	| Usuário Cliente |
+| Objetivo do Teste 	| Testar a eficiência da busca por profissionais |
+| Ações necessárias 	| - Login como Cliente <br> - Na Home, usar a barra de busca por uma categoria <br> - Aplicar um filtro de preço ou avaliação |
+
+| **Caso de Teste** 	| **CTU-04 – Gestão de Estoque e Alertas** 	|
+|:---:	|:---:	|
+|	Perfil 	| Usuário MEI |
+| Objetivo do Teste 	| Verificar parametrização de avisos de insumos |
+| Ações necessárias 	| - Acessar "Estoque" Logado como Prestador de Serviços <br> - Clicar em "Gerenciar Estoque" <br> - Adicionar item <br> - Definir quantidade mínima para alerta e salvar |
+
+| **Caso de Teste** 	| **CTU-05 – Registro Financeiro** 	|
+|:---:	|:---:	|
+|	Perfil 	| Usuário MEI |
+| Objetivo do Teste 	| Validar inclusão de despesas/investimentos |
+| Ações necessárias 	| - Acessar "Financeiro" <br> - Clicar em "Nova Movimentação" <br> - Registrar uma despesa e verificar o saldo |
+
+# 6. Cenários Testes
+
+| **Cenário de Teste** 	| **CTU-06 – A "Doceira" Organizando Insumos** 	|
+|:---:	|:---:	|
+|	Perfil 	| Prestador de Serviço (MEI) |
+| Objetivo do Teste 	| Validar fluxo completo de estoque e alertas |
+| Cenário	| Você é uma doceira e acabou de comprar 10kg de farinha. Você precisa registrar essa entrada no app e configurar para que o sistema te avise quando restar apenas 2kg, evitando que você fique sem material para as encomendas. |
+
+| **Cenário de Teste** 	| **CTU-07 – Contratação de Eletricista de Emergência** 	|
+|:---:	|:---:	|
+|	Perfil 	| Cliente |
+| Objetivo do Teste 	| Analisar marketplace e solicitação de orçamento |
+| Cenário 	| Houve um curto-circuito na sua casa. Você precisa encontrar um eletricista bem avaliado próximo à sua região, verificar o preço médio do serviço dele e enviar uma solicitação de orçamento urgente pelo aplicativo. |
+
+| **Cenário de Teste** 	| **CTU-08 – Formalização de Atendimento e Recibo** 	|
+|:---:	|:---:	|
+|	Perfil 	| Prestador de Serviço (MEI) |
+| Objetivo do Teste 	| Testar geração de PDF e conclusão de serviço |
+| Cenário 	| Você acabou de finalizar um reparo elétrico. O cliente pagou via PIX. Você deve marcar o serviço como concluído no app, registrar o pagamento e gerar um recibo em PDF para enviar ao cliente via WhatsApp. |
+
+| **Cenário de Teste** 	| **CTU-09 – Análise de Lucratividade Mensal** 	|
+|:---:	|:---:	|
+|	Perfil 	| Prestador de Serviço (Freelancer) |
+| Objetivo do Teste 	| Validar relatórios e gráficos financeiros |
+| Cenário 	| É fim de mês e você quer saber se seus projetos de software deram lucro após descontar as licenças de ferramentas pagas. Você deve acessar a área financeira, filtrar o período do mês atual e analisar o gráfico de receitas vs despesas. |
+
+# 7. Análise dos dados
+
+| **Usuário**   | **Resposta emocional**   | **Execução**  | **Tempo (seg)**  |  **Ações/Cliques**  | **Cometeu erro?** | **Se recuperou?**  | **Observações** | 
+| :--------: | :--------: |  :--------: |  :--------: | :--------: | :--------: | :--------: | :--------: |
+| Usuario01  | -------- |  -------- |  -------- | -------- | -------- | -------- | -------- |
+| Usuario02  | -------- |  -------- |  -------- | -------- | -------- | -------- | -------- |
+| Usuario03  | -------- |  -------- |  -------- | -------- | -------- | -------- | -------- |
+| Usuario04  | -------- |  -------- |  -------- | -------- | -------- | -------- | -------- |
+
+**Legenda de preenchimento:**
+> - **Resposta emocional**: confuso, confiante, neutro, satisfeito, insatisfeito ou estressado;
+> - **Execução**: concluiu ou não concluiu a tarefa;
+> - **Tempo**: segundos utilizados;
+> - **Ações**: contagem de cliques/interações;
+> - **Cometeu erro?**: sim ou não;
+> - **Se recuperou?**: sim, não ou n/a.
