@@ -16,6 +16,7 @@ const HistoricoMovimentacoes = () => {
       quantidade: 10,
       data: '10/04/2026',
       local: 'Online',
+      obs: ''
     },
     {
       id: '2',
@@ -24,6 +25,7 @@ const HistoricoMovimentacoes = () => {
       quantidade: 5,
       data: '09/04/2026',
       local: 'Não definido',
+      obs: 'Correção de estoque'
     },
     {
       id: '3',
@@ -32,6 +34,7 @@ const HistoricoMovimentacoes = () => {
       quantidade: 20,
       data: '08/04/2026',
       local: 'Loja - Centro',
+      obs: ''
     },
   ];
 
@@ -80,6 +83,8 @@ const HistoricoMovimentacoes = () => {
         <Text style={styles.info}>Quantidade: {item.quantidade}</Text>
 
         <Text style={styles.info}>Local: {item.local}</Text>
+
+        <Text style={styles.info}>Observação: {item.obs}</Text>
       </View>
     );
   };

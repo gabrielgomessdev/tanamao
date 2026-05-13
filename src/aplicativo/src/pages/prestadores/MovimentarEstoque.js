@@ -94,7 +94,7 @@ const MovimentarEstoque = ({ route, navigation }) => {
         <Text style={styles.subtitle}>
           Registre a movimentação do estoque:
         </Text>
-
+      <View style={{ backgroundColor: '#f9f9f9', padding: 15, borderRadius: 10 }}>
         <View style={styles.row}>
           <Select
             label="Entrada ou Saída"
@@ -232,6 +232,7 @@ const MovimentarEstoque = ({ route, navigation }) => {
             onChangeText={setObs}
           />
         </View>
+        </View>
 
         <View style={styles.footer}>
           <Button
@@ -270,6 +271,9 @@ const styles = StyleSheet.create({
     fontSize: 16,
     textAlign: 'center',
     paddingVertical: 15,
+    padding: 35,
+    paddingBottom: 35
+
   },
 
   row: {
@@ -311,7 +315,7 @@ const styles = StyleSheet.create({
   footer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: 20,
+    margin: 20,
   },
 
   btnCancel: {
