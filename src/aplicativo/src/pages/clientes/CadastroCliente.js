@@ -444,7 +444,7 @@ function SeletorEstado({ value, onChange }) {
           <Text style={styles.botaoTexto}>CADASTRAR</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity onPress={() => navigation.goBack()}>
+        <TouchableOpacity onPress={() => navigation.navigate('Login')}>
           <Text style={styles.loginTexto}>
             Já tem conta? <Text style={styles.loginLink}>Entrar</Text>
           </Text>

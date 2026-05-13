@@ -13,7 +13,9 @@ import DetalhesSolicitacoesPrestador from '../pages/prestadores/DetalhesSolRec';
 import SolicitacoesClientes from '../pages/clientes/Solicitacoes';
 import DetalhesSolicitacoesClientes from '../pages/clientes/DetalhesSolFeitas';
 
+
 import MeuPerfil from '../pages/MeuPerfil';
+import Registro from '../pages/registro';
 
 
 const Stack = createNativeStackNavigator();
@@ -30,6 +32,10 @@ const Main = () => {
       <Stack.Screen
         name="CadastroCliente"
         component={CadastroCliente}
+      />
+      <Stack.Screen
+        name="Registro"
+        component={Registro}
       />
 
       <Stack.Screen
