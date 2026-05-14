@@ -51,11 +51,11 @@ export default function CardTipoConta({
 const styles = StyleSheet.create({
     card: {
       backgroundColor: '#006FCB',
-      flex: 1,
       flexDirection: 'column',
       justifyContent: 'space-between',
+      width: '100%',
       maxWidth: 370,
-      maxHeight: 220,
+      minHeight: 220,
       borderRadius: 20,
       padding: 24,
       shadowColor: '#000',
