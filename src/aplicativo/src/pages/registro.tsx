@@ -15,7 +15,7 @@ export default function Registro() {
         <View style={styles.content}>
           <Text style={styles.title}>Cadastre-se</Text>
           <Text style={styles.subtitle}>
-            Escolha o tipo de conta ideal para voce.
+            Escolha o tipo de conta ideal para você.
           </Text>
 
           <CardTipoConta
@@ -24,7 +24,7 @@ export default function Registro() {
             description="Encontre os melhores profissionais para seus projetos residenciais ou empresariais."
             backgroundColor="#006FCB"
             onPress={() => navigation.navigate('CadastroCliente')}
-            buttonText="Quero contratar um servico"
+            buttonText="Quero contratar um serviço"
           />
 
           <View style={styles.separator}>
@@ -36,10 +36,10 @@ export default function Registro() {
           <CardTipoConta
             icon={<BriefcaseBusiness color="#EF9E32" size={26} />}
             title="Eu sou Empreendedor"
-            description="Aumente sua visibilidade, gerencie orcamentos e conquiste novos clientes diariamente."
+            description="Aumente sua visibilidade, gerencie orçamentos e conquiste novos clientes diáriamente."
             backgroundColor="#0A3A6B"
-            onPress={() => Alert.alert('Conta Empreendedora selecionada')}
-            buttonText="Quero oferecer meus servicos"
+            onPress={() =>navigation.navigate('CadastroPrestador')}
+            buttonText="Quero oferecer meus serviços"
           />
         </View>
 
@@ -48,7 +48,7 @@ export default function Registro() {
           onPress={() => navigation.navigate('Login')}
         >
           <Text style={styles.loginText}>
-            Ja tem conta? <Text style={styles.loginLink}>Entrar</Text>
+            Já tem conta? <Text style={styles.loginLink}>Entrar</Text>
           </Text>
         </TouchableOpacity>
       </View>
@@ -59,10 +59,10 @@ export default function Registro() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    justifyContent: 'center',
   },
   content: {
-    flex: 1,
-    justifyContent: 'center',
+    width: '100%',
   },
   title: {
     fontSize: 34,
@@ -96,8 +96,7 @@ const styles = StyleSheet.create({
   },
   loginButton: {
     alignItems: 'center',
-    marginTop: 4,
-    marginBottom: 8,
+    marginTop: 20,
   },
   loginText: {
     textAlign: 'center',

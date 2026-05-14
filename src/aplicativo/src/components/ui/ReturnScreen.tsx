@@ -41,8 +41,8 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: '#f2f4f8',
-    paddingBlock: 64,
-    paddingInline: 28,
+    paddingTop: 64,
+    paddingHorizontal: 28,
   },
   container: {
     flex: 1,
