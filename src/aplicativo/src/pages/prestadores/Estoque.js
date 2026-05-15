@@ -11,14 +11,14 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 
+import * as Print from 'expo-print';
+import * as Sharing from 'expo-sharing'
+//import * as FileSystem from 'expo-file-system';
+
 import Titulo from '../../components/Titulo';
 import Header from '../../components/Header';
 import PesquisaFiltro from '../../components/PesquisaFiltro';
 import ListaEstoque from '../../components/ListaEstoque';
-
-import * as Print from 'expo-print';
-import * as Sharing from 'expo-sharing';
-// import * as FileSystem from 'expo-file-system';
 
 const Estoque = () => {
   const navigation = useNavigation();
@@ -76,7 +76,9 @@ const Estoque = () => {
 
   const toggleSelecionado = (id) => {
     setSelecionados((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+      prev.includes(id)
+        ? prev.filter((item) => item !== id)
+        : [...prev, id]
     );
   };
 
@@ -85,7 +87,9 @@ const Estoque = () => {
   const handleMovimentar = () => {
     if (!podeMovimentar) return;
 
-    const produtoSelecionado = produtos.find((p) => p.id === selecionados[0]);
+    const produtoSelecionado = produtos.find(
+      (p) => p.id === selecionados[0]
+    );
 
     navigation.navigate('MovimentarEstoque', {
       produto: produtoSelecionado,
@@ -116,56 +120,201 @@ const Estoque = () => {
 
   const produtosExportar =
     selecionados.length > 0
-      ? produtosFiltrados.filter((p) => selecionados.includes(p.id))
+      ? produtosFiltrados.filter((p) =>
+          selecionados.includes(p.id)
+        )
       : produtosFiltrados;
 
-  const logoHTML = `https://lh3.googleusercontent.com/u/0/d/1wkGn8V9oXp8SIUqOSj3imrB5MPTgDrp5`;
+  const logoHTML =
+    'https://lh3.googleusercontent.com/u/0/d/1wkGn8V9oXp8SIUqOSj3imrB5MPTgDrp5';
 
   const exportarPDF = async () => {
     const html = `
-    <html>
-      <body style="font-family: Arial; padding: 20px;">
-        <h1>Relatório de Estoque</h1>
+      <html>
+        <head>
+          <meta charset="UTF-8" />
 
-        <table
-          border="1"
-          cellpadding="8"
-          cellspacing="0"
-          width="100%"
-        >
-          <thead>
-            <tr>
-              <th>Código</th>
-              <th>Produto</th>
-              <th>Estoque</th>
-              <th>Valor</th>
-              <th>Local</th>
-            </tr>
-          </thead>
+          <style>
+            body{
+              font-family: Arial;
+              padding: 24px;
+              color: #1E293B;
+            }
 
-          <tbody>
-            ${produtosExportar
-              .map(
-                (item) => `
-                <tr>
-                  <td>${item.codigo}</td>
-                  <td>${item.nome}</td>
-                  <td>${item.estoque}</td>
-                  <td>
-                    R$ ${item.valor.toLocaleString('pt-BR', {
-                      minimumFractionDigits: 2,
-                    })}
-                  </td>
-                  <td>${item.local}</td>
-                </tr>
-              `
-              )
-              .join('')}
-          </tbody>
-        </table>
-      </body>
-    </html>
-  `;
+            .logo-area{
+              width: 100%;
+              text-align: center;
+              margin-bottom: 18px;
+            }
+
+            .logo{
+              width: 240px;
+            }
+
+            .title{
+              text-align: center;
+              font-size: 28px;
+              font-weight: bold;
+              color: #1976D2;
+              margin-bottom: 4px;
+            }
+
+            .subtitle{
+              text-align: center;
+              font-size: 13px;
+              color: #64748B;
+              margin-bottom: 26px;
+            }
+
+            .card{
+              background: #F8FAFC;
+              border: 1px solid #E2E8F0;
+              border-radius: 14px;
+              padding: 16px;
+              margin-bottom: 18px;
+            }
+
+            .card-title{
+              font-size: 16px;
+              font-weight: bold;
+              margin-bottom: 4px;
+            }
+
+            .card-description{
+              font-size: 13px;
+              color: #64748B;
+            }
+
+            table{
+              width: 100%;
+              border-collapse: collapse;
+              overflow: hidden;
+              border-radius: 14px;
+            }
+
+            thead{
+              background: #1976D2;
+              color: #fff;
+            }
+
+            th{
+              text-align: left;
+              padding: 14px;
+              font-size: 13px;
+            }
+
+            td{
+              padding: 14px;
+              border-bottom: 1px solid #E2E8F0;
+              font-size: 13px;
+            }
+
+            tr:nth-child(even){
+              background: #F8FAFC;
+            }
+
+            .estoque-zero{
+              color: #DC2626;
+              font-weight: bold;
+            }
+
+            .footer{
+              margin-top: 22px;
+              text-align: center;
+              color: #94A3B8;
+              font-size: 12px;
+            }
+          </style>
+        </head>
+
+        <body>
+
+          <div class="logo-area">
+            <img
+              src="${logoHTML}"
+              class="logo"
+            />
+          </div>
+
+          <div class="title">
+            Relatório de Estoque
+          </div>
+
+          <div class="subtitle">
+            Gerado em
+            ${new Date().toLocaleDateString('pt-BR')}
+            às
+            ${new Date().toLocaleTimeString('pt-BR')}
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              Produtos exportados
+            </div>
+
+            <div class="card-description">
+              ${
+                selecionados.length > 0
+                  ? `${selecionados.length} produto(s) selecionado(s)`
+                  : `${produtosFiltrados.length} produtos do estoque`
+              }
+            </div>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Produto</th>
+                <th>Estoque</th>
+                <th>Valor</th>
+                <th>Local</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              ${produtosExportar
+                .map(
+                  (item) => `
+                    <tr>
+                      <td>${item.codigo}</td>
+
+                      <td>${item.nome}</td>
+
+                      <td class="${
+                        item.estoque === 0
+                          ? 'estoque-zero'
+                          : ''
+                      }">
+                        ${item.estoque}
+                      </td>
+
+                      <td>
+                        R$ ${item.valor.toLocaleString(
+                          'pt-BR',
+                          {
+                            minimumFractionDigits: 2,
+                          }
+                        )}
+                      </td>
+
+                      <td>${item.local}</td>
+                    </tr>
+                  `
+                )
+                .join('')}
+            </tbody>
+          </table>
+
+          <div class="footer">
+            ${
+              produtosExportar.length
+            } produto(s) listado(s) no relatório.
+          </div>
+
+        </body>
+      </html>
+    `;
 
     try {
       const { uri } = await Print.printToFileAsync({
@@ -181,25 +330,74 @@ const Estoque = () => {
     }
   };
 
+  const exportarCSV = async () => {
+    const header =
+      'Código,Produto,Estoque,Valor,Local\n';
+
+    const rows = produtosExportar
+      .map(
+        (item) =>
+          `${item.codigo},"${item.nome}",${item.estoque},${item.valor},"${item.local}"`
+      )
+      .join('\n');
+
+    const csv = header + rows;
+
+    const fileUri =
+      FileSystem.documentDirectory +
+      'estoque.csv';
+
+    try {
+      await FileSystem.writeAsStringAsync(
+        fileUri,
+        csv,
+        {
+          encoding:
+            FileSystem.EncodingType.UTF8,
+        }
+      );
+
+      await Sharing.shareAsync(fileUri, {
+        mimeType: 'text/csv',
+        dialogTitle: 'Exportar estoque',
+        UTI:
+          'public.comma-separated-values-text',
+      });
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   return (
-    <Pressable style={styles.container} onPress={() => setMenuAberto(false)}>
+    <Pressable
+      style={styles.container}
+      onPress={() => setMenuAberto(false)}>
       <Header mostrarVoltar />
 
       <Titulo title="Estoque" />
 
-      <Text style={styles.subtitle}>Nome do estabelecimento</Text>
+      <Text style={styles.subtitle}>
+        Nome do estabelecimento
+      </Text>
 
       <View style={styles.grupo}>
         <TouchableOpacity
           activeOpacity={0.8}
           style={[
             styles.botaoPrincipal,
-            !podeMovimentar && styles.botaoDesabilitado,
+            !podeMovimentar &&
+              styles.botaoDesabilitado,
           ]}
           onPress={handleMovimentar}>
-          <Ionicons name="swap-horizontal" size={16} color="#fff" />
+          <Ionicons
+            name="swap-horizontal"
+            size={16}
+            color="#fff"
+          />
 
-          <Text style={styles.textoBotaoPrincipal}>Movimentar</Text>
+          <Text style={styles.textoBotaoPrincipal}>
+            Movimentar
+          </Text>
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -209,15 +407,22 @@ const Estoque = () => {
             e.stopPropagation();
             setMenuAberto(!menuAberto);
           }}>
-          <Ionicons name="ellipsis-horizontal" size={16} color="#1976D2" />
+          <Ionicons
+            name="ellipsis-horizontal"
+            size={16}
+            color="#1976D2"
+          />
 
-          <Text style={styles.textoBotaoSecundario}>Mais ações</Text>
+          <Text style={styles.textoBotaoSecundario}>
+            Mais ações
+          </Text>
         </TouchableOpacity>
       </View>
 
       {selecionados.length > 1 && (
         <Text style={styles.helperText}>
-          Selecione apenas 1 produto para movimentar.
+          Selecione apenas 1 produto para
+          movimentar.
         </Text>
       )}
 
@@ -229,15 +434,32 @@ const Estoque = () => {
               setMenuAberto(false);
               exportarPDF();
             }}>
-            <Ionicons name="document-text-outline" size={18} color="#374151" />
+            <Ionicons
+              name="document-text-outline"
+              size={18}
+              color="#374151"
+            />
 
-            <Text style={styles.menuItem}>Exportar PDF</Text>
+            <Text style={styles.menuItem}>
+              Exportar PDF
+            </Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.menuItemContainer}>
-            <Ionicons name="grid-outline" size={18} color="#374151" />
+          <TouchableOpacity
+            style={styles.menuItemContainer}
+            onPress={() => {
+              setMenuAberto(false);
+              exportarCSV();
+            }}>
+            <Ionicons
+              name="grid-outline"
+              size={18}
+              color="#374151"
+            />
 
-            <Text style={styles.menuItem}>Exportar CSV</Text>
+            <Text style={styles.menuItem}>
+              Exportar CSV
+            </Text>
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -245,11 +467,19 @@ const Estoque = () => {
             onPress={() => {
               setMenuAberto(false);
 
-              navigation.navigate('HistoricoMovimentacoes');
+              navigation.navigate(
+                'HistoricoMovimentacoes'
+              );
             }}>
-            <Ionicons name="time-outline" size={18} color="#374151" />
+            <Ionicons
+              name="time-outline"
+              size={18}
+              color="#374151"
+            />
 
-            <Text style={styles.menuItem}>Ver histórico</Text>
+            <Text style={styles.menuItem}>
+              Ver histórico
+            </Text>
           </TouchableOpacity>
         </View>
       )}
@@ -257,21 +487,29 @@ const Estoque = () => {
       <PesquisaFiltro onFiltrar={setFiltro} />
 
       <View style={styles.infoCard}>
-        <Text style={styles.infoTitle}>Produtos encontrados</Text>
+        <Text style={styles.infoTitle}>
+          Produtos encontrados
+        </Text>
 
         <Text style={styles.infoDescription}>
-          {produtosFiltrados.length} produtos cadastrados em estoque.
+          {produtosFiltrados.length} produtos
+          cadastrados em estoque.
         </Text>
       </View>
 
-     <View style={styles.divider} />
+      <View style={styles.divider} />
 
       <View style={styles.statusBar}>
         <Text style={styles.statusText}>
           {selecionados.length} selecionado
-          {selecionados.length !== 1 ? 's' : ''} de {produtosFiltrados.length}{' '}
+          {selecionados.length !== 1
+            ? 's'
+            : ''}{' '}
+          de {produtosFiltrados.length}{' '}
           produto
-          {produtosFiltrados.length !== 1 ? 's' : ''}
+          {produtosFiltrados.length !== 1
+            ? 's'
+            : ''}
         </Text>
       </View>
 
@@ -285,9 +523,15 @@ const Estoque = () => {
         />
 
         <View style={styles.fimLista}>
-          <Ionicons name="checkmark-circle-outline" size={18} color="#94A3B8" />
+          <Ionicons
+            name="checkmark-circle-outline"
+            size={18}
+            color="#94A3B8"
+          />
 
-          <Text style={styles.fimListaTexto}>Fim da lista</Text>
+          <Text style={styles.fimListaTexto}>
+            Fim da lista
+          </Text>
         </View>
       </ScrollView>
     </Pressable>
@@ -304,7 +548,7 @@ const styles = StyleSheet.create({
 
   content: {
     padding: 10,
-    paddingBottom: 30,
+    paddingBottom: 18,
   },
 
   subtitle: {
@@ -445,7 +689,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    paddingBottom: 8,
+    paddingTop: 10,
+    paddingBottom: 2,
   },
 
   fimListaTexto: {
