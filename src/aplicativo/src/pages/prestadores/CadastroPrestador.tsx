@@ -1,5 +1,5 @@
 import { View, Text, StyleSheet, ScrollView, KeyboardAvoidingView, Platform, TouchableOpacity, Alert } from 'react-native';
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import ReturnScreen from '../../components/ui/ReturnScreen';
@@ -47,6 +47,14 @@ function formatarTelefone(valor: string) {
 export default function CadastroPrestador() {
   const navigation = useNavigation<any>();
   const totalSteps = 3;
+  const emailRef = useRef<any>(null);
+  const senhaRef = useRef<any>(null);
+  const confirmarSenhaRef = useRef<any>(null);
+  const cpfCnpjRef = useRef<any>(null);
+  const telefoneRef = useRef<any>(null);
+  const nomeNegocioRef = useRef<any>(null);
+  const outroTipoServicoRef = useRef<any>(null);
+  const descricaoServicoRef = useRef<any>(null);
 
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState({
@@ -163,7 +171,9 @@ export default function CadastroPrestador() {
     }
 
     if (currentStep === totalSteps) {
-      Alert.alert('Conta pronta para criação', 'Revise os dados e confirme a criação da conta.');
+      navigation.navigate('ConfirmacaoCadastroPrestador', {
+        email: formData.email,
+      });
       return;
     }
 
@@ -235,43 +245,60 @@ export default function CadastroPrestador() {
                   placeholder="Digite seu nome"
                   value={formData.nome}
                   onChange={(value) => updateField('nome', value)}
+                  returnKeyType="next"
+                  onSubmitEditing={() => emailRef.current?.focus()}
                 />
                 <FormInput
+                  inputRef={emailRef}
                   label="E-mail"
                   placeholder="Digite seu e-mail"
                   value={formData.email}
                   onChange={(value) => updateField('email', value)}
                   keyboardType="email-address"
+                  returnKeyType="next"
+                  onSubmitEditing={() => senhaRef.current?.focus()}
                 />
                 <FormInput
+                  inputRef={senhaRef}
                   label="Senha"
                   placeholder="Digite sua senha"
                   value={formData.senha}
                   onChange={(value) => updateField('senha', value)}
                   isSecureValue={true}
                   showPasswordStrength={true}
+                  returnKeyType="next"
+                  onSubmitEditing={() => confirmarSenhaRef.current?.focus()}
                 />
                 <FormInput
+                  inputRef={confirmarSenhaRef}
                   label="Confirmar Senha"
                   placeholder="Digite sua senha novamente"
                   value={formData.confirmarSenha}
                   onChange={(value) => updateField('confirmarSenha', value)}
                   isSecureValue={true}
                   helperText={senhasDiferentes ? 'As senhas nao coincidem.' : undefined}
+                  returnKeyType="next"
+                  onSubmitEditing={() => cpfCnpjRef.current?.focus()}
                 />
                 <FormInput
+                  inputRef={cpfCnpjRef}
                   label="CPF/CNPJ"
                   placeholder="Digite seu CPF ou CNPJ"
                   value={formData.cpfOuCnpj}
                   onChange={handleCpfOuCnpjChange}
                   keyboardType="numeric"
+                  returnKeyType="next"
+                  onSubmitEditing={() => telefoneRef.current?.focus()}
                 />
                 <FormInput
+                  inputRef={telefoneRef}
                   label="Telefone"
                   placeholder="Digite seu telefone"
                   value={formData.telefone}
                   onChange={handleTelefoneChange}
                   keyboardType="phone-pad"
+                  returnKeyType="done"
+                  onSubmitEditing={handleNextStep}
                 />
               </View>
             )}
@@ -280,10 +307,20 @@ export default function CadastroPrestador() {
               <View>
                 <Text style={styles.formTitle}>Dados do Negócio</Text>
                 <FormInput
+                  inputRef={nomeNegocioRef}
                   label="Nome do negócio"
                   placeholder="Digite o nome do seu negócio"
                   value={formData.nomeNegocio}
                   onChange={(value) => updateField('nomeNegocio', value)}
+                  returnKeyType={formData.tipoServico === 'Outros' ? 'next' : 'next'}
+                  onSubmitEditing={() => {
+                    if (formData.tipoServico === 'Outros') {
+                      outroTipoServicoRef.current?.focus();
+                      return;
+                    }
+
+                    descricaoServicoRef.current?.focus();
+                  }}
                 />
 
                 <View style={styles.serviceTypeSection}>
@@ -317,20 +354,25 @@ export default function CadastroPrestador() {
 
                 {formData.tipoServico === 'Outros' && (
                   <FormInput
+                    inputRef={outroTipoServicoRef}
                     label="Qual é o tipo de serviço?"
                     placeholder="Digite o tipo de serviço"
                     value={formData.outroTipoServico}
                     onChange={(value) => updateField('outroTipoServico', value)}
+                    returnKeyType="next"
+                    onSubmitEditing={() => descricaoServicoRef.current?.focus()}
                   />
                 )}
 
                 <FormInput
+                  inputRef={descricaoServicoRef}
                   label="Descrição do serviço"
                   placeholder="Descreva o que você oferece aos clientes"
                   value={formData.descricaoServico}
                   onChange={(value) => updateField('descricaoServico', value)}
                   multiline={true}
                   numberOfLines={5}
+                  returnKeyType="done"
                 />
 
                 <View style={styles.checkboxSection}>

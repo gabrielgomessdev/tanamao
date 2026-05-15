@@ -1,5 +1,5 @@
-import { View, Text, TextInput, StyleSheet, TouchableOpacity } from 'react-native'
-import React, { useState } from 'react'
+import { View, Text, TextInput, StyleSheet, TouchableOpacity, ReturnKeyTypeOptions, TextInputSubmitEditingEventData, NativeSyntheticEvent } from 'react-native'
+import React, { RefObject, useState } from 'react'
 import { Check } from 'lucide-react-native';
 
 function avaliarSenha(senha: string) {
@@ -29,6 +29,10 @@ type FormInputProps = {
   keyboardType?: 'default' | 'email-address' | 'numeric' | 'phone-pad';
   multiline?: boolean;
   numberOfLines?: number;
+  inputRef?: RefObject<TextInput | null>;
+  returnKeyType?: ReturnKeyTypeOptions;
+  onSubmitEditing?: (e: NativeSyntheticEvent<TextInputSubmitEditingEventData>) => void;
+  blurOnSubmit?: boolean;
 };
 
 export default function FormInput({
@@ -43,6 +47,10 @@ export default function FormInput({
   keyboardType,
   multiline,
   numberOfLines,
+  inputRef,
+  returnKeyType,
+  onSubmitEditing,
+  blurOnSubmit,
 }: FormInputProps) {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const isSecureField = Boolean(isSecureValue);
@@ -64,6 +72,7 @@ export default function FormInput({
       <Text style={styles.label}>{label}</Text>
       <View style={styles.inputWrapper}>
         <TextInput
+          ref={inputRef}
           style={[
             styles.textInput,
             isSecureField && styles.textInputWithButton,
@@ -80,6 +89,9 @@ export default function FormInput({
           multiline={multiline}
           numberOfLines={numberOfLines}
           textAlignVertical={multiline ? 'top' : 'center'}
+          returnKeyType={returnKeyType}
+          onSubmitEditing={onSubmitEditing}
+          blurOnSubmit={blurOnSubmit}
         />
 
         {isSecureField && (

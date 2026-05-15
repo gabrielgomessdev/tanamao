@@ -1,4 +1,4 @@
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, TouchableWithoutFeedback, Keyboard } from 'react-native';
 import React from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { ChevronLeft } from 'lucide-react-native/icons';
@@ -24,16 +24,18 @@ export default function ReturnScreen({
   };
 
   return (
-    <View style={styles.screen}>
-      <TouchableOpacity
-        onPress={handleBack}
-        style={styles.cardButton}
-      >
-        <ChevronLeft color="#006FCB" size={26} />
-        <Text style={{ color: '#006FCB', fontWeight: '700', fontFamily: 'Poppins_700Bold' }}>Voltar</Text>
-      </TouchableOpacity>
-      <View style={styles.container}>{children}</View>
-    </View>
+    <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
+      <View style={styles.screen}>
+        <TouchableOpacity
+          onPress={handleBack}
+          style={styles.cardButton}
+        >
+          <ChevronLeft color="#006FCB" size={26} />
+          <Text style={{ color: '#006FCB', fontWeight: '700', fontFamily: 'Poppins_700Bold' }}>Voltar</Text>
+        </TouchableOpacity>
+        <View style={styles.container}>{children}</View>
+      </View>
+    </TouchableWithoutFeedback>
   );
 }
 
