@@ -5,14 +5,20 @@ import {
   ScrollView,
   Text,
   TouchableOpacity,
+  Pressable,
 } from 'react-native';
-import { Button } from 'react-native-paper';
+
 import { useNavigation } from '@react-navigation/native';
+import { Ionicons } from '@expo/vector-icons';
 
 import Titulo from '../../components/Titulo';
 import Header from '../../components/Header';
 import PesquisaFiltro from '../../components/PesquisaFiltro';
 import ListaEstoque from '../../components/ListaEstoque';
+
+import * as Print from 'expo-print';
+import * as Sharing from 'expo-sharing';
+// import * as FileSystem from 'expo-file-system';
 
 const Estoque = () => {
   const navigation = useNavigation();
@@ -96,52 +102,153 @@ const Estoque = () => {
       switch (filtro.ordenacao) {
         case 'az':
           return a.nome.localeCompare(b.nome);
+
         case 'estoque':
           return b.estoque - a.estoque;
+
         case 'local':
           return (a.local || '').localeCompare(b.local || '');
+
         default:
           return 0;
       }
     });
 
+  const produtosExportar =
+    selecionados.length > 0
+      ? produtosFiltrados.filter((p) => selecionados.includes(p.id))
+      : produtosFiltrados;
+
+  const logoHTML = `https://lh3.googleusercontent.com/u/0/d/1wkGn8V9oXp8SIUqOSj3imrB5MPTgDrp5`;
+
+  const exportarPDF = async () => {
+    const html = `
+    <html>
+      <body style="font-family: Arial; padding: 20px;">
+        <h1>Relatório de Estoque</h1>
+
+        <table
+          border="1"
+          cellpadding="8"
+          cellspacing="0"
+          width="100%"
+        >
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Produto</th>
+              <th>Estoque</th>
+              <th>Valor</th>
+              <th>Local</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            ${produtosExportar
+              .map(
+                (item) => `
+                <tr>
+                  <td>${item.codigo}</td>
+                  <td>${item.nome}</td>
+                  <td>${item.estoque}</td>
+                  <td>
+                    R$ ${item.valor.toLocaleString('pt-BR', {
+                      minimumFractionDigits: 2,
+                    })}
+                  </td>
+                  <td>${item.local}</td>
+                </tr>
+              `
+              )
+              .join('')}
+          </tbody>
+        </table>
+      </body>
+    </html>
+  `;
+
+    try {
+      const { uri } = await Print.printToFileAsync({
+        html,
+      });
+
+      await Sharing.shareAsync(uri, {
+        mimeType: 'application/pdf',
+        UTI: '.pdf',
+      });
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   return (
-    <View style={styles.container}>
+    <Pressable style={styles.container} onPress={() => setMenuAberto(false)}>
       <Header mostrarVoltar />
+
       <Titulo title="Estoque" />
 
       <Text style={styles.subtitle}>Nome do estabelecimento</Text>
 
       <View style={styles.grupo}>
-        <Button
-          mode="contained"
-          style={styles.botao}
-          labelStyle={styles.text}
-          disabled={!podeMovimentar}
+        <TouchableOpacity
+          activeOpacity={0.8}
+          style={[
+            styles.botaoPrincipal,
+            !podeMovimentar && styles.botaoDesabilitado,
+          ]}
           onPress={handleMovimentar}>
-          Movimentar
-        </Button>
+          <Ionicons name="swap-horizontal" size={16} color="#fff" />
 
-        <Button
-          mode="contained"
-          style={styles.botao}
-          labelStyle={styles.text}
-          onPress={() => setMenuAberto(!menuAberto)}>
-          Mais ações
-        </Button>
+          <Text style={styles.textoBotaoPrincipal}>Movimentar</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          activeOpacity={0.8}
+          style={styles.botaoSecundario}
+          onPress={(e) => {
+            e.stopPropagation();
+            setMenuAberto(!menuAberto);
+          }}>
+          <Ionicons name="ellipsis-horizontal" size={16} color="#1976D2" />
+
+          <Text style={styles.textoBotaoSecundario}>Mais ações</Text>
+        </TouchableOpacity>
       </View>
+
+      {selecionados.length > 1 && (
+        <Text style={styles.helperText}>
+          Selecione apenas 1 produto para movimentar.
+        </Text>
+      )}
 
       {menuAberto && (
         <View style={styles.menu}>
-          <TouchableOpacity onPress={() => setMenuAberto(false)}>
-            <Text style={styles.menuItem}>Exportar dados</Text>
+          <TouchableOpacity
+            style={styles.menuItemContainer}
+            onPress={() => {
+              setMenuAberto(false);
+              exportarPDF();
+            }}>
+            <Ionicons name="document-text-outline" size={18} color="#374151" />
+
+            <Text style={styles.menuItem}>Exportar PDF</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.menuItemContainer}>
+            <Ionicons name="grid-outline" size={18} color="#374151" />
+
+            <Text style={styles.menuItem}>Exportar CSV</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
+            style={styles.menuItemContainer}
             onPress={() => {
               setMenuAberto(false);
+
               navigation.navigate('HistoricoMovimentacoes');
             }}>
+            <Ionicons name="time-outline" size={18} color="#374151" />
+
             <Text style={styles.menuItem}>Ver histórico</Text>
           </TouchableOpacity>
         </View>
@@ -149,14 +256,41 @@ const Estoque = () => {
 
       <PesquisaFiltro onFiltrar={setFiltro} />
 
-      <ScrollView contentContainerStyle={styles.content}>
+      <View style={styles.infoCard}>
+        <Text style={styles.infoTitle}>Produtos encontrados</Text>
+
+        <Text style={styles.infoDescription}>
+          {produtosFiltrados.length} produtos cadastrados em estoque.
+        </Text>
+      </View>
+
+     <View style={styles.divider} />
+
+      <View style={styles.statusBar}>
+        <Text style={styles.statusText}>
+          {selecionados.length} selecionado
+          {selecionados.length !== 1 ? 's' : ''} de {produtosFiltrados.length}{' '}
+          produto
+          {produtosFiltrados.length !== 1 ? 's' : ''}
+        </Text>
+      </View>
+
+      <ScrollView
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}>
         <ListaEstoque
           dados={produtosFiltrados}
           selecionados={selecionados}
           onSelecionar={toggleSelecionado}
         />
+
+        <View style={styles.fimLista}>
+          <Ionicons name="checkmark-circle-outline" size={18} color="#94A3B8" />
+
+          <Text style={styles.fimListaTexto}>Fim da lista</Text>
+        </View>
       </ScrollView>
-    </View>
+    </Pressable>
   );
 };
 
@@ -165,10 +299,12 @@ export default Estoque;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: '#fff',
   },
 
   content: {
     padding: 10,
+    paddingBottom: 30,
   },
 
   subtitle: {
@@ -176,40 +312,145 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     paddingTop: 30,
     fontWeight: 'bold',
+    color: '#5B6470',
   },
 
   grupo: {
     flexDirection: 'row',
     justifyContent: 'center',
-    marginVertical: 10,
-    paddingTop: 30,
+    gap: 10,
+    marginTop: 24,
+    marginBottom: 14,
   },
 
-  botao: {
-    backgroundColor: '#006fcc',
-    marginHorizontal: 5,
-    borderRadius: 8,
+  botaoPrincipal: {
+    width: 150,
+    height: 48,
+    borderRadius: 14,
+    backgroundColor: '#1976D2',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
   },
 
-  text: {
+  botaoSecundario: {
+    width: 150,
+    height: 48,
+    borderRadius: 14,
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: '#DCE5F0',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+  },
+
+  textoBotaoPrincipal: {
     color: '#fff',
     fontSize: 13,
     fontWeight: 'bold',
   },
 
+  textoBotaoSecundario: {
+    color: '#1976D2',
+    fontSize: 13,
+    fontWeight: 'bold',
+  },
+
+  botaoDesabilitado: {
+    opacity: 0.5,
+  },
+
+  helperText: {
+    color: '#DC2626',
+    fontSize: 13,
+    marginBottom: 12,
+    textAlign: 'center',
+  },
+
+  infoCard: {
+    backgroundColor: '#F8FAFC',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#DCE5F0',
+    padding: 18,
+    marginHorizontal: 10,
+    marginBottom: 14,
+  },
+
+  infoTitle: {
+    fontSize: 15,
+    fontWeight: 'bold',
+    color: '#1D1D1D',
+    marginBottom: 4,
+  },
+
+  infoDescription: {
+    fontSize: 14,
+    color: '#64748B',
+    lineHeight: 21,
+  },
+
+  statusBar: {
+    paddingHorizontal: 14,
+    paddingBottom: 10,
+    paddingTop: 10,
+  },
+
+  statusText: {
+    fontSize: 13,
+    color: '#64748B',
+    fontWeight: '600',
+  },
+
+  divider: {
+    height: 1,
+    width: '82%',
+    alignSelf: 'center',
+    backgroundColor: '#E2E8F0',
+    margin: 6,
+  },
+
   menu: {
     position: 'absolute',
-    top: 170,
-    right: 20,
+    top: 185,
+    right: 16,
     backgroundColor: '#fff',
-    padding: 10,
-    borderRadius: 8,
-    elevation: 5,
-    zIndex: 10,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    elevation: 6,
+    zIndex: 999,
+    minWidth: 220,
+    overflow: 'hidden',
+  },
+
+  menuItemContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 14,
   },
 
   menuItem: {
-    padding: 10,
     fontSize: 14,
+    color: '#1F2937',
+  },
+
+  fimLista: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    paddingBottom: 8,
+  },
+
+  fimListaTexto: {
+    color: '#94A3B8',
+    fontSize: 13,
+    fontWeight: '600',
   },
 });

@@ -4,6 +4,7 @@ import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import Titulo from '../../components/Titulo';
 import Header from '../../components/Header';
 import BotaoOpcoes from '../../components/BotaoOpcoes';
+import { Ionicons } from '@expo/vector-icons';
 
 import { useNavigation } from '@react-navigation/native';
 
@@ -19,14 +20,19 @@ const Negocio = () => {
         style={{ flex: 1 }}
         contentContainerStyle={styles.container}
         showsVerticalScrollIndicator={false}>
-        
         <View style={styles.introCard}>
-          <Text style={styles.introTitulo}>⚙️ Gerencie seu negócio</Text>
+          <View style={styles.introIcon}>
+            <Ionicons name="briefcase-outline" size={22} color="#1976D2" />
+          </View>
 
-          <Text style={styles.introSubtitulo}>
-            Centralize a gestão do seu negócio: clientes, financeiro, estoque,
-            produtos e relatórios em um único painel.
-          </Text>
+          <View style={styles.introContent}>
+            <Text style={styles.introTitulo}>Gerencie seu negócio</Text>
+
+            <Text style={styles.introSubtitulo}>
+              Centralize clientes, financeiro, estoque, produtos e relatórios em
+              um único painel.
+            </Text>
+          </View>
         </View>
 
         <BotaoOpcoes
@@ -102,23 +108,41 @@ const styles = StyleSheet.create({
     paddingBottom: 30,
   },
   introCard: {
-    backgroundColor: '#006fcc',
-    padding: 15,
-    borderRadius: 12,
-    marginTop: 15,
-    marginBottom: 15,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#F8FAFC',
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: '#DCE5F0',
+    padding: 18,
+    marginTop: 18,
+    marginBottom: 14,
+  },
+
+  introIcon: {
+    width: 52,
+    height: 52,
+    borderRadius: 16,
+    backgroundColor: '#EFF6FF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 14,
+  },
+
+  introContent: {
+    flex: 1,
   },
 
   introTitulo: {
-    color: '#fff',
     fontSize: 16,
     fontWeight: 'bold',
+    color: '#1E293B',
+    marginBottom: 4,
   },
 
   introSubtitulo: {
-    color: '#D6E4F0',
-    marginTop: 5,
     fontSize: 13,
-    lineHeight: 18,
+    lineHeight: 20,
+    color: '#64748B',
   },
 });

@@ -1,12 +1,29 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, FlatList } from 'react-native';
+
+import {
+  View,
+  Text,
+  StyleSheet,
+  FlatList,
+  TouchableOpacity,
+} from 'react-native';
+
+import { Ionicons } from '@expo/vector-icons';
+
+import * as Print from 'expo-print';
+import * as Sharing from 'expo-sharing';
 
 import Header from '../../components/Header';
 import Titulo from '../../components/Titulo';
 import PesquisaFiltro from '../../components/PesquisaFiltro';
 
 const HistoricoMovimentacoes = () => {
-  const [filtro, setFiltro] = useState({ busca: '', ordenacao: null });
+  const [filtro, setFiltro] = useState({
+    busca: '',
+    ordenacao: null,
+  });
+
+  const [menuAberto, setMenuAberto] = useState(false);
 
   const movimentacoes = [
     {
@@ -16,8 +33,9 @@ const HistoricoMovimentacoes = () => {
       quantidade: 10,
       data: '10/04/2026',
       local: 'Online',
-      obs: ''
+      obs: '',
     },
+
     {
       id: '2',
       tipo: 'Saída',
@@ -25,8 +43,9 @@ const HistoricoMovimentacoes = () => {
       quantidade: 5,
       data: '09/04/2026',
       local: 'Não definido',
-      obs: 'Correção de estoque'
+      obs: 'Correção de estoque',
     },
+
     {
       id: '3',
       tipo: 'Entrada',
@@ -34,7 +53,7 @@ const HistoricoMovimentacoes = () => {
       quantidade: 20,
       data: '08/04/2026',
       local: 'Loja - Centro',
-      obs: ''
+      obs: '',
     },
   ];
 
@@ -43,71 +62,389 @@ const HistoricoMovimentacoes = () => {
 
     if (filtro.busca) {
       lista = lista.filter((item) =>
-        item.produto.toLowerCase().includes(filtro.busca.toLowerCase())
+        (
+          item.produto +
+          item.local +
+          item.tipo
+        )
+          .toLowerCase()
+          .includes(filtro.busca.toLowerCase())
       );
     }
 
-    if (filtro.tipo) {
-      lista = lista.filter((item) => item.tipo === filtro.tipo);
-    }
-
-    if (filtro.data) {
-      const dataFiltro = filtro.data.toLocaleDateString('pt-BR');
-
-      lista = lista.filter((item) => item.data === dataFiltro);
-    }
-
     if (filtro.ordenacao === 'az') {
-      lista.sort((a, b) => a.produto.localeCompare(b.produto));
+      lista.sort((a, b) =>
+        a.produto.localeCompare(b.produto)
+      );
     }
 
     if (filtro.ordenacao === 'local') {
-      lista.sort((a, b) => a.local.localeCompare(b.local));
+      lista.sort((a, b) =>
+        a.local.localeCompare(b.local)
+      );
     }
 
     return lista;
   };
 
+  const listaFiltrada = aplicarFiltro();
+
+  const logoHTML = `https://lh3.googleusercontent.com/u/0/d/1wkGn8V9oXp8SIUqOSj3imrB5MPTgDrp5`;
+
+  const exportarPDF = async () => {
+    const html = `
+      <html>
+        <head>
+          <meta charset="UTF-8" />
+
+          <style>
+            body {
+              font-family: Arial;
+              padding: 24px;
+              color: #1E293B;
+            }
+
+            .logo-area {
+              width: 100%;
+              text-align: center;
+              margin-bottom: 10px;
+            }
+
+            .logo {
+              width: 320px;
+              height: auto;
+            }
+
+            h1 {
+              text-align: center;
+              color: #1976D2;
+              margin-bottom: 5px;
+            }
+
+            .subtitle {
+              text-align: center;
+              color: #64748B;
+              margin-bottom: 24px;
+              font-size: 13px;
+            }
+
+            table {
+              width: 100%;
+              border-collapse: collapse;
+            }
+
+            th {
+              background: #1976D2;
+              color: #fff;
+              padding: 12px;
+              text-align: left;
+              font-size: 13px;
+            }
+
+            td {
+              padding: 12px;
+              border-bottom: 1px solid #E2E8F0;
+              font-size: 12px;
+            }
+
+            .entrada {
+              color: #15803D;
+              font-weight: bold;
+            }
+
+            .saida {
+              color: #DC2626;
+              font-weight: bold;
+            }
+
+            .footer {
+              margin-top: 22px;
+              text-align: center;
+              color: #64748B;
+              font-size: 11px;
+            }
+          </style>
+        </head>
+
+        <body>
+
+          <div class="logo-area">
+            <img
+              src="${logoHTML}"
+              class="logo"
+            />
+          </div>
+
+          <h1>
+            Histórico de Movimentações
+          </h1>
+
+          <div class="subtitle">
+            Relatório gerado em
+            ${new Date().toLocaleDateString('pt-BR')}
+            às
+            ${new Date().toLocaleTimeString('pt-BR')}
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Tipo</th>
+                <th>Produto</th>
+                <th>Qtd.</th>
+                <th>Data</th>
+                <th>Local</th>
+                <th>Observação</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              ${listaFiltrada
+                .map(
+                  (item) => `
+                    <tr>
+                      <td class="${
+                        item.tipo === 'Entrada'
+                          ? 'entrada'
+                          : 'saida'
+                      }">
+                        ${item.tipo}
+                      </td>
+
+                      <td>${item.produto}</td>
+
+                      <td>${item.quantidade}</td>
+
+                      <td>${item.data}</td>
+
+                      <td>${item.local}</td>
+
+                      <td>${item.obs || '-'}</td>
+                    </tr>
+                  `
+                )
+                .join('')}
+            </tbody>
+          </table>
+
+          <div class="footer">
+            ${listaFiltrada.length}
+            movimentações exportadas.
+          </div>
+
+        </body>
+      </html>
+    `;
+
+    try {
+      const { uri } =
+        await Print.printToFileAsync({
+          html,
+        });
+
+      await Sharing.shareAsync(uri, {
+        mimeType: 'application/pdf',
+        UTI: '.pdf',
+      });
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   const renderItem = ({ item }) => {
-    const corTipo = item.tipo === 'Entrada' ? '#2e7d32' : '#c62828';
+    const entrada = item.tipo === 'Entrada';
 
     return (
       <View style={styles.card}>
-        <View style={styles.row}>
-          <Text style={[styles.tipo, { color: corTipo }]}>{item.tipo}</Text>
-          <Text style={styles.data}>{item.data}</Text>
+        <View style={styles.cardHeader}>
+          <View
+            style={[
+              styles.tipoBadge,
+              entrada
+                ? styles.badgeEntrada
+                : styles.badgeSaida,
+            ]}>
+            <Ionicons
+              name={
+                entrada
+                  ? 'arrow-down-outline'
+                  : 'arrow-up-outline'
+              }
+              size={14}
+              color={
+                entrada ? '#15803D' : '#DC2626'
+              }
+            />
+
+            <Text
+              style={[
+                styles.tipoText,
+                {
+                  color: entrada
+                    ? '#15803D'
+                    : '#DC2626',
+                },
+              ]}>
+              {item.tipo}
+            </Text>
+          </View>
+
+          <Text style={styles.data}>
+            {item.data}
+          </Text>
         </View>
 
-        <Text style={styles.nome}>{item.produto}</Text>
+        <Text style={styles.nome}>
+          {item.produto}
+        </Text>
 
-        <Text style={styles.info}>Quantidade: {item.quantidade}</Text>
+        <View style={styles.infoRow}>
+          <Ionicons
+            name="cube-outline"
+            size={15}
+            color="#64748B"
+          />
 
-        <Text style={styles.info}>Local: {item.local}</Text>
+          <Text style={styles.info}>
+            Quantidade: {item.quantidade}
+          </Text>
+        </View>
 
-        <Text style={styles.info}>Observação: {item.obs}</Text>
+        <View style={styles.infoRow}>
+          <Ionicons
+            name="location-outline"
+            size={15}
+            color="#64748B"
+          />
+
+          <Text style={styles.info}>
+            {item.local}
+          </Text>
+        </View>
+
+        {!!item.obs && (
+          <View style={styles.obsBox}>
+            <Text style={styles.obsLabel}>
+              Observação
+            </Text>
+
+            <Text style={styles.obsText}>
+              {item.obs}
+            </Text>
+          </View>
+        )}
       </View>
     );
   };
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={styles.screen}>
       <Header mostrarVoltar />
+
       <Titulo title="Histórico de movimentações" />
 
       <Text style={styles.subtitle}>
-          Histórico de entradas e saídas do estoque:
-        </Text>
+        Histórico de entradas e saídas
+        do estoque
+      </Text>
+
+      <View style={styles.actions}>
+        <TouchableOpacity
+          activeOpacity={0.8}
+          style={styles.exportButton}
+          onPress={() =>
+            setMenuAberto(!menuAberto)
+          }>
+          <Ionicons
+            name="download-outline"
+            size={18}
+            color="#1976D2"
+          />
+
+          <Text style={styles.exportButtonText}>
+            Exportar
+          </Text>
+        </TouchableOpacity>
+      </View>
+
+      {menuAberto && (
+        <View style={styles.menu}>
+          <TouchableOpacity
+            style={styles.menuItemContainer}
+            onPress={() => {
+              setMenuAberto(false);
+              exportarPDF();
+            }}>
+            <Ionicons
+              name="document-text-outline"
+              size={18}
+              color="#374151"
+            />
+
+            <Text style={styles.menuItem}>
+              Exportar PDF
+            </Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.menuItemContainer}>
+            <Ionicons
+              name="grid-outline"
+              size={18}
+              color="#374151"
+            />
+
+            <Text style={styles.menuItem}>
+              Exportar CSV
+            </Text>
+          </TouchableOpacity>
+        </View>
+      )}
 
       <PesquisaFiltro onFiltrar={setFiltro} />
 
+      <View style={styles.infoCard}>
+        <Text style={styles.infoTitle}>
+          Movimentações encontradas
+        </Text>
+
+        <Text style={styles.infoDescription}>
+          {listaFiltrada.length}{' '}
+          movimentações registradas.
+        </Text>
+      </View>
+
+      <View style={styles.divider} />
+
       <FlatList
-        data={aplicarFiltro()}
+        data={listaFiltrada}
         keyExtractor={(item) => item.id}
         renderItem={renderItem}
-        contentContainerStyle={styles.container}
         showsVerticalScrollIndicator={false}
+        contentContainerStyle={
+          styles.listContent
+        }
+        style={{ flex: 1 }}
+        onScrollBeginDrag={() =>
+          setMenuAberto(false)
+        }
+        ListFooterComponent={() => (
+          <View style={styles.footer}>
+            <Ionicons
+              name="checkmark-circle-outline"
+              size={18}
+              color="#94A3B8"
+            />
+
+            <Text style={styles.footerText}>
+              Fim da lista
+            </Text>
+          </View>
+        )}
         ListEmptyComponent={
-          <Text style={styles.vazio}>Nenhuma movimentação encontrada</Text>
+          <Text style={styles.vazio}>
+            Nenhuma movimentação encontrada
+          </Text>
         }
       />
     </View>
@@ -117,53 +454,211 @@ const HistoricoMovimentacoes = () => {
 export default HistoricoMovimentacoes;
 
 const styles = StyleSheet.create({
-  container: {
-    padding: 15,
-    paddingBottom: 40,
+  screen: {
+    flex: 1,
+    backgroundColor: '#fff',
+  },
+
+  subtitle: {
+    fontSize: 15,
+    textAlign: 'center',
+    color: '#64748B',
+    paddingTop: 22,
+    paddingBottom: 18,
+    paddingHorizontal: 30,
+    lineHeight: 22,
+  },
+
+  actions: {
+    alignItems: 'center',
+    marginBottom: 14,
+  },
+
+  exportButton: {
+    width: 160,
+    height: 48,
+    borderRadius: 14,
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: '#DCE5F0',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+  },
+
+  exportButtonText: {
+    color: '#1976D2',
+    fontSize: 14,
+    fontWeight: 'bold',
+  },
+
+  menu: {
+    position: 'absolute',
+    top: 208,
+    right: 18,
+    backgroundColor: '#fff',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    elevation: 6,
+    zIndex: 999,
+    minWidth: 220,
+    overflow: 'hidden',
+  },
+
+  menuItemContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 14,
+  },
+
+  menuItem: {
+    fontSize: 14,
+    color: '#1F2937',
+  },
+
+  infoCard: {
+    backgroundColor: '#F8FAFC',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#DCE5F0',
+    padding: 18,
+    marginHorizontal: 10,
+    marginBottom: 14,
+  },
+
+  infoTitle: {
+    fontSize: 15,
+    fontWeight: 'bold',
+    color: '#1D1D1D',
+    marginBottom: 4,
+  },
+
+  infoDescription: {
+    fontSize: 14,
+    color: '#64748B',
+    lineHeight: 21,
+  },
+
+  divider: {
+    height: 1,
+    width: '82%',
+    alignSelf: 'center',
+    backgroundColor: '#E2E8F0',
+    marginBottom: 8,
+  },
+
+  listContent: {
+    paddingHorizontal: 10,
+    paddingTop: 6,
+    paddingBottom: 14,
   },
 
   card: {
     backgroundColor: '#fff',
-    borderRadius: 12,
-    padding: 15,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    padding: 16,
     marginBottom: 12,
   },
 
-  row: {
+  cardHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 5,
+    alignItems: 'center',
+    marginBottom: 12,
   },
 
-  tipo: {
+  tipoBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 999,
+  },
+
+  badgeEntrada: {
+    backgroundColor: '#DCFCE7',
+  },
+
+  badgeSaida: {
+    backgroundColor: '#FEE2E2',
+  },
+
+  tipoText: {
+    fontSize: 12,
     fontWeight: 'bold',
-    fontSize: 14,
   },
 
   data: {
     fontSize: 12,
-    color: '#777',
+    color: '#94A3B8',
+    fontWeight: '600',
   },
 
   nome: {
-    fontSize: 15,
+    fontSize: 16,
     fontWeight: 'bold',
-    marginBottom: 5,
+    color: '#1E293B',
+    marginBottom: 12,
+  },
+
+  infoRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginBottom: 6,
   },
 
   info: {
     fontSize: 13,
-    color: '#444',
+    color: '#64748B',
+  },
+
+  obsBox: {
+    backgroundColor: '#F8FAFC',
+    borderRadius: 12,
+    padding: 12,
+    marginTop: 12,
+  },
+
+  obsLabel: {
+    fontSize: 12,
+    fontWeight: 'bold',
+    color: '#475569',
+    marginBottom: 4,
+  },
+
+  obsText: {
+    fontSize: 13,
+    color: '#64748B',
+    lineHeight: 20,
   },
 
   vazio: {
     textAlign: 'center',
-    marginTop: 30,
-    color: '#777',
+    marginTop: 40,
+    color: '#94A3B8',
+    fontSize: 14,
   },
-  subtitle: {
-    fontSize: 16,
-    textAlign: 'center',
-    paddingVertical: 15,
+
+  footer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    paddingTop: 6,
+    paddingBottom: 2,
+  },
+
+  footerText: {
+    color: '#94A3B8',
+    fontSize: 13,
+    fontWeight: '600',
   },
 });

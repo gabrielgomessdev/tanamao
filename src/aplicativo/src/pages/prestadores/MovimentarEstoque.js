@@ -8,10 +8,11 @@ import {
   Modal,
   ScrollView,
   Platform,
+  Pressable,
 } from 'react-native';
 
 import DateTimePicker from '@react-native-community/datetimepicker';
-import { Button } from 'react-native-paper';
+import { Ionicons } from '@expo/vector-icons';
 
 import Titulo from '../../components/Titulo';
 import Header from '../../components/Header';
@@ -20,239 +21,393 @@ const Select = ({ label, value, options, onChange }) => {
   const [open, setOpen] = useState(false);
 
   return (
-    <View style={[styles.field, { justifyContent: 'flex-end' }]}>
+    <View style={styles.field}>
       <Text style={styles.label}>{label}</Text>
 
-      <TouchableOpacity style={styles.input} onPress={() => setOpen(true)}>
-        <Text style={{ color: value ? '#000' : '#777' }}>
+      <TouchableOpacity
+        activeOpacity={0.8}
+        style={styles.selectInput}
+        onPress={() => setOpen(true)}>
+        <Text
+          style={[
+            styles.selectText,
+            !value && styles.selectPlaceholder,
+          ]}>
           {value || 'Selecionar'}
         </Text>
+
+        <Ionicons
+          name={open ? 'chevron-up' : 'chevron-down'}
+          size={18}
+          color="#64748B"
+        />
       </TouchableOpacity>
 
-      <Modal transparent visible={open} animationType="fade">
-        <TouchableOpacity
+      <Modal
+        transparent
+        visible={open}
+        animationType="fade"
+        onRequestClose={() => setOpen(false)}>
+        <Pressable
           style={styles.overlay}
-          activeOpacity={1}
-          onPressOut={() => setOpen(false)}
-        >
-          <View style={styles.modal}>
+          onPress={() => setOpen(false)}>
+          <Pressable style={styles.modal}>
             {options.map((item, index) => (
               <TouchableOpacity
                 key={index}
-                style={styles.option}
+                activeOpacity={0.8}
+                style={[
+                  styles.option,
+                  index === options.length - 1 && {
+                    borderBottomWidth: 0,
+                  },
+                ]}
                 onPress={() => {
                   onChange(item.label);
                   setOpen(false);
-                }}
-              >
-                <Text>{item.label}</Text>
+                }}>
+                <Text style={styles.optionText}>
+                  {item.label}
+                </Text>
               </TouchableOpacity>
             ))}
-          </View>
-        </TouchableOpacity>
+          </Pressable>
+        </Pressable>
       </Modal>
     </View>
   );
 };
 
-const MovimentarEstoque = ({ route, navigation }) => {
+const MovimentarEstoque = ({
+  route,
+  navigation,
+}) => {
   const { produto } = route.params || {};
 
   const [tipo, setTipo] = useState('');
   const [data, setData] = useState(new Date());
   const [showDate, setShowDate] = useState(false);
 
-  const [nome, setNome] = useState(produto?.nome || '');
-  const [codigo, setCodigo] = useState(produto?.codigo || '');
+  const [nome, setNome] = useState(
+    produto?.nome || ''
+  );
+
+  const [codigo, setCodigo] = useState(
+    produto?.codigo || ''
+  );
+
   const [marca, setMarca] = useState('');
-  const [valor, setValor] = useState(produto?.valor?.toString() || '');
+
+  const [valor, setValor] = useState(
+    produto?.valor?.toString() || ''
+  );
+
   const [unidade, setUnidade] = useState('');
   const [peso, setPeso] = useState('');
-  const [classificacao, setClassificacao] = useState('');
+
+  const [classificacao, setClassificacao] =
+    useState('');
+
   const [situacao, setSituacao] = useState('');
-  const [local, setLocal] = useState('');
-  const [estoque, setEstoque] = useState(produto?.estoque?.toString() || '');
+
+  const [local, setLocal] = useState(
+    produto?.local || ''
+  );
+
+  const [estoque, setEstoque] = useState(
+    produto?.estoque?.toString() || ''
+  );
+
   const [obs, setObs] = useState('');
 
   const formatarMoeda = (valor) => {
     const numero = valor.replace(/\D/g, '');
-    return (Number(numero) / 100).toLocaleString('pt-BR', {
-      minimumFractionDigits: 2,
-    });
+
+    return (Number(numero) / 100).toLocaleString(
+      'pt-BR',
+      {
+        minimumFractionDigits: 2,
+      }
+    );
   };
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={styles.screen}>
       <Header mostrarVoltar />
+
       <Titulo title="Movimentar estoque" />
 
       <ScrollView
-        contentContainerStyle={[styles.container, { flexGrow: 1 }]}
-        keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
-      >
-        <Text style={styles.subtitle}>
-          Registre a movimentação do estoque:
-        </Text>
-      <View style={{ backgroundColor: '#f9f9f9', padding: 15, borderRadius: 10 }}>
-        <View style={styles.row}>
-          <Select
-            label="Entrada ou Saída"
-            value={tipo}
-            onChange={setTipo}
-            options={[{ label: 'Entrada' }, { label: 'Saída' }]}
-          />
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={styles.container}>
+        <View style={styles.infoCard}>
+          <Text style={styles.infoTitle}>
+            Movimentação de estoque
+          </Text>
 
-          <View style={[styles.field, { marginRight: 0 }]}>
-            <Text style={styles.label}>Data</Text>
+          <Text style={styles.infoDescription}>
+            Atualize as informações do produto e
+            registre entradas ou saídas do estoque.
+          </Text>
+        </View>
 
-            <TouchableOpacity
+        <View style={styles.divider} />
+
+        <View style={styles.formCard}>
+          <View style={styles.row}>
+            <Select
+              label="Entrada ou saída"
+              value={tipo}
+              onChange={setTipo}
+              options={[
+                { label: 'Entrada' },
+                { label: 'Saída' },
+              ]}
+            />
+
+            <View
+              style={[
+                styles.field,
+                { marginRight: 0 },
+              ]}>
+              <Text style={styles.label}>
+                Data
+              </Text>
+
+              <TouchableOpacity
+                activeOpacity={0.8}
+                style={styles.input}
+                onPress={() => setShowDate(true)}>
+                <Text style={styles.inputText}>
+                  {data.toLocaleDateString(
+                    'pt-BR'
+                  )}
+                </Text>
+
+                <Ionicons
+                  name="calendar-outline"
+                  size={18}
+                  color="#64748B"
+                />
+              </TouchableOpacity>
+
+              {Platform.OS !== 'web' &&
+                showDate && (
+                  <DateTimePicker
+                    value={data}
+                    mode="date"
+                    display="default"
+                    onChange={(
+                      event,
+                      selectedDate
+                    ) => {
+                      setShowDate(false);
+
+                      if (selectedDate) {
+                        setData(selectedDate);
+                      }
+                    }}
+                  />
+                )}
+            </View>
+          </View>
+
+          <View style={styles.fieldFull}>
+            <Text style={styles.label}>
+              Nome do produto
+            </Text>
+
+            <TextInput
               style={styles.input}
-              onPress={() => setShowDate(true)}
-            >
-              <Text>{data.toLocaleDateString('pt-BR')}</Text>
-            </TouchableOpacity>
+              value={nome}
+              onChangeText={setNome}
+              placeholder="Digite o nome"
+              placeholderTextColor="#94A3B8"
+            />
+          </View>
 
-            {Platform.OS !== 'web' && showDate && (
-              <DateTimePicker
-                value={data}
-                mode="date"
-                display="default"
-                onChange={(event, selectedDate) => {
-                  setShowDate(false);
-                  if (selectedDate) setData(selectedDate);
-                }}
+          <View style={styles.row}>
+            <View style={styles.field}>
+              <Text style={styles.label}>
+                Código
+              </Text>
+
+              <TextInput
+                style={styles.input}
+                value={codigo}
+                onChangeText={setCodigo}
+                keyboardType="numeric"
+                placeholder="0000"
+                placeholderTextColor="#94A3B8"
               />
-            )}
+            </View>
+
+            <View
+              style={[
+                styles.field,
+                { marginRight: 0 },
+              ]}>
+              <Text style={styles.label}>
+                Marca
+              </Text>
+
+              <TextInput
+                style={styles.input}
+                value={marca}
+                onChangeText={setMarca}
+                placeholder="Marca"
+                placeholderTextColor="#94A3B8"
+              />
+            </View>
           </View>
-        </View>
 
-        <View style={styles.fieldFull}>
-          <Text style={styles.label}>Nome do produto</Text>
-          <TextInput style={styles.input} value={nome} onChangeText={setNome} />
-        </View>
+          <View style={styles.row}>
+            <View style={styles.field}>
+              <Text style={styles.label}>
+                Valor
+              </Text>
 
-        <View style={styles.row}>
-          <View style={styles.field}>
-            <Text style={styles.label}>Código</Text>
-            <TextInput
-              style={styles.input}
-              value={codigo}
-              onChangeText={setCodigo}
-              keyboardType="numeric"
+              <TextInput
+                style={styles.input}
+                value={valor}
+                onChangeText={(text) =>
+                  setValor(formatarMoeda(text))
+                }
+                keyboardType="numeric"
+                placeholder="0,00"
+                placeholderTextColor="#94A3B8"
+              />
+            </View>
+
+            <Select
+              label="Unidade"
+              value={unidade}
+              onChange={setUnidade}
+              options={[
+                { label: 'Unidade' },
+                { label: 'Kg' },
+                { label: 'Litro' },
+              ]}
+            />
+
+            <View
+              style={[
+                styles.field,
+                { marginRight: 0 },
+              ]}>
+              <Text style={styles.label}>
+                Peso
+              </Text>
+
+              <TextInput
+                style={styles.input}
+                value={peso}
+                onChangeText={setPeso}
+                keyboardType="numeric"
+                placeholder="0"
+                placeholderTextColor="#94A3B8"
+              />
+            </View>
+          </View>
+
+          <View style={styles.row}>
+            <Select
+              label="Classificação"
+              value={classificacao}
+              onChange={setClassificacao}
+              options={[
+                { label: 'Produto' },
+                { label: 'Serviço' },
+              ]}
+            />
+
+            <Select
+              label="Situação"
+              value={situacao}
+              onChange={setSituacao}
+              options={[
+                { label: 'Ativo' },
+                { label: 'Inativo' },
+              ]}
             />
           </View>
 
-          <View style={[styles.field, { marginRight: 0 }]}>
-            <Text style={styles.label}>Marca</Text>
-            <TextInput
-              style={styles.input}
-              value={marca}
-              onChangeText={setMarca}
-            />
-          </View>
-        </View>
+          <View style={styles.row}>
+            <View style={styles.field}>
+              <Text style={styles.label}>
+                Local
+              </Text>
 
-        <View style={styles.row}>
-          <View style={styles.field}>
-            <Text style={styles.label}>Valor</Text>
-            <TextInput
-              style={styles.input}
-              value={valor}
-              onChangeText={(text) => setValor(formatarMoeda(text))}
-              keyboardType="numeric"
-            />
-          </View>
+              <TextInput
+                style={styles.input}
+                value={local}
+                onChangeText={setLocal}
+                placeholder="Local do estoque"
+                placeholderTextColor="#94A3B8"
+              />
+            </View>
 
-          <Select
-            label="Unidade"
-            value={unidade}
-            onChange={setUnidade}
-            options={[
-              { label: 'Unidade' },
-              { label: 'Kg' },
-              { label: 'Litro' },
-            ]}
-          />
+            <View
+              style={[
+                styles.field,
+                { marginRight: 0 },
+              ]}>
+              <Text style={styles.label}>
+                Estoque
+              </Text>
 
-          <View style={[styles.field, { marginRight: 0 }]}>
-            <Text style={styles.label}>Peso</Text>
-            <TextInput
-              style={styles.input}
-              value={peso}
-              onChangeText={setPeso}
-              keyboardType="numeric"
-            />
-          </View>
-        </View>
-
-        <View style={styles.row}>
-          <Select
-            label="Produto ou Serviço"
-            value={classificacao}
-            onChange={setClassificacao}
-            options={[{ label: 'Produto' }, { label: 'Serviço' }]}
-          />
-
-          <Select
-            label="Situação"
-            value={situacao}
-            onChange={setSituacao}
-            options={[{ label: 'Ativo' }, { label: 'Inativo' }]}
-          />
-        </View>
-
-        <View style={styles.row}>
-          <View style={styles.field}>
-            <Text style={styles.label}>Local</Text>
-            <TextInput
-              style={styles.input}
-              value={local}
-              onChangeText={setLocal}
-            />
+              <TextInput
+                style={styles.input}
+                value={estoque}
+                onChangeText={setEstoque}
+                keyboardType="numeric"
+                placeholder="0"
+                placeholderTextColor="#94A3B8"
+              />
+            </View>
           </View>
 
-          <View style={[styles.field, { marginRight: 0 }]}>
-            <Text style={styles.label}>Estoque</Text>
+          <View style={styles.fieldFull}>
+            <Text style={styles.label}>
+              Observação
+            </Text>
+
             <TextInput
-              style={styles.input}
-              value={estoque}
-              onChangeText={setEstoque}
-              keyboardType="numeric"
+              style={styles.textArea}
+              multiline
+              value={obs}
+              onChangeText={setObs}
+              placeholder="Informações adicionais"
+              placeholderTextColor="#94A3B8"
+              textAlignVertical="top"
             />
           </View>
-        </View>
-
-        <View style={styles.fieldFull}>
-          <Text style={styles.label}>Observação</Text>
-          <TextInput
-            style={styles.textArea}
-            multiline
-            value={obs}
-            onChangeText={setObs}
-          />
-        </View>
         </View>
 
         <View style={styles.footer}>
-          <Button
-            mode="contained"
+          <TouchableOpacity
+            activeOpacity={0.8}
             style={styles.btnCancel}
-            contentStyle={{ height: 45 }}
-            labelStyle={{ color: '#000', fontWeight: 'bold' }}
-            onPress={() => navigation.goBack()}
-          >
-            Cancelar
-          </Button>
+            onPress={() => navigation.goBack()}>
+            <Text style={styles.btnCancelText}>
+              Cancelar
+            </Text>
+          </TouchableOpacity>
 
-          <Button
-            mode="contained"
-            style={styles.btnOk}
-            contentStyle={{ height: 45 }}
-            labelStyle={{ color: '#fff', fontWeight: 'bold' }}
-          >
-            Movimentar
-          </Button>
+          <TouchableOpacity
+            activeOpacity={0.8}
+            style={styles.btnOk}>
+            <Ionicons
+              name="swap-horizontal"
+              size={18}
+              color="#fff"
+            />
+
+            <Text style={styles.btnOkText}>
+              Movimentar
+            </Text>
+          </TouchableOpacity>
         </View>
       </ScrollView>
     </View>
@@ -262,24 +417,55 @@ const MovimentarEstoque = ({ route, navigation }) => {
 export default MovimentarEstoque;
 
 const styles = StyleSheet.create({
-  container: {
-    padding: 15,
-    paddingBottom: 40,
+  screen: {
+    flex: 1,
+    backgroundColor: '#fff',
   },
 
-  subtitle: {
-    fontSize: 16,
-    textAlign: 'center',
-    paddingVertical: 15,
-    padding: 35,
-    paddingBottom: 35
+  container: {
+    paddingHorizontal: 10,
+    paddingBottom: 30,
+  },
 
+  infoCard: {
+    backgroundColor: '#F8FAFC',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#DCE5F0',
+    padding: 18,
+    marginTop: 20,
+  },
+
+  infoTitle: {
+    fontSize: 15,
+    fontWeight: 'bold',
+    color: '#1D1D1D',
+    marginBottom: 4,
+  },
+
+  infoDescription: {
+    fontSize: 14,
+    color: '#64748B',
+    lineHeight: 21,
+  },
+
+  divider: {
+    height: 1,
+    width: '82%',
+    alignSelf: 'center',
+    backgroundColor: '#E2E8F0',
+    marginTop: 12,
+    marginBottom: 14,
+  },
+
+  formCard: {
+    backgroundColor: '#fff',
+    borderRadius: 18,
   },
 
   row: {
     flexDirection: 'row',
-    marginBottom: 10,
-    alignItems: 'center',
+    marginBottom: 14,
   },
 
   field: {
@@ -288,65 +474,135 @@ const styles = StyleSheet.create({
   },
 
   fieldFull: {
-    marginBottom: 10,
+    marginBottom: 14,
   },
 
   label: {
     fontSize: 13,
-    fontWeight: 'bold',
-    marginBottom: 5,
+    fontWeight: '700',
+    color: '#334155',
+    marginBottom: 6,
   },
 
   input: {
-    backgroundColor: '#D9D9D9',
-    borderRadius: 10,
-    paddingHorizontal: 10,
-    height: 45,
-    justifyContent: 'center',
+    height: 50,
+    backgroundColor: '#F8FAFC',
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#DCE5F0',
+    paddingHorizontal: 14,
+    fontSize: 14,
+    color: '#1E293B',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+
+  inputText: {
+    color: '#1E293B',
+    fontSize: 14,
+  },
+
+  selectInput: {
+    height: 50,
+    backgroundColor: '#F8FAFC',
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#DCE5F0',
+    paddingHorizontal: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+
+  selectText: {
+    color: '#1E293B',
+    fontSize: 14,
+  },
+
+  selectPlaceholder: {
+    color: '#94A3B8',
   },
 
   textArea: {
-    backgroundColor: '#D9D9D9',
-    borderRadius: 10,
-    padding: 10,
-    height: 100,
+    minHeight: 110,
+    backgroundColor: '#F8FAFC',
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#DCE5F0',
+    paddingHorizontal: 14,
+    paddingVertical: 14,
+    fontSize: 14,
+    color: '#1E293B',
   },
 
   footer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    margin: 20,
+    gap: 10,
+    marginTop: 26,
   },
 
   btnCancel: {
-    backgroundColor: '#ccc',
-    width: '48%',
-    borderRadius: 10,
+    flex: 1,
+    height: 52,
+    borderRadius: 14,
+    backgroundColor: '#F1F5F9',
+    borderWidth: 1,
+    borderColor: '#DCE5F0',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  btnCancelText: {
+    color: '#475569',
+    fontSize: 14,
+    fontWeight: 'bold',
   },
 
   btnOk: {
-    backgroundColor: '#006fcc',
-    width: '48%',
-    borderRadius: 10,
+    flex: 1,
+    height: 52,
+    borderRadius: 14,
+    backgroundColor: '#1976D2',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+  },
+
+  btnOkText: {
+    color: '#fff',
+    fontSize: 14,
+    fontWeight: 'bold',
   },
 
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.3)',
+    backgroundColor: 'rgba(15,23,42,0.35)',
     justifyContent: 'center',
     alignItems: 'center',
+    paddingHorizontal: 24,
   },
 
   modal: {
+    width: '100%',
     backgroundColor: '#fff',
-    borderRadius: 12,
-    width: '80%',
-    padding: 10,
+    borderRadius: 18,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
   },
 
   option: {
-    padding: 15,
+    paddingHorizontal: 18,
+    paddingVertical: 16,
     borderBottomWidth: 1,
-    borderColor: '#eee',
+    borderBottomColor: '#F1F5F9',
   },
-});
+
+  optionText: {
+    fontSize: 14,
+    color: '#1E293B',
+  },
+})

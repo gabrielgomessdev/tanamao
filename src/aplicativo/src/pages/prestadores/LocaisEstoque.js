@@ -1,24 +1,40 @@
 import React, { useState } from 'react';
+
 import {
   StyleSheet,
-  FlatList,
   View,
   Modal,
+  FlatList,
+  TouchableOpacity,
   TouchableWithoutFeedback,
 } from 'react-native';
-import { Text, IconButton, List, Button, TextInput } from 'react-native-paper';
 
-import Titulo from '../../components/Titulo';
+import { Text } from 'react-native-paper';
+
+import { Ionicons } from '@expo/vector-icons';
+
 import Header from '../../components/Header';
+import Titulo from '../../components/Titulo';
+import FormInput from '../../components/ui/FormInput';
 
-const LocalEstoque = () => {
-  const [modalVisible, setModalVisible] = useState(false);
-  const [editando, setEditando] = useState(false);
-  const [itemEditando, setItemEditando] = useState(null);
+import LocalEstoque from '../../components/LocalEstoque';
+
+const LocaisEstoque = () => {
+  const [modalVisible, setModalVisible] =
+    useState(false);
+
+  const [editando, setEditando] =
+    useState(false);
+
+  const [itemEditando, setItemEditando] =
+    useState(null);
 
   const [nome, setNome] = useState('');
-  const [endereco, setEndereco] = useState('');
-  const [observacao, setObservacao] = useState('');
+  const [endereco, setEndereco] =
+    useState('');
+
+  const [observacao, setObservacao] =
+    useState('');
 
   const [locais, setLocais] = useState([
     {
@@ -28,27 +44,71 @@ const LocalEstoque = () => {
       endereco: '',
       observacao: '',
     },
-    { id: 2, nome: 'Online', estoque: 1145, endereco: '', observacao: '' },
-    { id: 3, nome: 'CD - Contagem', estoque: 0, endereco: '', observacao: '' },
-    { id: 4, nome: 'Não definido', estoque: 6, endereco: '', observacao: '' },
+    {
+      id: 2,
+      nome: 'Online',
+      estoque: 1145,
+      endereco: '',
+      observacao: '',
+    },
+    {
+      id: 3,
+      nome: 'CD - Contagem',
+      estoque: 0,
+      endereco: '',
+      observacao: '',
+    },
+    {
+      id: 4,
+      nome: 'Não definido',
+      estoque: 6,
+      endereco: '',
+      observacao: '',
+    },
   ]);
 
+  const abrirNovoModal = () => {
+    setEditando(false);
+
+    setItemEditando(null);
+
+    setNome('');
+    setEndereco('');
+    setObservacao('');
+
+    setModalVisible(true);
+  };
+
   const handleEditar = (item) => {
-    setNome(item.nome);
-    setEndereco(item.endereco || '');
-    setObservacao(item.observacao || '');
+    setEditando(true);
 
     setItemEditando(item);
-    setEditando(true);
+
+    setNome(item.nome);
+
+    setEndereco(item.endereco || '');
+
+    setObservacao(
+      item.observacao || ''
+    );
+
     setModalVisible(true);
   };
 
   const handleSalvar = () => {
-    if (!nome) return;
+    if (!nome.trim()) return;
 
     if (editando) {
-      const atualizados = locais.map((l) =>
-        l.id === itemEditando.id ? { ...l, nome, endereco, observacao } : l
+      const atualizados = locais.map(
+        (l) =>
+          l.id === itemEditando.id
+            ? {
+                ...l,
+                nome,
+                endereco,
+                observacao,
+              }
+            : l
       );
 
       setLocais(atualizados);
@@ -64,156 +124,191 @@ const LocalEstoque = () => {
       setLocais([novo, ...locais]);
     }
 
-    setNome('');
-    setEndereco('');
-    setObservacao('');
-    setEditando(false);
-    setItemEditando(null);
     setModalVisible(false);
   };
 
-  const handleDelete = (id) => {
-    const filtrados = locais.filter((l) => l.id !== id);
-    setLocais(filtrados);
+  const handleExcluir = (id) => {
+    setLocais((prev) =>
+      prev.filter((l) => l.id !== id)
+    );
   };
 
-  const renderItem = ({ item }) => (
-    <List.Item
-      title={item.nome}
-      titleStyle={{ color: '#000' }}
-      description={
-        'Produtos em estoque: ' + item.estoque.toLocaleString('pt-BR')
-      }
-      descriptionStyle={{ color: '#555' }}
-      left={() => <IconButton icon="map-marker" color="#000" size={20} />}
-      right={() => (
-        <View style={{ flexDirection: 'row' }}>
-          <IconButton
-            icon="pencil"
-            color="#000"
-            size={20}
-            onPress={() => handleEditar(item)}
-          />
+  return (
+    <View style={styles.screen}>
+      <Header mostrarVoltar />
 
-          {item.estoque === 0 && (
-            <IconButton
-              icon="delete"
-              color="#000"
-              size={20}
-              onPress={() => handleDelete(item.id)}
+      <Titulo title="Locais de estoque" />
+
+      <View style={styles.container}>
+        <View style={styles.infoCard}>
+          <Text style={styles.infoTitle}>
+            Locais cadastrados
+          </Text>
+
+          <Text style={styles.infoDescription}>
+            {locais.length} locais
+            disponíveis para armazenar
+            produtos.
+          </Text>
+        </View>
+
+        <View style={styles.actions}>
+          <TouchableOpacity
+            activeOpacity={0.8}
+            style={styles.addButton}
+            onPress={abrirNovoModal}>
+            <Ionicons
+              name="add-circle-outline"
+              size={18}
+              color="#fff"
+            />
+
+            <Text
+              style={
+                styles.addButtonText
+              }>
+              Adicionar local
+            </Text>
+          </TouchableOpacity>
+        </View>
+
+        <View style={styles.divider} />
+
+        <FlatList
+          data={[...locais].sort(
+            (a, b) =>
+              b.estoque - a.estoque
+          )}
+          keyExtractor={(item) =>
+            item.id.toString()
+          }
+          renderItem={({ item }) => (
+            <LocalEstoque
+              dados={[item]}
+              onEditar={
+                handleEditar
+              }
+              onExcluir={
+                handleExcluir
+              }
             />
           )}
-        </View>
-      )}
-    />
-  );
-
-  return (
-    <View style={{ flex: 1 }}>
-      <Header mostrarVoltar />
-      <Titulo title="Locais de estoque" />
-      <View style={styles.container}>
-        <FlatList
-          data={[...locais].sort((a, b) => b.estoque - a.estoque)}
-          renderItem={renderItem}
-          keyExtractor={(item) => item.id.toString()}
-          ItemSeparatorComponent={() => <View style={styles.separator} />}
-        />
-
-        <Button
-          style={styles.add}
-          icon="plus-circle"
-          onPress={() => {
-            setEditando(false);
-            setItemEditando(null);
-            setNome('');
-            setEndereco('');
-            setObservacao('');
-            setModalVisible(true);
+          showsVerticalScrollIndicator={
+            false
+          }
+          contentContainerStyle={{
+            paddingTop: 6,
+            paddingBottom: 2,
           }}
-          mode="contained"
-          buttonColor="#000"
-          textColor="#fff">
-          Adicionar
-        </Button>
+          ListFooterComponent={() => (
+            <View style={styles.footer}>
+              <Ionicons
+                name="checkmark-circle-outline"
+                size={18}
+                color="#94A3B8"
+              />
+
+              <Text
+                style={
+                  styles.footerText
+                }>
+                Fim da lista
+              </Text>
+            </View>
+          )}
+        />
 
         <Modal
           visible={modalVisible}
           transparent
-          animationType="fade"
-          onRequestClose={() => setModalVisible(false)}>
-          <TouchableWithoutFeedback onPress={() => setModalVisible(false)}>
+          animationType="fade">
+          <TouchableWithoutFeedback
+            onPress={() =>
+              setModalVisible(false)
+            }>
             <View style={styles.overlay}>
               <TouchableWithoutFeedback>
-                <View style={styles.modalContainer}>
-                  <IconButton
-                    icon="close"
-                    size={26}
-                    color="#000"
-                    onPress={() => setModalVisible(false)}
-                    style={styles.botaoFechar}
-                  />
+                <View
+                  style={
+                    styles.modalContainer
+                  }>
+                  <TouchableOpacity
+                    style={
+                      styles.closeButton
+                    }
+                    onPress={() =>
+                      setModalVisible(false)
+                    }>
+                    <Ionicons
+                      name="close"
+                      size={22}
+                      color="#64748B"
+                    />
+                  </TouchableOpacity>
 
-                  <Text style={styles.titulo}>
-                    {editando ? 'Editar local' : 'Adicionar local'}
+                  <Text
+                    style={
+                      styles.modalTitle
+                    }>
+                    {editando
+                      ? 'Editar local'
+                      : 'Adicionar local'}
                   </Text>
 
-                  <TextInput
-                    label="Nome do estoque"
-                    value={nome}
-                    onChangeText={setNome}
-                    mode="contained"
-                    style={styles.input}
-                    textColor="#000"
-                    theme={{
-                      colors: {
-                        primary: '#000',
-                        text: '#000',
-                        placeholder: '#777',
-                      },
-                    }}
-                  />
+                  <Text
+                    style={
+                      styles.modalSubtitle
+                    }>
+                    Configure um local
+                    para organização do
+                    estoque.
+                  </Text>
 
-                  <TextInput
-                    label="Endereço"
-                    value={endereco}
-                    onChangeText={setEndereco}
-                    mode="contained"
-                    style={styles.input}
-                    textColor="#000"
-                    theme={{
-                      colors: {
-                        primary: '#000',
-                        text: '#000',
-                        placeholder: '#777',
-                      },
-                    }}
-                  />
+                  <View style={styles.form}>
+                    <FormInput
+                      label="Nome do estoque"
+                      placeholder="Ex.: Loja Centro"
+                      value={nome}
+                      onChange={setNome}
+                    />
 
-                  <TextInput
-                    label="Observação"
-                    value={observacao}
-                    onChangeText={setObservacao}
-                    mode="contained"
-                    multiline
-                    numberOfLines={2}
-                    style={styles.input}
-                    textColor="#000"
-                    theme={{
-                      colors: {
-                        primary: '#000',
-                        text: '#000',
-                        placeholder: '#777',
-                      },
-                    }}
-                  />
+                    <FormInput
+                      label="Endereço"
+                      placeholder="Digite o endereço"
+                      value={endereco}
+                      onChange={
+                        setEndereco
+                      }
+                    />
 
-                  <Button
-                    mode="contained"
-                    onPress={handleSalvar}
-                    style={styles.botaoAdicionar}>
-                    {editando ? 'Salvar alterações' : 'Adicionar'}
-                  </Button>
+                    <FormInput
+                      label="Observação"
+                      placeholder="Informações adicionais"
+                      value={observacao}
+                      onChange={
+                        setObservacao
+                      }
+                      multiline
+                      numberOfLines={4}
+                    />
+                  </View>
+
+                  <TouchableOpacity
+                    style={
+                      styles.saveButton
+                    }
+                    onPress={
+                      handleSalvar
+                    }>
+                    <Text
+                      style={
+                        styles.saveButtonText
+                      }>
+                      {editando
+                        ? 'Salvar alterações'
+                        : 'Adicionar local'}
+                    </Text>
+                  </TouchableOpacity>
                 </View>
               </TouchableWithoutFeedback>
             </View>
@@ -224,62 +319,142 @@ const LocalEstoque = () => {
   );
 };
 
-export default LocalEstoque;
+export default LocaisEstoque;
 
 const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    backgroundColor: '#fff',
+  },
+
   container: {
     flex: 1,
-    padding: 15,
+    paddingHorizontal: 10,
   },
 
-  titulo: {
-    fontSize: 18,
+  infoCard: {
+    backgroundColor: '#F8FAFC',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#DCE5F0',
+    padding: 18,
+    marginTop: 20,
+  },
+
+  infoTitle: {
+    fontSize: 15,
     fontWeight: 'bold',
+    color: '#1D1D1D',
+    marginBottom: 4,
+  },
+
+  infoDescription: {
+    fontSize: 14,
+    color: '#64748B',
+    lineHeight: 21,
+  },
+
+  actions: {
+    alignItems: 'center',
+    marginTop: 18,
     marginBottom: 10,
-    color: '#000',
   },
 
-  separator: {
-    height: 1,
-    backgroundColor: '#E0E0E0',
-    marginHorizontal: 10,
-  },
-
-  add: {
-    marginTop: 10,
-    backgroundColor: '#ccc',
+  addButton: {
+    width: 190,
+    height: 48,
     borderRadius: 14,
+    backgroundColor: '#1976D2',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+  },
+
+  addButtonText: {
+    color: '#fff',
+    fontSize: 14,
+    fontWeight: 'bold',
+  },
+
+  divider: {
+    height: 1,
+    width: '82%',
     alignSelf: 'center',
+    backgroundColor: '#E2E8F0',
+    marginTop: 2,
+    marginBottom: 6,
+  },
+
+  footer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    paddingTop: 10,
+    paddingBottom: 15,
+  },
+
+  footerText: {
+    color: '#94A3B8',
+    fontSize: 13,
+    fontWeight: '600',
   },
 
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.4)',
+    backgroundColor:
+      'rgba(15,23,42,0.45)',
     justifyContent: 'center',
     alignItems: 'center',
+    paddingHorizontal: 18,
   },
 
   modalContainer: {
-    width: '90%',
+    width: '100%',
     backgroundColor: '#fff',
-    padding: 20,
-    borderRadius: 12,
+    borderRadius: 28,
+    padding: 22,
   },
 
-  botaoFechar: {
+  closeButton: {
     position: 'absolute',
-    top: 0,
-    right: 0,
+    top: 14,
+    right: 14,
+    zIndex: 10,
   },
 
-  input: {
-    marginTop: 10,
-    backgroundColor: '#eee',
+  modalTitle: {
+    fontSize: 22,
+    fontWeight: '700',
+    color: '#0F172A',
+    marginBottom: 6,
   },
 
-  botaoAdicionar: {
-    backgroundColor: '#ccc',
-    marginTop: 15,
-    borderRadius: 10,
+  modalSubtitle: {
+    fontSize: 14,
+    color: '#64748B',
+    lineHeight: 21,
+    marginBottom: 22,
+  },
+
+  form: {
+    gap: 14,
+  },
+
+  saveButton: {
+    width: '100%',
+    height: 52,
+    borderRadius: 16,
+    backgroundColor: '#1976D2',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 24,
+  },
+
+  saveButtonText: {
+    color: '#fff',
+    fontSize: 15,
+    fontWeight: '700',
   },
 });
