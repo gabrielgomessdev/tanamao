@@ -1,163 +1,99 @@
-import React, { useState } from 'react';
+import React from 'react';
+
 import {
-  StyleSheet,
-  FlatList,
   View,
-  Modal,
-  Pressable,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
 } from 'react-native';
-import { Text, IconButton, List, Button, TextInput } from 'react-native-paper';
 
-const LocalEstoque = ({ visible, onDismiss }) => {
-  const [modalAddVisible, setModalAddVisible] = useState(false);
+import { Ionicons } from '@expo/vector-icons';
 
-  const [nome, setNome] = useState('');
-  const [endereco, setEndereco] = useState('');
-  const [observacao, setObservacao] = useState('');
-
-  const handleAdd = () => {
-    console.log({ nome, endereco, observacao });
-
-    setNome('');
-    setEndereco('');
-    setObservacao('');
-    setModalAddVisible(false);
-  };
-
-  const locais = [
-    { id: 2, nome: 'Online', estoque: 1145 },
-    { id: 1, nome: 'Loja - Centro', estoque: 254 },
-    { id: 4, nome: 'Não definido', estoque: 6 },
-    { id: 3, nome: 'CD - Contagem', estoque: 0 },
-  ];
-
-  const renderItem = ({ item }) => (
-    <List.Item
-      title={item.nome}
-      titleStyle={{ color: '#000' }}
-      description={
-        'Produtos em estoque: ' + item.estoque.toLocaleString('pt-BR')
-      }
-      descriptionStyle={{ color: '#555' }}
-      left={() => <IconButton icon="map-marker" color="#000" size={20} />}
-      right={() => (
-        <View style={{ flexDirection: 'row' }}>
-          <IconButton icon="pencil" color="#000" size={20} />
-          {item.estoque === 0 && (
-            <IconButton icon="delete" color="#000" size={20} />
-          )}
-        </View>
-      )}
-    />
-  );
-
+const LocalEstoque = ({
+  dados,
+  onEditar,
+  onExcluir,
+}) => {
   return (
     <>
-      {/* MODAL PRINCIPAL */}
-      <Modal visible={visible} transparent animationType="fade">
-        
-        <Pressable style={styles.overlay} onPress={onDismiss}>
-
-          <Pressable style={styles.modalContainer} onPress={() => {}}>
-
-            <IconButton
-              icon="close"
-              size={26}
-              color="#000"
-              onPress={onDismiss}
-              style={styles.botaoFechar}
-            />
-
-            <Text style={styles.titulo}>Locais de Estoque</Text>
-
-            <Text style={styles.texto}>
-              Aqui você pode gerenciar os locais onde seus produtos estão armazenados:
-            </Text>
-
-            <View style={{ flex: 1, marginTop: 10 }}>
-              <FlatList
-                data={locais}
-                renderItem={renderItem}
-                keyExtractor={(item) => item.id.toString()}
-                ItemSeparatorComponent={() => (
-                  <View style={styles.separator} />
-                )}
-                keyboardShouldPersistTaps="handled"
+      {dados.map((item) => (
+        <View key={item.id} style={styles.card}>
+          <View style={styles.cardTop}>
+            <View style={styles.iconArea}>
+              <Ionicons
+                name="location-outline"
+                size={20}
+                color="#1976D2"
               />
             </View>
 
-            <Button
-              style={styles.add}
-              icon="plus-circle"
-              textColor="#000"
-              onPress={() => setModalAddVisible(true)}
-            >
-              Adicionar
-            </Button>
+            <View style={styles.infoArea}>
+              <Text style={styles.nome}>
+                {item.nome}
+              </Text>
 
-          </Pressable>
+              <Text
+                style={[
+                  styles.estoque,
+                  item.estoque === 0 &&
+                    styles.estoqueZero,
+                ]}>
+                {item.estoque.toLocaleString(
+                  'pt-BR'
+                )}{' '}
+                produtos em estoque
+              </Text>
 
-        </Pressable>
-      </Modal>
+              {!!item.endereco && (
+                <Text style={styles.extraInfo}>
+                  {item.endereco}
+                </Text>
+              )}
+            </View>
+          </View>
 
-      {/* MODAL ADICIONAR */}
-      <Modal visible={modalAddVisible} transparent animationType="fade">
-        
-        <Pressable style={styles.overlay} onPress={() => setModalAddVisible(false)}>
+          <View style={styles.cardFooter}>
+            <TouchableOpacity
+              style={styles.actionButton}
+              onPress={() =>
+                onEditar(item)
+              }>
+              <Ionicons
+                name="create-outline"
+                size={16}
+                color="#1976D2"
+              />
 
-          <Pressable style={styles.modalContainer} onPress={() => {}}>
+              <Text style={styles.actionText}>
+                Editar
+              </Text>
+            </TouchableOpacity>
 
-            <IconButton
-              icon="close"
-              size={26}
-              color="#000"
-              onPress={() => setModalAddVisible(false)}
-              style={styles.botaoFechar}
-            />
+            {item.estoque === 0 && (
+              <TouchableOpacity
+                style={
+                  styles.actionButtonDelete
+                }
+                onPress={() =>
+                  onExcluir(item.id)
+                }>
+                <Ionicons
+                  name="trash-outline"
+                  size={16}
+                  color="#DC2626"
+                />
 
-            <Text style={styles.titulo}>Adicionar local</Text>
-
-            <TextInput
-              label="Nome do estoque"
-              value={nome}
-              onChangeText={setNome}
-              mode="contained"
-              style={styles.input}
-              theme={{ colors: { primary: '#000' } }}
-            />
-
-            <TextInput
-              label="Endereço"
-              value={endereco}
-              onChangeText={setEndereco}
-              mode="contained"
-              style={styles.input}
-              theme={{ colors: { primary: '#000' } }}
-            />
-
-            <TextInput
-              label="Observação"
-              value={observacao}
-              onChangeText={setObservacao}
-              mode="contained"
-              multiline
-              numberOfLines={2}
-              style={styles.input}
-              theme={{ colors: { primary: '#000' } }}
-            />
-
-            <Button
-              mode="contained"
-              onPress={handleAdd}
-              style={styles.botaoAdicionar}
-            >
-              Adicionar
-            </Button>
-
-          </Pressable>
-
-        </Pressable>
-      </Modal>
+                <Text
+                  style={
+                    styles.actionDeleteText
+                  }>
+                  Excluir
+                </Text>
+              </TouchableOpacity>
+            )}
+          </View>
+        </View>
+      ))}
     </>
   );
 };
@@ -165,60 +101,98 @@ const LocalEstoque = ({ visible, onDismiss }) => {
 export default LocalEstoque;
 
 const styles = StyleSheet.create({
-  overlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.4)',
-    justifyContent: 'center',
-    alignItems: 'center',
+  card: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: '#E8EEF5',
+    padding: 16,
+    marginBottom: 12,
   },
 
-  modalContainer: {
-    width: '90%',
-    height: '80%', 
-    backgroundColor: '#FFFFFF',
-    padding: 20,
+  cardTop: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+  },
+
+  iconArea: {
+    width: 44,
+    height: 44,
+    borderRadius: 14,
+    backgroundColor: '#EFF6FF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+  },
+
+  infoArea: {
+    flex: 1,
+  },
+
+  nome: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#0F172A',
+    marginBottom: 5,
+  },
+
+  estoque: {
+    fontSize: 13,
+    color: '#64748B',
+    marginBottom: 5,
+    fontWeight: '500',
+  },
+
+  estoqueZero: {
+    color: '#DC2626',
+    fontWeight: '700',
+  },
+
+  extraInfo: {
+    fontSize: 12,
+    color: '#94A3B8',
+    lineHeight: 18,
+  },
+
+  cardFooter: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    gap: 10,
+    marginTop: 16,
+    paddingTop: 14,
+    borderTopWidth: 1,
+    borderTopColor: '#F1F5F9',
+  },
+
+  actionButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    backgroundColor: '#EFF6FF',
+    paddingHorizontal: 13,
+    paddingVertical: 9,
     borderRadius: 12,
   },
 
-  separator: {
-    height: 1,
-    backgroundColor: '#E0E0E0',
-    marginHorizontal: 10,
+  actionText: {
+    color: '#1976D2',
+    fontSize: 13,
+    fontWeight: '600',
   },
 
-  titulo: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    marginBottom: 10,
-    color: '#000',
+  actionButtonDelete: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    backgroundColor: '#FEF2F2',
+    paddingHorizontal: 13,
+    paddingVertical: 9,
+    borderRadius: 12,
   },
 
-  texto: {
-    fontSize: 14,
-    color: '#555',
-  },
-
-  botaoFechar: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-  },
-
-  add: {
-    marginTop: 10,
-    backgroundColor: '#ccc',
-    borderRadius: 14,
-    alignSelf: 'center',
-  },
-
-  input: {
-    marginTop: 10,
-    backgroundColor: '#eee',
-  },
-
-  botaoAdicionar: {
-    backgroundColor: '#ccc',
-    marginTop: 15,
-    borderRadius: 10,
+  actionDeleteText: {
+    color: '#DC2626',
+    fontSize: 13,
+    fontWeight: '600',
   },
 });
