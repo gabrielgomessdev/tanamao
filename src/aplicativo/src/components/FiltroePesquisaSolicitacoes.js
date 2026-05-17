@@ -94,7 +94,7 @@ const PesquisaFiltro = ({ onFiltrar }) => {
                     setTipo(tipo === 'orçamento' ? null : 'orçamento')
                   }
                   style={styles.chip}>
-                  <MaterialCommunityIcons name="file-find" size={14} color="black" style={styles.icon} /> Orçamentos
+                  <MaterialCommunityIcons name="text-box-search" size={14} color="black" style={styles.icon} /> Orçamentos
                 </Chip>
                 <Chip
                   selected={tipo === 'pedido'}

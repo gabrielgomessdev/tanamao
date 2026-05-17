@@ -141,11 +141,11 @@ const DetalhesScreen = ({ navigation }) => {
       <div class="row">
         <div class="col">
           <div class="elemento"><span class="label">Modalidade:</span> <span class="valor" style="text-transform: capitalize;">${item.modalidade}</span></div>
-          <div class="elemento"><span class="label">Prazo:</span> <span class="valor">${item.data_atendimento} às ${item.horario_saida}h</span></div>
+          <div class="elemento"><span class="label">Prazo:</span> <span class="valor">${item.data_atendimento} às ${item.horario_entrega_retirada}h</span></div>
         </div>
         ${item.modalidade === 'entrega' ? `
           <div class="col">
-            <div class="elemento"><span class="label">Taxa:</span> <span class="valor">R$ ${item.taxa_entrega_visita.toFixed(2)}</span></div>
+            <div class="elemento"><span class="label">Taxa:</span> <span class="valor">R$ ${item.taxa_entrega.toFixed(2)}</span></div>
           </div>
         ` : ''}
       </div>
@@ -177,7 +177,7 @@ const DetalhesScreen = ({ navigation }) => {
       </table>
 
       <div class="total-box">
-        Total em itens: R$ ${(item.valor_total - item.taxa_entrega_visita).toFixed(2)}
+        Total em itens: R$ ${(item.valor_total - item.taxa_entrega).toFixed(2)}
       </div>
 
 
@@ -470,7 +470,7 @@ const DetalhesScreen = ({ navigation }) => {
                   <Text style={styles.textLabel}>Prazo:</Text>
                 </View>
                 <Text style={{ paddingVertical: 5, fontSize: 14 }}>
-                  {item.data_atendimento} às {item.horario_saida}h
+                  {item.data_atendimento} às {item.horario_entrega_retirada}h
                 </Text>
               </View>        
 
@@ -490,7 +490,7 @@ const DetalhesScreen = ({ navigation }) => {
                     <Text style={styles.textLabel}>Taxa:</Text>
                   </View>
                   <Text style={{ paddingVertical: 5, fontSize: 14 }}>
-                    R$ {item.taxa_entrega_visita.toFixed(2)}
+                    R$ {item.taxa_entrega.toFixed(2)}
                   </Text>
                 </View>
 
@@ -553,7 +553,7 @@ const DetalhesScreen = ({ navigation }) => {
           ))}
 
           <View style={[styles.sectionMarker, {backgroundColor: '#c0e8ea', width: "60%", alignSelf: 'center', marginTop: 20}]}>
-            <Text>{`Total em itens: R$ ${(item.valor_total - item.taxa_entrega_visita).toFixed(2)}`}</Text>
+            <Text>{`Total em itens: R$ ${(item.valor_total - item.taxa_entrega).toFixed(2)}`}</Text>
           </View>
 
 

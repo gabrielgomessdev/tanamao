@@ -177,7 +177,7 @@ const styles = StyleSheet.create({
   },
 
   salvarBtn: {
-    backgroundColor: '#333',
+    backgroundColor: '#093a6b',
     padding: 15,
     alignItems: 'center',
     borderRadius: 10,
