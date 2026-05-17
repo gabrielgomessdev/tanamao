@@ -75,7 +75,7 @@ export default function FinanceiroHome({
     setMovimentacoes((prev) =>
       prev.map((item) =>
         String(item.id) ===
-        String(movAtualizada.id)
+          String(movAtualizada.id)
           ? movAtualizada
           : item
       )
@@ -125,17 +125,17 @@ export default function FinanceiroHome({
             filtroTipo === "todos"
               ? true
               : item.tipo ===
-                filtroTipo;
+              filtroTipo;
 
           const matchStatus =
             filtroStatus ===
-            "todos"
+              "todos"
               ? true
               : filtroStatus ===
                 "pendente"
-              ? item.status ===
+                ? item.status ===
                 "Pendente"
-              : item.status !==
+                : item.status !==
                 "Pendente";
 
           return (
@@ -285,85 +285,105 @@ export default function FinanceiroHome({
               </Text>
             </View>
 
-<View
-  style={
-    styles.filtrosContainer
+            <TouchableOpacity
+              style={styles.dashboardButton}
+              onPress={() =>
+                navigation.navigate(
+  'DashboardFinanceiro',
+  {
+    movimentacoes,
   }
->
-  <ScrollView
-    horizontal
-    showsHorizontalScrollIndicator={
-      false
-    }
-    contentContainerStyle={
-      styles.areaFiltros
-    }
-  >
-    <Filtro
-      titulo="Receber"
-      ativo={
-        filtroTipo ===
-        "receber"
-      }
-      onPress={() =>
-        setFiltroTipo(
-          filtroTipo ===
-            "receber"
-            ? "todos"
-            : "receber"
-        )
-      }
-    />
+)
+              }
+            >
+              <Text
+                style={
+                  styles.dashboardButtonText
+                }
+              >
+                Dashboard
+              </Text>
+            </TouchableOpacity>
 
-    <Filtro
-      titulo="Pagar"
-      ativo={
-        filtroTipo ===
-        "pagar"
-      }
-      onPress={() =>
-        setFiltroTipo(
-          filtroTipo ===
-            "pagar"
-            ? "todos"
-            : "pagar"
-        )
-      }
-    />
+            <View
+              style={
+                styles.filtrosContainer
+              }
+            >
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={
+                  false
+                }
+                contentContainerStyle={
+                  styles.areaFiltros
+                }
+              >
+                <Filtro
+                  titulo="Receber"
+                  ativo={
+                    filtroTipo ===
+                    "receber"
+                  }
+                  onPress={() =>
+                    setFiltroTipo(
+                      filtroTipo ===
+                        "receber"
+                        ? "todos"
+                        : "receber"
+                    )
+                  }
+                />
 
-    <Filtro
-      titulo="Pendentes"
-      ativo={
-        filtroStatus ===
-        "pendente"
-      }
-      onPress={() =>
-        setFiltroStatus(
-          filtroStatus ===
-            "pendente"
-            ? "todos"
-            : "pendente"
-        )
-      }
-    />
+                <Filtro
+                  titulo="Pagar"
+                  ativo={
+                    filtroTipo ===
+                    "pagar"
+                  }
+                  onPress={() =>
+                    setFiltroTipo(
+                      filtroTipo ===
+                        "pagar"
+                        ? "todos"
+                        : "pagar"
+                    )
+                  }
+                />
 
-    <Filtro
-      titulo="Concluídas"
-      ativo={
-        filtroStatus ===
-        "concluido"
-      }
-      onPress={() =>
-        setFiltroStatus(
-          filtroStatus ===
-            "concluido"
-            ? "todos"
-            : "concluido"
-        )
-      }
-    />
-  </ScrollView>
-</View>
+                <Filtro
+                  titulo="Pendentes"
+                  ativo={
+                    filtroStatus ===
+                    "pendente"
+                  }
+                  onPress={() =>
+                    setFiltroStatus(
+                      filtroStatus ===
+                        "pendente"
+                        ? "todos"
+                        : "pendente"
+                    )
+                  }
+                />
+
+                <Filtro
+                  titulo="Concluídas"
+                  ativo={
+                    filtroStatus ===
+                    "concluido"
+                  }
+                  onPress={() =>
+                    setFiltroStatus(
+                      filtroStatus ===
+                        "concluido"
+                        ? "todos"
+                        : "concluido"
+                    )
+                  }
+                />
+              </ScrollView>
+            </View>
 
             <View
               style={styles.areaMes}
@@ -379,7 +399,7 @@ export default function FinanceiroHome({
                   ) {
                     setMesSelecionado(
                       mesSelecionado -
-                        1
+                      1
                     );
                   }
                 }}
@@ -398,8 +418,8 @@ export default function FinanceiroHome({
               >
                 {
                   meses[
-                    mesSelecionado -
-                      1
+                  mesSelecionado -
+                  1
                   ]
                 }
               </Text>
@@ -415,7 +435,7 @@ export default function FinanceiroHome({
                   ) {
                     setMesSelecionado(
                       mesSelecionado +
-                        1
+                      1
                     );
                   }
                 }}
@@ -476,7 +496,7 @@ function Filtro({
       style={[
         styles.filtro,
         ativo &&
-          styles.filtroAtivo,
+        styles.filtroAtivo,
       ]}
       onPress={onPress}
     >
@@ -484,7 +504,7 @@ function Filtro({
         style={[
           styles.filtroTexto,
           ativo &&
-            styles.filtroTextoAtivo,
+          styles.filtroTextoAtivo,
         ]}
       >
         {titulo}
@@ -508,55 +528,55 @@ const styles = StyleSheet.create({
   },
 
   cardReceber: {
-  width: CARD_WIDTH,
-  backgroundColor: "#EAF7EC",
-  borderRadius: 14,
-  paddingVertical: 10,
-  paddingHorizontal: 12,
-},
+    width: CARD_WIDTH,
+    backgroundColor: "#EAF7EC",
+    borderRadius: 14,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+  },
 
   cardPagar: {
-  width: CARD_WIDTH,
-  backgroundColor: "#FDECEC",
-  borderRadius: 14,
-  paddingVertical: 10,
-  paddingHorizontal: 12,
-},
+    width: CARD_WIDTH,
+    backgroundColor: "#FDECEC",
+    borderRadius: 14,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+  },
 
   valorReceber: {
-  fontSize: 16,
-  fontWeight: "bold",
-  color: "#2EAD4B",
-},
+    fontSize: 16,
+    fontWeight: "bold",
+    color: "#2EAD4B",
+  },
 
   valorPagar: {
-  fontSize: 16,
-  fontWeight: "bold",
-  color: "#C62828",
-},
+    fontSize: 16,
+    fontWeight: "bold",
+    color: "#C62828",
+  },
 
   label: {
-  marginTop: 2,
-  color: "#666",
-  fontWeight: "600",
-  fontSize: 11,
-},
+    marginTop: 2,
+    color: "#666",
+    fontWeight: "600",
+    fontSize: 11,
+  },
 
   saldoContainer: {
-  alignItems: "center",
-  marginTop: 12,
-  marginBottom: 10,
-},
+    alignItems: "center",
+    marginTop: 12,
+    marginBottom: 10,
+  },
 
   saldoLabel: {
-  color: "#666",
-  fontSize: 11,
-},
+    color: "#666",
+    fontSize: 11,
+  },
 
   saldoValor: {
-  fontSize: 24,
-  fontWeight: "bold",
-},
+    fontSize: 24,
+    fontWeight: "bold",
+  },
 
   filtrosContainer: {
     marginTop: 4,
@@ -647,7 +667,7 @@ const styles = StyleSheet.create({
     width: 58,
     height: 58,
     borderRadius: 16,
-    backgroundColor: "#14B8A6",
+    backgroundColor: "#093A6B",
     justifyContent: "center",
     alignItems: "center",
     elevation: 6,
@@ -657,5 +677,23 @@ const styles = StyleSheet.create({
     color: "#FFF",
     fontSize: 30,
     fontWeight: "400",
+  },
+
+  dashboardButton: {
+    backgroundColor: "#093A6B",
+    marginHorizontal: 16,
+    marginBottom: 12,
+    paddingVertical: 12,
+    borderRadius: 14,
+    justifyContent: "center",
+    alignItems: "center",
+    elevation: 3,
+  },
+
+
+  dashboardButtonText: {
+    color: "#FFF",
+    fontWeight: "700",
+    fontSize: 15,
   },
 });
