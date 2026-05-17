@@ -17,12 +17,12 @@ const DATA = [
     id_prestador: 'Doce Beagá',
     data_solicitacao: '28/07/2026',
     data_atendimento: '03/05/2026',
-    horario_entrega_retirada: '10:30',
+    horario_saida: '10:30',
     id_cliente: 'Mariana Costa',
     contato: '(11) 98888-1111',
     modalidade: 'retirada',
     endereco_completo: '',
-    taxa_entrega: 0.0,
+    taxa_entrega_visita: 0.0,
     status_pagamento: 'pendente',
     forma_pagamento: 'Crédito',
     observacao: '',
@@ -39,12 +39,12 @@ const DATA = [
     id_prestador: 'Doce Beagá',
     data_solicitacao: '27/04/2026',
     data_atendimento: '30/04/2026',
-    horario_entrega_retirada: '15:00',
+    horario_saida: '15:00',
     id_cliente: 'Carlos Henrique',
     contato: '(11) 97777-2222',
     modalidade: 'entrega',
     endereco_completo: 'Rua Pernambuco, 1250, Apto 402, Savassi - Belo Horizonte/MG',
-    taxa_entrega: 15.0,
+    taxa_entrega_visita: 15.0,
     status_pagamento: 'pago',
     forma_pagamento: 'Dinheiro',
     observacao: 'Entregar direto na recepção.',
@@ -62,12 +62,12 @@ const DATA = [
     justificativa_recusa: 'Não trabalhamos com linha diet aos finais de semana.',
     data_solicitacao: '29/04/2026',
     data_atendimento: '05/05/2026',
-    horario_entrega_retirada: '09:00',
+    horario_saida: '09:00',
     id_cliente: 'Fernanda Alves',
     contato: '(11) 96666-3333',
     modalidade: 'entrega',
     endereco_completo: 'Rua Santa Catarina, 1020, Lourdes - Belo Horizonte/MG',
-    taxa_entrega: 10.0,
+    taxa_entrega_visita: 10.0,
     status_pagamento: 'pendente',
     forma_pagamento: 'PIX',
     observacao: 'Preciso de opção sem açúcar.',
@@ -85,12 +85,12 @@ const DATA = [
     comentario: 'Entrega rápida e cupcakes deliciosos.',
     data_solicitacao: '30/04/2026',
     data_atendimento: '02/05/2026',
-    horario_entrega_retirada: '14:00',
+    horario_saida: '14:00',
     id_cliente: 'Juliana Martins',
     contato: '(11) 95555-4444',
     modalidade: 'retirada',
     endereco_completo: '',
-    taxa_entrega: 0.0,
+    taxa_entrega_visita: 0.0,
     status_pagamento: 'pago',
     forma_pagamento: 'Débito',
     observacao: 'Retirada por aplicativo.',
@@ -108,12 +108,12 @@ const DATA = [
     comentario: 'O pão de mel estava incrível, mas a embalagem amassou um pouco.',
     data_solicitacao: '26/04/2026',
     data_atendimento: '01/05/2026',
-    horario_entrega_retirada: '18:00',
+    horario_saida: '18:00',
     id_cliente: 'Ricardo Souza',
     contato: '(11) 94444-5555',
     modalidade: 'entrega',
     endereco_completo: 'Rua Padre Eustáquio, 2500, Pe. Eustáquio - Belo Horizonte/MG',
-    taxa_entrega: 12.0,
+    taxa_entrega_visita: 12.0,
     status_pagamento: 'pago',
     forma_pagamento: 'PIX',
     observacao: 'Entrar em contato antes da entrega.',
@@ -130,12 +130,12 @@ const DATA = [
     id_prestador: 'Doce Beagá',
     data_solicitacao: '30/04/2026',
     data_atendimento: '08/05/2026',
-    horario_entrega_retirada: '11:00',
+    horario_saida: '11:00',
     id_cliente: 'Patrícia Lima',
     contato: '(11) 93333-6666',
     modalidade: 'entrega',
     endereco_completo: 'Rua Bandeirantes, 415, Bloco B, Sion - Belo Horizonte/MG',
-    taxa_entrega: 20.0,
+    taxa_entrega_visita: 20.0,
     status_pagamento: 'pendente',
     forma_pagamento: 'Boleto',
     observacao: 'Evento corporativo.',
@@ -152,12 +152,12 @@ const DATA = [
     justificativa_recusa: 'Não aceitamos pedidos para o mesmo dia após as 14h.',
     data_solicitacao: '25/04/2026',
     data_atendimento: '29/04/2026',
-    horario_entrega_retirada: '17:00',
+    horario_saida: '17:00',
     id_cliente: 'Lucas Ferreira',
     contato: '(11) 92222-7777',
     modalidade: 'entrega',
     endereco_completo: 'Rua Uberaba, 40, Prado - Belo Horizonte/MG',
-    taxa_entrega: 8.0,
+    taxa_entrega_visita: 8.0,
     status_pagamento: 'pendente',
     forma_pagamento: 'PIX',
     observacao: 'Urgente.',
@@ -173,12 +173,12 @@ const DATA = [
     id_prestador: 'Doce Beagá',
     data_solicitacao: '29/04/2026',
     data_atendimento: '06/05/2026',
-    horario_entrega_retirada: '13:30',
+    horario_saida: '13:30',
     id_cliente: 'Aline Rocha',
     contato: '(11) 91111-8888',
     modalidade: 'retirada',
     endereco_completo: '',
-    taxa_entrega: 0.0,
+    taxa_entrega_visita: 0.0,
     status_pagamento: 'pendente',
     forma_pagamento: 'Dinheiro',
     observacao: 'Tema safari.',
@@ -197,12 +197,12 @@ const DATA = [
     comentario: 'Muito pontual e produtos bem frescos.',
     data_solicitacao: '28/04/2026',
     data_atendimento: '01/05/2026',
-    horario_entrega_retirada: '08:00',
+    horario_saida: '08:00',
     id_cliente: 'Bruno Nogueira',
     contato: '(11) 90000-9999',
     modalidade: 'entrega',
     endereco_completo: 'Rua Bahia, 900, Centro - Belo Horizonte/MG',
-    taxa_entrega: 12.0,
+    taxa_entrega_visita: 12.0,
     status_pagamento: 'pago',
     forma_pagamento: 'PIX',
     observacao: 'Entregar no portão lateral.',
@@ -220,12 +220,12 @@ const DATA = [
     comentario: 'A embalagem personalizada ficou divina!',
     data_solicitacao: '30/04/2026',
     data_atendimento: '07/05/2026',
-    horario_entrega_retirada: '19:00',
+    horario_saida: '19:00',
     id_cliente: 'Camila Duarte',
     contato: '(11) 99999-0000',
     modalidade: 'retirada',
     endereco_completo: '',
-    taxa_entrega: 0.0,
+    taxa_entrega_visita: 0.0,
     status_pagamento: 'pago',
     forma_pagamento: 'Crédito',
     observacao: 'Cores neutras e laço dourado.',
@@ -271,51 +271,102 @@ const SolicitacoesRecebidas = ({navigation}) => {
     setDadosFiltrados(resultado);
   };
 
+  const coresSeloTipo = {
+    pedido: '#5cd0f8',
+    orçamento: '#f7b45a',
+  };
+
+  const coresSeloStatus = {
+    'em análise': '#f9f764',
+    'aceito': '#65bd6a',
+    'recusado': '#fa7f6a',
+    'finalizado': '#6cb2f9',
+  };
+
+  const iconSeloStatus = {
+    'em análise': 'clipboard-text-search',
+    'aceito': 'receipt-text-check',
+    'recusado': 'close-circle-outline',
+    'finalizado': 'package-check',
+  };
+
+  const coresIconSeloStatus = {
+    'em análise': '#9d9b14',
+    'aceito': '#048201',
+    'recusado': '#b02e17',
+    'finalizado': '#093a6b',
+  };
+
   const renderItem = ({ item }) => (
     <Card style={styles.card}>
       <TouchableOpacity onPress={() => navigation.navigate('DetalhesSolRec', { item: item })}>
-        <View style={styles.row}>
-          
-          <IconButton
-            icon={item.tipo === 'pedido' ? 'cart' : 'text-box-search'} color= "#093A6B"
-          />
 
-          <View style={styles.content}>
-              <Text style={styles.titulo}>Solicitação #{item.id}</Text>
-              <View style={styles.info}>
-                <MaterialCommunityIcons name="tag" size={12} color="black" style={styles.icon} />
-                <Text style={styles.rotulo}>Tipo: </Text>
-                <Text style={{textTransform: 'capitalize'}}>{item.tipo}</Text>
-              </View>
-              <View style={styles.info}>
-                <MaterialCommunityIcons name="clipboard-clock" size={12} color="black" style={styles.icon} />
-                <Text style={styles.rotulo}>Status: </Text>
-                <Text style={{textTransform: 'capitalize'}}>{item.status}</Text>
-              </View>
-              <View style={styles.info}>
-                <MaterialCommunityIcons name="truck-delivery" size={14} color="black" style={styles.icon} />
-                <Text style={styles.rotulo}>Entrega: </Text>
-                <Text>{item.data_atendimento}</Text>
-              </View>
-              <View style={styles.info}>
-                <MaterialCommunityIcons name="cash-multiple" size={14} color="black" style={styles.icon} />
-                <Text style={styles.rotulo}>Valor: </Text>
-                <Text>R${item.valor_total.toFixed(2)}</Text>
-              </View>
-              {item.observacao !== '' &&(
-              <View>
-                <View style={styles.info}>
-                  <MaterialCommunityIcons name="comment-processing" size={14} color="black" style={styles.icon} />            
-                  <Text style={styles.rotulo}>Observação: </Text>
-                </View>
-                <Text>{item.observacao}</Text>
-              </View>
-              )}
-            
+        <View style={{flexDirection: 'row', alignItems: 'center', marginVertical: 5}}>
+          <View style={[styles.seloCard, {textTransform: 'capitalize', backgroundColor: coresSeloTipo[item.tipo]}]}>
+            <MaterialCommunityIcons name={item.tipo === 'pedido' ? 'cart' : 'file-find'} size={11} color={item.tipo === 'pedido' ? '#1a84a7' : '#ab6c19'} style={{marginRight: 4}} />
+            <Text style={styles.textoSelo}>{item.tipo}</Text>
           </View>
 
-          <Text style={styles.data}>{item.dataentrega}</Text>
-        
+          <View style={[styles.seloCard, {textTransform: 'capitalize', backgroundColor: coresSeloStatus[item.status]}]}>
+            <MaterialCommunityIcons name={iconSeloStatus[item.status]} size={11} color={coresIconSeloStatus[item.status]} style={{marginRight: 4}} />
+            <Text style={styles.textoSelo}>{item.status}</Text>
+          </View>
+
+          {item.status === 'finalizado' && item.avaliacao && (
+            <View style={[styles.seloCard, {backgroundColor: '#f9e476'}]}>
+              <MaterialCommunityIcons name='star' size={11} color='#c0a200' style={{marginRight: 4}} />
+              <Text style={styles.textoSelo}>{item.avaliacao}</Text>
+            </View>
+          )}
+
+        </View>
+
+        <View style={styles.cardRowContainer}>
+          <View style={styles.colunaConteudo}>
+            <View style={styles.row}>
+              <View style={styles.content}>
+                  <Text style={styles.titulo}>Solicitação #{item.id}</Text>
+                  <View style={styles.info}>
+                    <MaterialCommunityIcons name="account" size={14} color="black" style={styles.icon} />
+                    <Text style={styles.rotulo}>Cliente: </Text>
+                    <Text>{item.id_cliente}</Text>
+                  </View>
+                  <View style={styles.info}>
+                    <MaterialCommunityIcons name="dolly" size={14} color="black" style={styles.icon} />
+                    <Text style={styles.rotulo}>Modalidade: </Text>
+                    <Text style={{textTransform: 'capitalize'}}>{item.modalidade}</Text>
+                  </View>
+                  <View style={styles.info}>
+                    <MaterialCommunityIcons name="package" size={14} color="black" style={styles.icon} />
+                    <Text style={styles.rotulo}>Atendimento: </Text>
+                    <Text>{item.data_atendimento} às {item.horario_saida}h</Text>
+                  </View>
+                  <View style={styles.info}>
+                    <MaterialCommunityIcons name="cash-multiple" size={14} color="black" style={styles.icon} />
+                    <Text style={styles.rotulo}>Valor: </Text>
+                    <Text>R${item.valor_total.toFixed(2)}</Text>
+                  </View>
+                  {item.observacao !== '' &&(
+                  <View>
+                    <View style={styles.info}>
+                      <MaterialCommunityIcons name="comment-processing" size={14} color="black" style={styles.icon} />            
+                      <Text style={styles.rotulo}>Observação: </Text>
+                    </View>
+                    <Text>{item.observacao}</Text>
+                  </View>
+                  )}
+                
+              </View>
+
+              <Text style={styles.data}>{item.dataentrega}</Text>
+            
+            </View>
+          </View>
+
+          <View style={styles.colunaSeta}>
+            <MaterialCommunityIcons name="chevron-right" size={25} color="#888" /> 
+          </View>
+
         </View>
       </TouchableOpacity>
     </Card>
@@ -329,10 +380,10 @@ const SolicitacoesRecebidas = ({navigation}) => {
       <Body>
         <PesquisaEFiltroSOL onFiltrar={handleFiltrar} />
         <Text>
-          {DATA.length}{' '}
-          {DATA.length === 1
-            ? 'solicitação total recebida'
-            : 'solicitações totais recebidas'}
+          {dadosFiltrados.length}{' '}
+          {dadosFiltrados.length === 1
+            ? 'solicitação exibida'
+            : 'solicitações exibidas'}
         </Text>
         <Divider />
         <FlatList
@@ -348,9 +399,10 @@ const SolicitacoesRecebidas = ({navigation}) => {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#c0e8ea',
+    backgroundColor: '#eaedee',
     margin: 10,
-    padding: 5
+    padding: 5,
+    borderRadius: 15
   },
   row: {
     flexDirection: 'row',
@@ -358,9 +410,10 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
+    paddingLeft: 10
   },
   titulo: {
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: 'bold',
     color: '#093A6B',
     paddingBottom: 5,
@@ -377,6 +430,32 @@ const styles = StyleSheet.create({
   },
   rotulo:{
     fontWeight: '600',
+  },
+  seloCard: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 8,
+    marginHorizontal: 5
+  },
+  textoSelo: {
+    fontSize: 10,
+    textTransform: 'capitalize'
+  },
+  cardRowContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  colunaConteudo: {
+    flex: 1, 
+    paddingRight: 4,
+  },
+  colunaSeta: {
+    justifyContent: 'center',
+    alignItems: 'center',
   }
 });
 
