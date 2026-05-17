@@ -19,12 +19,12 @@ const DATA = [
     comentario: 'Resolveu a queda de energia rapidamente.',
     data_solicitacao: '01/05/2026',
     data_atendimento: '03/05/2026',
-    horario_entrega_retirada: '09:00',
+    horario_saida: '09:00',
     id_cliente: 'Mariana Costa',
     contato: '(31) 98888-1111',
-    modalidade: 'atendimento residencial',
+    modalidade: 'visita',
     endereco_completo: 'Rua Sergipe, 550, Funcionários - Belo Horizonte/MG',
-    taxa_deslocamento: 20.0,
+    taxa_entrega_visita: 20.0,
     status_pagamento: 'pago',
     forma_pagamento: 'PIX',
     observacao: 'Tomadas da cozinha sem funcionar.',
@@ -42,12 +42,12 @@ const DATA = [
     id_prestador: 'Jardins Primavera',
     data_solicitacao: '02/05/2026',
     data_atendimento: '06/05/2026',
-    horario_entrega_retirada: '14:00',
+    horario_saida: '14:00',
     id_cliente: 'Mariana Costa',
     contato: '(31) 98888-1111',
-    modalidade: 'atendimento residencial',
+    modalidade: 'visita',
     endereco_completo: 'Rua Sergipe, 550, Funcionários - Belo Horizonte/MG',
-    taxa_deslocamento: 15.0,
+    taxa_entrega_visita: 15.0,
     status_pagamento: 'pendente',
     forma_pagamento: 'Dinheiro',
     observacao: 'Preciso podar cerca viva e plantar flores.',
@@ -65,12 +65,12 @@ const DATA = [
     id_prestador: 'HidroMax Serviços',
     data_solicitacao: '28/04/2026',
     data_atendimento: '30/04/2026',
-    horario_entrega_retirada: '08:30',
+    horario_saida: '08:30',
     id_cliente: 'Mariana Costa',
     contato: '(31) 98888-1111',
-    modalidade: 'atendimento residencial',
+    modalidade: 'visita',
     endereco_completo: 'Rua Sergipe, 550, Funcionários - Belo Horizonte/MG',
-    taxa_deslocamento: 25.0,
+    taxa_entrega_visita: 25.0,
     status_pagamento: 'pago',
     forma_pagamento: 'Débito',
     observacao: 'Vazamento embaixo da pia.',
@@ -90,12 +90,12 @@ const DATA = [
     comentario: 'Excelente acabamento e muito organizado.',
     data_solicitacao: '25/04/2026',
     data_atendimento: '02/05/2026',
-    horario_entrega_retirada: '10:00',
+    horario_saida: '10:00',
     id_cliente: 'Mariana Costa',
     contato: '(31) 98888-1111',
-    modalidade: 'atendimento residencial',
+    modalidade: 'visita',
     endereco_completo: 'Rua Sergipe, 550, Funcionários - Belo Horizonte/MG',
-    taxa_deslocamento: 0.0,
+    taxa_entrega_visita: 0.0,
     status_pagamento: 'pago',
     forma_pagamento: 'Crédito',
     observacao: 'Pintura da sala e corredor.',
@@ -113,12 +113,12 @@ const DATA = [
     justificativa_recusa: 'Agenda indisponível para a data solicitada.',
     data_solicitacao: '03/05/2026',
     data_atendimento: '04/05/2026',
-    horario_entrega_retirada: '07:00',
+    horario_saida: '07:00',
     id_cliente: 'Mariana Costa',
     contato: '(31) 98888-1111',
-    modalidade: 'atendimento residencial',
+    modalidade: 'visita',
     endereco_completo: 'Rua Sergipe, 550, Funcionários - Belo Horizonte/MG',
-    taxa_deslocamento: 10.0,
+    taxa_entrega_visita: 10.0,
     status_pagamento: 'pendente',
     forma_pagamento: 'PIX',
     observacao: 'Faxina pós-festa.',
@@ -137,12 +137,12 @@ const DATA = [
     comentario: 'Notebook voltou bem mais rápido.',
     data_solicitacao: '20/04/2026',
     data_atendimento: '22/04/2026',
-    horario_entrega_retirada: '16:00',
+    horario_saida: '16:00',
     id_cliente: 'Mariana Costa',
     contato: '(31) 98888-1111',
-    modalidade: 'retirada e entrega',
+    modalidade: 'entrega',
     endereco_completo: 'Rua Sergipe, 550, Funcionários - Belo Horizonte/MG',
-    taxa_deslocamento: 18.0,
+    taxa_entrega_visita: 18.0,
     status_pagamento: 'pago',
     forma_pagamento: 'PIX',
     observacao: 'Notebook muito lento.',
@@ -160,12 +160,12 @@ const DATA = [
     id_prestador: 'Vidraçaria Horizonte',
     data_solicitacao: '29/04/2026',
     data_atendimento: '08/05/2026',
-    horario_entrega_retirada: '13:00',
+    horario_saida: '13:00',
     id_cliente: 'Mariana Costa',
     contato: '(31) 98888-1111',
-    modalidade: 'instalação residencial',
+    modalidade: 'visita',
     endereco_completo: 'Rua Sergipe, 550, Funcionários - Belo Horizonte/MG',
-    taxa_deslocamento: 30.0,
+    taxa_entrega_visita: 30.0,
     status_pagamento: 'pendente',
     forma_pagamento: 'Boleto',
     observacao: 'Troca de vidro da varanda.',
@@ -184,12 +184,12 @@ const DATA = [
     justificativa_recusa: 'Atendimento somente em região central.',
     data_solicitacao: '04/05/2026',
     data_atendimento: '05/05/2026',
-    horario_entrega_retirada: '15:30',
+    horario_saida: '15:30',
     id_cliente: 'Mariana Costa',
     contato: '(31) 98888-1111',
-    modalidade: 'visita técnica',
+    modalidade: 'visita',
     endereco_completo: 'Rua Sergipe, 550, Funcionários - Belo Horizonte/MG',
-    taxa_deslocamento: 20.0,
+    taxa_entrega_visita: 20.0,
     status_pagamento: 'pendente',
     forma_pagamento: 'PIX',
     observacao: 'Ar-condicionado não está gelando.',
@@ -208,12 +208,12 @@ const DATA = [
     comentario: 'Montagem rápida e sem sujeira.',
     data_solicitacao: '15/04/2026',
     data_atendimento: '17/04/2026',
-    horario_entrega_retirada: '11:00',
+    horario_saida: '11:00',
     id_cliente: 'Mariana Costa',
     contato: '(31) 98888-1111',
-    modalidade: 'atendimento residencial',
+    modalidade: 'visita',
     endereco_completo: 'Rua Sergipe, 550, Funcionários - Belo Horizonte/MG',
-    taxa_deslocamento: 12.0,
+    taxa_entrega_visita: 12.0,
     status_pagamento: 'pago',
     forma_pagamento: 'Dinheiro',
     observacao: 'Montar guarda-roupa novo.',
@@ -232,12 +232,12 @@ const DATA = [
     comentario: 'Sistema funcionando perfeitamente.',
     data_solicitacao: '10/04/2026',
     data_atendimento: '18/04/2026',
-    horario_entrega_retirada: '09:30',
+    horario_saida: '09:30',
     id_cliente: 'Mariana Costa',
     contato: '(31) 98888-1111',
-    modalidade: 'instalação residencial',
+    modalidade: 'visita',
     endereco_completo: 'Rua Sergipe, 550, Funcionários - Belo Horizonte/MG',
-    taxa_deslocamento: 35.0,
+    taxa_entrega_visita: 35.0,
     status_pagamento: 'pago',
     forma_pagamento: 'Crédito',
     observacao: 'Instalar câmeras na garagem.',
@@ -285,56 +285,102 @@ const SolicitacoesFeitas = ({navigation}) => {
     setDadosFiltrados(resultado);
   };
 
+ const coresSeloTipo = {
+    pedido: '#5cd0f8',
+    orçamento: '#f7b45a',
+  };
+
+  const coresSeloStatus = {
+    'em análise': '#f9f764',
+    'aceito': '#65bd6a',
+    'recusado': '#fa7f6a',
+    'finalizado': '#6cb2f9',
+  };
+
+  const iconSeloStatus = {
+    'em análise': 'clipboard-text-search',
+    'aceito': 'receipt-text-check',
+    'recusado': 'close-circle-outline',
+    'finalizado': 'package-check',
+  };
+
+  const coresIconSeloStatus = {
+    'em análise': '#9d9b14',
+    'aceito': '#048201',
+    'recusado': '#b02e17',
+    'finalizado': '#093a6b',
+  };
+
   const renderItem = ({ item }) => (
     <Card style={styles.card}>
-      <TouchableOpacity onPress={() => navigation.navigate('DetalhesSolFeitas', { item: item })}>
-        <View style={styles.row}>
-          
-          <IconButton
-            icon={item.tipo === 'pedido' ? 'cart' : 'text-box-search'} color= "#093A6B"
-          />
+      <TouchableOpacity onPress={() => navigation.navigate('DetalhesSolRec', { item: item })}>
 
-          <View style={styles.content}>
-              <Text style={styles.titulo}>Solicitação #{item.id}</Text>
-              <View style={styles.info}>
-                <MaterialCommunityIcons name="tag" size={12} color="black" style={styles.icon} />
-                <Text style={styles.rotulo}>Tipo: </Text>
-                <Text style={{textTransform: 'capitalize'}}>{item.tipo}</Text>
-              </View>
-              <View style={styles.info}>
-                <MaterialCommunityIcons name="clipboard-clock" size={12} color="black" style={styles.icon} />
-                <Text style={styles.rotulo}>Status: </Text>
-                <Text style={{textTransform: 'capitalize'}}>{item.status}</Text>
-              </View>
-              <View style={styles.info}>
-                <MaterialCommunityIcons name="account-hard-hat" size={14} color="black" style={styles.icon} />
-                <Text style={styles.rotulo}>Prestador: </Text>
-                <Text>{item.id_prestador}</Text>
-              </View>
-              <View style={styles.info}>
-                <MaterialCommunityIcons name="cash-multiple" size={14} color="black" style={styles.icon} />
-                <Text style={styles.rotulo}>Valor: </Text>
-                <Text>R${item.valor_total.toFixed(2)}</Text>
-              </View>
-              <View style={styles.info}>
-                <MaterialCommunityIcons name="shape" size={14} color="black" style={styles.icon} />
-                <Text style={styles.rotulo}>Modalidade: </Text>
-              </View>
-              <Text>{item.modalidade}</Text>
-              {item.observacao !== '' &&(
-              <View>
-                <View style={styles.info}>
-                  <MaterialCommunityIcons name="comment-processing" size={14} color="black" style={styles.icon} />            
-                  <Text style={styles.rotulo}>Observação: </Text>
-                </View>
-                <Text>{item.observacao}</Text>
-              </View>
-              )}
-            
+        <View style={{flexDirection: 'row', alignItems: 'center', marginVertical: 5}}>
+          <View style={[styles.seloCard, {textTransform: 'capitalize', backgroundColor: coresSeloTipo[item.tipo]}]}>
+            <MaterialCommunityIcons name={item.tipo === 'pedido' ? 'cart' : 'file-find'} size={11} color={item.tipo === 'pedido' ? '#1a84a7' : '#ab6c19'} style={{marginRight: 4}} />
+            <Text style={styles.textoSelo}>{item.tipo}</Text>
           </View>
 
-          <Text style={styles.data}>{item.dataentrega}</Text>
-        
+          <View style={[styles.seloCard, {textTransform: 'capitalize', backgroundColor: coresSeloStatus[item.status]}]}>
+            <MaterialCommunityIcons name={iconSeloStatus[item.status]} size={11} color={coresIconSeloStatus[item.status]} style={{marginRight: 4}} />
+            <Text style={styles.textoSelo}>{item.status}</Text>
+          </View>
+
+          {item.status === 'finalizado' && item.avaliacao && (
+            <View style={[styles.seloCard, {backgroundColor: '#f9e476'}]}>
+              <MaterialCommunityIcons name='star' size={11} color='#c0a200' style={{marginRight: 4}} />
+              <Text style={styles.textoSelo}>{item.avaliacao}</Text>
+            </View>
+          )}
+
+        </View>
+
+        <View style={styles.cardRowContainer}>
+          <View style={styles.colunaConteudo}>
+            <View style={styles.row}>
+              <View style={styles.content}>
+                  <Text style={styles.titulo}>Solicitação #{item.id}</Text>
+                  <View style={styles.info}>
+                    <MaterialCommunityIcons name="account-hard-hat" size={14} color="black" style={styles.icon} />
+                    <Text style={styles.rotulo}>Prestador: </Text>
+                    <Text>{item.id_prestador}</Text>
+                  </View>
+                  <View style={styles.info}>
+                    <MaterialCommunityIcons name="dolly" size={14} color="black" style={styles.icon} />
+                    <Text style={styles.rotulo}>Modalidade: </Text>
+                    <Text style={{textTransform: 'capitalize'}}>{item.modalidade}</Text>
+                  </View>
+                  <View style={styles.info}>
+                    <MaterialCommunityIcons name="package" size={14} color="black" style={styles.icon} />
+                    <Text style={styles.rotulo}>Atendimento: </Text>
+                    <Text>{item.data_atendimento} às {item.horario_saida}h</Text>
+                  </View>
+                  <View style={styles.info}>
+                    <MaterialCommunityIcons name="cash-multiple" size={14} color="black" style={styles.icon} />
+                    <Text style={styles.rotulo}>Valor: </Text>
+                    <Text>R${item.valor_total.toFixed(2)}</Text>
+                  </View>
+                  {item.observacao !== '' &&(
+                  <View>
+                    <View style={styles.info}>
+                      <MaterialCommunityIcons name="comment-processing" size={14} color="black" style={styles.icon} />            
+                      <Text style={styles.rotulo}>Observação: </Text>
+                    </View>
+                    <Text>{item.observacao}</Text>
+                  </View>
+                  )}
+                
+              </View>
+
+              <Text style={styles.data}>{item.dataentrega}</Text>
+            
+            </View>
+          </View>
+
+          <View style={styles.colunaSeta}>
+            <MaterialCommunityIcons name="chevron-right" size={25} color="#888" /> 
+          </View>
+
         </View>
       </TouchableOpacity>
     </Card>
@@ -348,10 +394,10 @@ const SolicitacoesFeitas = ({navigation}) => {
       <Body>
         <PesquisaEFiltroSOL onFiltrar={handleFiltrar} />
         <Text>
-          {DATA.length}{' '}
-          {DATA.length === 1
-            ? 'solicitação total recebida'
-            : 'solicitações totais recebidas'}
+          {dadosFiltrados.length}{' '}
+          {dadosFiltrados.length === 1
+            ? 'solicitação exibida'
+            : 'solicitações exibidas'}
         </Text>
         <Divider />
         <FlatList
@@ -367,9 +413,10 @@ const SolicitacoesFeitas = ({navigation}) => {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#c0e8ea',
+    backgroundColor: '#eaedee',
     margin: 10,
-    padding: 5
+    padding: 5,
+    borderRadius: 15
   },
   row: {
     flexDirection: 'row',
@@ -377,9 +424,10 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
+    paddingLeft: 10
   },
   titulo: {
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: 'bold',
     color: '#093A6B',
     paddingBottom: 5,
@@ -396,6 +444,32 @@ const styles = StyleSheet.create({
   },
   rotulo:{
     fontWeight: '600',
+  },
+  seloCard: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 8,
+    marginHorizontal: 5
+  },
+  textoSelo: {
+    fontSize: 10,
+    textTransform: 'capitalize'
+  },
+  cardRowContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  colunaConteudo: {
+    flex: 1, 
+    paddingRight: 4,
+  },
+  colunaSeta: {
+    justifyContent: 'center',
+    alignItems: 'center',
   }
 });
 
