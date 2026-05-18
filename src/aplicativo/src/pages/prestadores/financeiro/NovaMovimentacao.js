@@ -6,14 +6,14 @@ import {
   TouchableOpacity,
   StyleSheet,
   Alert,
-  Platform
+  Platform,
 } from 'react-native';
 
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { salvarMovimentacao } from './ServicoFinanceiro';
+import { normalizarValor, STATUS } from './utilsFinanceiro';
 
 export default function NovaMovimentacao({ navigation, route }) {
-
   const movimentacao = route?.params?.movimentacao;
 
   const [titulo, setTitulo] = useState(movimentacao?.titulo || '');
@@ -22,27 +22,34 @@ export default function NovaMovimentacao({ navigation, route }) {
   const [categoria, setCategoria] = useState(movimentacao?.categoria || '');
 
   const [data, setData] = useState(
-    movimentacao?.vencimento
-      ? new Date(movimentacao.vencimento)
-      : new Date()
+    movimentacao?.vencimento ? new Date(movimentacao.vencimento) : new Date()
   );
 
   const [mostrarPicker, setMostrarPicker] = useState(false);
 
   async function salvar() {
-    if (!titulo || !valor) {
-      Alert.alert('Erro', 'Preencha descrição e valor');
+    const tituloTratado = titulo.trim();
+    const categoriaTratada = categoria.trim();
+    const valorNumerico = normalizarValor(valor);
+
+    if (!tituloTratado || !valor) {
+      Alert.alert('Erro', 'Preencha descricao e valor');
+      return;
+    }
+
+    if (!Number.isFinite(valorNumerico) || valorNumerico <= 0) {
+      Alert.alert('Erro', 'Informe um valor valido maior que zero');
       return;
     }
 
     const novaMov = {
       id: movimentacao ? movimentacao.id : Date.now().toString(),
-      titulo,
-      valor: parseFloat(valor),
+      titulo: tituloTratado,
+      valor: valorNumerico,
       tipo,
-      categoria,
+      categoria: categoriaTratada || 'Sem categoria',
       vencimento: data.toISOString(),
-      status: movimentacao?.status || 'Pendente',
+      status: movimentacao?.status || STATUS.PENDENTE,
     };
 
     await salvarMovimentacao(novaMov);
@@ -52,7 +59,6 @@ export default function NovaMovimentacao({ navigation, route }) {
 
   return (
     <View style={styles.container}>
-
       <Text style={styles.label}>Tipo</Text>
 
       <View style={styles.row}>
@@ -72,16 +78,16 @@ export default function NovaMovimentacao({ navigation, route }) {
       </View>
 
       <TextInput
-        placeholder="Descrição"
+        placeholder="Descricao"
         style={styles.input}
         value={titulo}
         onChangeText={setTitulo}
       />
 
       <TextInput
-        placeholder="Valor (ex: 100)"
+        placeholder="Valor (ex: 100,50)"
         style={styles.input}
-        keyboardType="numeric"
+        keyboardType="decimal-pad"
         value={valor}
         onChangeText={setValor}
       />
@@ -92,19 +98,9 @@ export default function NovaMovimentacao({ navigation, route }) {
         value={categoria}
         onChangeText={setCategoria}
       />
-      
-      <TouchableOpacity
-        style={styles.input}
-        onPress={() => {
-          if (!movimentacao) {
-            setData(new Date());
-          }
-          setMostrarPicker(true);
-        }}
-      >
-        <Text>
-          {data ? data.toLocaleDateString('pt-BR') : "Selecionar data"}
-        </Text>
+
+      <TouchableOpacity style={styles.input} onPress={() => setMostrarPicker(true)}>
+        <Text>{data ? data.toLocaleDateString('pt-BR') : 'Selecionar data'}</Text>
       </TouchableOpacity>
 
       {mostrarPicker && (
@@ -133,7 +129,6 @@ export default function NovaMovimentacao({ navigation, route }) {
           {movimentacao ? 'ATUALIZAR' : 'SALVAR'}
         </Text>
       </TouchableOpacity>
-
     </View>
   );
 }
@@ -173,7 +168,7 @@ const styles = StyleSheet.create({
     padding: 12,
     borderRadius: 8,
     marginBottom: 10,
-    justifyContent: 'center'
+    justifyContent: 'center',
   },
 
   salvarBtn: {

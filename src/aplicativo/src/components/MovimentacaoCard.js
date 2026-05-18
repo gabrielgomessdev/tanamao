@@ -11,6 +11,10 @@ import {
   salvarMovimentacao,
   excluirMovimentacao,
 } from "../pages/prestadores/financeiro/ServicoFinanceiro";
+import {
+  isPendente,
+  obterStatusFinal,
+} from "../pages/prestadores/financeiro/utilsFinanceiro";
 
 export default function MovimentacaoCard({
   item,
@@ -27,12 +31,8 @@ export default function MovimentacaoCard({
     ? "#2EAD4B"
     : "#E53935";
 
-  const statusFinal = contaReceber
-    ? "Recebido"
-    : "Pago";
-
-  const statusPendente =
-    item.status === "Pendente";
+  const statusFinal = obterStatusFinal(item);
+  const statusPendente = isPendente(item);
 
   return (
     <View
@@ -137,8 +137,7 @@ export default function MovimentacaoCard({
             const atualizado = {
               ...item,
               status:
-                item.status ===
-                "Pendente"
+                isPendente(item)
                   ? statusFinal
                   : "Pendente",
             };
@@ -234,7 +233,7 @@ export default function MovimentacaoCard({
 
             <Text style={styles.modalItem}>
               Categoria:{" "}
-              {item.categoria}
+              {item.categoria || "Sem categoria"}
             </Text>
 
             <TouchableOpacity

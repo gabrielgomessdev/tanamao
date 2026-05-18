@@ -1,7 +1,5 @@
-import React, {
-  useMemo,
-  useState,
-} from 'react';
+import { useFocusEffect } from "@react-navigation/native";
+import React, { useCallback, useMemo, useState } from "react";
 
 import {
   View,
@@ -10,509 +8,240 @@ import {
   StyleSheet,
   Dimensions,
   TouchableOpacity,
-} from 'react-native';
+} from "react-native";
 
+import { LineChart, BarChart } from "react-native-chart-kit";
+import { Ionicons } from "@expo/vector-icons";
+
+import { buscarMovimentacoes } from "./ServicoFinanceiro";
 import {
-  LineChart,
-  BarChart,
-} from 'react-native-chart-kit';
+  calcularFluxoMensal,
+  calcularPorCategoria,
+  calcularResumo,
+  filtrarMovimentacoes,
+  formatarMoeda,
+  formatarNumeroMoeda,
+  MESES_COMPLETOS,
+  MESES_CURTOS,
+  obterAnosDisponiveis,
+  ordenarPorData,
+} from "./utilsFinanceiro";
 
-import { Ionicons } from '@expo/vector-icons';
+const screenWidth = Dimensions.get("window").width;
 
-const screenWidth =
-  Dimensions.get('window').width;
+export default function DashboardFinanceiro({ route, navigation }) {
+  const params = route.params || {};
 
-export default function DashboardFinanceiro({
-  route,
-  navigation,
-}) {
-  const { movimentacoes = [] } =
-    route.params || {};
+  const [movimentacoes, setMovimentacoes] = useState(
+    params.movimentacoes || []
+  );
+  const [mesSelecionado, setMesSelecionado] = useState(
+    params.mesSelecionado ?? null
+  );
+  const [anoSelecionado, setAnoSelecionado] = useState(
+    params.anoSelecionado || new Date().getFullYear()
+  );
+  const [mostrarMeses, setMostrarMeses] = useState(false);
+  const [mostrarAnos, setMostrarAnos] = useState(false);
 
-  const meses = [
-    {
-      label: 'Ano inteiro',
-      value: null,
-    },
-    {
-      label: 'Janeiro',
-      value: 0,
-    },
-    {
-      label: 'Fevereiro',
-      value: 1,
-    },
-    {
-      label: 'Março',
-      value: 2,
-    },
-    {
-      label: 'Abril',
-      value: 3,
-    },
-    {
-      label: 'Maio',
-      value: 4,
-    },
-    {
-      label: 'Junho',
-      value: 5,
-    },
-    {
-      label: 'Julho',
-      value: 6,
-    },
-    {
-      label: 'Agosto',
-      value: 7,
-    },
-    {
-      label: 'Setembro',
-      value: 8,
-    },
-    {
-      label: 'Outubro',
-      value: 9,
-    },
-    {
-      label: 'Novembro',
-      value: 10,
-    },
-    {
-      label: 'Dezembro',
-      value: 11,
-    },
-  ];
+  async function carregarDados() {
+    const dados = await buscarMovimentacoes();
+    setMovimentacoes(dados || []);
+  }
 
-  const anos = [
-    2024,
-    2025,
-    2026,
-    2027,
-  ];
-
-  const [mesSelecionado, setMesSelecionado] =
-    useState(null);
-
-  const [anoSelecionado, setAnoSelecionado] =
-    useState(
-      new Date().getFullYear()
-    );
-
-  const [mostrarMeses, setMostrarMeses] =
-    useState(false);
-
-  const [mostrarAnos, setMostrarAnos] =
-    useState(false);
-
-  const movimentacoesFiltradas =
-    useMemo(() => {
-      return movimentacoes.filter(
-        (item) => {
-          if (!item.vencimento)
-            return false;
-
-          const data = new Date(
-            item.vencimento
-          );
-
-          const mesmoAno =
-            data.getFullYear() ===
-            anoSelecionado;
-
-          if (
-            mesSelecionado === null
-          ) {
-            return mesmoAno;
-          }
-
-          return (
-            mesmoAno &&
-            data.getMonth() ===
-              mesSelecionado
-          );
-        }
-      );
-    }, [
-      movimentacoes,
-      mesSelecionado,
-      anoSelecionado,
-    ]);
-
-  const receber =
-    movimentacoesFiltradas
-      .filter(
-        (item) =>
-          item.tipo ===
-          'receber'
-      )
-      .reduce(
-        (acc, item) =>
-          acc +
-          Number(item.valor || 0),
-        0
-      );
-
-  const pagar =
-    movimentacoesFiltradas
-      .filter(
-        (item) =>
-          item.tipo === 'pagar'
-      )
-      .reduce(
-        (acc, item) =>
-          acc +
-          Number(item.valor || 0),
-        0
-      );
-
-  const saldo = receber - pagar;
-
-  const lucro =
-    receber > 0
-      ? (
-          (saldo / receber) *
-          100
-        ).toFixed(0)
-      : 0;
-
-  const formatarData = (
-    data
-  ) => {
-    return new Date(
-      data
-    ).toLocaleDateString(
-      'pt-BR',
-      {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-      }
-    );
-  };
-
-  const nomesMeses = [
-    'Jan',
-    'Fev',
-    'Mar',
-    'Abr',
-    'Mai',
-    'Jun',
-    'Jul',
-    'Ago',
-    'Set',
-    'Out',
-    'Nov',
-    'Dez',
-  ];
-
-  const dadosMensais =
-    new Array(12).fill(0);
-
-  movimentacoes.forEach(
-    (item) => {
-      if (!item.vencimento)
-        return;
-
-      const data = new Date(
-        item.vencimento
-      );
-
-      if (
-        data.getFullYear() !==
-        anoSelecionado
-      )
-        return;
-
-      const mes =
-        data.getMonth();
-
-      const valor = Number(
-        item.valor || 0
-      );
-
-      if (
-        item.tipo ===
-        'receber'
-      ) {
-        dadosMensais[mes] +=
-          valor;
-      } else {
-        dadosMensais[mes] -=
-          valor;
-      }
-    }
+  useFocusEffect(
+    useCallback(() => {
+      carregarDados();
+    }, [])
   );
 
-  const labelsFiltradas = [];
-  const valoresFiltrados = [];
-
-  dadosMensais.forEach(
-    (valor, index) => {
-      if (valor !== 0) {
-        labelsFiltradas.push(
-          nomesMeses[index]
-        );
-
-        valoresFiltrados.push(
-          valor
-        );
-      }
-    }
+  const meses = useMemo(
+    () => [
+      { label: "Ano inteiro", value: null },
+      ...MESES_COMPLETOS.map((label, index) => ({
+        label,
+        value: index,
+      })),
+    ],
+    []
   );
+
+  const anos = useMemo(
+    () => obterAnosDisponiveis(movimentacoes),
+    [movimentacoes]
+  );
+
+  const movimentacoesFiltradas = useMemo(
+    () =>
+      filtrarMovimentacoes(movimentacoes, {
+        ano: anoSelecionado,
+        mes: mesSelecionado,
+      }),
+    [movimentacoes, anoSelecionado, mesSelecionado]
+  );
+
+  const resumo = useMemo(
+    () => calcularResumo(movimentacoesFiltradas),
+    [movimentacoesFiltradas]
+  );
+
+  const fluxoMensal = useMemo(
+    () => calcularFluxoMensal(movimentacoes, anoSelecionado),
+    [movimentacoes, anoSelecionado]
+  );
+
+  const categorias = useMemo(
+    () => calcularPorCategoria(movimentacoesFiltradas).slice(0, 5),
+    [movimentacoesFiltradas]
+  );
+
+  const ultimasMovimentacoes = useMemo(
+    () => ordenarPorData(movimentacoesFiltradas, "desc").slice(0, 5),
+    [movimentacoesFiltradas]
+  );
+
+  const margem =
+    resumo.recebido > 0 ? (resumo.realizado / resumo.recebido) * 100 : 0;
 
   const dadosLinha = {
-    labels:
-      labelsFiltradas.length >
-      0
-        ? labelsFiltradas
-        : ['Sem dados'],
-
+    labels: MESES_CURTOS,
     datasets: [
       {
-        data:
-          valoresFiltrados.length >
-          0
-            ? valoresFiltrados
-            : [0],
+        data: fluxoMensal.receitas,
+        color: (opacity = 1) => `rgba(22, 163, 74, ${opacity})`,
+        strokeWidth: 3,
+      },
+      {
+        data: fluxoMensal.despesas,
+        color: (opacity = 1) => `rgba(220, 38, 38, ${opacity})`,
+        strokeWidth: 3,
       },
     ],
+    legend: ["Receitas", "Despesas"],
   };
 
   const dadosBarra = {
-    labels: [
-      'Receitas',
-      'Despesas',
-    ],
-
+    labels: ["Recebido", "Pago", "A receber", "A pagar"],
     datasets: [
       {
-        data: [
-          receber,
-          pagar,
-        ],
+        data: [resumo.recebido, resumo.pago, resumo.aReceber, resumo.aPagar],
       },
     ],
   };
 
   const chartConfig = {
-    backgroundGradientFrom:
-      '#FFFFFF',
-
-    backgroundGradientTo:
-      '#FFFFFF',
-
-    decimalPlaces: 0,
-
-    color: (opacity = 1) =>
-      `rgba(20, 184, 166, ${opacity})`,
-
-    labelColor: (
-      opacity = 1
-    ) =>
-      `rgba(51,65,85,${opacity})`,
-
-    propsForBackgroundLines:
-      {
-        strokeDasharray: '',
-        stroke: '#E2E8F0',
-      },
-
+    backgroundGradientFrom: "#FFFFFF",
+    backgroundGradientTo: "#FFFFFF",
+    decimalPlaces: 2,
+    color: (opacity = 1) => `rgba(9, 58, 107, ${opacity})`,
+    labelColor: (opacity = 1) => `rgba(51,65,85,${opacity})`,
+    formatYLabel: (valor) => formatarNumeroMoeda(valor),
+    formatTopBarValue: (valor) => formatarMoeda(valor),
+    propsForBackgroundLines: {
+      strokeDasharray: "",
+      stroke: "#E2E8F0",
+    },
     style: {
       borderRadius: 20,
     },
-
     propsForDots: {
-      r: '5',
-      strokeWidth: '2',
-      stroke: '#14B8A6',
+      r: "4",
+      strokeWidth: "2",
     },
   };
+
+  function formatarData(data) {
+    return new Date(data).toLocaleDateString("pt-BR", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+  }
+
+  const periodoLabel =
+    mesSelecionado === null
+      ? String(anoSelecionado)
+      : `${MESES_COMPLETOS[mesSelecionado]} ${anoSelecionado}`;
 
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity
-          onPress={() =>
-            navigation.goBack()
-          }
-        >
-          <Ionicons
-            name="arrow-back"
-            size={26}
-            color="#FFF"
-          />
+        <TouchableOpacity onPress={() => navigation.goBack()}>
+          <Ionicons name="arrow-back" size={26} color="#FFF" />
         </TouchableOpacity>
 
-        <Text style={styles.headerTitulo}>
-          Dashboard
-        </Text>
+        <Text style={styles.headerTitulo}>Dashboard</Text>
 
-        <Ionicons
-          name="analytics"
-          size={24}
-          color="#FFF"
-        />
+        <Ionicons name="analytics" size={24} color="#FFF" />
       </View>
 
       <ScrollView
-        showsVerticalScrollIndicator={
-          false
-        }
-        contentContainerStyle={{
-          paddingBottom: 40,
-        }}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: 40 }}
       >
-        <View
-          style={styles.welcome}
-        >
-          <Text
-            style={
-              styles.welcomeTitle
-            }
-          >
-            Resumo Financeiro
-          </Text>
-
-          <Text
-            style={
-              styles.welcomeSub
-            }
-          >
-            Visão geral do seu
-            desempenho
-          </Text>
+        <View style={styles.welcome}>
+          <Text style={styles.welcomeTitle}>Resumo Financeiro</Text>
+          <Text style={styles.welcomeSub}>Periodo: {periodoLabel}</Text>
         </View>
 
-        <View
-          style={
-            styles.filtrosContainer
-          }
-        >
-          <View
-            style={
-              styles.dropdownWrapper
-            }
-          >
+        <View style={styles.filtrosContainer}>
+          <View style={styles.dropdownWrapper}>
             <TouchableOpacity
-              style={
-                styles.dropdownButton
-              }
-              onPress={() =>
-                setMostrarMeses(
-                  !mostrarMeses
-                )
-              }
+              style={styles.dropdownButton}
+              onPress={() => {
+                setMostrarMeses(!mostrarMeses);
+                setMostrarAnos(false);
+              }}
             >
-              <Text
-                style={
-                  styles.dropdownText
-                }
-              >
-                {
-                  meses.find(
-                    (m) =>
-                      m.value ===
-                      mesSelecionado
-                  )?.label
-                }
+              <Text style={styles.dropdownText}>
+                {meses.find((m) => m.value === mesSelecionado)?.label}
               </Text>
 
-              <Ionicons
-                name="chevron-down"
-                size={18}
-                color="#334155"
-              />
+              <Ionicons name="chevron-down" size={18} color="#334155" />
             </TouchableOpacity>
 
             {mostrarMeses && (
-              <View
-                style={
-                  styles.dropdownList
-                }
-              >
-                {meses.map(
-                  (mes) => (
-                    <TouchableOpacity
-                      key={mes.label}
-                      style={
-                        styles.dropdownItem
-                      }
-                      onPress={() => {
-                        setMesSelecionado(
-                          mes.value
-                        );
-
-                        setMostrarMeses(
-                          false
-                        );
-                      }}
-                    >
-                      <Text>
-                        {mes.label}
-                      </Text>
-                    </TouchableOpacity>
-                  )
-                )}
+              <View style={styles.dropdownList}>
+                {meses.map((mes) => (
+                  <TouchableOpacity
+                    key={mes.label}
+                    style={styles.dropdownItem}
+                    onPress={() => {
+                      setMesSelecionado(mes.value);
+                      setMostrarMeses(false);
+                    }}
+                  >
+                    <Text>{mes.label}</Text>
+                  </TouchableOpacity>
+                ))}
               </View>
             )}
           </View>
 
-          <View
-            style={
-              styles.dropdownWrapper
-            }
-          >
+          <View style={styles.dropdownWrapper}>
             <TouchableOpacity
-              style={
-                styles.dropdownButton
-              }
-              onPress={() =>
-                setMostrarAnos(
-                  !mostrarAnos
-                )
-              }
+              style={styles.dropdownButton}
+              onPress={() => {
+                setMostrarAnos(!mostrarAnos);
+                setMostrarMeses(false);
+              }}
             >
-              <Text
-                style={
-                  styles.dropdownText
-                }
-              >
-                {anoSelecionado}
-              </Text>
-
-              <Ionicons
-                name="chevron-down"
-                size={18}
-                color="#334155"
-              />
+              <Text style={styles.dropdownText}>{anoSelecionado}</Text>
+              <Ionicons name="chevron-down" size={18} color="#334155" />
             </TouchableOpacity>
 
             {mostrarAnos && (
-              <View
-                style={
-                  styles.dropdownList
-                }
-              >
+              <View style={styles.dropdownList}>
                 {anos.map((ano) => (
                   <TouchableOpacity
                     key={ano}
-                    style={
-                      styles.dropdownItem
-                    }
+                    style={styles.dropdownItem}
                     onPress={() => {
-                      setAnoSelecionado(
-                        ano
-                      );
-
-                      setMostrarAnos(
-                        false
-                      );
+                      setAnoSelecionado(ano);
+                      setMostrarAnos(false);
                     }}
                   >
-                    <Text>
-                      {ano}
-                    </Text>
+                    <Text>{ano}</Text>
                   </TouchableOpacity>
                 ))}
               </View>
@@ -520,289 +249,173 @@ export default function DashboardFinanceiro({
           </View>
         </View>
 
-        {movimentacoesFiltradas.length ===
-          0 && (
-          <View
-            style={
-              styles.emptyContainer
-            }
-          >
-            <Ionicons
-              name="bar-chart"
-              size={42}
-              color="#CBD5E1"
-            />
-
-            <Text
-              style={
-                styles.emptyText
-              }
-            >
-              Nenhuma movimentação
-              encontrada
+        {movimentacoesFiltradas.length === 0 && (
+          <View style={styles.emptyContainer}>
+            <Ionicons name="bar-chart" size={42} color="#CBD5E1" />
+            <Text style={styles.emptyText}>
+              Nenhuma movimentacao encontrada
             </Text>
           </View>
         )}
 
-        {movimentacoesFiltradas.length >
-          0 && (
+        {movimentacoesFiltradas.length > 0 && (
           <>
-            <View
-              style={
-                styles.cardsContainer
-              }
-            >
-              <View
-                style={[
-                  styles.card,
-                  styles.receber,
-                ]}
-              >
-                <View
-                  style={
-                    styles.cardHeader
-                  }
-                >
-                  <Text
-                    style={
-                      styles.cardTitulo
-                    }
-                  >
-                    Receita
-                  </Text>
+            <View style={styles.cardsContainer}>
+              <Indicador
+                titulo="Recebido"
+                valor={resumo.recebido}
+                icon="trending-up"
+                cor="#16A34A"
+                estilo={styles.receber}
+              />
 
-                  <Ionicons
-                    name="trending-up"
-                    size={20}
-                    color="#16A34A"
-                  />
-                </View>
-
-                <Text
-                  style={
-                    styles.cardValor
-                  }
-                >
-                  R${' '}
-                  {receber.toFixed(
-                    2
-                  )}
-                </Text>
-              </View>
-
-              <View
-                style={[
-                  styles.card,
-                  styles.pagar,
-                ]}
-              >
-                <View
-                  style={
-                    styles.cardHeader
-                  }
-                >
-                  <Text
-                    style={
-                      styles.cardTitulo
-                    }
-                  >
-                    Despesas
-                  </Text>
-
-                  <Ionicons
-                    name="trending-down"
-                    size={20}
-                    color="#DC2626"
-                  />
-                </View>
-
-                <Text
-                  style={
-                    styles.cardValor
-                  }
-                >
-                  R${' '}
-                  {pagar.toFixed(2)}
-                </Text>
-              </View>
+              <Indicador
+                titulo="Pago"
+                valor={resumo.pago}
+                icon="trending-down"
+                cor="#DC2626"
+                estilo={styles.pagar}
+              />
             </View>
 
-            <View
-              style={
-                styles.saldoCard
-              }
-            >
-              <Text
-                style={
-                  styles.saldoTitulo
-                }
-              >
-                Saldo Atual
-              </Text>
+            <View style={styles.cardsContainer}>
+              <Indicador
+                titulo="A receber"
+                valor={resumo.aReceber}
+                icon="time"
+                cor="#0891B2"
+                estilo={styles.previsto}
+              />
 
-              <Text
-                style={
-                  styles.saldoValor
-                }
-              >
-                R$ {saldo.toFixed(2)}
-              </Text>
-
-              <View
-                style={
-                  styles.lucroContainer
-                }
-              >
-                <Ionicons
-                  name="stats-chart"
-                  size={18}
-                  color="#22C55E"
-                />
-
-                <Text
-                  style={
-                    styles.lucroTexto
-                  }
-                >
-                  Lucro de {lucro}%
-                </Text>
-              </View>
+              <Indicador
+                titulo="A pagar"
+                valor={resumo.aPagar}
+                icon="alert-circle"
+                cor="#D97706"
+                estilo={styles.pendente}
+              />
             </View>
 
-            <Text
-              style={
-                styles.graficoTitulo
-              }
-            >
-              Evolução Financeira
-            </Text>
+            <View style={styles.saldoCard}>
+              <Text style={styles.saldoTitulo}>Saldo realizado</Text>
+              <Text
+                style={[
+                  styles.saldoValor,
+                  { color: resumo.realizado >= 0 ? "#16A34A" : "#DC2626" },
+                ]}
+              >
+                {formatarMoeda(resumo.realizado)}
+              </Text>
+
+              <View style={styles.metricasLinha}>
+                <Text style={styles.metricaTexto}>
+                  Previsto: {formatarMoeda(resumo.previsto)}
+                </Text>
+                <Text style={styles.metricaTexto}>
+                  Margem: {margem.toFixed(0)}%
+                </Text>
+              </View>
+
+              {resumo.vencido > 0 && (
+                <Text style={styles.vencidoTexto}>
+                  Vencido: {formatarMoeda(resumo.vencido)}
+                </Text>
+              )}
+            </View>
+
+            <Text style={styles.graficoTitulo}>Receitas x Despesas</Text>
 
             <LineChart
               data={dadosLinha}
-              width={
-                screenWidth - 24
-              }
-              height={180}
-              chartConfig={
-                chartConfig
-              }
+              width={screenWidth - 24}
+              height={210}
+              yAxisLabel="R$ "
+              chartConfig={chartConfig}
               bezier
-              strokeWidth={3}
-              style={
-                styles.chart
-              }
+              style={styles.chart}
             />
 
-            <Text
-              style={
-                styles.graficoTitulo
-              }
-            >
-              Fluxo de Caixa
-            </Text>
+            <Text style={styles.graficoTitulo}>Composicao do periodo</Text>
 
             <BarChart
               data={dadosBarra}
-              width={
-                screenWidth - 24
-              }
-              height={170}
+              width={screenWidth - 24}
+              height={190}
               yAxisLabel="R$ "
-              chartConfig={
-                chartConfig
-              }
+              yAxisSuffix=""
+              chartConfig={chartConfig}
               fromZero
               showValuesOnTopOfBars
-              style={
-                styles.chart
-              }
+              style={styles.chart}
             />
 
-            <Text
-              style={
-                styles.graficoTitulo
-              }
-            >
-              Últimas
-              Movimentações
-            </Text>
+            {categorias.length > 0 && (
+              <>
+                <Text style={styles.graficoTitulo}>Categorias principais</Text>
 
-            <View
-              style={
-                styles.timelineContainer
-              }
-            >
-              {movimentacoesFiltradas
-                .slice(0, 5)
-                .map(
-                  (
-                    item,
-                    index
-                  ) => (
-                    <View
-                      key={index}
-                      style={
-                        styles.timelineItem
-                      }
-                    >
-                      <View
-                        style={
-                          item.tipo ===
-                          'receber'
-                            ? styles.timelineDot
-                            : styles.timelineDotRed
-                        }
-                      />
-
-                      <View
-                        style={
-                          styles.timelineCard
-                        }
-                      >
-                        <View
-                          style={
-                            styles.timelineHeader
-                          }
-                        >
-                          <Text
-                            style={
-                              styles.timelineTitulo
-                            }
-                          >
-                            {item.nome ||
-                              'Movimentação'}
-                          </Text>
-
-                          <Text
-                            style={
-                              item.tipo ===
-                              'receber'
-                                ? styles.timelineValorReceita
-                                : styles.timelineValorDespesa
-                            }
-                          >
-                            R${' '}
-                            {Number(
-                              item.valor
-                            ).toFixed(
-                              2
-                            )}
-                          </Text>
-                        </View>
-
-                        <Text
-                          style={
-                            styles.timelineDescricao
-                          }
-                        >
-                          {formatarData(
-                            item.vencimento
-                          )}
+                <View style={styles.categoriasContainer}>
+                  {categorias.map((item) => (
+                    <View key={item.categoria} style={styles.categoriaLinha}>
+                      <View style={styles.categoriaTextoArea}>
+                        <Text style={styles.categoriaTitulo}>
+                          {item.categoria}
+                        </Text>
+                        <Text style={styles.categoriaSub}>
+                          Receitas {formatarMoeda(item.receber)} | Despesas{" "}
+                          {formatarMoeda(item.pagar)}
                         </Text>
                       </View>
+
+                      <Text
+                        style={[
+                          styles.categoriaSaldo,
+                          { color: item.saldo >= 0 ? "#16A34A" : "#DC2626" },
+                        ]}
+                      >
+                        {formatarMoeda(item.saldo)}
+                      </Text>
                     </View>
-                  )
-                )}
+                  ))}
+                </View>
+              </>
+            )}
+
+            <Text style={styles.graficoTitulo}>Ultimas movimentacoes</Text>
+
+            <View style={styles.timelineContainer}>
+              {ultimasMovimentacoes.map((item) => (
+                <View key={item.id} style={styles.timelineItem}>
+                  <View
+                    style={
+                      item.tipo === "receber"
+                        ? styles.timelineDot
+                        : styles.timelineDotRed
+                    }
+                  />
+
+                  <View style={styles.timelineCard}>
+                    <View style={styles.timelineHeader}>
+                      <Text style={styles.timelineTitulo}>
+                        {item.titulo || "Movimentacao"}
+                      </Text>
+
+                      <Text
+                        style={
+                          item.tipo === "receber"
+                            ? styles.timelineValorReceita
+                            : styles.timelineValorDespesa
+                        }
+                      >
+                        {formatarMoeda(item.valor)}
+                      </Text>
+                    </View>
+
+                    <Text style={styles.timelineDescricao}>
+                      {formatarData(item.vencimento)} - {item.status}
+                    </Text>
+                  </View>
+                </View>
+              ))}
             </View>
           </>
         )}
@@ -811,268 +424,314 @@ export default function DashboardFinanceiro({
   );
 }
 
-const styles =
-  StyleSheet.create({
-    container: {
-      flex: 1,
-      backgroundColor:
-        '#F8FAFC',
-    },
+function Indicador({ titulo, valor, icon, cor, estilo }) {
+  return (
+    <View style={[styles.card, estilo]}>
+      <View style={styles.cardHeader}>
+        <Text style={styles.cardTitulo}>{titulo}</Text>
+        <Ionicons name={icon} size={20} color={cor} />
+      </View>
 
-    header: {
-      backgroundColor:
-        '#093A6B',
-      paddingTop: 50,
-      paddingBottom: 18,
-      paddingHorizontal: 16,
-      flexDirection: 'row',
-      justifyContent:
-        'space-between',
-      alignItems: 'center',
-      borderBottomLeftRadius: 24,
-      borderBottomRightRadius: 24,
-    },
+      <Text style={styles.cardValor}>{formatarMoeda(valor)}</Text>
+    </View>
+  );
+}
 
-    headerTitulo: {
-      color: '#FFF',
-      fontSize: 20,
-      fontWeight: '700',
-    },
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#F8FAFC",
+  },
 
-    welcome: {
-      paddingHorizontal: 16,
-      marginTop: 24,
-      marginBottom: 20,
-    },
+  header: {
+    backgroundColor: "#093A6B",
+    paddingTop: 50,
+    paddingBottom: 18,
+    paddingHorizontal: 16,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    borderBottomLeftRadius: 24,
+    borderBottomRightRadius: 24,
+  },
 
-    welcomeTitle: {
-      fontSize: 28,
-      fontWeight: '700',
-      color: '#0F172A',
-    },
+  headerTitulo: {
+    color: "#FFF",
+    fontSize: 20,
+    fontWeight: "700",
+  },
 
-    welcomeSub: {
-      marginTop: 6,
-      color: '#64748B',
-    },
+  welcome: {
+    paddingHorizontal: 16,
+    marginTop: 24,
+    marginBottom: 20,
+  },
 
-    filtrosContainer: {
-      flexDirection: 'row',
-      justifyContent:
-        'space-between',
-      paddingHorizontal: 16,
-      marginBottom: 20,
-      zIndex: 999,
-    },
+  welcomeTitle: {
+    fontSize: 28,
+    fontWeight: "700",
+    color: "#0F172A",
+  },
 
-    dropdownWrapper: {
-      width: '48%',
-    },
+  welcomeSub: {
+    marginTop: 6,
+    color: "#64748B",
+  },
 
-    dropdownButton: {
-      backgroundColor:
-        '#FFFFFF',
-      borderRadius: 16,
-      paddingHorizontal: 16,
-      paddingVertical: 14,
-      flexDirection: 'row',
-      justifyContent:
-        'space-between',
-      alignItems: 'center',
-      elevation: 3,
-    },
+  filtrosContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingHorizontal: 16,
+    marginBottom: 20,
+    zIndex: 999,
+  },
 
-    dropdownText: {
-      color: '#334155',
-      fontWeight: '600',
-    },
+  dropdownWrapper: {
+    width: "48%",
+  },
 
-    dropdownList: {
-      backgroundColor:
-        '#FFFFFF',
-      borderRadius: 16,
-      marginTop: 8,
-      paddingVertical: 8,
-      elevation: 4,
-    },
+  dropdownButton: {
+    backgroundColor: "#FFFFFF",
+    borderRadius: 16,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    elevation: 3,
+  },
 
-    dropdownItem: {
-      paddingVertical: 12,
-      paddingHorizontal: 16,
-    },
+  dropdownText: {
+    color: "#334155",
+    fontWeight: "600",
+  },
 
-    emptyContainer: {
-      backgroundColor:
-        '#FFFFFF',
-      marginHorizontal: 16,
-      padding: 40,
-      borderRadius: 24,
-      alignItems: 'center',
-    },
+  dropdownList: {
+    backgroundColor: "#FFFFFF",
+    borderRadius: 16,
+    marginTop: 8,
+    paddingVertical: 8,
+    elevation: 4,
+  },
 
-    emptyText: {
-      marginTop: 12,
-      color: '#64748B',
-      fontSize: 15,
-    },
+  dropdownItem: {
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+  },
 
-    cardsContainer: {
-      flexDirection: 'row',
-      justifyContent:
-        'space-between',
-      paddingHorizontal: 16,
-      marginBottom: 24,
-    },
+  emptyContainer: {
+    backgroundColor: "#FFFFFF",
+    marginHorizontal: 16,
+    padding: 40,
+    borderRadius: 24,
+    alignItems: "center",
+  },
 
-    card: {
-      width: '48%',
-      borderRadius: 24,
-      padding: 18,
-      elevation: 3,
-    },
+  emptyText: {
+    marginTop: 12,
+    color: "#64748B",
+    fontSize: 15,
+  },
 
-    receber: {
-      backgroundColor:
-        '#DCFCE7',
-    },
+  cardsContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingHorizontal: 16,
+    marginBottom: 14,
+  },
 
-    pagar: {
-      backgroundColor:
-        '#FEE2E2',
-    },
+  card: {
+    width: "48%",
+    borderRadius: 18,
+    padding: 16,
+    elevation: 3,
+  },
 
-    cardHeader: {
-      flexDirection: 'row',
-      justifyContent:
-        'space-between',
-      alignItems: 'center',
-    },
+  receber: {
+    backgroundColor: "#DCFCE7",
+  },
 
-    cardTitulo: {
-      fontSize: 14,
-      color: '#555',
-    },
+  pagar: {
+    backgroundColor: "#FEE2E2",
+  },
 
-    cardValor: {
-      fontSize: 24,
-      fontWeight: '700',
-      marginTop: 12,
-    },
+  previsto: {
+    backgroundColor: "#E0F2FE",
+  },
 
-    saldoCard: {
-      backgroundColor:
-        '#FFFFFF',
-      marginHorizontal: 16,
-      marginBottom: 24,
-      padding: 28,
-      borderRadius: 28,
-      alignItems: 'center',
-      elevation: 4,
-    },
+  pendente: {
+    backgroundColor: "#FEF3C7",
+  },
 
-    saldoTitulo: {
-      fontSize: 16,
-      color: '#64748B',
-    },
+  cardHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
 
-    saldoValor: {
-      fontSize: 42,
-      fontWeight: '700',
-      color: '#14B8A6',
-      marginTop: 12,
-    },
+  cardTitulo: {
+    fontSize: 14,
+    color: "#555",
+  },
 
-    lucroContainer: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      marginTop: 14,
-    },
+  cardValor: {
+    fontSize: 18,
+    fontWeight: "700",
+    marginTop: 12,
+    color: "#0F172A",
+  },
 
-    lucroTexto: {
-      marginLeft: 6,
-      color: '#22C55E',
-      fontWeight: '700',
-    },
+  saldoCard: {
+    backgroundColor: "#FFFFFF",
+    marginHorizontal: 16,
+    marginBottom: 24,
+    padding: 24,
+    borderRadius: 22,
+    alignItems: "center",
+    elevation: 4,
+  },
 
-    graficoTitulo: {
-      fontSize: 18,
-      fontWeight: '700',
-      color: '#0F172A',
-      marginBottom: 12,
-      marginLeft: 16,
-    },
+  saldoTitulo: {
+    fontSize: 16,
+    color: "#64748B",
+  },
 
-    chart: {
-      borderRadius: 20,
-      alignSelf: 'center',
-      marginBottom: 24,
-    },
+  saldoValor: {
+    fontSize: 34,
+    fontWeight: "700",
+    marginTop: 12,
+  },
 
-    timelineContainer: {
-      paddingHorizontal: 16,
-      paddingBottom: 30,
-    },
+  metricasLinha: {
+    marginTop: 14,
+    alignItems: "center",
+  },
 
-    timelineItem: {
-      flexDirection: 'row',
-      marginBottom: 16,
-    },
+  metricaTexto: {
+    color: "#475569",
+    fontWeight: "600",
+    marginTop: 4,
+  },
 
-    timelineDot: {
-      width: 14,
-      height: 14,
-      borderRadius: 7,
-      backgroundColor:
-        '#22C55E',
-      marginTop: 8,
-      marginRight: 12,
-    },
+  vencidoTexto: {
+    marginTop: 12,
+    color: "#B45309",
+    fontWeight: "700",
+  },
 
-    timelineDotRed: {
-      width: 14,
-      height: 14,
-      borderRadius: 7,
-      backgroundColor:
-        '#EF4444',
-      marginTop: 8,
-      marginRight: 12,
-    },
+  graficoTitulo: {
+    fontSize: 18,
+    fontWeight: "700",
+    color: "#0F172A",
+    marginBottom: 12,
+    marginLeft: 16,
+  },
 
-    timelineCard: {
-      flex: 1,
-      backgroundColor:
-        '#FFFFFF',
-      padding: 16,
-      borderRadius: 20,
-      elevation: 2,
-    },
+  chart: {
+    borderRadius: 20,
+    alignSelf: "center",
+    marginBottom: 24,
+  },
 
-    timelineHeader: {
-      flexDirection: 'row',
-      justifyContent:
-        'space-between',
-      alignItems: 'center',
-    },
+  categoriasContainer: {
+    marginHorizontal: 16,
+    marginBottom: 24,
+  },
 
-    timelineTitulo: {
-      fontWeight: '700',
-      fontSize: 15,
-      color: '#0F172A',
-    },
+  categoriaLinha: {
+    backgroundColor: "#FFFFFF",
+    borderRadius: 16,
+    padding: 14,
+    marginBottom: 10,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    elevation: 2,
+  },
 
-    timelineValorReceita: {
-      color: '#16A34A',
-      fontWeight: '700',
-    },
+  categoriaTextoArea: {
+    flex: 1,
+    paddingRight: 12,
+  },
 
-    timelineValorDespesa: {
-      color: '#DC2626',
-      fontWeight: '700',
-    },
+  categoriaTitulo: {
+    fontWeight: "700",
+    color: "#0F172A",
+  },
 
-    timelineDescricao: {
-      marginTop: 8,
-      color: '#64748B',
-      fontSize: 13,
-    },
-  });
+  categoriaSub: {
+    color: "#64748B",
+    marginTop: 4,
+    fontSize: 12,
+  },
+
+  categoriaSaldo: {
+    fontWeight: "700",
+  },
+
+  timelineContainer: {
+    paddingHorizontal: 16,
+    paddingBottom: 30,
+  },
+
+  timelineItem: {
+    flexDirection: "row",
+    marginBottom: 16,
+  },
+
+  timelineDot: {
+    width: 14,
+    height: 14,
+    borderRadius: 7,
+    backgroundColor: "#22C55E",
+    marginTop: 8,
+    marginRight: 12,
+  },
+
+  timelineDotRed: {
+    width: 14,
+    height: 14,
+    borderRadius: 7,
+    backgroundColor: "#EF4444",
+    marginTop: 8,
+    marginRight: 12,
+  },
+
+  timelineCard: {
+    flex: 1,
+    backgroundColor: "#FFFFFF",
+    padding: 16,
+    borderRadius: 20,
+    elevation: 2,
+  },
+
+  timelineHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+
+  timelineTitulo: {
+    fontWeight: "700",
+    fontSize: 15,
+    color: "#0F172A",
+    flex: 1,
+    paddingRight: 8,
+  },
+
+  timelineValorReceita: {
+    color: "#16A34A",
+    fontWeight: "700",
+  },
+
+  timelineValorDespesa: {
+    color: "#DC2626",
+    fontWeight: "700",
+  },
+
+  timelineDescricao: {
+    marginTop: 8,
+    color: "#64748B",
+    fontSize: 13,
+  },
+});
