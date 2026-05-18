@@ -1,13 +1,17 @@
 import { useFocusEffect } from "@react-navigation/native";
-import React, {
-  useCallback,
-  useMemo,
-  useState,
-} from "react";
+import React, { useCallback, useMemo, useState } from "react";
 
+import { buscarMovimentacoes } from "./ServicoFinanceiro";
 import {
-  buscarMovimentacoes,
-} from "./ServicoFinanceiro";
+  calcularResumo,
+  filtrarMovimentacoes,
+  formatarMoeda,
+  MESES_COMPLETOS,
+  obterAnosDisponiveis,
+  obterCategorias,
+  ordenarPorData,
+  TIPOS,
+} from "./utilsFinanceiro";
 
 import MovimentacaoCard from "../../../components/MovimentacaoCard";
 
@@ -19,35 +23,23 @@ import {
   StyleSheet,
   ScrollView,
   Dimensions,
+  TextInput,
 } from "react-native";
 
-const { width } =
-  Dimensions.get("window");
+const { width } = Dimensions.get("window");
+const CARD_WIDTH = (width - 32) / 2;
 
-const CARD_WIDTH =
-  (width - 32) / 2;
-
-export default function FinanceiroHome({
-  navigation,
-}) {
-  const [movimentacoes, setMovimentacoes] =
-    useState([]);
-
-  const [filtroTipo, setFiltroTipo] =
-    useState("todos");
-
-  const [filtroStatus, setFiltroStatus] =
-    useState("todos");
-
-  const [mesSelecionado, setMesSelecionado] =
-    useState(
-      new Date().getMonth() + 1
-    );
+export default function FinanceiroHome({ navigation }) {
+  const [movimentacoes, setMovimentacoes] = useState([]);
+  const [filtroTipo, setFiltroTipo] = useState("todos");
+  const [filtroStatus, setFiltroStatus] = useState("todos");
+  const [filtroCategoria, setFiltroCategoria] = useState("todas");
+  const [busca, setBusca] = useState("");
+  const [mesSelecionado, setMesSelecionado] = useState(new Date().getMonth());
+  const [anoSelecionado, setAnoSelecionado] = useState(new Date().getFullYear());
 
   async function carregarDados() {
-    const dados =
-      await buscarMovimentacoes();
-
+    const dados = await buscarMovimentacoes();
     setMovimentacoes(dados || []);
   }
 
@@ -57,456 +49,358 @@ export default function FinanceiroHome({
     }, [])
   );
 
-  function removerMovimentacaoLocal(
-    id
-  ) {
+  function removerMovimentacaoLocal(id) {
     setMovimentacoes((prev) =>
-      prev.filter(
-        (item) =>
-          String(item.id) !==
-          String(id)
-      )
+      prev.filter((item) => String(item.id) !== String(id))
     );
   }
 
-  function atualizarMovimentacaoLocal(
-    movAtualizada
-  ) {
+  function atualizarMovimentacaoLocal(movAtualizada) {
     setMovimentacoes((prev) =>
       prev.map((item) =>
-        String(item.id) ===
-          String(movAtualizada.id)
-          ? movAtualizada
-          : item
+        String(item.id) === String(movAtualizada.id) ? movAtualizada : item
       )
     );
   }
 
-  function formatarMoeda(valor) {
-    return Number(
-      valor || 0
-    ).toLocaleString("pt-BR", {
-      style: "currency",
-      currency: "BRL",
+  const anosDisponiveis = useMemo(
+    () => obterAnosDisponiveis(movimentacoes),
+    [movimentacoes]
+  );
+
+  const categorias = useMemo(
+    () => obterCategorias(movimentacoes),
+    [movimentacoes]
+  );
+
+  const movimentacoesFiltradas = useMemo(() => {
+    const filtradas = filtrarMovimentacoes(movimentacoes, {
+      ano: anoSelecionado,
+      mes: mesSelecionado,
+      tipo: filtroTipo,
+      status: filtroStatus,
+      categoria: filtroCategoria,
+      busca,
     });
+
+    return ordenarPorData(filtradas, "desc");
+  }, [
+    movimentacoes,
+    anoSelecionado,
+    mesSelecionado,
+    filtroTipo,
+    filtroStatus,
+    filtroCategoria,
+    busca,
+  ]);
+
+  const resumo = useMemo(
+    () => calcularResumo(movimentacoesFiltradas),
+    [movimentacoesFiltradas]
+  );
+
+  function alterarMes(delta) {
+    const proximoMes = mesSelecionado + delta;
+
+    if (proximoMes < 0) {
+      setMesSelecionado(11);
+      setAnoSelecionado((ano) => ano - 1);
+      return;
+    }
+
+    if (proximoMes > 11) {
+      setMesSelecionado(0);
+      setAnoSelecionado((ano) => ano + 1);
+      return;
+    }
+
+    setMesSelecionado(proximoMes);
   }
 
-  const meses = [
-    "Janeiro",
-    "Fevereiro",
-    "Março",
-    "Abril",
-    "Maio",
-    "Junho",
-    "Julho",
-    "Agosto",
-    "Setembro",
-    "Outubro",
-    "Novembro",
-    "Dezembro",
-  ];
-
-  const movimentacoesFiltradas =
-    useMemo(() => {
-      return movimentacoes.filter(
-        (item) => {
-          const data =
-            new Date(
-              item.vencimento
-            );
-
-          const mes =
-            data.getMonth() + 1;
-
-          const matchMes =
-            mes === mesSelecionado;
-
-          const matchTipo =
-            filtroTipo === "todos"
-              ? true
-              : item.tipo ===
-              filtroTipo;
-
-          const matchStatus =
-            filtroStatus ===
-              "todos"
-              ? true
-              : filtroStatus ===
-                "pendente"
-                ? item.status ===
-                "Pendente"
-                : item.status !==
-                "Pendente";
-
-          return (
-            matchMes &&
-            matchTipo &&
-            matchStatus
-          );
-        }
-      );
-    }, [
-      movimentacoes,
-      filtroTipo,
-      filtroStatus,
-      mesSelecionado,
-    ]);
-
-  function calcularTotais() {
-    let totalReceber = 0;
-    let totalPagar = 0;
-
-    movimentacoesFiltradas.forEach(
-      (item) => {
-        const valor =
-          Number(item.valor) || 0;
-
-        if (
-          item.tipo === "receber"
-        ) {
-          totalReceber += valor;
-        }
-
-        if (
-          item.tipo === "pagar"
-        ) {
-          totalPagar += valor;
-        }
-      }
-    );
-
-    return {
-      receber: totalReceber,
-      pagar: totalPagar,
-      saldo:
-        totalReceber -
-        totalPagar,
-    };
+  function limparFiltros() {
+    setFiltroTipo("todos");
+    setFiltroStatus("todos");
+    setFiltroCategoria("todas");
+    setBusca("");
   }
-
-  const totais =
-    calcularTotais();
 
   return (
     <View style={styles.container}>
       <FlatList
-        data={
-          movimentacoesFiltradas
-        }
-        keyExtractor={(item) =>
-          String(item.id)
-        }
-        showsVerticalScrollIndicator={
-          false
-        }
+        data={movimentacoesFiltradas}
+        keyExtractor={(item) => String(item.id)}
+        showsVerticalScrollIndicator={false}
         contentContainerStyle={{
           paddingTop: 8,
           paddingBottom: 100,
         }}
         ListHeaderComponent={
           <>
-            <View
-              style={
-                styles.resumoContainer
-              }
-            >
-              <View
-                style={
-                  styles.cardReceber
-                }
-              >
-                <Text
-                  style={
-                    styles.valorReceber
-                  }
-                >
-                  {formatarMoeda(
-                    totais.receber
-                  )}
-                </Text>
+            <View style={styles.resumoContainer}>
+              <ResumoCard
+                label="A RECEBER"
+                valor={resumo.aReceber}
+                estiloCard={styles.cardReceber}
+                estiloValor={styles.valorReceber}
+              />
 
+              <ResumoCard
+                label="A PAGAR"
+                valor={resumo.aPagar}
+                estiloCard={styles.cardPagar}
+                estiloValor={styles.valorPagar}
+              />
+            </View>
+
+            <View style={styles.resumoContainer}>
+              <ResumoCard
+                label="RECEBIDO"
+                valor={resumo.recebido}
+                estiloCard={styles.cardRealizado}
+                estiloValor={styles.valorReceber}
+              />
+
+              <ResumoCard
+                label="PAGO"
+                valor={resumo.pago}
+                estiloCard={styles.cardPago}
+                estiloValor={styles.valorPagar}
+              />
+            </View>
+
+            <View style={styles.saldoContainer}>
+              <View>
+                <Text style={styles.saldoLabel}>SALDO PREVISTO</Text>
                 <Text
-                  style={styles.label}
+                  style={[
+                    styles.saldoValor,
+                    { color: resumo.previsto >= 0 ? "#2EAD4B" : "#C62828" },
+                  ]}
                 >
-                  A RECEBER
+                  {formatarMoeda(resumo.previsto)}
                 </Text>
               </View>
 
-              <View
-                style={
-                  styles.cardPagar
-                }
-              >
+              <View style={styles.saldoRealizado}>
+                <Text style={styles.saldoLabel}>REALIZADO</Text>
                 <Text
-                  style={
-                    styles.valorPagar
-                  }
+                  style={[
+                    styles.saldoValorSecundario,
+                    { color: resumo.realizado >= 0 ? "#2EAD4B" : "#C62828" },
+                  ]}
                 >
-                  {formatarMoeda(
-                    totais.pagar
-                  )}
-                </Text>
-
-                <Text
-                  style={styles.label}
-                >
-                  A PAGAR
+                  {formatarMoeda(resumo.realizado)}
                 </Text>
               </View>
             </View>
 
-            <View
-              style={
-                styles.saldoContainer
-              }
-            >
-              <Text
-                style={
-                  styles.saldoLabel
-                }
-              >
-                SALDO DO MÊS
-              </Text>
-
-              <Text
-                style={[
-                  styles.saldoValor,
-                  {
-                    color:
-                      totais.saldo >= 0
-                        ? "#2EAD4B"
-                        : "#C62828",
-                  },
-                ]}
-              >
-                {formatarMoeda(
-                  totais.saldo
-                )}
-              </Text>
-            </View>
+            {resumo.vencido > 0 && (
+              <View style={styles.alertaVencido}>
+                <Text style={styles.alertaVencidoTexto}>
+                  Vencido: {formatarMoeda(resumo.vencido)}
+                </Text>
+              </View>
+            )}
 
             <TouchableOpacity
               style={styles.dashboardButton}
               onPress={() =>
-                navigation.navigate(
-  'DashboardFinanceiro',
-  {
-    movimentacoes,
-  }
-)
+                navigation.navigate("DashboardFinanceiro", {
+                  movimentacoes,
+                  anoSelecionado,
+                  mesSelecionado,
+                })
               }
             >
-              <Text
-                style={
-                  styles.dashboardButtonText
-                }
-              >
-                Dashboard
-              </Text>
+              <Text style={styles.dashboardButtonText}>Dashboard</Text>
             </TouchableOpacity>
 
-            <View
-              style={
-                styles.filtrosContainer
-              }
-            >
+            <View style={styles.campoBuscaArea}>
+              <TextInput
+                value={busca}
+                onChangeText={setBusca}
+                placeholder="Buscar por descricao ou categoria"
+                placeholderTextColor="#94A3B8"
+                style={styles.campoBusca}
+              />
+            </View>
+
+            <View style={styles.areaMes}>
+              <TouchableOpacity
+                style={styles.botaoMes}
+                onPress={() => alterarMes(-1)}
+              >
+                <Text style={styles.textoMes}>{"<"}</Text>
+              </TouchableOpacity>
+
+              <View style={styles.periodoAtual}>
+                <Text style={styles.mesAtual}>{MESES_COMPLETOS[mesSelecionado]}</Text>
+                <Text style={styles.anoAtual}>{anoSelecionado}</Text>
+              </View>
+
+              <TouchableOpacity
+                style={styles.botaoMes}
+                onPress={() => alterarMes(1)}
+              >
+                <Text style={styles.textoMes}>{">"}</Text>
+              </TouchableOpacity>
+            </View>
+
+            <View style={styles.areaAnos}>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                {anosDisponiveis.map((ano) => (
+                  <Filtro
+                    key={ano}
+                    titulo={String(ano)}
+                    ativo={anoSelecionado === ano}
+                    onPress={() => setAnoSelecionado(ano)}
+                  />
+                ))}
+              </ScrollView>
+            </View>
+
+            <View style={styles.filtrosContainer}>
               <ScrollView
                 horizontal
-                showsHorizontalScrollIndicator={
-                  false
-                }
-                contentContainerStyle={
-                  styles.areaFiltros
-                }
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={styles.areaFiltros}
               >
                 <Filtro
                   titulo="Receber"
-                  ativo={
-                    filtroTipo ===
-                    "receber"
-                  }
+                  ativo={filtroTipo === TIPOS.RECEBER}
                   onPress={() =>
                     setFiltroTipo(
-                      filtroTipo ===
-                        "receber"
-                        ? "todos"
-                        : "receber"
+                      filtroTipo === TIPOS.RECEBER ? "todos" : TIPOS.RECEBER
                     )
                   }
                 />
 
                 <Filtro
                   titulo="Pagar"
-                  ativo={
-                    filtroTipo ===
-                    "pagar"
-                  }
+                  ativo={filtroTipo === TIPOS.PAGAR}
                   onPress={() =>
                     setFiltroTipo(
-                      filtroTipo ===
-                        "pagar"
-                        ? "todos"
-                        : "pagar"
+                      filtroTipo === TIPOS.PAGAR ? "todos" : TIPOS.PAGAR
                     )
                   }
                 />
 
                 <Filtro
                   titulo="Pendentes"
-                  ativo={
-                    filtroStatus ===
-                    "pendente"
-                  }
+                  ativo={filtroStatus === "pendente"}
                   onPress={() =>
                     setFiltroStatus(
-                      filtroStatus ===
-                        "pendente"
-                        ? "todos"
-                        : "pendente"
+                      filtroStatus === "pendente" ? "todos" : "pendente"
                     )
                   }
                 />
 
                 <Filtro
-                  titulo="Concluídas"
-                  ativo={
-                    filtroStatus ===
-                    "concluido"
-                  }
+                  titulo="Concluidas"
+                  ativo={filtroStatus === "concluido"}
                   onPress={() =>
                     setFiltroStatus(
-                      filtroStatus ===
-                        "concluido"
-                        ? "todos"
-                        : "concluido"
+                      filtroStatus === "concluido" ? "todos" : "concluido"
                     )
                   }
                 />
+
+                <Filtro
+                  titulo="Vencidas"
+                  ativo={filtroStatus === "vencido"}
+                  onPress={() =>
+                    setFiltroStatus(
+                      filtroStatus === "vencido" ? "todos" : "vencido"
+                    )
+                  }
+                />
+
+                {(filtroTipo !== "todos" ||
+                  filtroStatus !== "todos" ||
+                  filtroCategoria !== "todas" ||
+                  busca) && (
+                  <Filtro titulo="Limpar" ativo={false} onPress={limparFiltros} />
+                )}
               </ScrollView>
             </View>
 
-            <View
-              style={styles.areaMes}
-            >
-              <TouchableOpacity
-                style={
-                  styles.botaoMesOff
-                }
-                onPress={() => {
-                  if (
-                    mesSelecionado >
-                    1
-                  ) {
-                    setMesSelecionado(
-                      mesSelecionado -
-                      1
-                    );
-                  }
-                }}
-              >
-                <Text
-                  style={
-                    styles.textoMesOff
-                  }
+            {categorias.length > 0 && (
+              <View style={styles.filtrosContainer}>
+                <ScrollView
+                  horizontal
+                  showsHorizontalScrollIndicator={false}
+                  contentContainerStyle={styles.areaFiltros}
                 >
-                  ←
-                </Text>
-              </TouchableOpacity>
+                  <Filtro
+                    titulo="Todas"
+                    ativo={filtroCategoria === "todas"}
+                    onPress={() => setFiltroCategoria("todas")}
+                  />
 
-              <Text
-                style={styles.mesAtual}
-              >
-                {
-                  meses[
-                  mesSelecionado -
-                  1
-                  ]
-                }
-              </Text>
+                  {categorias.map((categoria) => (
+                    <Filtro
+                      key={categoria}
+                      titulo={categoria}
+                      ativo={filtroCategoria === categoria}
+                      onPress={() => setFiltroCategoria(categoria)}
+                    />
+                  ))}
+                </ScrollView>
+              </View>
+            )}
 
-              <TouchableOpacity
-                style={
-                  styles.botaoMesOn
-                }
-                onPress={() => {
-                  if (
-                    mesSelecionado <
-                    12
-                  ) {
-                    setMesSelecionado(
-                      mesSelecionado +
-                      1
-                    );
-                  }
-                }}
-              >
-                <Text
-                  style={
-                    styles.textoMesOn
-                  }
-                >
-                  →
-                </Text>
-              </TouchableOpacity>
-            </View>
+            <Text style={styles.contador}>
+              {movimentacoesFiltradas.length}{" "}
+              {movimentacoesFiltradas.length === 1
+                ? "movimentacao encontrada"
+                : "movimentacoes encontradas"}
+            </Text>
           </>
+        }
+        ListEmptyComponent={
+          <View style={styles.emptyContainer}>
+            <Text style={styles.emptyText}>
+              Nenhuma movimentacao encontrada para os filtros atuais.
+            </Text>
+          </View>
         }
         renderItem={({ item }) => (
           <MovimentacaoCard
             item={item}
-            navigation={
-              navigation
-            }
-            onRemover={
-              removerMovimentacaoLocal
-            }
-            onAtualizar={
-              atualizarMovimentacaoLocal
-            }
+            navigation={navigation}
+            onRemover={removerMovimentacaoLocal}
+            onAtualizar={atualizarMovimentacaoLocal}
           />
         )}
       />
 
       <TouchableOpacity
         style={styles.botaoAdd}
-        onPress={() =>
-          navigation.navigate(
-            "NovaMovimentacao"
-          )
-        }
+        onPress={() => navigation.navigate("NovaMovimentacao")}
       >
-        <Text
-          style={styles.textoAdd}
-        >
-          +
-        </Text>
+        <Text style={styles.textoAdd}>+</Text>
       </TouchableOpacity>
     </View>
   );
 }
 
-function Filtro({
-  titulo,
-  ativo,
-  onPress,
-}) {
+function ResumoCard({ label, valor, estiloCard, estiloValor }) {
+  return (
+    <View style={estiloCard}>
+      <Text style={estiloValor}>{formatarMoeda(valor)}</Text>
+      <Text style={styles.label}>{label}</Text>
+    </View>
+  );
+}
+
+function Filtro({ titulo, ativo, onPress }) {
   return (
     <TouchableOpacity
       activeOpacity={0.8}
-      style={[
-        styles.filtro,
-        ativo &&
-        styles.filtroAtivo,
-      ]}
+      style={[styles.filtro, ativo && styles.filtroAtivo]}
       onPress={onPress}
     >
-      <Text
-        style={[
-          styles.filtroTexto,
-          ativo &&
-          styles.filtroTextoAtivo,
-        ]}
-      >
+      <Text style={[styles.filtroTexto, ativo && styles.filtroTextoAtivo]}>
         {titulo}
       </Text>
     </TouchableOpacity>
@@ -521,10 +415,10 @@ const styles = StyleSheet.create({
 
   resumoContainer: {
     flexDirection: "row",
-    justifyContent:
-      "space-between",
+    justifyContent: "space-between",
     paddingHorizontal: 12,
     marginTop: 4,
+    marginBottom: 8,
   },
 
   cardReceber: {
@@ -538,6 +432,22 @@ const styles = StyleSheet.create({
   cardPagar: {
     width: CARD_WIDTH,
     backgroundColor: "#FDECEC",
+    borderRadius: 14,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+  },
+
+  cardRealizado: {
+    width: CARD_WIDTH,
+    backgroundColor: "#E6F6FF",
+    borderRadius: 14,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+  },
+
+  cardPago: {
+    width: CARD_WIDTH,
+    backgroundColor: "#FFF2E1",
     borderRadius: 14,
     paddingVertical: 10,
     paddingHorizontal: 12,
@@ -564,18 +474,62 @@ const styles = StyleSheet.create({
 
   saldoContainer: {
     alignItems: "center",
-    marginTop: 12,
+    marginTop: 4,
     marginBottom: 10,
+  },
+
+  saldoRealizado: {
+    alignItems: "center",
+    marginTop: 8,
   },
 
   saldoLabel: {
     color: "#666",
     fontSize: 11,
+    textAlign: "center",
   },
 
   saldoValor: {
     fontSize: 24,
     fontWeight: "bold",
+    textAlign: "center",
+  },
+
+  saldoValorSecundario: {
+    fontSize: 18,
+    fontWeight: "bold",
+    textAlign: "center",
+  },
+
+  alertaVencido: {
+    backgroundColor: "#FFF3CD",
+    marginHorizontal: 16,
+    marginBottom: 10,
+    padding: 10,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: "#FACC15",
+  },
+
+  alertaVencidoTexto: {
+    color: "#856404",
+    fontWeight: "700",
+    textAlign: "center",
+  },
+
+  campoBuscaArea: {
+    paddingHorizontal: 16,
+    marginBottom: 10,
+  },
+
+  campoBusca: {
+    backgroundColor: "#FFFFFF",
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    color: "#0F172A",
+    borderWidth: 1,
+    borderColor: "#E2E8F0",
   },
 
   filtrosContainer: {
@@ -586,6 +540,11 @@ const styles = StyleSheet.create({
   areaFiltros: {
     paddingHorizontal: 14,
     paddingBottom: 2,
+  },
+
+  areaAnos: {
+    marginBottom: 8,
+    paddingHorizontal: 14,
   },
 
   filtro: {
@@ -623,41 +582,58 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
 
-  botaoMesOff: {
+  botaoMes: {
     width: 34,
     height: 34,
     borderRadius: 10,
-    backgroundColor: "#ECEFF3",
+    backgroundColor: "#093A6B",
     justifyContent: "center",
     alignItems: "center",
   },
 
-  botaoMesOn: {
-    width: 34,
-    height: 34,
-    borderRadius: 10,
-    backgroundColor: "#14B8A6",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-
-  textoMesOff: {
-    color: "#64748B",
-    fontSize: 16,
-    fontWeight: "bold",
-  },
-
-  textoMesOn: {
+  textoMes: {
     color: "#FFF",
     fontSize: 16,
     fontWeight: "bold",
   },
 
+  periodoAtual: {
+    width: 170,
+    alignItems: "center",
+  },
+
   mesAtual: {
-    marginHorizontal: 18,
     fontSize: 15,
-    fontWeight: "600",
+    fontWeight: "700",
     color: "#0B1F3A",
+  },
+
+  anoAtual: {
+    color: "#64748B",
+    fontSize: 12,
+    marginTop: 2,
+  },
+
+  contador: {
+    paddingHorizontal: 16,
+    marginBottom: 6,
+    color: "#64748B",
+    fontSize: 12,
+    fontWeight: "600",
+  },
+
+  emptyContainer: {
+    backgroundColor: "#FFFFFF",
+    marginHorizontal: 12,
+    marginTop: 8,
+    padding: 24,
+    borderRadius: 14,
+    alignItems: "center",
+  },
+
+  emptyText: {
+    color: "#64748B",
+    textAlign: "center",
   },
 
   botaoAdd: {
@@ -689,7 +665,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     elevation: 3,
   },
-
 
   dashboardButtonText: {
     color: "#FFF",
