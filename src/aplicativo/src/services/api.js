@@ -1,0 +1,7 @@
+// ALTERAR AQUI DEPOIS QUANDO SUBIR PRA NUVEM
+
+export const API_BASE_URL = "";
+
+// LOCAL
+export const API_URL = "http://192.168.18.113:3000";
+

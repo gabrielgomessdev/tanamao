@@ -1,4 +1,20 @@
-import React, { useState } from 'react';
+import React, {
+  useCallback,
+  useState,
+} from 'react';
+
+import {
+  listarLocaisEstoque,
+  cadastrarLocalEstoque,
+  editarLocalEstoque,
+  excluirLocalEstoque,
+} from '../../services/locaisEstoqueService';
+
+import {
+  listarMovimentacoes,
+} from '../../services/movimentacoesService';
+
+import { useFocusEffect } from '@react-navigation/native';
 
 import {
   StyleSheet,
@@ -36,36 +52,54 @@ const LocaisEstoque = () => {
   const [observacao, setObservacao] =
     useState('');
 
-  const [locais, setLocais] = useState([
-    {
-      id: 1,
-      nome: 'Loja - Centro',
-      estoque: 254,
-      endereco: '',
-      observacao: '',
-    },
-    {
-      id: 2,
-      nome: 'Online',
-      estoque: 1145,
-      endereco: '',
-      observacao: '',
-    },
-    {
-      id: 3,
-      nome: 'CD - Contagem',
-      estoque: 0,
-      endereco: '',
-      observacao: '',
-    },
-    {
-      id: 4,
-      nome: 'Não definido',
-      estoque: 6,
-      endereco: '',
-      observacao: '',
-    },
-  ]);
+  const [locais, setLocais] =
+    useState([]);
+
+  useFocusEffect(
+    useCallback(() => {
+      carregarLocais();
+    }, [])
+  );
+
+  const carregarLocais = async () => {
+  try {
+    const locaisData =
+      await listarLocaisEstoque();
+
+    const movimentacoes =
+      await listarMovimentacoes();
+
+    const locaisComEstoque =
+      locaisData.map((local) => {
+        let estoque = 0;
+
+        movimentacoes.forEach((mov) => {
+          if (mov.local === local.nome) {
+            if (mov.tipo === 'Entrada') {
+              estoque += Number(
+                mov.quantidade
+              );
+            }
+
+            if (mov.tipo === 'Saída') {
+              estoque -= Number(
+                mov.quantidade
+              );
+            }
+          }
+        });
+
+        return {
+          ...local,
+          estoque,
+        };
+      });
+
+    setLocais(locaisComEstoque);
+  } catch (error) {
+    console.log(error);
+  }
+};
 
   const abrirNovoModal = () => {
     setEditando(false);
@@ -84,10 +118,8 @@ const LocaisEstoque = () => {
 
     setItemEditando(item);
 
-    setNome(item.nome);
-
+    setNome(item.nome || '');
     setEndereco(item.endereco || '');
-
     setObservacao(
       item.observacao || ''
     );
@@ -95,42 +127,44 @@ const LocaisEstoque = () => {
     setModalVisible(true);
   };
 
-  const handleSalvar = () => {
+  const handleSalvar = async () => {
     if (!nome.trim()) return;
 
-    if (editando) {
-      const atualizados = locais.map(
-        (l) =>
-          l.id === itemEditando.id
-            ? {
-                ...l,
-                nome,
-                endereco,
-                observacao,
-              }
-            : l
-      );
+    try {
+      if (editando) {
+        await editarLocalEstoque(
+          itemEditando.id,
+          {
+            ...itemEditando,
+            nome,
+            endereco,
+            observacao,
+          }
+        );
+      } else {
+        await cadastrarLocalEstoque({
+          nome,
+          endereco,
+          observacao,
+        });
+      }
 
-      setLocais(atualizados);
-    } else {
-      const novo = {
-        id: Date.now(),
-        nome,
-        estoque: 0,
-        endereco,
-        observacao,
-      };
+      await carregarLocais();
 
-      setLocais([novo, ...locais]);
+      setModalVisible(false);
+    } catch (error) {
+      console.log(error);
     }
-
-    setModalVisible(false);
   };
 
-  const handleExcluir = (id) => {
-    setLocais((prev) =>
-      prev.filter((l) => l.id !== id)
-    );
+  const handleExcluir = async (id) => {
+    try {
+      await excluirLocalEstoque(id);
+
+      await carregarLocais();
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   return (
@@ -175,16 +209,13 @@ const LocaisEstoque = () => {
         <View style={styles.divider} />
 
         <FlatList
-          data={[...locais].sort(
-            (a, b) =>
-              b.estoque - a.estoque
-          )}
+          data={locais}
           keyExtractor={(item) =>
             item.id.toString()
           }
           renderItem={({ item }) => (
             <LocalEstoque
-              dados={[item]}
+              dados={item}
               onEditar={
                 handleEditar
               }
@@ -198,7 +229,7 @@ const LocaisEstoque = () => {
           }
           contentContainerStyle={{
             paddingTop: 6,
-            paddingBottom: 2,
+            paddingBottom: 14,
           }}
           ListFooterComponent={() => (
             <View style={styles.footer}>
@@ -215,6 +246,11 @@ const LocaisEstoque = () => {
                 Fim da lista
               </Text>
             </View>
+          )}
+          ListEmptyComponent={() => (
+            <Text style={styles.emptyText}>
+              Nenhum local cadastrado.
+            </Text>
           )}
         />
 
@@ -399,6 +435,13 @@ const styles = StyleSheet.create({
     color: '#94A3B8',
     fontSize: 13,
     fontWeight: '600',
+  },
+
+  emptyText: {
+    textAlign: 'center',
+    marginTop: 40,
+    color: '#94A3B8',
+    fontSize: 14,
   },
 
   overlay: {

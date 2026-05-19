@@ -1,4 +1,17 @@
-import React, { useState } from 'react';
+import React, {
+  useEffect,
+  useState,
+} from 'react';
+
+import {
+  listarLocaisEstoque,
+} from '../../services/locaisEstoqueService';
+
+import {
+  registrarMovimentacao,
+} from '../../services/movimentacoesService';
+
+
 import {
   View,
   Text,
@@ -78,6 +91,8 @@ const Select = ({ label, value, options, onChange }) => {
   );
 };
 
+
+
 const MovimentarEstoque = ({
   route,
   navigation,
@@ -130,6 +145,51 @@ const MovimentarEstoque = ({
       }
     );
   };
+
+  const [locais, setLocais] =
+    useState([]);
+
+  useEffect(() => {
+    carregarLocais();
+  }, []);
+
+  const carregarLocais = async () => {
+    try {
+      const dados =
+        await listarLocaisEstoque();
+
+      setLocais(dados);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const handleMovimentar =
+    async () => {
+      try {
+        await registrarMovimentacao({
+          tipo,
+
+          produto: nome,
+
+          quantidade: Number(
+            estoque
+          ),
+
+          local,
+
+          observacao: obs,
+
+          data: data.toLocaleDateString(
+            'pt-BR'
+          ),
+        });
+
+        navigation.goBack();
+      } catch (error) {
+        console.log(error);
+      }
+    };
 
   return (
     <View style={styles.screen}>
@@ -335,16 +395,13 @@ const MovimentarEstoque = ({
 
           <View style={styles.row}>
             <View style={styles.field}>
-              <Text style={styles.label}>
-                Local
-              </Text>
-
-              <TextInput
-                style={styles.input}
+              <Select
+                label="Local"
                 value={local}
-                onChangeText={setLocal}
-                placeholder="Local do estoque"
-                placeholderTextColor="#94A3B8"
+                onChange={setLocal}
+                options={locais.map((item) => ({
+                  label: item.nome,
+                }))}
               />
             </View>
 
@@ -397,7 +454,8 @@ const MovimentarEstoque = ({
 
           <TouchableOpacity
             activeOpacity={0.8}
-            style={styles.btnOk}>
+            style={styles.btnOk}
+            onPress={handleMovimentar}>
             <Ionicons
               name="swap-horizontal"
               size={18}
