@@ -1,0 +1,126 @@
+{
+  "locaisEstoque": [
+    {
+      "id": 1,
+      "nome": "Estoque Principal",
+      "descricao": "Armazém central",
+      "endereco": "Rua A, 100",
+      "ativo": true,
+      "dataCadastro": "2026-05-19T10:00:00",
+      "observacao": "tetse"
+    },
+    {
+      "nome": "teste 2",
+      "endereco": "Centro BH",
+      "observacao": "oiapoque",
+      "ativo": true,
+      "dataCadastro": "2026-05-19T17:06:08.724Z",
+      "id": 2,
+      "estoque": 1
+    }
+  ],
+  "movimentacoesEstoque": [
+    {
+      "id": 1,
+      "tipo": "entrada",
+      "produto": "Hambúrguer Artesanal",
+      "categoria": "Alimento",
+      "quantidade": 20,
+      "unidade": "un",
+      "localId": 1,
+      "localNome": "Estoque teste",
+      "observacao": "Entrada inicial",
+      "dataMovimentacao": "2026-05-19T10:30:00"
+    },
+    {
+      "tipo": "",
+      "produto": "Exemplo 1",
+      "quantidade": 301,
+      "local": "Estoque Principal",
+      "observacao": "",
+      "data": "19/05/2026",
+      "id": 1779209689939
+    },
+    {
+      "tipo": "Entrada",
+      "produto": "Exemplo 1",
+      "quantidade": 401,
+      "local": "Estoque Principal",
+      "observacao": "teste",
+      "data": "19/05/2026",
+      "id": 1779209729886
+    },
+    {
+      "tipo": "Entrada",
+      "produto": "Exemplo 2",
+      "quantidade": 1,
+      "local": "teste 2",
+      "observacao": "teste",
+      "data": "19/05/2026",
+      "id": 1779210406671
+    },
+    {
+      "tipo": "Saída",
+      "produto": "Exemplo 2",
+      "quantidade": 0,
+      "local": "teste 2",
+      "observacao": "zerando",
+      "data": "19/05/2026",
+      "id": 1779210768316
+    },
+    {
+      "tipo": "Saída",
+      "produto": "Exemplo 2",
+      "quantidade": 0,
+      "local": "teste 2",
+      "observacao": "",
+      "data": "19/05/2026",
+      "id": 1779210834352
+    },
+    {
+      "tipo": "Saída",
+      "produto": "Exemplo 2",
+      "quantidade": 0,
+      "local": "teste 2",
+      "observacao": "",
+      "data": "19/05/2026",
+      "id": 1779211022960
+    },
+    {
+      "tipo": "Saída",
+      "produto": "Exemplo 2",
+      "quantidade": 0,
+      "local": "teste 2",
+      "observacao": "",
+      "data": "19/05/2026",
+      "id": 1779211063718
+    },
+    {
+      "tipo": "Entrada",
+      "produto": "Exemplo 2",
+      "quantidade": 10,
+      "local": "teste 2",
+      "observacao": "",
+      "data": "19/05/2026",
+      "id": 1779211161606
+    },
+    {
+      "tipo": "Saída",
+      "produto": "Exemplo 2",
+      "quantidade": 11,
+      "local": "teste 2",
+      "observacao": "",
+      "data": "19/05/2026",
+      "id": 1779211184085
+    },
+    {
+      "tipo": "Saída",
+      "produto": "Exemplo 1",
+      "quantidade": 256,
+      "local": "Estoque Principal",
+      "observacao": "",
+      "data": "19/05/2026",
+      "id": 1779211723919
+    }
+  ]
+}

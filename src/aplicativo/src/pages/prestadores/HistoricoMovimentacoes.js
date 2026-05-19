@@ -1,4 +1,11 @@
-import React, { useState } from 'react';
+import React, {
+  useEffect,
+  useState,
+} from 'react';
+
+import {
+  listarMovimentacoes,
+} from '../../services/movimentacoesService';
 
 import {
   View,
@@ -25,62 +32,81 @@ const HistoricoMovimentacoes = () => {
 
   const [menuAberto, setMenuAberto] = useState(false);
 
-  const movimentacoes = [
-    {
-      id: '1',
-      tipo: 'Entrada',
-      produto: 'Exemplo 1',
-      quantidade: 10,
-      data: '10/04/2026',
-      local: 'Online',
-      obs: '',
-    },
+  const [movimentacoes, setMovimentacoes] =
+    useState([]);
 
-    {
-      id: '2',
-      tipo: 'Saída',
-      produto: 'Exemplo 2',
-      quantidade: 5,
-      data: '09/04/2026',
-      local: 'Não definido',
-      obs: 'Correção de estoque',
-    },
+  useEffect(() => {
+    carregarMovimentacoes();
+  }, []);
 
-    {
-      id: '3',
-      tipo: 'Entrada',
-      produto: 'Exemplo 3',
-      quantidade: 20,
-      data: '08/04/2026',
-      local: 'Loja - Centro',
-      obs: '',
-    },
-  ];
+  const carregarMovimentacoes =
+    async () => {
+      try {
+        const dados =
+          await listarMovimentacoes();
+
+        setMovimentacoes(dados);
+      } catch (error) {
+        console.log(error);
+      }
+    };
 
   const aplicarFiltro = () => {
     let lista = [...movimentacoes];
 
+    // BUSCA
     if (filtro.busca) {
       lista = lista.filter((item) =>
         (
-          item.produto +
-          item.local +
-          item.tipo
+          (item.produto || '') +
+          (item.local || '') +
+          (item.tipo || '')
         )
           .toLowerCase()
           .includes(filtro.busca.toLowerCase())
       );
     }
 
+    // TIPO
+    if (filtro.tipo) {
+      lista = lista.filter(
+        (item) => item.tipo === filtro.tipo
+      );
+    }
+
+    // DATA
+    if (filtro.data) {
+      const dataFiltro =
+        new Date(filtro.data)
+          .toLocaleDateString('pt-BR');
+
+      lista = lista.filter(
+        (item) => item.data === dataFiltro
+      );
+    }
+
+    // ORDENAÇÃO
     if (filtro.ordenacao === 'az') {
       lista.sort((a, b) =>
-        a.produto.localeCompare(b.produto)
+        (a.produto || '').localeCompare(
+          b.produto || ''
+        )
       );
     }
 
     if (filtro.ordenacao === 'local') {
       lista.sort((a, b) =>
-        a.local.localeCompare(b.local)
+        (a.local || '').localeCompare(
+          b.local || ''
+        )
+      );
+    }
+
+    if (filtro.ordenacao === 'estoque') {
+      lista.sort(
+        (a, b) =>
+          (b.quantidade || 0) -
+          (a.quantidade || 0)
       );
     }
 
@@ -200,14 +226,13 @@ const HistoricoMovimentacoes = () => {
 
             <tbody>
               ${listaFiltrada
-                .map(
-                  (item) => `
+        .map(
+          (item) => `
                     <tr>
-                      <td class="${
-                        item.tipo === 'Entrada'
-                          ? 'entrada'
-                          : 'saida'
-                      }">
+                      <td class="${item.tipo === 'Entrada'
+              ? 'entrada'
+              : 'saida'
+            }">
                         ${item.tipo}
                       </td>
 
@@ -219,11 +244,11 @@ const HistoricoMovimentacoes = () => {
 
                       <td>${item.local}</td>
 
-                      <td>${item.obs || '-'}</td>
+                      <td>${item.observacao || '-'}</td>
                     </tr>
                   `
-                )
-                .join('')}
+        )
+        .join('')}
             </tbody>
           </table>
 
@@ -252,7 +277,9 @@ const HistoricoMovimentacoes = () => {
   };
 
   const renderItem = ({ item }) => {
-    const entrada = item.tipo === 'Entrada';
+    const entrada =
+      item.tipo?.toLowerCase() ===
+      'entrada';
 
     return (
       <View style={styles.card}>
@@ -322,14 +349,14 @@ const HistoricoMovimentacoes = () => {
           </Text>
         </View>
 
-        {!!item.obs && (
+        {!!item.observacao && (
           <View style={styles.obsBox}>
             <Text style={styles.obsLabel}>
               Observação
             </Text>
 
             <Text style={styles.obsText}>
-              {item.obs}
+              {item.observacao}
             </Text>
           </View>
         )}
@@ -401,7 +428,11 @@ const HistoricoMovimentacoes = () => {
         </View>
       )}
 
-      <PesquisaFiltro onFiltrar={setFiltro} />
+      <PesquisaFiltro
+        onFiltrar={setFiltro}
+        mostrarTipo
+        mostrarData
+      />
 
       <View style={styles.infoCard}>
         <Text style={styles.infoTitle}>
@@ -418,7 +449,7 @@ const HistoricoMovimentacoes = () => {
 
       <FlatList
         data={listaFiltrada}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(item) => item.id.toString()}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={

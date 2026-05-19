@@ -15,86 +15,82 @@ const LocalEstoque = ({
   onExcluir,
 }) => {
   return (
-    <>
-      {dados.map((item) => (
-        <View key={item.id} style={styles.card}>
-          <View style={styles.cardTop}>
-            <View style={styles.iconArea}>
-              <Ionicons
-                name="location-outline"
-                size={20}
-                color="#1976D2"
-              />
-            </View>
-
-            <View style={styles.infoArea}>
-              <Text style={styles.nome}>
-                {item.nome}
-              </Text>
-
-              <Text
-                style={[
-                  styles.estoque,
-                  item.estoque === 0 &&
-                    styles.estoqueZero,
-                ]}>
-                {item.estoque.toLocaleString(
-                  'pt-BR'
-                )}{' '}
-                produtos em estoque
-              </Text>
-
-              {!!item.endereco && (
-                <Text style={styles.extraInfo}>
-                  {item.endereco}
-                </Text>
-              )}
-            </View>
-          </View>
-
-          <View style={styles.cardFooter}>
-            <TouchableOpacity
-              style={styles.actionButton}
-              onPress={() =>
-                onEditar(item)
-              }>
-              <Ionicons
-                name="create-outline"
-                size={16}
-                color="#1976D2"
-              />
-
-              <Text style={styles.actionText}>
-                Editar
-              </Text>
-            </TouchableOpacity>
-
-            {item.estoque === 0 && (
-              <TouchableOpacity
-                style={
-                  styles.actionButtonDelete
-                }
-                onPress={() =>
-                  onExcluir(item.id)
-                }>
-                <Ionicons
-                  name="trash-outline"
-                  size={16}
-                  color="#DC2626"
-                />
-
-                <Text
-                  style={
-                    styles.actionDeleteText
-                  }>
-                  Excluir
-                </Text>
-              </TouchableOpacity>
-            )}
-          </View>
+    <View style={styles.card}>
+      <View style={styles.cardTop}>
+        <View style={styles.iconArea}>
+          <Ionicons
+            name="location-outline"
+            size={20}
+            color="#1976D2"
+          />
         </View>
-      ))}
-    </>
+
+        <View style={styles.infoArea}>
+          <Text style={styles.nome}>
+            {dados.nome}
+          </Text>
+
+          <Text
+            style={[
+              styles.estoque,
+              (dados.estoque || 0) === 0 &&
+                styles.estoqueZero,
+            ]}>
+            {(dados.estoque || 0).toLocaleString(
+              'pt-BR'
+            )}{' '}
+            produtos em estoque
+          </Text>
+
+          {!!dados.endereco && (
+            <Text style={styles.extraInfo}>
+              {dados.endereco}
+            </Text>
+          )}
+        </View>
+      </View>
+
+      <View style={styles.cardFooter}>
+        <TouchableOpacity
+          style={styles.actionButton}
+          onPress={() =>
+            onEditar(dados)
+          }>
+          <Ionicons
+            name="create-outline"
+            size={16}
+            color="#1976D2"
+          />
+
+          <Text style={styles.actionText}>
+            Editar
+          </Text>
+        </TouchableOpacity>
+
+        {(dados.estoque || 0) === 0 && (
+          <TouchableOpacity
+            style={
+              styles.actionButtonDelete
+            }
+            onPress={() =>
+              onExcluir(dados.id)
+            }>
+            <Ionicons
+              name="trash-outline"
+              size={16}
+              color="#DC2626"
+            />
+
+            <Text
+              style={
+                styles.actionDeleteText
+              }>
+              Excluir
+            </Text>
+          </TouchableOpacity>
+        )}
+      </View>
+    </View>
   );
 };
 
