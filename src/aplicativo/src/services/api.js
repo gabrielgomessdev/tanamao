@@ -1,7 +1,5 @@
-// ALTERAR AQUI DEPOIS QUANDO SUBIR PRA NUVEM
-
-export const API_BASE_URL = "";
+//export const API_BASE_URL = "https://pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4.onrender.com/";
 
 // LOCAL
-export const API_URL = "http://192.168.18.113:3000";
+export const API_URL = "http://192.168.18.113:10000";
 
