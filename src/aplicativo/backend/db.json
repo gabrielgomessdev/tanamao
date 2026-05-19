@@ -2,125 +2,87 @@
   "locaisEstoque": [
     {
       "id": 1,
-      "nome": "Estoque Principal",
+      "nome": "Online",
       "descricao": "Armazém central",
-      "endereco": "Rua A, 100",
+      "endereco": "Sem endereço",
       "ativo": true,
       "dataCadastro": "2026-05-19T10:00:00",
-      "observacao": "tetse"
+      "observacao": "",
+      "estoque": 301
     },
     {
-      "nome": "teste 2",
-      "endereco": "Centro BH",
-      "observacao": "oiapoque",
+      "nome": "Loja - Centro",
+      "endereco": "Oiapoque - BH",
+      "observacao": "Box 62",
       "ativo": true,
       "dataCadastro": "2026-05-19T17:06:08.724Z",
       "id": 2,
-      "estoque": 1
+      "estoque": 1001
+    },
+    {
+      "nome": "CD - Contagem",
+      "endereco": "BR 040, km 521, Kennedy, Contagem/MG",
+      "observacao": "Ceasa",
+      "ativo": true,
+      "dataCadastro": "2026-05-19T19:59:15.253Z",
+      "id": 3,
+      "estoque": 50
+    },
+    {
+      "nome": "Não definido",
+      "endereco": "",
+      "observacao": "",
+      "ativo": true,
+      "dataCadastro": "2026-05-19T20:04:20.924Z",
+      "id": 4,
+      "estoque": 200
     }
   ],
   "movimentacoesEstoque": [
     {
-      "id": 1,
-      "tipo": "entrada",
-      "produto": "Hambúrguer Artesanal",
-      "categoria": "Alimento",
-      "quantidade": 20,
-      "unidade": "un",
-      "localId": 1,
-      "localNome": "Estoque teste",
-      "observacao": "Entrada inicial",
-      "dataMovimentacao": "2026-05-19T10:30:00"
-    },
-    {
-      "tipo": "",
+      "tipo": "Entrada",
       "produto": "Exemplo 1",
       "quantidade": 301,
-      "local": "Estoque Principal",
+      "local": "Online",
       "observacao": "",
       "data": "19/05/2026",
-      "id": 1779209689939
+      "id": 1779220872481
     },
     {
       "tipo": "Entrada",
-      "produto": "Exemplo 1",
-      "quantidade": 401,
-      "local": "Estoque Principal",
-      "observacao": "teste",
+      "produto": "Exemplo 5",
+      "quantidade": 50,
+      "local": "CD - Contagem",
+      "observacao": "",
       "data": "19/05/2026",
-      "id": 1779209729886
+      "id": 1779220880189
     },
     {
       "tipo": "Entrada",
-      "produto": "Exemplo 2",
-      "quantidade": 1,
-      "local": "teste 2",
-      "observacao": "teste",
-      "data": "19/05/2026",
-      "id": 1779210406671
-    },
-    {
-      "tipo": "Saída",
-      "produto": "Exemplo 2",
-      "quantidade": 0,
-      "local": "teste 2",
-      "observacao": "zerando",
-      "data": "19/05/2026",
-      "id": 1779210768316
-    },
-    {
-      "tipo": "Saída",
-      "produto": "Exemplo 2",
-      "quantidade": 0,
-      "local": "teste 2",
+      "produto": "Exemplo 3",
+      "quantidade": 1001,
+      "local": "Loja - Centro",
       "observacao": "",
       "data": "19/05/2026",
-      "id": 1779210834352
-    },
-    {
-      "tipo": "Saída",
-      "produto": "Exemplo 2",
-      "quantidade": 0,
-      "local": "teste 2",
-      "observacao": "",
-      "data": "19/05/2026",
-      "id": 1779211022960
-    },
-    {
-      "tipo": "Saída",
-      "produto": "Exemplo 2",
-      "quantidade": 0,
-      "local": "teste 2",
-      "observacao": "",
-      "data": "19/05/2026",
-      "id": 1779211063718
+      "id": 1779220939138
     },
     {
       "tipo": "Entrada",
-      "produto": "Exemplo 2",
-      "quantidade": 10,
-      "local": "teste 2",
+      "produto": "Exemplo 4",
+      "quantidade": 200,
+      "local": "Não definido",
       "observacao": "",
       "data": "19/05/2026",
-      "id": 1779211161606
+      "id": 1779221123036
     },
     {
       "tipo": "Saída",
-      "produto": "Exemplo 2",
-      "quantidade": 11,
-      "local": "teste 2",
+      "produto": "Exemplo 4",
+      "quantidade": 200,
+      "local": "Não definido",
       "observacao": "",
       "data": "19/05/2026",
-      "id": 1779211184085
-    },
-    {
-      "tipo": "Saída",
-      "produto": "Exemplo 1",
-      "quantidade": 256,
-      "local": "Estoque Principal",
-      "observacao": "",
-      "data": "19/05/2026",
-      "id": 1779211723919
+      "id": 1779221158500
     }
   ]
 }
