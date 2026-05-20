@@ -313,7 +313,7 @@ const SolicitacoesFeitas = ({navigation}) => {
 
   const renderItem = ({ item }) => (
     <Card style={styles.card}>
-      <TouchableOpacity onPress={() => navigation.navigate('DetalhesSolRec', { item: item })}>
+      <TouchableOpacity onPress={() => navigation.navigate('DetalhesSolFeitas', { item: item })}>
 
         <View style={{flexDirection: 'row', alignItems: 'center', marginVertical: 5}}>
           <View style={[styles.seloCard, {textTransform: 'capitalize', backgroundColor: coresSeloTipo[item.tipo]}]}>
