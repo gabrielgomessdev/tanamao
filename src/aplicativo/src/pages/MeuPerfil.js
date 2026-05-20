@@ -178,203 +178,323 @@ const MeuPerfil = () => {
 
       <Modal visible={!!modal} transparent animationType="fade">
         <View style={styles.overlay}>
-          <View style={styles.modal}>
-            {modal === 'dados' && (
-              <>
-                <Text style={styles.title}>Dados pessoais</Text>
+          <ScrollView
+            contentContainerStyle={{
+              flexGrow: 1,
+              justifyContent: 'center',
+            }}
+            showsVerticalScrollIndicator={false}>
+            <View style={styles.modal}>
+              {modal === 'dados' && (
+                <>
+                  <Text style={styles.title}>
+                    Dados pessoais
+                  </Text>
 
-                <View style={styles.fieldFull}>
-                  <Text style={styles.label}>Nome</Text>
-                  <TextInput
-                    style={styles.input}
-                    value={nome}
-                    onChangeText={setNome}
-                  />
-                </View>
+                  <Text style={styles.subtitle}>
+                    Atualize suas informações
+                    cadastrais.
+                  </Text>
 
-                <View style={styles.fieldFull}>
-                  <Text style={styles.label}>Telefone</Text>
-                  <TextInput
-                    style={styles.input}
-                    value={telefone}
-                    onChangeText={setTelefone}
-                  />
-                </View>
+                  <View style={styles.fieldFull}>
+                    <Text style={styles.label}>
+                      Nome
+                    </Text>
 
-                <View style={styles.fieldFull}>
-                  <Text style={styles.label}>CEP</Text>
-                  <TextInput
-                    style={styles.input}
-                    value={cep}
-                    onChangeText={setCep}
-                  />
-                </View>
-
-                <View style={styles.fieldFull}>
-                  <Text style={styles.label}>Rua</Text>
-                  <TextInput
-                    style={styles.input}
-                    value={rua}
-                    onChangeText={setRua}
-                  />
-                </View>
-
-                <View style={styles.row}>
-                  <View style={styles.field}>
-                    <Text style={styles.label}>Número</Text>
                     <TextInput
                       style={styles.input}
-                      value={numero}
-                      onChangeText={setNumero}
+                      value={nome}
+                      onChangeText={setNome}
                     />
                   </View>
 
-                  <View style={[styles.field, { marginRight: 0 }]}>
-                    <Text style={styles.label}>Bairro</Text>
-                    <TextInput
-                      style={styles.input}
-                      value={bairro}
-                      onChangeText={setBairro}
-                    />
-                  </View>
-                </View>
+                  <View style={styles.fieldFull}>
+                    <Text style={styles.label}>
+                      Telefone
+                    </Text>
 
-                <View style={styles.row}>
-                  <View style={styles.field}>
-                    <Text style={styles.label}>Cidade</Text>
                     <TextInput
                       style={styles.input}
-                      value={cidade}
-                      onChangeText={setCidade}
+                      value={telefone}
+                      onChangeText={setTelefone}
                     />
                   </View>
 
-                  <View style={[styles.field, { marginRight: 0 }]}>
-                    <Text style={styles.label}>UF</Text>
+                  <View style={styles.fieldFull}>
+                    <Text style={styles.label}>
+                      CEP
+                    </Text>
+
                     <TextInput
                       style={styles.input}
-                      value={uf}
-                      onChangeText={setUf}
+                      value={cep}
+                      onChangeText={setCep}
                     />
                   </View>
-                </View>
-              </>
-            )}
 
-            {modal === 'email' && (
-              <>
-                <Text style={styles.title}>Alterar e-mail</Text>
+                  <View style={styles.fieldFull}>
+                    <Text style={styles.label}>
+                      Rua
+                    </Text>
 
-                <View style={styles.fieldFull}>
-                  <Text style={styles.label}>Digite o novo e-mail</Text>
-                <TextInput
-                  style={styles.input}
-                  value={email}
-                  onChangeText={setEmail}
-                />
-                <Text style={styles.aviso}>
-                  Será necessário confirmar no novo e-mail
-                </Text>
+                    <TextInput
+                      style={styles.input}
+                      value={rua}
+                      onChangeText={setRua}
+                    />
+                  </View>
+
+                  <View style={styles.row}>
+                    <View style={styles.field}>
+                      <Text style={styles.label}>
+                        Número
+                      </Text>
+
+                      <TextInput
+                        style={styles.input}
+                        value={numero}
+                        onChangeText={setNumero}
+                      />
+                    </View>
+
+                    <View style={styles.field}>
+                      <Text style={styles.label}>
+                        Bairro
+                      </Text>
+
+                      <TextInput
+                        style={styles.input}
+                        value={bairro}
+                        onChangeText={setBairro}
+                      />
+                    </View>
+                  </View>
+
+                  <View style={styles.row}>
+                    <View style={styles.field}>
+                      <Text style={styles.label}>
+                        Cidade
+                      </Text>
+
+                      <TextInput
+                        style={styles.input}
+                        value={cidade}
+                        onChangeText={setCidade}
+                      />
+                    </View>
+
+                    <View style={styles.field}>
+                      <Text style={styles.label}>
+                        UF
+                      </Text>
+
+                      <TextInput
+                        style={styles.input}
+                        value={uf}
+                        onChangeText={setUf}
+                      />
+                    </View>
+                  </View>
+                </>
+              )}
+
+              {modal === 'email' && (
+                <>
+                  <Text style={styles.title}>
+                    Alterar e-mail
+                  </Text>
+
+                  <Text style={styles.subtitle}>
+                    Informe seu novo endereço de
+                    e-mail.
+                  </Text>
+
+                  <View style={styles.fieldFull}>
+                    <Text style={styles.label}>
+                      Novo e-mail
+                    </Text>
+
+                    <TextInput
+                      style={styles.input}
+                      value={email}
+                      onChangeText={setEmail}
+                    />
+
+                    <Text style={styles.aviso}>
+                      Será necessário confirmar no
+                      novo e-mail.
+                    </Text>
+                  </View>
+                </>
+              )}
+
+              {modal === 'senha' && (
+                <>
+                  <Text style={styles.title}>
+                    Alterar senha
+                  </Text>
+
+                  <Text style={styles.subtitle}>
+                    Atualize sua senha de acesso.
+                  </Text>
+
+                  <View style={styles.fieldFull}>
+                    <Text style={styles.label}>
+                      Senha atual
+                    </Text>
+
+                    <TextInput
+                      style={styles.input}
+                      secureTextEntry
+                      value={senhaAtual}
+                      onChangeText={setSenhaAtual}
+                    />
+                  </View>
+
+                  <View style={styles.fieldFull}>
+                    <Text style={styles.label}>
+                      Nova senha
+                    </Text>
+
+                    <TextInput
+                      style={styles.input}
+                      secureTextEntry
+                      value={novaSenha}
+                      onChangeText={setNovaSenha}
+                    />
+                  </View>
+                </>
+              )}
+
+              {modal === 'suporte' && (
+                <>
+                  <Text style={styles.title}>
+                    Fale conosco
+                  </Text>
+
+                  <Text style={styles.subtitle}>
+                    Envie sua dúvida ou solicitação.
+                  </Text>
+
+                  <View style={styles.fieldFull}>
+                    <Text style={styles.label}>
+                      Nome
+                    </Text>
+
+                    <TextInput
+                      style={styles.input}
+                      value={nome}
+                      onChangeText={setNome}
+                    />
+                  </View>
+
+                  <View style={styles.fieldFull}>
+                    <Text style={styles.label}>
+                      E-mail
+                    </Text>
+
+                    <TextInput
+                      style={styles.input}
+                      value={email}
+                      onChangeText={setEmail}
+                    />
+                  </View>
+
+                  <View style={styles.fieldFull}>
+                    <Text style={styles.label}>
+                      Assunto
+                    </Text>
+
+                    <TextInput
+                      style={styles.input}
+                      value={assunto}
+                      onChangeText={setAssunto}
+                    />
+                  </View>
+
+                  <View style={styles.fieldFull}>
+                    <Text style={styles.label}>
+                      Mensagem
+                    </Text>
+
+                    <TextInput
+                      style={[
+                        styles.input,
+                        { height: 110 },
+                      ]}
+                      multiline
+                      textAlignVertical="top"
+                      value={mensagem}
+                      onChangeText={setMensagem}
+                    />
+                  </View>
+                </>
+              )}
+
+              {modal === 'excluir' && (
+                <>
+                  <Text
+                    style={[
+                      styles.title,
+                      { color: '#DC2626' },
+                    ]}>
+                    Excluir conta
+                  </Text>
+
+                  <Text style={styles.subtitle}>
+                    Essa ação é permanente e não
+                    poderá ser desfeita.
+                  </Text>
+
+                  <View style={styles.fieldFull}>
+                    <Text style={styles.label}>
+                      Confirme sua senha
+                    </Text>
+
+                    <TextInput
+                      style={styles.input}
+                      secureTextEntry
+                      value={senhaExclusao}
+                      onChangeText={
+                        setSenhaExclusao
+                      }
+                    />
+                  </View>
+                </>
+              )}
+
+              <View style={styles.modalBtns}>
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  style={styles.botaoCancelar}
+                  onPress={() => setModal(null)}>
+                  <Text style={styles.textoCancelar}>
+                    Cancelar
+                  </Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  style={
+                    modal === 'excluir'
+                      ? styles.botaoExcluir
+                      : styles.botaoSalvar
+                  }
+                  onPress={salvar}>
+                  <Text
+                    style={
+                      modal === 'excluir'
+                        ? styles.textoExcluir
+                        : styles.textoSalvar
+                    }>
+                    {modal === 'excluir'
+                      ? 'Excluir'
+                      : 'Salvar'}
+                  </Text>
+                </TouchableOpacity>
               </View>
-              </>
-            )}
-
-            {modal === 'senha' && (
-              <>
-                <Text style={styles.title}>Alterar senha</Text>
-
-                <View style={styles.fieldFull}>
-                  <Text style={styles.label}>Digite sua senha atual</Text>
-                <TextInput
-                  style={styles.input}
-                  secureTextEntry
-                  value={senhaAtual}
-                  onChangeText={setSenhaAtual}
-                />
-                </View>
-
-                <View style={styles.fieldFull}>
-                  <Text style={styles.label}>Digite sua nova senha</Text>
-                <TextInput
-                  style={styles.input}
-                  secureTextEntry
-                  value={novaSenha}
-                  onChangeText={setNovaSenha}
-                />
-                </View>
-              </>
-            )}
-
-            {modal === 'excluir' && (
-              <>
-                <Text style={[styles.title, { color: '#c62828' }]}>
-                  Excluir conta
-                </Text>
-
-                <View style={styles.fieldFull}>
-                  <Text style={styles.label}>Digite sua senha para confirmar</Text>
-                <TextInput
-                  style={styles.input}
-                  secureTextEntry
-                  value={senhaExclusao}
-                  onChangeText={setSenhaExclusao}
-                />
-                </View>
-
-                <Text style={styles.aviso}>
-                  Essa ação é permanente e não poderá ser desfeita.
-                </Text>
-              </>
-            )}
-
-            {modal === 'suporte' && (
-              <>
-                <Text style={styles.title}>Fale conosco</Text>
-
-                <View style={styles.fieldFull}>
-                  <Text style={styles.label}>Digite seu nome</Text>
-                <TextInput
-                  style={styles.input}
-                  value={nome}
-                  onChangeText={setNome}
-                />
-                </View>
-
-                <View style={styles.fieldFull}>
-                  <Text style={styles.label}>Digite seu e-mail</Text>
-                <TextInput
-                  style={styles.input}
-                  value={email}
-                  onChangeText={setEmail}
-                />
-                </View>
-
-                <View style={styles.fieldFull}>
-                  <Text style={styles.label}>Digite o assunto</Text>
-                <TextInput
-                  style={styles.input}
-                  value={assunto}
-                  onChangeText={setAssunto}
-                />
-                </View>
-
-                <View style={styles.fieldFull}>
-                  <Text style={styles.label}>Escreva sua mensagem</Text>
-                <TextInput
-                  style={[styles.input, { height: 100 }]}
-                  multiline
-                  value={mensagem}
-                  onChangeText={setMensagem}
-                />
-                </View>
-              </>
-            )}
-
-            <View style={styles.modalBtns}>
-              <Button onPress={() => setModal(null)}>Cancelar</Button>
-              <Button onPress={salvar}>Salvar</Button>
             </View>
-          </View>
+          </ScrollView>
         </View>
       </Modal>
     </View>
@@ -384,30 +504,30 @@ const MeuPerfil = () => {
 export default MeuPerfil;
 
 const styles = StyleSheet.create({
-  container: { 
-    padding: 15 
- },
-
-  perfilBox: { 
-    alignItems: 'center', 
-    marginBottom: 20 
+  container: {
+    padding: 15,
   },
 
-  nome: { 
-    fontSize: 18, 
-    fontWeight: 'bold', 
-    marginTop: 10, 
-    color: '#000' 
+  perfilBox: {
+    alignItems: 'center',
+    marginBottom: 20,
   },
 
-  info: { 
-    fontSize: 13, 
-    color: '#444' 
+  nome: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginTop: 10,
+    color: '#000',
   },
 
-  infoSecundaria: { 
-    fontSize: 12, 
-    color: '#777' 
+  info: {
+    fontSize: 13,
+    color: '#444',
+  },
+
+  infoSecundaria: {
+    fontSize: 12,
+    color: '#777',
   },
 
   editIcon: {
@@ -425,18 +545,18 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
 
-  avaliacaodataItem: { 
-    alignItems: 'center' 
+  avaliacaodataItem: {
+    alignItems: 'center',
   },
 
-  avaliacaodataValor: { 
-    fontSize: 16, 
-    fontWeight: 'bold' 
+  avaliacaodataValor: {
+    fontSize: 16,
+    fontWeight: 'bold',
   },
 
-  avaliacaodataLabel: { 
-    fontSize: 12, 
-    color: '#777' 
+  avaliacaodataLabel: {
+    fontSize: 12,
+    color: '#777',
   },
 
   logout: {
@@ -460,61 +580,119 @@ const styles = StyleSheet.create({
 
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.3)',
+    backgroundColor: 'rgba(15,23,42,0.45)',
     justifyContent: 'center',
-    alignItems: 'center',
+    paddingHorizontal: 18,
   },
 
   modal: {
-    width: '90%',
+    width: '100%',
     backgroundColor: '#fff',
-    borderRadius: 12,
-    padding: 20,
+    borderRadius: 24,
+    padding: 22,
+    alignSelf: 'center',
   },
 
-  title: { 
-    fontWeight: 'bold', 
-    marginBottom: 15, 
-    color: '#000' 
+  title: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: '#1D1D1D',
+    marginBottom: 6,
+  },
+
+  subtitle: {
+    fontSize: 14,
+    color: '#64748B',
+    lineHeight: 21,
+    marginBottom: 20,
+  },
+
+  row: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+
+  field: {
+    flex: 1,
+  },
+
+  fieldFull: {
+    marginBottom: 14,
+  },
+
+  label: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#334155',
+    marginBottom: 8,
   },
 
   input: {
-    backgroundColor: '#D9D9D9',
-    borderRadius: 10,
-    padding: 10,
-    marginBottom: 10,
-    color: '#000',
+    minHeight: 52,
+    backgroundColor: '#F8FAFC',
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#DCE5F0',
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    color: '#1E293B',
+    fontSize: 14,
   },
 
-  aviso: { 
-    fontSize: 12, 
-    color: '#777', 
-    marginBottom: 10 
-  },
-
-  row: { 
-    flexDirection: 'row' 
+  aviso: {
+    fontSize: 12,
+    color: '#64748B',
+    marginTop: 8,
   },
 
   modalBtns: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginTop: 10,
+    gap: 10,
+    marginTop: 24,
   },
 
-  field: { 
-    flex: 1, 
-    marginRight: 10 
+  botaoCancelar: {
+    flex: 1,
+    height: 50,
+    borderRadius: 14,
+    backgroundColor: '#F1F5F9',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 
-  fieldFull: { 
-    marginBottom: 10 
-  },
-
-  label: {
-    fontSize: 12,
+  textoCancelar: {
+    color: '#475569',
+    fontSize: 14,
     fontWeight: 'bold',
-    marginBottom: 4,
-    color: '#000',
+  },
+
+  botaoSalvar: {
+    flex: 1,
+    height: 50,
+    borderRadius: 14,
+    backgroundColor: '#1976D2',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  textoSalvar: {
+    color: '#fff',
+    fontSize: 14,
+    fontWeight: 'bold',
+  },
+
+  botaoExcluir: {
+    flex: 1,
+    height: 50,
+    borderRadius: 14,
+    backgroundColor: '#DC2626',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  textoExcluir: {
+    color: '#fff',
+    fontSize: 14,
+    fontWeight: 'bold',
   },
 });

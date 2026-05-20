@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+
 import {
   StyleSheet,
   View,
@@ -7,30 +8,67 @@ import {
   TouchableOpacity,
   Platform,
 } from 'react-native';
-import { Searchbar, Button } from 'react-native-paper';
+
+import { Searchbar } from 'react-native-paper';
+
 import DateTimePicker from '@react-native-community/datetimepicker';
+
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
-const PesquisaFiltro = ({ onFiltrar }) => {
-  const [busca, setBusca] = useState('');
-  const [modalVisible, setModalVisible] = useState(false);
-  const [ordenacao, setOrdenacao] = useState(null);
-  const [tipo, setTipo] = useState(null);
+const PesquisaFiltro = ({
+  onFiltrar,
 
-  const [data, setData] = useState(null);
-  const [showDate, setShowDate] = useState(false);
+  mostrarTipo = false,
+  mostrarData = false,
+
+  mostrarEstoque = true,
+  mostrarLocal = true,
+}) => {
+  const [busca, setBusca] =
+    useState('');
+
+  const [modalVisible, setModalVisible] =
+    useState(false);
+
+  const [ordenacao, setOrdenacao] =
+    useState(null);
+
+  const [tipo, setTipo] =
+    useState(null);
+
+  const [data, setData] =
+    useState(null);
+
+  const [showDate, setShowDate] =
+    useState(false);
 
   const aplicarFiltro = () => {
-    onFiltrar({ busca, ordenacao, tipo, data });
+    onFiltrar({
+      busca,
+      ordenacao,
+      tipo,
+      data,
+    });
+
     setModalVisible(false);
   };
 
   const limparFiltro = () => {
     setBusca('');
+
     setOrdenacao(null);
+
     setTipo(null);
+
     setData(null);
-    onFiltrar({ busca: '', ordenacao: null, tipo: null, data: null });
+
+    onFiltrar({
+      busca: '',
+      ordenacao: null,
+      tipo: null,
+      data: null,
+    });
+
     setModalVisible(false);
   };
 
@@ -38,86 +76,216 @@ const PesquisaFiltro = ({ onFiltrar }) => {
     <View style={styles.grupo}>
       <Searchbar
         style={styles.pesquisa}
+        iconColor="#64748B"
         placeholder="Pesquisar..."
         placeholderTextColor="#555"
         value={busca}
-        inputStyle={{ color: '#000' }}
+        inputStyle={{
+          color: '#1E293B',
+          fontSize: 14,
+        }}
         onChangeText={(text) => {
           setBusca(text);
-          onFiltrar({ busca: text, ordenacao, tipo, data });
+
+          onFiltrar({
+            busca: text,
+            ordenacao,
+            tipo,
+            data,
+          });
         }}
       />
 
       <TouchableOpacity
         style={styles.filtro}
-        onPress={() => setModalVisible(true)}
-      >
-        <MaterialCommunityIcons name="filter" size={22} color="#000" />
+        onPress={() =>
+          setModalVisible(true)
+        }>
+        <MaterialCommunityIcons
+          name="filter"
+          size={22}
+          color="#000"
+        />
       </TouchableOpacity>
 
-      <Modal visible={modalVisible} transparent animationType="fade">
+      <Modal
+        visible={modalVisible}
+        transparent
+        animationType="fade">
         <View style={styles.overlay}>
           <View style={styles.modal}>
-
-            <Text style={styles.titulo}>Ordenar por</Text>
-
-            <TouchableOpacity onPress={() => setOrdenacao('az')}>
-              <Text style={styles.item}>A → Z</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity onPress={() => setOrdenacao('estoque')}>
-              <Text style={styles.item}>Estoque</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity onPress={() => setOrdenacao('local')}>
-              <Text style={styles.item}>Local</Text>
-            </TouchableOpacity>
-
-            {/* TIPO */}
-            <Text style={styles.titulo}>Tipo</Text>
-
-            <TouchableOpacity onPress={() => setTipo('Entrada')}>
-              <Text style={styles.item}>Entrada</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity onPress={() => setTipo('Saída')}>
-              <Text style={styles.item}>Saída</Text>
-            </TouchableOpacity>
-
-            {/* DATA */}
-            <Text style={styles.titulo}>Data</Text>
+            <Text style={styles.titulo}>
+              Ordenar por
+            </Text>
 
             <TouchableOpacity
-              style={styles.inputData}
-              onPress={() => setShowDate(true)}
-            >
-              <Text style={{ color: data ? '#000' : '#777' }}>
-                {data ? data.toLocaleDateString('pt-BR') : 'Selecionar data'}
+              onPress={() =>
+                setOrdenacao('az')
+              }>
+              <Text style={styles.item}>
+                A → Z
               </Text>
             </TouchableOpacity>
 
-            {showDate && Platform.OS !== 'web' && (
-              <DateTimePicker
-                value={data || new Date()}
-                mode="date"
-                display="default"
-                onChange={(event, selectedDate) => {
-                  setShowDate(false);
-                  if (selectedDate) setData(selectedDate);
-                }}
-              />
+            {mostrarEstoque && (
+              <TouchableOpacity
+                onPress={() =>
+                  setOrdenacao(
+                    'estoque'
+                  )
+                }>
+                <Text style={styles.item}>
+                  Estoque
+                </Text>
+              </TouchableOpacity>
+            )}
+
+            {mostrarLocal && (
+              <TouchableOpacity
+                onPress={() =>
+                  setOrdenacao(
+                    'local'
+                  )
+                }>
+                <Text style={styles.item}>
+                  Local
+                </Text>
+              </TouchableOpacity>
+            )}
+
+            {mostrarTipo && (
+              <>
+                <Text
+                  style={
+                    styles.titulo
+                  }>
+                  Tipo
+                </Text>
+
+                <TouchableOpacity
+                  onPress={() =>
+                    setTipo(
+                      'Entrada'
+                    )
+                  }>
+                  <Text
+                    style={
+                      styles.item
+                    }>
+                    Entrada
+                  </Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  onPress={() =>
+                    setTipo(
+                      'Saída'
+                    )
+                  }>
+                  <Text
+                    style={
+                      styles.item
+                    }>
+                    Saída
+                  </Text>
+                </TouchableOpacity>
+              </>
+            )}
+
+            {mostrarData && (
+              <>
+                <Text
+                  style={
+                    styles.titulo
+                  }>
+                  Data
+                </Text>
+
+                <TouchableOpacity
+                  style={
+                    styles.inputData
+                  }
+                  onPress={() =>
+                    setShowDate(true)
+                  }>
+                  <Text
+                    style={{
+                      color: data
+                        ? '#000'
+                        : '#777',
+                    }}>
+                    {data
+                      ? data.toLocaleDateString(
+                          'pt-BR'
+                        )
+                      : 'Selecionar data'}
+                  </Text>
+                </TouchableOpacity>
+
+                {showDate &&
+                  Platform.OS !==
+                    'web' && (
+                    <DateTimePicker
+                      value={
+                        data ||
+                        new Date()
+                      }
+                      mode="date"
+                      display="default"
+                      onChange={(
+                        event,
+                        selectedDate
+                      ) => {
+                        setShowDate(
+                          false
+                        );
+
+                        if (
+                          selectedDate
+                        ) {
+                          setData(
+                            selectedDate
+                          );
+                        }
+                      }}
+                    />
+                  )}
+              </>
             )}
 
             <View style={styles.botoes}>
-              <Button textColor="#000" onPress={limparFiltro}>
-                Limpar
-              </Button>
+              <TouchableOpacity
+                activeOpacity={0.8}
+                style={
+                  styles.botaoLimpar
+                }
+                onPress={
+                  limparFiltro
+                }>
+                <Text
+                  style={
+                    styles.textoBotaoLimpar
+                  }>
+                  Limpar
+                </Text>
+              </TouchableOpacity>
 
-              <Button textColor="#000" onPress={aplicarFiltro}>
-                Aplicar
-              </Button>
+              <TouchableOpacity
+                activeOpacity={0.8}
+                style={
+                  styles.botaoAplicar
+                }
+                onPress={
+                  aplicarFiltro
+                }>
+                <Text
+                  style={
+                    styles.textoBotaoAplicar
+                  }>
+                  Aplicar
+                </Text>
+              </TouchableOpacity>
             </View>
-
           </View>
         </View>
       </Modal>
@@ -131,62 +299,116 @@ const styles = StyleSheet.create({
   grupo: {
     flexDirection: 'row',
     alignItems: 'center',
-    margin: 15,
+    marginHorizontal: 10,
+    marginTop: 14,
+    marginBottom: 10,
   },
 
   pesquisa: {
     flex: 1,
-    borderRadius: 30,
-    backgroundColor: '#D9D9D9',
+    height: 52,
+    borderRadius: 16,
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: '#DCE5F0',
+    elevation: 0,
   },
 
   filtro: {
-    width: 45,
-    height: 45,
-    marginLeft: 5,
-    borderRadius: 50,
-    backgroundColor: '#D9D9D9',
+    width: 52,
+    height: 52,
+    marginLeft: 10,
+    borderRadius: 16,
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: '#DCE5F0',
     justifyContent: 'center',
     alignItems: 'center',
   },
 
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.3)',
+    backgroundColor:
+      'rgba(15,23,42,0.45)',
     justifyContent: 'center',
     alignItems: 'center',
+    paddingHorizontal: 18,
   },
 
   modal: {
+    width: '100%',
+    maxWidth: 380,
     backgroundColor: '#fff',
-    width: '80%',
-    borderRadius: 12,
-    padding: 20,
+    borderRadius: 24,
+    padding: 22,
   },
 
   titulo: {
+    fontSize: 15,
     fontWeight: 'bold',
-    marginTop: 10,
-    marginBottom: 5,
-    color: '#000',
+    color: '#1E293B',
+    marginTop: 14,
+    marginBottom: 10,
   },
 
   item: {
-    paddingVertical: 10,
-    fontSize: 16,
-    color: '#000',
+    fontSize: 14,
+    color: '#475569',
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    borderRadius: 14,
+    paddingVertical: 14,
+    paddingHorizontal: 14,
+    marginBottom: 10,
   },
 
   inputData: {
-    backgroundColor: '#D9D9D9',
-    borderRadius: 8,
-    padding: 10,
-    marginTop: 5,
+    height: 52,
+    backgroundColor: '#F8FAFC',
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#DCE5F0',
+    paddingHorizontal: 14,
+    justifyContent: 'center',
+    marginTop: 2,
   },
 
   botoes: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginTop: 15,
+    justifyContent:
+      'space-between',
+    gap: 10,
+    marginTop: 24,
+  },
+
+  botaoLimpar: {
+    flex: 1,
+    height: 50,
+    borderRadius: 14,
+    backgroundColor: '#F1F5F9',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  botaoAplicar: {
+    flex: 1,
+    height: 50,
+    borderRadius: 14,
+    backgroundColor: '#1976D2',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  textoBotaoLimpar: {
+    color: '#475569',
+    fontSize: 14,
+    fontWeight: 'bold',
+  },
+
+  textoBotaoAplicar: {
+    color: '#fff',
+    fontSize: 14,
+    fontWeight: 'bold',
   },
 });

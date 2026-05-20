@@ -43,10 +43,7 @@ const ListaEstoque = ({ dados, selecionados, onSelecionar }) => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.topo}>
-        {selecionados.length} selecionados de {dados.length}
-      </Text>
-
+      
       <FlatList
         data={dados}
         renderItem={renderItem}
