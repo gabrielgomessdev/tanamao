@@ -1,72 +1,104 @@
 import { API_URL } from "./api";
 
-// LISTAR
+// mostrar os locais de estoque
 export async function listarLocaisEstoque() {
-  const response = await fetch(
-    `${API_URL}/locaisEstoque`
-  );
+  try {
+    const response = await fetch(
+      `${API_URL}/locaisEstoque`
+    );
 
-  return await response.json();
+    if (!response.ok) {
+      throw new Error("Erro ao buscar locais");
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.log(
+      "Erro ao carregar locais:",
+      error
+    );
+
+    return [];
+  }
 }
 
-// CADASTRAR
+// cadastrar um local
 export async function cadastrarLocalEstoque(
   dados
 ) {
-  const response = await fetch(
-    `${API_URL}/locaisEstoque`,
-    {
-      method: "POST",
+  try {
+    const response = await fetch(
+      `${API_URL}/locaisEstoque`,
+      {
+        method: "POST",
 
-      headers: {
-        "Content-Type":
-          "application/json",
-      },
+        headers: {
+          "Content-Type":
+            "application/json",
+        },
 
-      body: JSON.stringify({
-        ...dados,
+        body: JSON.stringify({
+          ...dados,
+          ativo: true,
+          dataCadastro:
+            new Date().toISOString(),
+        }),
+      }
+    );
 
-        ativo: true,
-
-        dataCadastro:
-          new Date().toISOString(),
-      }),
-    }
-  );
-
-  return await response.json();
+    return await response.json();
+  } catch (error) {
+    console.log(
+      "Erro ao cadastrar local:",
+      error
+    );
+  }
 }
 
-// EDITAR
+// editar
 export async function editarLocalEstoque(
   id,
   dados
 ) {
-  const response = await fetch(
-    `${API_URL}/locaisEstoque/${id}`,
-    {
-      method: "PUT",
+  try {
+    const response = await fetch(
+      `${API_URL}/locaisEstoque/${id}`,
+      {
+        method: "PUT",
 
-      headers: {
-        "Content-Type":
-          "application/json",
-      },
+        headers: {
+          "Content-Type":
+            "application/json",
+        },
 
-      body: JSON.stringify(dados),
-    }
-  );
+        body: JSON.stringify(dados),
+      }
+    );
 
-  return await response.json();
+    return await response.json();
+  } catch (error) {
+    console.log(
+      "Erro ao editar local:",
+      error
+    );
+  }
 }
 
-// EXCLUIR
+// excluir um local
 export async function excluirLocalEstoque(
   id
 ) {
-  await fetch(
-    `${API_URL}/locaisEstoque/${id}`,
-    {
-      method: "DELETE",
-    }
-  );
+  try {
+    await fetch(
+      `${API_URL}/locaisEstoque/${id}`,
+      {
+        method: "DELETE",
+      }
+    );
+  } catch (error) {
+    console.log(
+      "Erro ao excluir local:",
+      error
+    );
+  }
 }
