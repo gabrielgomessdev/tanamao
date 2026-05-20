@@ -1,4 +1,21 @@
 {
+  "usuarios": [],
+  "clientes": [],
+  "prestadores": [],
+  "prestadoresPF": [],
+  "prestadoresPJ": [],
+  "relacaoUsuarios": [],
+  "notificacoes": [],
+  "servicos": [],
+  "produtos": [],
+  "fornecedores": [],
+  "unidadesMedida": [],
+  "materiais": [],
+  "solicitacoesServico": [],
+  "ordensServico": [],
+  "itensSolicitacao": [],
+  "avaliacoesServico": [],
+
   "locaisEstoque": [
     {
       "id": 1,
@@ -38,6 +55,9 @@
       "estoque": 200
     }
   ],
+
+  "estoque": [],
+
   "movimentacoesEstoque": [
     {
       "tipo": "Entrada",
@@ -84,5 +104,12 @@
       "data": "19/05/2026",
       "id": 1779221158500
     }
-  ]
+  ],
+
+  "contas": [],
+  "contasReceber": [],
+  "contasPagar": [],
+  "diasTrabalho": [],
+  "horariosTrabalho": [],
+  "solicitacoesAlteracaoEscopo": []
 }

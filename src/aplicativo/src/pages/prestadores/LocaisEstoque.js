@@ -23,6 +23,7 @@ import {
   FlatList,
   TouchableOpacity,
   TouchableWithoutFeedback,
+  Alert,
 } from 'react-native';
 
 import { Text } from 'react-native-paper';
@@ -62,44 +63,44 @@ const LocaisEstoque = () => {
   );
 
   const carregarLocais = async () => {
-  try {
-    const locaisData =
-      await listarLocaisEstoque();
+    try {
+      const locaisData =
+        await listarLocaisEstoque();
 
-    const movimentacoes =
-      await listarMovimentacoes();
+      const movimentacoes =
+        await listarMovimentacoes();
 
-    const locaisComEstoque =
-      locaisData.map((local) => {
-        let estoque = 0;
+      const locaisComEstoque =
+        locaisData.map((local) => {
+          let estoque = 0;
 
-        movimentacoes.forEach((mov) => {
-          if (mov.local === local.nome) {
-            if (mov.tipo === 'Entrada') {
-              estoque += Number(
-                mov.quantidade
-              );
+          movimentacoes.forEach((mov) => {
+            if (mov.local === local.nome) {
+              if (mov.tipo === 'Entrada') {
+                estoque += Number(
+                  mov.quantidade
+                );
+              }
+
+              if (mov.tipo === 'Saída') {
+                estoque -= Number(
+                  mov.quantidade
+                );
+              }
             }
+          });
 
-            if (mov.tipo === 'Saída') {
-              estoque -= Number(
-                mov.quantidade
-              );
-            }
-          }
+          return {
+            ...local,
+            estoque,
+          };
         });
 
-        return {
-          ...local,
-          estoque,
-        };
-      });
-
-    setLocais(locaisComEstoque);
-  } catch (error) {
-    console.log(error);
-  }
-};
+      setLocais(locaisComEstoque);
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   const abrirNovoModal = () => {
     setEditando(false);
@@ -120,6 +121,7 @@ const LocaisEstoque = () => {
 
     setNome(item.nome || '');
     setEndereco(item.endereco || '');
+
     setObservacao(
       item.observacao || ''
     );
@@ -128,7 +130,14 @@ const LocaisEstoque = () => {
   };
 
   const handleSalvar = async () => {
-    if (!nome.trim()) return;
+    if (!nome.trim()) {
+      Alert.alert(
+        'Campo obrigatório',
+        'Informe o nome do estoque.'
+      );
+
+      return;
+    }
 
     try {
       if (editando) {
@@ -152,8 +161,20 @@ const LocaisEstoque = () => {
       await carregarLocais();
 
       setModalVisible(false);
+
+      Alert.alert(
+        'Sucesso',
+        editando
+          ? 'Local atualizado com sucesso.'
+          : 'Local cadastrado com sucesso.'
+      );
     } catch (error) {
       console.log(error);
+
+      Alert.alert(
+        'Erro',
+        'Não foi possível salvar o local.'
+      );
     }
   };
 
@@ -162,8 +183,18 @@ const LocaisEstoque = () => {
       await excluirLocalEstoque(id);
 
       await carregarLocais();
+
+      Alert.alert(
+        'Sucesso',
+        'Local excluído com sucesso.'
+      );
     } catch (error) {
       console.log(error);
+
+      Alert.alert(
+        'Erro',
+        'Não foi possível excluir o local.'
+      );
     }
   };
 
@@ -356,6 +387,7 @@ const LocaisEstoque = () => {
 };
 
 export default LocaisEstoque;
+
 
 const styles = StyleSheet.create({
   screen: {

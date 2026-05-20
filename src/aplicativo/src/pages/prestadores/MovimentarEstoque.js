@@ -11,7 +11,6 @@ import {
   registrarMovimentacao,
 } from '../../services/movimentacoesService';
 
-
 import {
   View,
   Text,
@@ -22,6 +21,7 @@ import {
   ScrollView,
   Platform,
   Pressable,
+  Alert,
 } from 'react-native';
 
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -165,31 +165,55 @@ const MovimentarEstoque = ({
   };
 
   const handleMovimentar =
-    async () => {
-      try {
-        await registrarMovimentacao({
-          tipo,
+  async () => {
+    if (!tipo || !nome || !local || !estoque) {
+      Alert.alert(
+        'Campos obrigatórios',
+        'Preencha os campos obrigatórios para continuar.'
+      );
 
-          produto: nome,
+      return;
+    }
 
-          quantidade: Number(
-            estoque
-          ),
+    try {
+      await registrarMovimentacao({
+        tipo,
 
-          local,
+        produto: nome,
 
-          observacao: obs,
+        quantidade: Number(
+          estoque
+        ),
 
-          data: data.toLocaleDateString(
-            'pt-BR'
-          ),
-        });
+        local,
 
-        navigation.goBack();
-      } catch (error) {
-        console.log(error);
-      }
-    };
+        observacao: obs,
+
+        data: data.toLocaleDateString(
+          'pt-BR'
+        ),
+      });
+
+      Alert.alert(
+        'Sucesso',
+        `Movimentação de estoque registrada com sucesso.`,
+        [
+          {
+            text: 'OK',
+            onPress: () =>
+              navigation.goBack(),
+          },
+        ]
+      );
+    } catch (error) {
+      console.log(error);
+
+      Alert.alert(
+        'Erro',
+        'Não foi possível registrar a movimentação.'
+      );
+    }
+  };
 
   return (
     <View style={styles.screen}>

@@ -1,23 +1,59 @@
 import { API_URL } from "./api";
 
-// LISTAR
+// mostrar as movimentações
 export async function listarMovimentacoes() {
-  const response = await fetch(`${API_URL}/movimentacoesEstoque`);
-  return await response.json();
+  try {
+    const response = await fetch(
+      `${API_URL}/movimentacoesEstoque`
+    );
+
+    if (!response.ok) {
+      throw new Error(
+        "Erro ao buscar movimentações"
+      );
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.log(
+      "Erro ao carregar movimentações:",
+      error
+    );
+
+    return [];
+  }
 }
 
-// CADASTRAR
-export async function registrarMovimentacao(dados) {
-  const response = await fetch(`${API_URL}/movimentacoesEstoque`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      ...dados,
-      id: Date.now(),
-    }),
-  });
+// registar movimentação
+export async function registrarMovimentacao(
+  dados
+) {
+  try {
+    const response = await fetch(
+      `${API_URL}/movimentacoesEstoque`,
+      {
+        method: "POST",
 
-  return await response.json();
+        headers: {
+          "Content-Type":
+            "application/json",
+        },
+
+        body: JSON.stringify(dados)
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(
+        "Erro ao registrar movimentação"
+      );
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.log(
+      "Erro ao registrar movimentação:",
+      error
+    );
+  }
 }
