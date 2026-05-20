@@ -121,7 +121,7 @@ const DetalhesScreen = ({ navigation }) => {
         <div class="elemento"><span class="label">Observação:</span> <span class="valor">${item.observacao}</span></div>
       ` : ''}
 
-      ${item.status === 'recusado' ? `
+      ${item.status === 'recusado' || ImageTrack.status === 'cancelado' ? `
         <div class="elemento" style="margin-top:10px;"><span class="label">Justificativa:</span> <span class="valor">${item.justificativa_recusa}</span></div>
       ` : ''}
 

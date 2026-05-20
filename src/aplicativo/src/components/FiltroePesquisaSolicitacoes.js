@@ -57,6 +57,7 @@ const PesquisaFiltro = ({ onFiltrar }) => {
     { valor: 'em análise', label: 'Em Análise', icone: 'clipboard-text-search' },
     { valor: 'aceito', label: 'Aceito', icone: 'receipt-text-check' },
     { valor: 'recusado', label: 'Recusado', icone: 'close-circle-outline' },
+    { valor: 'cancelado', label: 'Cancelado', icone: 'cancel'},
     { valor: 'finalizado', label: 'Finalizado', icone: 'package-check' },
   ];
 
