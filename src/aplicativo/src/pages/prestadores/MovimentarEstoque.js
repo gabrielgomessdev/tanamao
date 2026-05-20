@@ -1,4 +1,16 @@
-import React, { useState } from 'react';
+import React, {
+  useEffect,
+  useState,
+} from 'react';
+
+import {
+  listarLocaisEstoque,
+} from '../../services/locaisEstoqueService';
+
+import {
+  registrarMovimentacao,
+} from '../../services/movimentacoesService';
+
 import {
   View,
   Text,
@@ -9,6 +21,7 @@ import {
   ScrollView,
   Platform,
   Pressable,
+  Alert,
 } from 'react-native';
 
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -78,6 +91,8 @@ const Select = ({ label, value, options, onChange }) => {
   );
 };
 
+
+
 const MovimentarEstoque = ({
   route,
   navigation,
@@ -129,6 +144,75 @@ const MovimentarEstoque = ({
         minimumFractionDigits: 2,
       }
     );
+  };
+
+  const [locais, setLocais] =
+    useState([]);
+
+  useEffect(() => {
+    carregarLocais();
+  }, []);
+
+  const carregarLocais = async () => {
+    try {
+      const dados =
+        await listarLocaisEstoque();
+
+      setLocais(dados);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const handleMovimentar =
+  async () => {
+    if (!tipo || !nome || !local || !estoque) {
+      Alert.alert(
+        'Campos obrigatórios',
+        'Preencha os campos obrigatórios para continuar.'
+      );
+
+      return;
+    }
+
+    try {
+      await registrarMovimentacao({
+        tipo,
+
+        produto: nome,
+
+        quantidade: Number(
+          estoque
+        ),
+
+        local,
+
+        observacao: obs,
+
+        data: data.toLocaleDateString(
+          'pt-BR'
+        ),
+      });
+
+      Alert.alert(
+        'Sucesso',
+        `Movimentação de estoque registrada com sucesso.`,
+        [
+          {
+            text: 'OK',
+            onPress: () =>
+              navigation.goBack(),
+          },
+        ]
+      );
+    } catch (error) {
+      console.log(error);
+
+      Alert.alert(
+        'Erro',
+        'Não foi possível registrar a movimentação.'
+      );
+    }
   };
 
   return (
@@ -335,16 +419,13 @@ const MovimentarEstoque = ({
 
           <View style={styles.row}>
             <View style={styles.field}>
-              <Text style={styles.label}>
-                Local
-              </Text>
-
-              <TextInput
-                style={styles.input}
+              <Select
+                label="Local"
                 value={local}
-                onChangeText={setLocal}
-                placeholder="Local do estoque"
-                placeholderTextColor="#94A3B8"
+                onChange={setLocal}
+                options={locais.map((item) => ({
+                  label: item.nome,
+                }))}
               />
             </View>
 
@@ -397,7 +478,8 @@ const MovimentarEstoque = ({
 
           <TouchableOpacity
             activeOpacity={0.8}
-            style={styles.btnOk}>
+            style={styles.btnOk}
+            onPress={handleMovimentar}>
             <Ionicons
               name="swap-horizontal"
               size={18}

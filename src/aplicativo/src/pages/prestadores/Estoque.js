@@ -121,8 +121,8 @@ const Estoque = () => {
   const produtosExportar =
     selecionados.length > 0
       ? produtosFiltrados.filter((p) =>
-          selecionados.includes(p.id)
-        )
+        selecionados.includes(p.id)
+      )
       : produtosFiltrados;
 
   const logoHTML =
@@ -253,11 +253,10 @@ const Estoque = () => {
             </div>
 
             <div class="card-description">
-              ${
-                selecionados.length > 0
-                  ? `${selecionados.length} produto(s) selecionado(s)`
-                  : `${produtosFiltrados.length} produtos do estoque`
-              }
+              ${selecionados.length > 0
+        ? `${selecionados.length} produto(s) selecionado(s)`
+        : `${produtosFiltrados.length} produtos do estoque`
+      }
             </div>
           </div>
 
@@ -274,42 +273,40 @@ const Estoque = () => {
 
             <tbody>
               ${produtosExportar
-                .map(
-                  (item) => `
+        .map(
+          (item) => `
                     <tr>
                       <td>${item.codigo}</td>
 
                       <td>${item.nome}</td>
 
-                      <td class="${
-                        item.estoque === 0
-                          ? 'estoque-zero'
-                          : ''
-                      }">
+                      <td class="${item.estoque === 0
+              ? 'estoque-zero'
+              : ''
+            }">
                         ${item.estoque}
                       </td>
 
                       <td>
                         R$ ${item.valor.toLocaleString(
-                          'pt-BR',
-                          {
-                            minimumFractionDigits: 2,
-                          }
-                        )}
+              'pt-BR',
+              {
+                minimumFractionDigits: 2,
+              }
+            )}
                       </td>
 
                       <td>${item.local}</td>
                     </tr>
                   `
-                )
-                .join('')}
+        )
+        .join('')}
             </tbody>
           </table>
 
           <div class="footer">
-            ${
-              produtosExportar.length
-            } produto(s) listado(s) no relatório.
+            ${produtosExportar.length
+      } produto(s) listado(s) no relatório.
           </div>
 
         </body>
@@ -386,7 +383,7 @@ const Estoque = () => {
           style={[
             styles.botaoPrincipal,
             !podeMovimentar &&
-              styles.botaoDesabilitado,
+            styles.botaoDesabilitado,
           ]}
           onPress={handleMovimentar}>
           <Ionicons
@@ -484,7 +481,9 @@ const Estoque = () => {
         </View>
       )}
 
-      <PesquisaFiltro onFiltrar={setFiltro} />
+      <PesquisaFiltro
+        onFiltrar={setFiltro}
+      />
 
       <View style={styles.infoCard}>
         <Text style={styles.infoTitle}>
