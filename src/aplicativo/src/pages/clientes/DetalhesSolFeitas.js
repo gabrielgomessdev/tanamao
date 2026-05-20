@@ -141,13 +141,13 @@ const DetalhesScreen = ({ navigation }) => {
           <div class="elemento"><span class="label">Modalidade:</span> <span class="valor" style="text-transform: capitalize;">${item.modalidade}</span></div>
           <div class="elemento"><span class="label">Prazo:</span> <span class="valor">${item.data_atendimento} às ${item.horario_saida}h</span></div>
         </div>
-        ${item.modalidade === 'entrega' ? `
+        ${item.modalidade === 'entrega' || item.modalidade === 'visita' ? `
           <div class="col">
             <div class="elemento"><span class="label">Taxa:</span> <span class="valor">R$ ${item.taxa_entrega_visita.toFixed(2)}</span></div>
           </div>
         ` : ''}
       </div>
-      ${item.modalidade === 'entrega' ? `
+      ${item.modalidade === 'entrega' || item.modalidade === 'visita' ? `
         <div class="elemento"><span class="label">Endereço:</span> <span class="valor">${item.endereco_completo}</span></div>
       ` : ''}
 
@@ -233,33 +233,6 @@ const DetalhesScreen = ({ navigation }) => {
           {item.status == 'em análise' && (
             <View>
               <View style={styles.options}>
-                <Button
-                  style={styles.btnAceitar}
-                  mode="contained"
-                  uppercase={false}
-                  onPress={() => console.log('Pressed')}>
-                  <MaterialCommunityIcons
-                    name="receipt-text-check"
-                    size={15}
-                    color="#15777E"
-                    style={styles.icon}
-                  />
-                  <Text style={styles.textoBotaoAceitar}>Aceitar</Text>
-                </Button>
-
-                <Button
-                style={styles.btnNegociar}
-                mode="contained"
-                uppercase={false}
-                onPress={() => console.log('Pressed')}>
-                <MaterialCommunityIcons
-                  name="handshake"
-                  size={15}
-                  color="#0F60A5"
-                  style={styles.icon}
-                />
-                <Text style={styles.textoBotaoNegociar}>Negociar</Text>
-              </Button>
 
               <Button
                 style={styles.btnRecusar}
@@ -272,7 +245,7 @@ const DetalhesScreen = ({ navigation }) => {
                   color="#DF4519"
                   style={styles.icon}
                 />
-                <Text style={styles.textoBotaoRecusar}>Recusar</Text>
+                <Text style={styles.textoBotaoRecusar}>Remover Solicitação</Text>
               </Button>
             </View>
             <Divider style={[styles.divisor, { height: 1, marginBottom: 10 }]} />
@@ -474,7 +447,7 @@ const DetalhesScreen = ({ navigation }) => {
 
             </View>
 
-            {item.modalidade == 'entrega' && (
+            {item.modalidade == 'entrega' || item.modalidade === 'visita' && (
               <View style={styles.coluna}>
 
                 <View style={styles.elemento}>
@@ -496,7 +469,7 @@ const DetalhesScreen = ({ navigation }) => {
             )}           
           </View>
 
-          {item.modalidade == 'entrega' && (
+          {item.modalidade == 'entrega' || item.modalidade === 'visita' && (
             <View style={[styles.elemento, {marginTop: 5, width: '70%'}]}>
               <View style={styles.label}>
                 <MaterialCommunityIcons
