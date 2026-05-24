@@ -121,7 +121,7 @@ const DetalhesScreen = ({ navigation }) => {
         <div class="elemento"><span class="label">Observação:</span> <span class="valor">${item.observacao}</span></div>
       ` : ''}
 
-      ${item.status === 'recusado' ? `
+      ${item.status === 'recusado' || item.status === 'cancelado' ? `
         <div class="elemento" style="margin-top:10px;"><span class="label">Justificativa:</span> <span class="valor">${item.justificativa_recusa}</span></div>
       ` : ''}
 
@@ -374,7 +374,7 @@ const DetalhesScreen = ({ navigation }) => {
             </View>
           )}
 
-          {item.status == 'recusado' && (
+          {item.status == 'recusado' || item.status == 'cancelado' && (
             <View>
               <Divider style={styles.divisor}/>
               <View style={styles.elemento}>
@@ -386,7 +386,7 @@ const DetalhesScreen = ({ navigation }) => {
                 </View>
                 <Text
                   style={{paddingVertical: 5, fontSize: 14, width: "70%"}}>
-                  {item.justificativa_recusa}
+                  {item.justificativa_recusa_cancelamento}
                 </Text>
               </View>
             </View>
