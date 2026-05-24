@@ -245,7 +245,7 @@ const DetalhesScreen = ({ navigation }) => {
                   color="#DF4519"
                   style={styles.icon}
                 />
-                <Text style={styles.textoBotaoRecusar}>Remover Solicitação</Text>
+                <Text style={styles.textoBotaoRecusar}>Cancelar Solicitação</Text>
               </Button>
             </View>
             <Divider style={[styles.divisor, { height: 1, marginBottom: 10 }]} />
