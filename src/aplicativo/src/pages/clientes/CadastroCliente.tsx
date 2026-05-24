@@ -1,10 +1,11 @@
-import { View, Text, StyleSheet, ScrollView, KeyboardAvoidingView, Platform, TouchableOpacity, Alert, FlatList, Modal } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, KeyboardAvoidingView, Platform, TouchableOpacity, Alert, FlatList, Modal, TextInput } from 'react-native';
 import React, { useRef, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import ReturnScreen from '../../components/ui/ReturnScreen';
 import { Stepper } from '../../components/ui/Stepper';
 import FormInput from '../../components/ui/FormInput';
+import { useCidades } from '../../hooks/useCidades';
 
 const TIPOS_SERVICO = [
   'Diarista',
@@ -157,6 +158,121 @@ function SeletorEstado({
   );
 }
 
+function SeletorCidade({
+  value,
+  onChange,
+  cidades,
+  carregando,
+  erro,
+  onRetry,
+  desabilitado,
+}: {
+  value: string;
+  onChange: (nome: string) => void;
+  cidades: { id: number; nome: string }[];
+  carregando: boolean;
+  erro: boolean;
+  onRetry: () => void;
+  desabilitado: boolean;
+}) {
+  const [modalVisivel, setModalVisivel] = useState(false);
+  const [busca, setBusca] = useState('');
+
+  const cidadesFiltradas = cidades.filter(c =>
+    c.nome.toLowerCase().includes(busca.toLowerCase())
+  );
+
+  if (desabilitado) return null;
+
+  return (
+    <>
+      <Text style={styles.inputLikeLabel}>Cidade</Text>
+      <TouchableOpacity
+        style={[styles.seletorRow, carregando && styles.seletorDesabilitado]}
+        onPress={() => !carregando && !erro && setModalVisivel(true)}
+        activeOpacity={0.7}
+      >
+        {carregando ? (
+          <Text style={styles.seletorPlaceholder}>Carregando cidades...</Text>
+        ) : erro ? (
+          <Text style={styles.seletorErro}>Falha ao carregar.</Text>
+        ) : (
+          <Text style={[styles.seletorTexto, !value && styles.seletorPlaceholder]}>
+            {value || 'Selecione a cidade'}
+          </Text>
+        )}
+        {erro ? (
+          <TouchableOpacity onPress={onRetry}>
+            <Ionicons name="refresh-outline" size={18} color="#D32F2F" />
+          </TouchableOpacity>
+        ) : (
+          <Ionicons name="chevron-down-outline" size={16} color="#555" />
+        )}
+      </TouchableOpacity>
+
+      <Modal
+        visible={modalVisivel}
+        transparent
+        animationType="slide"
+        onRequestClose={() => { setModalVisivel(false); setBusca(''); }}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContainer}>
+            <View style={styles.modalHeader}>
+              <Text style={styles.modalTitulo}>Selecione a Cidade</Text>
+              <TouchableOpacity
+                onPress={() => { setModalVisivel(false); setBusca(''); }}
+                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              >
+                <Ionicons name="close-outline" size={24} color="#333" />
+              </TouchableOpacity>
+            </View>
+
+            <View style={styles.modalBuscaContainer}>
+              <Ionicons name="search-outline" size={16} color="#9CA3AF" />
+              <TextInput
+                style={styles.modalBuscaInput}
+                placeholder="Buscar cidade..."
+                placeholderTextColor="#9CA3AF"
+                value={busca}
+                onChangeText={setBusca}
+                autoFocus
+              />
+            </View>
+
+            <FlatList
+              data={cidadesFiltradas}
+              keyExtractor={item => String(item.id)}
+              renderItem={({ item }) => (
+                <TouchableOpacity
+                  style={[
+                    styles.modalItem,
+                    item.nome === value && styles.modalItemSelecionado,
+                  ]}
+                  onPress={() => {
+                    onChange(item.nome);
+                    setModalVisivel(false);
+                    setBusca('');
+                  }}
+                >
+                  <Text style={[styles.modalItemNome, item.nome === value && styles.modalItemTextoSelecionado]}>
+                    {item.nome}
+                  </Text>
+                  {item.nome === value && (
+                    <Ionicons name="checkmark-outline" size={18} color="#1976D2" style={{ marginLeft: 'auto' }} />
+                  )}
+                </TouchableOpacity>
+              )}
+              ItemSeparatorComponent={() => <View style={styles.modalSeparador} />}
+              keyboardShouldPersistTaps="handled"
+            />
+          </View>
+        </View>
+      </Modal>
+    </>
+  );
+}
+
 export default function CadastroCliente() {
   const navigation = useNavigation<any>();
   const totalSteps = 3;
@@ -165,8 +281,8 @@ export default function CadastroCliente() {
   const confirmarSenhaRef = useRef<any>(null);
   const cpfCnpjRef = useRef<any>(null);
   const telefoneRef = useRef<any>(null);
-  const cidadeRef = useRef<any>(null);
   const observacoesRef = useRef<any>(null);
+  const { cidades, carregando: carregandoCidades, erro: erroCidades, buscarCidades, limparCidades } = useCidades();
 
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState({
@@ -198,6 +314,12 @@ export default function CadastroCliente() {
     }));
   };
 
+  const handleEstadoChange = (sigla: string) => {
+    updateField('estado', sigla);
+    updateField('cidade', '');
+    limparCidades();
+    buscarCidades(sigla);
+  };
   const handleCpfOuCnpjChange = (text: string) => {
     updateField('cpfOuCnpj', formatarCpfOuCnpj(text));
   };
@@ -481,7 +603,7 @@ export default function CadastroCliente() {
                   multiline={true}
                   numberOfLines={4}
                   returnKeyType="done"
-                  onSubmitEditing={() => cidadeRef.current?.focus()}
+                  onSubmitEditing={() => {}}
                 />
 
                 <View style={styles.localizacaoSection}>
@@ -490,19 +612,20 @@ export default function CadastroCliente() {
                     Usamos sua cidade para exibir serviços próximos a você na página inicial.
                   </Text>
 
-                  <FormInput
-                    inputRef={cidadeRef}
-                    label="Cidade"
-                    placeholder="Digite sua cidade"
-                    value={formData.cidade}
-                    onChange={(value) => updateField('cidade', value)}
-                    returnKeyType="done"
-                  />
-
                   <Text style={styles.inputLikeLabel}>Estado</Text>
                   <SeletorEstado
                     value={formData.estado}
-                    onChange={(sigla) => updateField('estado', sigla)}
+                    onChange={handleEstadoChange}
+                  />
+
+                  <SeletorCidade
+                    value={formData.cidade}
+                    onChange={(nome) => updateField('cidade', nome)}
+                    cidades={cidades}
+                    carregando={carregandoCidades}
+                    erro={erroCidades}
+                    onRetry={() => buscarCidades(formData.estado)}
+                    desabilitado={!formData.estado}
                   />
                 </View>
               </View>
@@ -588,251 +711,276 @@ export default function CadastroCliente() {
 
 const
 
-styles = StyleSheet.create({
-  content: {
-    flex: 1,
-  },
-  scrollContent: {
-    flexGrow: 1,
-    paddingTop: 28,
-    paddingBottom: 32,
-  },
-  header: {
-    marginBottom: 14,
-  },
-  title: {
-    fontSize: 34,
-    fontWeight: 'bold',
-    color: '#1D1D1D',
-    marginBottom: 8,
-    fontFamily: 'Poppins_700Bold',
-  },
-  subtitle: {
-    fontSize: 14,
-    color: '#1D1D1D',
-    opacity: 0.7,
-    marginBottom: 24,
-    fontFamily: 'Poppins_400Regular',
-  },
-  formContent: {
-    marginTop: 32,
-    gap: 34,
-  },
-  formTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#1D1D1D',
-    marginBottom: 12,
-    fontFamily: 'Poppins_700Bold',
-  },
-  stepDescription: {
-    fontSize: 14,
-    lineHeight: 22,
-    color: '#5B6470',
-    fontFamily: 'Poppins_400Regular',
-  },
-  inputLikeLabel: {
-    fontSize: 14,
-    color: '#1D1D1D',
-    marginBottom: 8,
-    fontFamily: 'Poppins_400Regular',
-  },
-  serviceTypeSection: {
-    marginBottom: 12,
-  },
-  serviceTypeOptions: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-  },
-  serviceTypeChip: {
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderRadius: 999,
-    backgroundColor: '#EAEAEA',
-  },
-  serviceTypeChipSelected: {
-    backgroundColor: '#1976D2',
-  },
-  serviceTypeChipText: {
-    color: '#374151',
-    fontSize: 13,
-    fontFamily: 'Poppins_400Regular',
-  },
-  serviceTypeChipTextSelected: {
-    color: '#FFFFFF',
-    fontFamily: 'Poppins_700Bold',
-  },
-  checkboxSection: {
-    marginTop: 4,
-    marginBottom: 12,
-  },
-  checkboxTitle: {
-    fontSize: 14,
-    color: '#1D1D1D',
-    marginBottom: 12,
-    fontFamily: 'Poppins_700Bold',
-  },
-  checkboxRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    marginBottom: 10,
-  },
-  checkboxLabel: {
-    fontSize: 14,
-    color: '#222222',
-    fontFamily: 'Poppins_400Regular',
-  },
-  localizacaoSection: {
-    marginTop: 8,
-  },
-  localizacaoTitulo: {
-    fontSize: 14,
-    color: '#1D1D1D',
-    marginBottom: 4,
-    fontFamily: 'Poppins_700Bold',
-  },
-  localizacaoDescricao: {
-    fontSize: 12,
-    color: '#5B6470',
-    marginBottom: 16,
-    lineHeight: 18,
-    fontFamily: 'Poppins_400Regular',
-  },
-  seletorRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    backgroundColor: '#F4F6F8',
-    borderWidth: 1,
-    borderColor: '#D1D5DB',
-    borderRadius: 10,
-    paddingHorizontal: 14,
-    height: 48,
-    marginBottom: 12,
-  },
-  seletorTexto: {
-    fontSize: 14,
-    color: '#1D1D1D',
-    fontFamily: 'Poppins_400Regular',
-  },
-  seletorPlaceholder: {
-    color: '#9CA3AF',
-  },
-  reviewCard: {
-    marginTop: 16,
-    padding: 18,
-    borderRadius: 16,
-    backgroundColor: '#F8FAFC',
-    borderWidth: 1,
-    borderColor: '#DCE5F0',
-  },
-  reviewTitle: {
-    fontSize: 16,
-    color: '#1D1D1D',
-    marginBottom: 12,
-    fontFamily: 'Poppins_700Bold',
-  },
-  reviewItem: {
-    marginBottom: 12,
-  },
-  reviewLabel: {
-    fontSize: 12,
-    color: '#64748B',
-    marginBottom: 4,
-    fontFamily: 'Poppins_700Bold',
-    textTransform: 'uppercase',
-  },
-  reviewValue: {
-    fontSize: 14,
-    lineHeight: 21,
-    color: '#1F2937',
-    fontFamily: 'Poppins_400Regular',
-  },
-  nextButton: {
-    width: '100%',
-    marginTop: 16,
-    backgroundColor: '#1976D2',
-    borderRadius: 12,
-    paddingVertical: 18,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  nextButtonText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontFamily: 'Poppins_700Bold',
-  },
-  loginButton: {
-    alignItems: 'center',
-    marginTop: 24,
-    marginBottom: 8,
-  },
-  loginText: {
-    textAlign: 'center',
-    color: '#5B6470',
-    fontSize: 14,
-    fontFamily: 'Poppins_400Regular',
-  },
-  loginLink: {
-    color: '#006FCB',
-    fontFamily: 'Poppins_700Bold',
-  },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.45)',
-    justifyContent: 'flex-end',
-  },
-  modalContainer: {
-    backgroundColor: '#F5F5F5',
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    maxHeight: '70%',
-    paddingBottom: 24,
-  },
-  modalHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 20,
-    paddingVertical: 16,
-    borderBottomWidth: 1,
-    borderColor: '#DDD',
-  },
-  modalTitulo: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#222',
-    fontFamily: 'Poppins_700Bold',
-  },
-  modalItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 13,
-    paddingHorizontal: 20,
-  },
-  modalItemSelecionado: {
-    backgroundColor: '#E3F2FD',
-  },
-  modalItemSigla: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: '#444',
-    width: 36,
-    fontFamily: 'Poppins_700Bold',
-  },
-  modalItemNome: {
-    fontSize: 14,
-    color: '#333',
-    fontFamily: 'Poppins_400Regular',
-  },
-  modalItemTextoSelecionado: {
-    color: '#1565C0',
-  },
-  modalSeparador: {
-    height: 1,
-    backgroundColor: '#E0E0E0',
-    marginHorizontal: 20,
-  },
-});
+  styles = StyleSheet.create({
+    content: {
+      flex: 1,
+    },
+    scrollContent: {
+      flexGrow: 1,
+      paddingTop: 28,
+      paddingBottom: 32,
+    },
+    header: {
+      marginBottom: 14,
+    },
+    title: {
+      fontSize: 34,
+      fontWeight: 'bold',
+      color: '#1D1D1D',
+      marginBottom: 8,
+      fontFamily: 'Poppins_700Bold',
+    },
+    subtitle: {
+      fontSize: 14,
+      color: '#1D1D1D',
+      opacity: 0.7,
+      marginBottom: 24,
+      fontFamily: 'Poppins_400Regular',
+    },
+    formContent: {
+      marginTop: 32,
+      gap: 34,
+    },
+    formTitle: {
+      fontSize: 18,
+      fontWeight: 'bold',
+      color: '#1D1D1D',
+      marginBottom: 12,
+      fontFamily: 'Poppins_700Bold',
+    },
+    stepDescription: {
+      fontSize: 14,
+      lineHeight: 22,
+      color: '#5B6470',
+      fontFamily: 'Poppins_400Regular',
+    },
+    inputLikeLabel: {
+      fontSize: 14,
+      color: '#1D1D1D',
+      marginBottom: 8,
+      fontFamily: 'Poppins_400Regular',
+    },
+    serviceTypeSection: {
+      marginBottom: 12,
+    },
+    serviceTypeOptions: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: 8,
+    },
+    serviceTypeChip: {
+      paddingHorizontal: 14,
+      paddingVertical: 10,
+      borderRadius: 999,
+      backgroundColor: '#EAEAEA',
+    },
+    serviceTypeChipSelected: {
+      backgroundColor: '#1976D2',
+    },
+    serviceTypeChipText: {
+      color: '#374151',
+      fontSize: 13,
+      fontFamily: 'Poppins_400Regular',
+    },
+    serviceTypeChipTextSelected: {
+      color: '#FFFFFF',
+      fontFamily: 'Poppins_700Bold',
+    },
+    checkboxSection: {
+      marginTop: 4,
+      marginBottom: 12,
+    },
+    checkboxTitle: {
+      fontSize: 14,
+      color: '#1D1D1D',
+      marginBottom: 12,
+      fontFamily: 'Poppins_700Bold',
+    },
+    checkboxRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      marginBottom: 10,
+    },
+    checkboxLabel: {
+      fontSize: 14,
+      color: '#222222',
+      fontFamily: 'Poppins_400Regular',
+    },
+    localizacaoSection: {
+      marginTop: 8,
+    },
+    localizacaoTitulo: {
+      fontSize: 14,
+      color: '#1D1D1D',
+      marginBottom: 4,
+      fontFamily: 'Poppins_700Bold',
+    },
+    localizacaoDescricao: {
+      fontSize: 12,
+      color: '#5B6470',
+      marginBottom: 16,
+      lineHeight: 18,
+      fontFamily: 'Poppins_400Regular',
+    },
+    seletorRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      backgroundColor: '#F4F6F8',
+      borderWidth: 1,
+      borderColor: '#D1D5DB',
+      borderRadius: 10,
+      paddingHorizontal: 14,
+      height: 48,
+      marginBottom: 12,
+    },
+    seletorTexto: {
+      fontSize: 14,
+      color: '#1D1D1D',
+      fontFamily: 'Poppins_400Regular',
+    },
+    seletorPlaceholder: {
+      color: '#9CA3AF',
+    },
+    reviewCard: {
+      marginTop: 16,
+      padding: 18,
+      borderRadius: 16,
+      backgroundColor: '#F8FAFC',
+      borderWidth: 1,
+      borderColor: '#DCE5F0',
+    },
+    reviewTitle: {
+      fontSize: 16,
+      color: '#1D1D1D',
+      marginBottom: 12,
+      fontFamily: 'Poppins_700Bold',
+    },
+    reviewItem: {
+      marginBottom: 12,
+    },
+    reviewLabel: {
+      fontSize: 12,
+      color: '#64748B',
+      marginBottom: 4,
+      fontFamily: 'Poppins_700Bold',
+      textTransform: 'uppercase',
+    },
+    reviewValue: {
+      fontSize: 14,
+      lineHeight: 21,
+      color: '#1F2937',
+      fontFamily: 'Poppins_400Regular',
+    },
+    nextButton: {
+      width: '100%',
+      marginTop: 16,
+      backgroundColor: '#1976D2',
+      borderRadius: 12,
+      paddingVertical: 18,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    nextButtonText: {
+      color: '#FFFFFF',
+      fontSize: 16,
+      fontFamily: 'Poppins_700Bold',
+    },
+    loginButton: {
+      alignItems: 'center',
+      marginTop: 24,
+      marginBottom: 8,
+    },
+    loginText: {
+      textAlign: 'center',
+      color: '#5B6470',
+      fontSize: 14,
+      fontFamily: 'Poppins_400Regular',
+    },
+    loginLink: {
+      color: '#006FCB',
+      fontFamily: 'Poppins_700Bold',
+    },
+    modalOverlay: {
+      flex: 1,
+      backgroundColor: 'rgba(0,0,0,0.45)',
+      justifyContent: 'flex-end',
+    },
+    modalContainer: {
+      backgroundColor: '#F5F5F5',
+      borderTopLeftRadius: 20,
+      borderTopRightRadius: 20,
+      maxHeight: '70%',
+      paddingBottom: 24,
+    },
+    modalHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      paddingHorizontal: 20,
+      paddingVertical: 16,
+      borderBottomWidth: 1,
+      borderColor: '#DDD',
+    },
+    modalTitulo: {
+      fontSize: 16,
+      fontWeight: '600',
+      color: '#222',
+      fontFamily: 'Poppins_700Bold',
+    },
+    modalItem: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingVertical: 13,
+      paddingHorizontal: 20,
+    },
+    modalItemSelecionado: {
+      backgroundColor: '#E3F2FD',
+    },
+    modalItemSigla: {
+      fontSize: 14,
+      fontWeight: '700',
+      color: '#444',
+      width: 36,
+      fontFamily: 'Poppins_700Bold',
+    },
+    modalItemNome: {
+      fontSize: 14,
+      color: '#333',
+      fontFamily: 'Poppins_400Regular',
+    },
+    modalItemTextoSelecionado: {
+      color: '#1565C0',
+    },
+    modalSeparador: {
+      height: 1,
+      backgroundColor: '#E0E0E0',
+      marginHorizontal: 20,
+    },
+    seletorDesabilitado: {
+      opacity: 0.5,
+    },
+    seletorErro: {
+      fontSize: 14,
+      color: '#D32F2F',
+      fontFamily: 'Poppins_400Regular',
+    },
+    modalBuscaContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+      marginHorizontal: 20,
+      marginVertical: 12,
+      backgroundColor: '#EFEFEF',
+      borderRadius: 10,
+      paddingHorizontal: 12,
+      height: 40,
+    },
+    modalBuscaInput: {
+      flex: 1,
+      fontSize: 14,
+      color: '#1D1D1D',
+      fontFamily: 'Poppins_400Regular',
+    },
+  });
