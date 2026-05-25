@@ -48,21 +48,21 @@ export default function ConfirmacaoCadastroCliente() {
   };
 
   const handleReenviar = () => {
-    if (resendCooldown > 0) {
-      return;
-    }
+  if (resendCooldown > 0) {
+    return;
+  }
 
-    setCodigo('');
-    setResendCooldown(nextResendCooldown);
-    setNextResendCooldown(60);
-  };
+  setCodigo('');
+  setResendCooldown(nextResendCooldown);
+  setNextResendCooldown(prev => prev + 30);
+};
 
   const openKeyboard = () => {
     hiddenInputRef.current?.focus();
   };
 
   return (
-    <ReturnScreen>
+    <ReturnScreen backRoute="CadastroCliente">
       <KeyboardAvoidingView
         style={styles.content}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
