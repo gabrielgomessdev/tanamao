@@ -29,7 +29,7 @@ function Checkbox({ label, value, onToggle }) {
     </TouchableOpacity>
   );
 }
-const CATEGORIAS = ['Categoria 1', 'Categoria 2', 'Categoria 3', 'Categoria 4', 'Categoria 5'];
+const CATEGORIAS = ['Diarista', 'Eletricista', 'Encanador', 'Pintor', 'Pedreiro', 'Montador de móveis', 'Assistência técnica', 'Desentupidor', 'Manicure', 'Cabeleireiro', 'Maquiagem', 'Maquiagem', 'Designer gráfico', 'Desenvolvimento web', 'Edição de vídeo', 'Aulas particulares', 'Consultoria', 'Outros'];
 const ESTADOS_PRODUTO = ['Novo', 'Seminovo', 'Usado', 'Danificado'];
 const HORAS = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0'));
 const MINUTOS = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'));
@@ -139,6 +139,8 @@ export default function CadastroServicoProduto() {
   const [minutos, setMinutos] = useState('00');
   const [estadoProduto, setEstadoProduto] = useState('');
   const [modalEstadoVisivel, setModalEstadoVisivel] = useState(false);
+  const [precoFixo, setPrecoFixo] = useState(false);
+  const [orcamento, setOrcamento] = useState(false);
   const [atendPresencial, setAtendPresencial] = useState(false);
   const [atendOnline, setAtendOnline] = useState(false);
   const [atendDomiciliar, setAtendDomiciliar] = useState(false);
@@ -152,6 +154,23 @@ export default function CadastroServicoProduto() {
     setTipo(prev => (prev === valor ? null : valor));
     if (valor === 'servico') setEstadoProduto('');
     if (valor === 'produto') { setHoras('00'); setMinutos('00'); }
+  };
+  const handleSelecionarPrecoFixo = () => {
+    setPrecoFixo(prev => {
+      const novo = !prev;
+      if (novo) setOrcamento(false);
+      return novo;
+    });
+  };
+  const handleSelecionarOrcamento = () => {
+    setOrcamento(prev => {
+      const novo = !prev;
+      if (novo) {
+        setPrecoRaw('');
+        setPrecoFixo(false);
+      }
+      return novo;
+    });
   };
   const handlePrecoChange = (text) => {
     const digits = text.replace(/\D/g, '');
@@ -184,7 +203,7 @@ export default function CadastroServicoProduto() {
       Alert.alert('Erro', 'Preencha o nome, categoria e selecione o tipo.');
       return;
     }
-    if (!precoRaw) {
+    if (precoFixo && !precoRaw) {
       Alert.alert('Erro', 'Informe o preco.');
       return;
     }
@@ -262,9 +281,33 @@ export default function CadastroServicoProduto() {
           />
         </View>
         <View style={styles.secao}>
-          <Text style={styles.secaoTitulo}>Preco e duracao</Text>
+          <Text style={styles.secaoTitulo}>Dados Gerais</Text>
+          <View style={[styles.linhaDouble, { marginBottom: 10 }]}> 
+            <TouchableOpacity
+              style={[styles.tipoBtn, precoFixo && styles.tipoBtnAtivo]}
+              onPress={handleSelecionarPrecoFixo}
+            >
+              <Ionicons
+                name={precoFixo ? 'checkbox-outline' : 'square-outline'}
+                size={20}
+                color="#333"
+              />
+              <Text style={styles.tipoBtnTexto}>Preço fixo</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.tipoBtn, orcamento && styles.tipoBtnAtivo]}
+              onPress={handleSelecionarOrcamento}
+            >
+              <Ionicons
+                name={orcamento ? 'checkbox-outline' : 'square-outline'}
+                size={20}
+                color="#333"
+              />
+              <Text style={styles.tipoBtnTexto}>Orçamento</Text>
+            </TouchableOpacity>
+          </View>
           <View style={styles.linhaDouble}>
-            <View style={[styles.inputRow, styles.inputHalf]}>
+            <View style={[styles.inputRow, styles.inputHalf, (!precoFixo || orcamento) && styles.inputRowDesabilitado]}>
               <TextInput
                 style={styles.input}
                 placeholder="R$ 0,00"
@@ -272,6 +315,7 @@ export default function CadastroServicoProduto() {
                 value={precoExibido}
                 onChangeText={handlePrecoChange}
                 keyboardType="numeric"
+                editable={precoFixo && !orcamento}
               />
             </View>
             <TouchableOpacity
