@@ -1,5 +1,18 @@
 {
-  "usuarios": [],
+  "usuarios": [
+    {
+      "id": 1,
+      "email": "cliente@email.com",
+      "senha": "123",
+      "tipo": "cliente"
+    },
+    {
+      "id": 2,
+      "email": "prestador@email.com",
+      "senha": "123",
+      "tipo": "prestador"
+    }
+  ],
   "clientes": [],
   "prestadores": [],
   "prestadoresPF": [],

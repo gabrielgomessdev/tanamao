@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -13,6 +13,7 @@ import {
 import { Avatar, Button } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import Titulo from '../components/Titulo';
 import Header from '../components/Header';
@@ -21,11 +22,38 @@ import BotaoOpcoes from '../components/BotaoOpcoes';
 const MeuPerfil = () => {
   const navigation = useNavigation();
   const [modal, setModal] = useState(null);
-  const tipoUser = 'prestador';
+  const [tipoUser, setTipoUser] = useState('');
 
   const [nome, setNome] = useState('Nome');
   const [telefone, setTelefone] = useState('(31) 9 0000-0000');
   const [email, setEmail] = useState('email@pucminas.br');
+
+  useEffect(() => {
+    const carregarDados = async () => {
+      const storage = await AsyncStorage.getItem('@usuario');
+      if (storage) {
+        const user = JSON.parse(storage);
+        setNome(user.nome || user.email.split('@')[0]);
+        setEmail(user.email);
+        setTipoUser(user.tipo);
+      }
+    };
+    carregarDados();
+  }, []);
+
+  const handleLogout = () => {
+    Alert.alert('Sair', 'Deseja realmente sair da conta?', [
+      { text: 'Cancelar', style: 'cancel' },
+      {
+        text: 'Sair',
+        style: 'destructive',
+        onPress: async () => {
+          await AsyncStorage.removeItem('@usuario');
+          navigation.replace('Login');
+        },
+      },
+    ]);
+  };
 
   const dadosPerfil = {
     avaliacao: 0.0,
@@ -102,9 +130,9 @@ const MeuPerfil = () => {
 
   const irParaSolicitacoes = () => {
     if (tipoUser === 'prestador') {
-      navigation.navigate('');
+      navigation.navigate('Solicitacoes');
     } else {
-      navigation.navigate('');
+      navigation.navigate('SolicitacoesFeitas');
     }
   };
 
@@ -124,7 +152,7 @@ const MeuPerfil = () => {
 
           <Text style={styles.nome}>{nome}</Text>
           <Text style={styles.info}>{email}</Text>
-          <Text style={styles.infoSecundaria}>Tipo de usuário - Cidade/UF</Text>
+          <Text style={styles.infoSecundaria}>{tipoUser === 'prestador' ? 'Prestador' : 'Cliente'} - Cidade/UF</Text>
         </View>
 
         <View style={styles.avaliacaodata}>
@@ -171,7 +199,7 @@ const MeuPerfil = () => {
         <View style={{ height: 100 }} />
       </ScrollView>
 
-      <TouchableOpacity style={styles.logout}>
+      <TouchableOpacity style={styles.logout} onPress={handleLogout}>
         <MaterialCommunityIcons name="logout" size={16} color="#fff" />
         <Text style={styles.logoutText}>Sair</Text>
       </TouchableOpacity>

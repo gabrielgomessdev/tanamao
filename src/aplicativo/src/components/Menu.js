@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import HomeCliente from '../pages/clientes/Home';
 import Favoritos from '../pages/clientes/Favoritos';
@@ -57,8 +58,23 @@ const tabConfig = {
 };
 
 const MenuInferior = () => {
+  const [tipoUser, setTipoUser] = useState(null);
+
+  useEffect(() => {
+    const obterPerfil = async () => {
+      const storage = await AsyncStorage.getItem('@usuario');
+      if (storage) {
+        const user = JSON.parse(storage);
+        setTipoUser(user.tipo);
+      }
+    };
+    obterPerfil();
+  }, []);
 
   const insets = useSafeAreaInsets();
+
+  if (!tipoUser) return null;
+
   return (
     <Tab.Navigator
       screenOptions={({ route }) => {
@@ -101,19 +117,25 @@ const MenuInferior = () => {
         };
       }}
     >
-      <Tab.Screen name="HomeCliente" component={HomeCliente} />
-      <Tab.Screen name="SolicitacoesFeitas" component={SolicitacoesFeitas} />
-      <Tab.Screen name="Favoritos" component={Favoritos} />
-      <Tab.Screen name="CadastroCliente" component={CadastroCliente} />
-      <Tab.Screen name="HomePrestador" component={HomePrestadorStack}
-      listeners={({ navigation }) => ({
-      tabPress: () => {
-      navigation.navigate('HomePrestador', { screen: 'HomePrestadorInicial' });
-    },
-  })} />      
-      <Tab.Screen name="Gerenciar" component={Gerenciar} />
-      <Tab.Screen name="SolicitacoesRecebidas" component={SolicitacoesRecebidas} />
-      <Tab.Screen name="Negocio" component={NegocioStack} />
+      {tipoUser === 'cliente' ? (
+        <>
+          <Tab.Screen name="HomeCliente" component={HomeCliente} />
+          <Tab.Screen name="SolicitacoesFeitas" component={SolicitacoesFeitas} />
+          <Tab.Screen name="Favoritos" component={Favoritos} />
+        </>
+      ) : (
+        <>
+          <Tab.Screen name="HomePrestador" component={HomePrestadorStack}
+            listeners={({ navigation }) => ({
+              tabPress: () => {
+                navigation.navigate('HomePrestador', { screen: 'HomePrestadorInicial' });
+              },
+            })} />      
+          <Tab.Screen name="Gerenciar" component={Gerenciar} />
+          <Tab.Screen name="SolicitacoesRecebidas" component={SolicitacoesRecebidas} />
+          <Tab.Screen name="Negocio" component={NegocioStack} />
+        </>
+      )}
     </Tab.Navigator>
   );
 };
