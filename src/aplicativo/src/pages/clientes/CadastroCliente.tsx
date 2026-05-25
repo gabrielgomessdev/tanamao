@@ -434,7 +434,15 @@ export default function CadastroCliente() {
   };
 
   return (
-    <ReturnScreen backRoute="Registro">
+    <ReturnScreen
+      onBack={() => {
+        if (currentStep > 1) {
+          setCurrentStep(prev => prev - 1);
+        } else {
+          navigation.navigate('Registro');
+        }
+      }}
+    >
       <KeyboardAvoidingView
         style={styles.content}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -603,7 +611,7 @@ export default function CadastroCliente() {
                   multiline={true}
                   numberOfLines={4}
                   returnKeyType="done"
-                  onSubmitEditing={() => {}}
+                  onSubmitEditing={() => { }}
                 />
 
                 <View style={styles.localizacaoSection}>

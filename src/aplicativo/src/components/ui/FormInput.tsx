@@ -12,9 +12,9 @@ function avaliarSenha(senha: string) {
   const criterios = [temMaiuscula, temMinuscula, temNumero, temEspecial, temTamanho];
   const atingidos = criterios.filter(Boolean).length;
 
-  if (atingidos <= 2) return { nivel: 'fraca', cor: '#E53935', largura: '33%' };
-  if (atingidos <= 4) return { nivel: 'boa', cor: '#FB8C00', largura: '66%' };
-  return { nivel: 'forte', cor: '#43A047', largura: '100%' };
+  if (atingidos <= 2) return { nivel: 'fraca', cor: '#E53935', largura: '33%' as const };
+if (atingidos <= 4) return { nivel: 'boa', cor: '#FB8C00', largura: '66%' as const };
+return { nivel: 'forte', cor: '#43A047', largura: '100%' as const };
 }
 
 type FormInputProps = {

@@ -5,38 +5,45 @@ import { ChevronLeft } from 'lucide-react-native/icons';
 
 interface ReturnScreenProps {
   backRoute?: string;
+  onBack?: () => void;
   children: React.ReactNode;
 }
 
 export default function ReturnScreen({
   backRoute,
+  onBack,
   children,
 }: ReturnScreenProps) {
   const navigation = useNavigation<any>();
 
   const handleBack = () => {
-    if (backRoute) {
-      navigation.navigate(backRoute);
-      return;
-    }
+  if (onBack) {
+    onBack();
+    return;
+  }
 
-    navigation.goBack();
-  };
+  if (backRoute) {
+    navigation.navigate(backRoute);
+    return;
+  }
+
+  navigation.goBack();
+};
 
   return (
+  <View style={styles.screen}>
+    <TouchableOpacity
+      onPress={handleBack}
+      style={styles.cardButton}
+    >
+      <ChevronLeft color="#006FCB" size={26} />
+      <Text style={{ color: '#006FCB', fontWeight: '700', fontFamily: 'Poppins_700Bold' }}>Voltar</Text>
+    </TouchableOpacity>
     <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
-      <View style={styles.screen}>
-        <TouchableOpacity
-          onPress={handleBack}
-          style={styles.cardButton}
-        >
-          <ChevronLeft color="#006FCB" size={26} />
-          <Text style={{ color: '#006FCB', fontWeight: '700', fontFamily: 'Poppins_700Bold' }}>Voltar</Text>
-        </TouchableOpacity>
-        <View style={styles.container}>{children}</View>
-      </View>
+      <View style={styles.container}>{children}</View>
     </TouchableWithoutFeedback>
-  );
+  </View>
+);
 }
 
 const styles = StyleSheet.create({
