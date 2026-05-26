@@ -304,6 +304,11 @@ export default function CadastroCliente() {
   const senhasDiferentes =
     formData.confirmarSenha.length > 0 && formData.senha !== formData.confirmarSenha;
 
+  const [nomeToucado, setNomeToucado] = useState(false);
+  const nomeIncompleto =
+    nomeToucado && formData.nome.trim().split(/\s+/).length < 2;
+
+
   const updateField = (
     field: keyof typeof formData,
     value: string | boolean,
@@ -359,7 +364,19 @@ export default function CadastroCliente() {
 
   const validateStepOne = () => {
     if (!formData.nome.trim()) {
-      Alert.alert('Campo obrigatório', 'Preencha o nome.');
+      Alert.alert('Campo obrigatório', 'Preencha o nome completo.');
+      return false;
+    }
+    if (formData.nome.trim().split(/\s+/).length < 2) {
+      setNomeToucado(true);
+      return false;
+    }
+    if (formData.nome.trim().split(/\s+/).length < 2) {
+      Alert.alert('Nome inválido', 'Digite seu nome e sobrenome.');
+      return false;
+    }
+    if (formData.nome.trim().split(/\s+/).length < 2) {
+      Alert.alert('Nome inválido', 'Por favor, informe seu nome completo.');
       return false;
     }
     if (!formData.email.trim()) {
@@ -471,12 +488,17 @@ export default function CadastroCliente() {
               <View>
                 <Text style={styles.formTitle}>Dados Pessoais</Text>
                 <FormInput
-                  label="Nome"
-                  placeholder="Digite seu nome"
+                  label="Nome completo"
+                  placeholder="Digite seu nome completo"
                   value={formData.nome}
                   onChange={(value) => updateField('nome', value)}
+                  onBlur={() => setNomeToucado(true)}
+                  helperText={nomeIncompleto ? 'Digite seu nome e sobrenome' : undefined}
                   returnKeyType="next"
-                  onSubmitEditing={() => emailRef.current?.focus()}
+                  onSubmitEditing={() => {
+                    setNomeToucado(true);
+                    emailRef.current?.focus();
+                  }}
                 />
                 <FormInput
                   inputRef={emailRef}

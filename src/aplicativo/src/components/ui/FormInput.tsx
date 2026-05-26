@@ -33,6 +33,7 @@ type FormInputProps = {
   returnKeyType?: ReturnKeyTypeOptions;
   onSubmitEditing?: (e: NativeSyntheticEvent<TextInputSubmitEditingEventData>) => void;
   blurOnSubmit?: boolean;
+  onBlur?: () => void;
 };
 
 export default function FormInput({
@@ -51,6 +52,7 @@ export default function FormInput({
   returnKeyType,
   onSubmitEditing,
   blurOnSubmit,
+  onBlur,
 }: FormInputProps) {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const isSecureField = Boolean(isSecureValue);
@@ -92,6 +94,7 @@ export default function FormInput({
           returnKeyType={returnKeyType}
           onSubmitEditing={onSubmitEditing}
           blurOnSubmit={blurOnSubmit}
+          onBlur={onBlur}
         />
 
         {isSecureField && (
