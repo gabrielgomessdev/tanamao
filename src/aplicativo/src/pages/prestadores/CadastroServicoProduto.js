@@ -16,6 +16,7 @@ import { Ionicons } from '@expo/vector-icons';
 import Titulo from '../../components/Titulo';
 import Header from '../../components/Header';
 import * as ImagePicker from 'expo-image-picker';
+import { cadastrarServico, cadastrarProduto } from '../../services/servicoProdutoService';
 
 function Checkbox({ label, value, onToggle }) {
   return (
@@ -53,17 +54,23 @@ function ScrollPicker({ data, selectedValue, onValueChange, label }) {
       <View style={pickerStyles.scrollContainer}>
         <View style={pickerStyles.selectorLine} pointerEvents="none" />
         <View style={[pickerStyles.selectorLine, { top: ITEM_HEIGHT * 2 }]} pointerEvents="none" />
-        <ScrollView
+        <FlatList
           ref={ref}
+          data={data}
+          keyExtractor={(item) => item}
           showsVerticalScrollIndicator={false}
           snapToInterval={ITEM_HEIGHT}
           decelerationRate="fast"
           onMomentumScrollEnd={handleMomentumEnd}
-          contentOffset={{ y: getIndex(selectedValue) * ITEM_HEIGHT }}
+          getItemLayout={(_, index) => ({
+            length: ITEM_HEIGHT,
+            offset: ITEM_HEIGHT * index,
+            index,
+          })}
+          initialScrollIndex={getIndex(selectedValue)}
           contentContainerStyle={{ paddingVertical: ITEM_HEIGHT }}
-        >
-          {data.map((item) => (
-            <View key={item} style={[pickerStyles.item, { height: ITEM_HEIGHT }]}>
+          renderItem={({ item }) => (
+            <View style={[pickerStyles.item, { height: ITEM_HEIGHT }]}>
               <Text
                 style={[
                   pickerStyles.itemText,
@@ -73,8 +80,8 @@ function ScrollPicker({ data, selectedValue, onValueChange, label }) {
                 {item}
               </Text>
             </View>
-          ))}
-        </ScrollView>
+          )}
+        />
       </View>
     </View>
   );
@@ -150,14 +157,19 @@ export default function CadastroServicoProduto() {
   const [atendOnline, setAtendOnline] = useState(false);
   const [atendDomiciliar, setAtendDomiciliar] = useState(false);
   const [disponivelVenda, setDisponivelVenda] = useState(false);
+  const [quantidade, setQuantidade] = useState('1');
   const [imagem, setImagem] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const duracaoTexto = horas === '00' && minutos === '00'
     ? 'Duracao'
     : `${horas}h ${minutos}min`;
+  const duracaoMinutos = parseInt(horas, 10) * 60 + parseInt(minutos, 10);
+  const precoDecimal = precoRaw ? parseInt(precoRaw, 10) / 100 : 0;
   const handleSelecionarTipo = (valor) => {
     setTipo(prev => (prev === valor ? null : valor));
     if (valor === 'servico') {
       setEstadoProduto('');
+      setQuantidade('1');
     }
     if (valor === 'produto') {
       setHoras('00');
@@ -219,7 +231,8 @@ export default function CadastroServicoProduto() {
       setImagem(uri);
     }
   };
-  const handleCadastrar = () => {
+  const handleCadastrar = async () => {
+    if (isSubmitting) return;
     if (!nome || !tipo) {
       Alert.alert('Erro', 'Preencha o nome e selecione o tipo.');
       return;
@@ -232,15 +245,77 @@ export default function CadastroServicoProduto() {
       Alert.alert('Erro', 'Informe o preco.');
       return;
     }
-    if (tipo === 'produto' && !estadoProduto) {
-      Alert.alert('Erro', 'Selecione o estado do produto.');
-      return;
+    if (tipo === 'produto') {
+      if (!estadoProduto) {
+        Alert.alert('Erro', 'Selecione o estado do produto.');
+        return;
+      }
+      if (!quantidade || parseInt(quantidade, 10) <= 0) {
+        Alert.alert('Erro', 'Informe a quantidade do produto.');
+        return;
+      }
     }
     if (tipo === 'servico' && !atendPresencial && !atendOnline && !atendDomiciliar) {
       Alert.alert('Erro', 'Selecione pelo menos uma modalidade de atendimento.');
       return;
     }
-    Alert.alert('Sucesso', `"${nome}" cadastrado com sucesso!`);
+
+    setIsSubmitting(true);
+
+    try {
+      if (tipo === 'servico') {
+        await cadastrarServico({
+          nome,
+          descricao,
+          ramo: categoriaSelecionada,
+          preco_base: precoDecimal,
+          prazo_alteracao: 0,
+          disponivel: true,
+          duracao_atendimento: duracaoMinutos,
+          modalidade_presencial: atendPresencial,
+          modalidade_online: atendOnline,
+          modalidade_domiciliar: atendDomiciliar,
+          imagem,
+          disponivel_venda: disponivelVenda,
+        });
+      } else {
+        await cadastrarProduto({
+          nome,
+          descricao,
+          categoria: categoriaSelecionada,
+          preco: precoDecimal,
+          quantidade: parseInt(quantidade, 10),
+          estoque: parseInt(quantidade, 10),
+          disponivel: disponivelVenda,
+          estado: estadoProduto,
+          imagem,
+          prazo_alteracao: 0,
+        });
+      }
+
+      Alert.alert('Sucesso', `"${nome}" cadastrado com sucesso!`);
+      setNome('');
+      setCategoriaServicoSelecionada('');
+      setCategoriaProdutoSelecionada('');
+      setTipo(null);
+      setDescricao('');
+      setPrecoRaw('');
+      setHoras('00');
+      setMinutos('00');
+      setEstadoProduto('');
+      setPrecoFixo(false);
+      setOrcamento(false);
+      setAtendPresencial(false);
+      setAtendOnline(false);
+      setAtendDomiciliar(false);
+      setDisponivelVenda(false);
+      setImagem(null);
+      setQuantidade('1');
+    } catch (error) {
+      Alert.alert('Erro', error.message || 'Não foi possível cadastrar.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -370,6 +445,18 @@ export default function CadastroServicoProduto() {
               <Ionicons name="time-outline" size={16} color={tipo === 'servico' ? '#444' : '#aaa'} />
             </TouchableOpacity>
           </View>
+          {tipo === 'produto' && (
+            <View style={[styles.inputRow, { width: '100%', marginBottom: 10 }]}> 
+              <TextInput
+                style={styles.input}
+                placeholder="Quantidade"
+                placeholderTextColor="#444"
+                value={quantidade}
+                onChangeText={(text) => setQuantidade(text.replace(/\D/g, ''))}
+                keyboardType="numeric"
+              />
+            </View>
+          )}
           <TouchableOpacity
             style={[styles.inputRow, tipo !== 'produto' && styles.inputRowDesabilitado]}
             onPress={() => { if (tipo === 'produto') setModalEstadoVisivel(true); }}
