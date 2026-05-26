@@ -1,8 +1,8 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Modal, TouchableOpacity, TouchableWithoutFeedback, TextInput } from 'react-native';
 import { Button, Divider } from 'react-native-paper';
 import { useRoute } from '@react-navigation/native';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { MaterialCommunityIcons, Ionicons } from '@expo/vector-icons';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 
@@ -215,6 +215,20 @@ const DetalhesScreen = ({ navigation }) => {
   }
 };
 
+function abrirModalRecusa(id) {
+  setIdSelecionado(id);
+  setMotivo('');
+  setModalVisible(true);
+}
+
+async function handleSalvar() {
+  if (!motivo.trim()) return alert("Dê uma justificativa ao cliente!");
+    
+  await recusarSolicitacao(item.id, motivo);
+  setModalVisible(false);
+  navigation.goBack();
+}
+
   return (
     <Container>
       <Header />
@@ -251,6 +265,59 @@ const DetalhesScreen = ({ navigation }) => {
             <Divider style={[styles.divisor, { height: 1, marginBottom: 10 }]} />
           </View>
           )}
+
+          <Modal
+                      visible={modalVisible}
+                      transparent={true}
+                      animationType="fade"
+                      onRequestClose={() => setModalVisible(false)}
+                    >
+          
+                      <TouchableWithoutFeedback onPress={() => setModalVisible(false)}>
+                        <View style={styles.overlay}>
+                          <TouchableWithoutFeedback>
+                            <View style={styles.modalContainer}>
+                        
+                              <TouchableOpacity style={styles.closeButton} onPress={() => setModalVisible(false)}>
+                                <Ionicons
+                                  name="close"
+                                  size={22}
+                                  color="#64748B"
+                                />
+                                </TouchableOpacity>
+          
+                                <Text style={styles.modalTitle}>
+                                  Cancelar Solicitação de Serviço
+                                </Text>
+          
+                                <Text style={styles.modalSubtitle}>
+                                  Para cancelar uma solicitação é necessário apresentar uma justificativa ao prestador.
+                                </Text>
+          
+                                <View style={styles.form}>
+                                  <Text style={styles.textLabelInput}>Justifique o cancelamento</Text>
+                                  <TextInput
+                                    style={styles.inputArea}
+                                    placeholder="Descreva a situação que justifica o cancelamento do pedido. Ex: Mudança de tema, cancelamento do evento indisponibilidade da data, demora no aceite do pedido."
+                                    value={motivo}
+                                    onChangeText={setMotivo}
+                                    multiline
+                                    numberOfLines={5}
+                                  />
+                                </View>
+          
+                                <TouchableOpacity
+                                  style={styles.saveButton}
+                                  onPress={handleSalvar}>
+                                  <Text style={styles.saveButtonText}>
+                                    Confirmar cancelamento
+                                  </Text>
+                                </TouchableOpacity>
+                              </View>
+                            </TouchableWithoutFeedback>
+                          </View>
+                        </TouchableWithoutFeedback>
+                      </Modal>
 
         <ScrollView style={{marginBottom: 50}}>
           <View style={styles.sectionMarker}>

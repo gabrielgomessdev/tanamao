@@ -1,8 +1,8 @@
-import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, StyleSheet, ScrollView, Modal, TouchableOpacity, TouchableWithoutFeedback, TextInput } from 'react-native';
 import { Button, Divider } from 'react-native-paper';
 import { useRoute } from '@react-navigation/native';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { MaterialCommunityIcons, Ionicons } from '@expo/vector-icons';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 
@@ -11,7 +11,13 @@ import Header from '../../components/Header';
 import Container from '../../components/Container';
 import Body from '../../components/Body';
 
+import { AceitarSolicitacao, RecusarSolicitacao } from '../../services/solicitacoesRecebidas';
+
 const DetalhesScreen = ({ navigation }) => {
+  const [modalVisible, setModalVisible] = useState(false);
+  const [motivo, setMotivo] = useState('');
+  const [idSelecionado, setIdSelecionado] = useState(null);
+
   const route = useRoute();
 
   const { item } = route.params || {};
@@ -217,6 +223,26 @@ const DetalhesScreen = ({ navigation }) => {
   }
 };
 
+function abrirModalRecusa(id) {
+  setIdSelecionado(id);
+  setMotivo('');
+  setModalVisible(true);
+}
+
+async function handleSalvar() {
+  if (!motivo.trim()) return alert("Dê uma justificativa ao cliente!");
+    
+  await recusarSolicitacao(item.id, motivo);
+  setModalVisible(false);
+  navigation.goBack();
+}
+
+async function handleAceitar() {
+  await AceitarSolicitacao(item.id);
+  alert("Solicitação aceita com sucesso!");
+  navigation.goBack();
+}
+
   return (
     <Container>
       <Header />
@@ -239,7 +265,7 @@ const DetalhesScreen = ({ navigation }) => {
                   style={styles.btnAceitar}
                   mode="contained"
                   uppercase={false}
-                  onPress={() => console.log('Pressed')}>
+                  onPress={handleAceitar}>
                   <MaterialCommunityIcons
                     name="receipt-text-check"
                     size={15}
@@ -253,7 +279,10 @@ const DetalhesScreen = ({ navigation }) => {
                 style={styles.btnRecusar}
                 mode="contained"
                 uppercase={false}
-                onPress={() => console.log('Pressed')}>
+                onPress={() => {
+                  setMotivo('');
+                  setModalVisible(true);
+                }}>
                 <MaterialCommunityIcons
                   name="close-circle-outline"
                   size={15}
@@ -266,6 +295,59 @@ const DetalhesScreen = ({ navigation }) => {
             <Divider style={[styles.divisor, { height: 1, marginBottom: 10 }]} />
           </View>
           )}
+
+          <Modal
+            visible={modalVisible}
+            transparent={true}
+            animationType="fade"
+            onRequestClose={() => setModalVisible(false)}
+          >
+
+            <TouchableWithoutFeedback onPress={() => setModalVisible(false)}>
+              <View style={styles.overlay}>
+                <TouchableWithoutFeedback>
+                  <View style={styles.modalContainer}>
+              
+                    <TouchableOpacity style={styles.closeButton} onPress={() => setModalVisible(false)}>
+                      <Ionicons
+                        name="close"
+                        size={22}
+                        color="#64748B"
+                      />
+                      </TouchableOpacity>
+
+                      <Text style={styles.modalTitle}>
+                        Recusar Solicitação de Serviço
+                      </Text>
+
+                      <Text style={styles.modalSubtitle}>
+                        Para recusar uma solicitação é necessário apresentar uma justificativa ao cliente.
+                      </Text>
+
+                      <View style={styles.form}>
+                        <Text style={styles.textLabelInput}>Justifique a recusa</Text>
+                        <TextInput
+                          style={styles.inputArea}
+                          placeholder="Descreva a situação que impede de atender ao pedido do cliente. Ex: Falta de material, indisponibilidade da data, impossibilidade de cumprir o prazo indicado."
+                          value={motivo}
+                          onChangeText={setMotivo}
+                          multiline
+                          numberOfLines={5}
+                        />
+                      </View>
+
+                      <TouchableOpacity
+                        style={styles.saveButton}
+                        onPress={handleSalvar}>
+                        <Text style={styles.saveButtonText}>
+                          Confirmar recusa
+                        </Text>
+                      </TouchableOpacity>
+                    </View>
+                  </TouchableWithoutFeedback>
+                </View>
+              </TouchableWithoutFeedback>
+            </Modal>
 
         <ScrollView style={{marginBottom: 50}}>
           <View style={styles.sectionMarker}>
@@ -362,7 +444,7 @@ const DetalhesScreen = ({ navigation }) => {
             </View>
           )}
 
-          {item.status == 'recusado' || item.status == 'cancelado' && (
+          {(item.status == 'recusado' || item.status == 'cancelado') && (
             <View>
               <Divider style={styles.divisor}/>
               <View style={styles.elemento}>
@@ -783,6 +865,75 @@ const styles = StyleSheet.create({
     marginTop: 1,
     flexDirection: 'row',
     marginVertical: 3
+  },
+    overlay: {
+    flex: 1,
+    backgroundColor:
+      'rgba(15,23,42,0.45)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 18,
+  },
+
+  modalContainer: {
+    width: '100%',
+    backgroundColor: '#fff',
+    borderRadius: 28,
+    padding: 22,
+  },
+
+  closeButton: {
+    position: 'absolute',
+    top: 14,
+    right: 14,
+    zIndex: 10,
+  },
+
+  modalTitle: {
+    fontSize: 22,
+    fontWeight: '700',
+    color: '#0F172A',
+    marginBottom: 6,
+  },
+
+  modalSubtitle: {
+    fontSize: 14,
+    color: '#64748B',
+    lineHeight: 21,
+    marginBottom: 22,
+  },
+
+  form: {
+    gap: 14,
+  },
+
+  saveButton: {
+    width: '100%',
+    height: 52,
+    borderRadius: 16,
+    backgroundColor: '#1976D2',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 24,
+  },
+
+  saveButtonText: {
+    color: '#fff',
+    fontSize: 15,
+    fontWeight: '700',
+  },
+  textLabelInput: {
+    fontWeight: 'bold',
+    color: '#00A2AD',
+    marginBottom: 5,
+  },
+  inputArea: {
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
+    borderRadius: 8,
+    padding: 10,
+    textAlignVertical: 'top', // Garante que o texto comece no topo no Android
+    height: 100,
   }
 });
 

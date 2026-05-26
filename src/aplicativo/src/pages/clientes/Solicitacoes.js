@@ -9,6 +9,8 @@ import Container from '../../components/Container';
 import Body from '../../components/Body';
 import PesquisaEFiltroSOL from '../../components/FiltroePesquisaSolicitacoes';
 
+import { ExibirSolicitacoesFeitas } from '../../services/solicitacoesFeitas';
+
 const DATA = [
   {
     id: 1,
