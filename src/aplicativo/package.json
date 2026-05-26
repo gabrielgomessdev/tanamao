@@ -6,8 +6,8 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "server": "json-server --watch backend/db.json --host 0.0.0.0 --port 10000",
-    "start-backend": "json-server --watch backend/db.json --port 3000"
+    "server": "npx json-server --watch backend/db.json --host 0.0.0.0 --port 10000",
+    "start-backend": "npx json-server --watch backend/db.json --port 3000"
   },
   "dependencies": {
     "@expo-google-fonts/poppins": "*",
@@ -19,6 +19,7 @@
     "@react-navigation/native-stack": "*",
     "axios": "^1.16.1",
     "expo": "~54.0.33",
+    "expo-constants": "~17.0.3",
     "expo-font": "~14.0.11",
     "expo-image-picker": "~17.0.11",
     "expo-print": "~15.0.8",
