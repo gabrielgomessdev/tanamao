@@ -202,3 +202,34 @@ export const atualizarFotoPerfil = async (
     });
   }
 };
+
+export const alterarSenha = async (
+  usuarioId,
+  senhaAtual,
+  novaSenha
+) => {
+  const response = await fetch(
+    `${API_URL}/usuarios/${usuarioId}`
+  );
+
+  const usuario = await response.json();
+
+  if (usuario.senha !== senhaAtual) {
+    throw new Error('Senha atual incorreta');
+  }
+
+  await fetch(
+    `${API_URL}/usuarios/${usuarioId}`,
+    {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        senha: novaSenha,
+      }),
+    }
+  );
+
+  return true;
+};
