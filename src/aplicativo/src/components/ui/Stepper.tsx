@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
 
   text: {
     fontSize: 13,
-    fontWeight: "600",
+    fontFamily: "Poppins_600SemiBold",
   },
 
   textActive: {

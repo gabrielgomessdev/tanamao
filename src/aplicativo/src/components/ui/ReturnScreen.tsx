@@ -31,7 +31,7 @@ export default function ReturnScreen({
           style={styles.cardButton}
         >
           <ChevronLeft color="#006FCB" size={26} />
-          <Text style={{ color: '#006FCB', fontWeight: '700', fontFamily: 'Poppins_700Bold' }}>Voltar</Text>
+          <Text style={styles.backText}>Voltar</Text>
         </TouchableOpacity>
         <View style={styles.container}>{children}</View>
       </View>
@@ -53,5 +53,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4
+  },
+  backText: {
+    color: '#006FCB',
+    fontFamily: 'Poppins_700Bold',
   },
 });

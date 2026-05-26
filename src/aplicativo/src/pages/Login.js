@@ -97,7 +97,7 @@ const Login = ({ navigation }) => {
 
           <TouchableOpacity
             style={styles.signupButton}
-            onPress={() => navigation.navigate('CadastroCliente')}
+            onPress={() => navigation.navigate('Registro') }
           >
             <Text style={styles.signupText}>
               Não possui uma conta? <Text style={styles.signupLink}>Cadastre-se</Text>
