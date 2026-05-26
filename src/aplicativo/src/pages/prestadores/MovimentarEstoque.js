@@ -26,9 +26,8 @@ import {
 
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { Ionicons } from '@expo/vector-icons';
+import HomeHeader from '../../components/home/HomeHeader';
 
-import Titulo from '../../components/Titulo';
-import Header from '../../components/Header';
 
 const Select = ({ label, value, options, onChange }) => {
   const [open, setOpen] = useState(false);
@@ -165,66 +164,74 @@ const MovimentarEstoque = ({
   };
 
   const handleMovimentar =
-  async () => {
-    if (!tipo || !nome || !local || !estoque) {
-      Alert.alert(
-        'Campos obrigatórios',
-        'Preencha os campos obrigatórios para continuar.'
-      );
+    async () => {
+      if (!tipo || !nome || !local || !estoque) {
+        Alert.alert(
+          'Campos obrigatórios',
+          'Preencha os campos obrigatórios para continuar.'
+        );
 
-      return;
-    }
+        return;
+      }
 
-    try {
-      await registrarMovimentacao({
-        tipo,
+      try {
+        await registrarMovimentacao({
+          tipo,
 
-        produto: nome,
+          produto: nome,
 
-        quantidade: Number(
-          estoque
-        ),
+          quantidade: Number(
+            estoque
+          ),
 
-        local,
+          local,
 
-        observacao: obs,
+          observacao: obs,
 
-        data: data.toLocaleDateString(
-          'pt-BR'
-        ),
-      });
+          data: data.toLocaleDateString(
+            'pt-BR'
+          ),
+        });
 
-      Alert.alert(
-        'Sucesso',
-        `Movimentação de estoque registrada com sucesso.`,
-        [
-          {
-            text: 'OK',
-            onPress: () =>
-              navigation.goBack(),
-          },
-        ]
-      );
-    } catch (error) {
-      console.log(error);
+        Alert.alert(
+          'Sucesso',
+          `Movimentação de estoque registrada com sucesso.`,
+          [
+            {
+              text: 'OK',
+              onPress: () =>
+                navigation.goBack(),
+            },
+          ]
+        );
+      } catch (error) {
+        console.log(error);
 
-      Alert.alert(
-        'Erro',
-        'Não foi possível registrar a movimentação.'
-      );
-    }
-  };
+        Alert.alert(
+          'Erro',
+          'Não foi possível registrar a movimentação.'
+        );
+      }
+    };
 
   return (
-    <View style={styles.screen}>
-      <Header mostrarVoltar />
+    <View style={styles.page}>
+      <View style={styles.fixedHeader}>
+        <View style={styles.headerContent}>
+          <HomeHeader />
+        </View>
 
-      <Titulo title="Movimentar estoque" />
+        <View style={styles.titleContainer}>
+          <Text style={styles.title}>
+            Movimentar estoque
+          </Text>
+        </View>
+      </View>
 
       <ScrollView
-        showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={styles.container}>
+        style={{ flex: 1 }}
+        contentContainerStyle={styles.container}
+        showsVerticalScrollIndicator={false}>
         <View style={styles.infoCard}>
           <Text style={styles.infoTitle}>
             Movimentação de estoque
@@ -504,7 +511,44 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
   },
 
+
+  page: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+  },
+
+  fixedHeader: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    zIndex: 999,
+    backgroundColor: '#FFFFFF',
+  },
+
+  headerContent: {
+    paddingHorizontal: 24,
+    paddingTop: 42,
+    paddingBottom: 12,
+    backgroundColor: '#FFFFFF',
+  },
+
+  titleContainer: {
+    width: '100%',
+    backgroundColor: '#00A2AD',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 10,
+  },
+
+  title: {
+    color: '#FFFFFF',
+    fontSize: 22,
+    fontWeight: 'bold',
+  },
+
   container: {
+    paddingTop: 220,
     paddingHorizontal: 10,
     paddingBottom: 30,
   },

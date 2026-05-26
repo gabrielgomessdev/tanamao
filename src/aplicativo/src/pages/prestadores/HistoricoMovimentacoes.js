@@ -20,8 +20,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 
-import Header from '../../components/Header';
-import Titulo from '../../components/Titulo';
+import HomeHeader from '../../components/home/HomeHeader';
 import PesquisaFiltro from '../../components/PesquisaFiltro';
 
 const HistoricoMovimentacoes = () => {
@@ -365,10 +364,18 @@ const HistoricoMovimentacoes = () => {
   };
 
   return (
-    <View style={styles.screen}>
-      <Header mostrarVoltar />
+    <View style={styles.page}>
+      <View style={styles.fixedHeader}>
+        <View style={styles.headerContent}>
+          <HomeHeader />
+        </View>
 
-      <Titulo title="Histórico de movimentações" />
+        <View style={styles.titleContainer}>
+          <Text style={styles.title}>
+            Histórico de movimentações
+          </Text>
+        </View>
+      </View>
 
       <Text style={styles.subtitle}>
         Histórico de entradas e saídas
@@ -490,11 +497,52 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
   },
 
+  page: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+  },
+
+  fixedHeader: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    zIndex: 999,
+    backgroundColor: '#FFFFFF',
+  },
+
+  headerContent: {
+    paddingHorizontal: 24,
+    paddingTop: 42,
+    paddingBottom: 12,
+    backgroundColor: '#FFFFFF',
+  },
+
+  titleContainer: {
+    width: '100%',
+    backgroundColor: '#00A2AD',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 10,
+  },
+
+  title: {
+    color: '#FFFFFF',
+    fontSize: 22,
+    fontWeight: 'bold',
+  },
+
+  container: {
+    paddingTop: 200,
+    paddingHorizontal: 10,
+    paddingBottom: 30,
+  },
+
   subtitle: {
     fontSize: 15,
     textAlign: 'center',
     color: '#64748B',
-    paddingTop: 22,
+    paddingTop: 200,
     paddingBottom: 18,
     paddingHorizontal: 30,
     lineHeight: 22,
