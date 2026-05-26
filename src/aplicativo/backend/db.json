@@ -13,6 +13,120 @@
       "tipo": "prestador"
     }
   ],
+  "categorias": [
+    {
+      "id": 1,
+      "nome": "Eletricista",
+      "slug": "eletricista",
+      "fixada": true,
+      "ordem": 1,
+      "ativa": true
+    },
+    {
+      "id": 2,
+      "nome": "Encanador",
+      "slug": "encanador",
+      "fixada": true,
+      "ordem": 2,
+      "ativa": true
+    },
+    {
+      "id": 3,
+      "nome": "Pintor",
+      "slug": "pintor",
+      "fixada": true,
+      "ordem": 3,
+      "ativa": true
+    },
+    {
+      "id": 4,
+      "nome": "Diarista",
+      "slug": "diarista",
+      "fixada": true,
+      "ordem": 4,
+      "ativa": true
+    },
+    {
+      "id": 5,
+      "nome": "Manicure",
+      "slug": "manicure",
+      "fixada": true,
+      "ordem": 5,
+      "ativa": true
+    },
+    {
+      "id": 6,
+      "nome": "Cabeleireiro",
+      "slug": "cabeleireiro",
+      "fixada": true,
+      "ordem": 6,
+      "ativa": true
+    },
+    {
+      "id": 7,
+      "nome": "Designer",
+      "slug": "designer",
+      "fixada": true,
+      "ordem": 7,
+      "ativa": true
+    },
+    {
+      "id": 8,
+      "nome": "Pedreiro",
+      "slug": "pedreiro",
+      "fixada": true,
+      "ordem": 8,
+      "ativa": true
+    },
+    {
+      "id": 9,
+      "nome": "Outros",
+      "slug": "outros",
+      "fixada": true,
+      "ordem": 9,
+      "ativa": true
+    },
+    {
+      "id": 10,
+      "nome": "Jardineiro",
+      "slug": "jardineiro",
+      "fixada": false,
+      "ordem": 10,
+      "ativa": true
+    },
+    {
+      "id": 11,
+      "nome": "Marceneiro",
+      "slug": "marceneiro",
+      "fixada": false,
+      "ordem": 11,
+      "ativa": true
+    },
+    {
+      "id": 12,
+      "nome": "Chaveiro",
+      "slug": "chaveiro",
+      "fixada": false,
+      "ordem": 12,
+      "ativa": true
+    },
+    {
+      "id": 13,
+      "nome": "Montador de moveis",
+      "slug": "montador-de-moveis",
+      "fixada": false,
+      "ordem": 13,
+      "ativa": true
+    },
+    {
+      "id": 14,
+      "nome": "Assistencia tecnica",
+      "slug": "assistencia-tecnica",
+      "fixada": false,
+      "ordem": 14,
+      "ativa": true
+    }
+  ],
   "clientes": [],
   "prestadores": [],
   "prestadoresPF": [],
