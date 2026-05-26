@@ -15,6 +15,8 @@ CREATE TABLE Usuario (
 CREATE TABLE Cliente (
     id_cliente INT PRIMARY KEY,
     cpf VARCHAR(14),
+    cidade VARCHAR(150),
+    estado CHAR(2),
     FOREIGN KEY (id_cliente) REFERENCES Usuario(id)
 );
 
