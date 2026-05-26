@@ -2,15 +2,19 @@
   "usuarios": [
     {
       "id": 1,
+      "nome": "Cliente Exemplo",
       "email": "cliente@email.com",
       "senha": "123",
-      "tipo": "cliente"
+      "tipo": "cliente",
+      "dataCadastro": "2026-05-19T10:00:00"
     },
     {
       "id": 2,
+      "nome": "Prestador Exemplo",
       "email": "prestador@email.com",
       "senha": "123",
-      "tipo": "prestador"
+      "tipo": "prestador",
+      "dataCadastro": "2026-05-14T10:00:00"
     }
   ],
   "categorias": [

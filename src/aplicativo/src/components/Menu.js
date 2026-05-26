@@ -27,6 +27,7 @@ import LocaisEstoque from '../pages/prestadores/LocaisEstoque';
 import MovimentarEstoque from '../pages/prestadores/MovimentarEstoque';
 import HistoricoMovimentacoes from '../pages/prestadores/HistoricoMovimentacoes';
 import CadastroServicoProduto from '../pages/prestadores/CadastroServicoProduto';
+import MeuPerfil from '../pages/MeuPerfil';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -72,12 +73,11 @@ const tabConfig = {
   BuscarCliente: { icon: Search, label: 'Buscar' },
   SolicitacoesFeitas: { icon: Handshake, label: 'Pedidos' },
   Favoritos: { icon: Heart, label: 'Favoritos' },
-  MenuCliente: { icon: Menu, label: 'Menu' },
   HomePrestador: { icon: House, label: 'Inicio' },
   Gerenciar: { icon: Settings, label: 'Gerenciar' },
   SolicitacoesRecebidas: { icon: ClipboardList, label: 'Pedidos' },
   Negocio: { icon: BriefcaseBusiness, label: 'Negocio' },
-  MenuPrestador: { icon: Menu, label: 'Menu' },
+  MeuPerfil: { icon: Menu, label: 'Menu' },
 };
 
 function TabIcon({ routeName, focused }) {
@@ -157,16 +157,7 @@ const MenuInferior = () => {
             component={SolicitacoesFeitas}
           />
           <Tab.Screen name="Favoritos" component={Favoritos} />
-          <Tab.Screen
-            name="MenuCliente"
-            component={EmptyTabScreen}
-            listeners={({ navigation }) => ({
-              tabPress: (event) => {
-                event.preventDefault();
-                navigation.navigate('MeuPerfil');
-              },
-            })}
-          />
+          <Tab.Screen name="MeuPerfil" component={MeuPerfil} />
         </>
       ) : (
         <>
@@ -187,16 +178,7 @@ const MenuInferior = () => {
             component={SolicitacoesRecebidas}
           />
           <Tab.Screen name="Negocio" component={NegocioStack} />
-          <Tab.Screen
-            name="MenuPrestador"
-            component={EmptyTabScreen}
-            listeners={({ navigation }) => ({
-              tabPress: (event) => {
-                event.preventDefault();
-                navigation.navigate('MeuPerfil');
-              },
-            })}
-          />
+          <Tab.Screen name="MeuPerfil" component={MeuPerfil} />
         </>
       )}
     </Tab.Navigator>
