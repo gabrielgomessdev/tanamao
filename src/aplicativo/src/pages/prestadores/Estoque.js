@@ -15,8 +15,7 @@ import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing'
 //import * as FileSystem from 'expo-file-system';
 
-import Titulo from '../../components/Titulo';
-import Header from '../../components/Header';
+import HomeHeader from '../../components/home/HomeHeader';
 import PesquisaFiltro from '../../components/PesquisaFiltro';
 import ListaEstoque from '../../components/ListaEstoque';
 
@@ -367,11 +366,20 @@ const Estoque = () => {
 
   return (
     <Pressable
-      style={styles.container}
+      style={styles.page}
       onPress={() => setMenuAberto(false)}>
-      <Header mostrarVoltar />
 
-      <Titulo title="Estoque" />
+      <View style={styles.fixedHeader}>
+        <View style={styles.headerContent}>
+          <HomeHeader />
+        </View>
+
+        <View style={styles.titleContainer}>
+          <Text style={styles.title}>
+            Estoque
+          </Text>
+        </View>
+      </View>
 
       <Text style={styles.subtitle}>
         Nome do estabelecimento
@@ -540,9 +548,45 @@ const Estoque = () => {
 export default Estoque;
 
 const styles = StyleSheet.create({
-  container: {
+  page: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
+  },
+
+  fixedHeader: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    zIndex: 999,
+    backgroundColor: '#FFFFFF',
+  },
+
+  headerContent: {
+    paddingHorizontal: 24,
+    paddingTop: 42,
+    paddingBottom: 12,
+    backgroundColor: '#FFFFFF',
+  },
+
+  titleContainer: {
+    width: '100%',
+    backgroundColor: '#00A2AD',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 10,
+  },
+
+  title: {
+    color: '#FFFFFF',
+    fontSize: 22,
+    fontWeight: 'bold',
+  },
+
+  container: {
+    paddingTop: 220,
+    paddingHorizontal: 10,
+    paddingBottom: 30,
   },
 
   content: {
@@ -553,7 +597,7 @@ const styles = StyleSheet.create({
   subtitle: {
     fontSize: 16,
     textAlign: 'center',
-    paddingTop: 30,
+    paddingTop: 200,
     fontWeight: 'bold',
     color: '#5B6470',
   },
