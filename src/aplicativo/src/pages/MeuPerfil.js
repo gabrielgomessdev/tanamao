@@ -11,6 +11,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
+import axios from 'axios';
 
 import { Avatar } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
@@ -20,6 +21,16 @@ import * as ImagePicker from 'expo-image-picker';
 
 import HomeHeader from '../components/home/HomeHeader';
 import BotaoOpcoes from '../components/BotaoOpcoes';
+
+import {
+  atualizarPerfil,
+  atualizarFotoPerfil,
+} from '../services/perfilService';
+
+import {
+  formatarTelefone,
+  buscarEnderecoPorCEP,
+} from '../services/utils';
 
 const MeuPerfil = () => {
   const navigation = useNavigation();
@@ -31,7 +42,7 @@ const MeuPerfil = () => {
     telefone: '',
     email: '',
     tipo: '',
-    dataCadastro: '',
+    data_cadastro: '',
     foto: '',
     endereco: {
       cep: '',
@@ -61,28 +72,62 @@ const MeuPerfil = () => {
     try {
       const storage = await AsyncStorage.getItem('@usuario');
 
-      if (storage) {
-        const user = JSON.parse(storage);
-
-        setUsuario({
-          nome: user.nome || '',
-          telefone: user.telefone || '',
-          email: user.email || '',
-          tipo: user.tipo || '',
-          dataCadastro: user.dataCadastro || '',
-          foto: user.foto || '',
-          endereco: {
-            cep: user.endereco?.cep || '',
-            rua: user.endereco?.rua || '',
-            numero: user.endereco?.numero || '',
-            bairro: user.endereco?.bairro || '',
-            cidade: user.endereco?.cidade || '',
-            uf: user.endereco?.uf || '',
-          },
-        });
-
-        setAvaliacao(user.avaliacao || 0);
+      if (!storage) {
+        return;
       }
+
+      const userLogado = JSON.parse(storage);
+
+      const responseUsuario = await fetch(
+        `http://pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4.onrender.com/usuarios/${userLogado.id}`
+      );
+
+      const usuarioBase = await responseUsuario.json();
+
+      let dadosComplementares = {};
+
+      if (usuarioBase.tipo === 'cliente') {
+        const responseCliente = await fetch(
+          `http://pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4.onrender.com/clientes?id_usuario=${usuarioBase.id}`
+        );
+
+        const cliente = await responseCliente.json();
+
+        dadosComplementares = cliente[0] || {};
+      }
+
+      if (usuarioBase.tipo === 'prestador') {
+        const responsePrestador = await fetch(
+          `http://pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4.onrender.com/prestadores?id_usuario=${usuarioBase.id}`
+        );
+
+        const prestador = await responsePrestador.json();
+
+        dadosComplementares = prestador[0] || {};
+      }
+
+      setUsuario({
+        nome: usuarioBase.nome || '',
+        email: usuarioBase.email || '',
+        telefone: usuarioBase.telefone || '',
+        tipo: usuarioBase.tipo || '',
+        data_cadastro:
+          usuarioBase.data_cadastro ||
+          usuarioBase.data_cadastro ||
+          '',
+
+        foto: dadosComplementares.foto || '',
+
+        endereco: {
+          cidade: dadosComplementares.cidade || '',
+          uf: dadosComplementares.estado || '',
+        },
+
+        cpf: dadosComplementares.cpf || '',
+        cnpj: dadosComplementares.cnpj || '',
+
+      });
+
     } catch (error) {
       console.log(error);
     }
@@ -138,16 +183,19 @@ const MeuPerfil = () => {
           return Alert.alert('Preencha todos os campos');
         }
 
-        if (!validarEmail(usuario.email)) {
-          return Alert.alert('E-mail inválido');
-        }
-
         console.log({
           nome: usuario.nome,
           email: usuario.email,
           assunto,
           mensagem,
         });
+
+        setModal(null);
+
+        return Alert.alert(
+          'Suporte',
+          'Mensagem enviada com sucesso'
+        );
       }
 
       if (modal === 'excluir') {
@@ -182,19 +230,40 @@ const MeuPerfil = () => {
         return;
       }
 
+      const storage = await AsyncStorage.getItem('@usuario');
+
+      if (!storage) {
+        return Alert.alert('Usuário não encontrado');
+      }
+
+      const userLogado = JSON.parse(storage);
+
+      await atualizarPerfil(userLogado.id, usuario);
+
+      const usuarioAtualizado = {
+        ...userLogado,
+        ...usuario,
+      };
+
       await AsyncStorage.setItem(
         '@usuario',
-        JSON.stringify({
-          ...usuario,
-          avaliacao,
-        })
+        JSON.stringify(usuarioAtualizado)
       );
 
       setModal(null);
 
-      Alert.alert('Dados atualizados com sucesso');
+      Alert.alert(
+        'Sucesso',
+        'Dados atualizados com sucesso'
+      );
+
     } catch (error) {
       console.log(error);
+
+      Alert.alert(
+        'Erro',
+        'Não foi possível atualizar o perfil'
+      );
     }
   };
 
@@ -233,6 +302,17 @@ const MeuPerfil = () => {
       if (!resultado.canceled) {
         const imagemBase64 = `data:image/jpeg;base64,${resultado.assets[0].base64}`;
 
+        const storage =
+          await AsyncStorage.getItem('@usuario');
+
+        const userLogado = JSON.parse(storage);
+
+        await atualizarFotoPerfil(
+          userLogado.id,
+          userLogado.tipo,
+          imagemBase64
+        );
+
         const usuarioAtualizado = {
           ...usuario,
           foto: imagemBase64,
@@ -243,8 +323,8 @@ const MeuPerfil = () => {
         await AsyncStorage.setItem(
           '@usuario',
           JSON.stringify({
-            ...usuarioAtualizado,
-            avaliacao,
+            ...userLogado,
+            foto: imagemBase64,
           })
         );
 
@@ -259,6 +339,55 @@ const MeuPerfil = () => {
       Alert.alert(
         'Erro',
         'Não foi possível selecionar a imagem'
+      );
+    }
+  };
+
+  const formatarCEP = (value) => {
+    return value
+      .replace(/\D/g, '')
+      .replace(/^(\d{5})(\d)/, '$1-$2')
+      .slice(0, 9);
+  };
+
+  const buscarCEP = async (cepDigitado) => {
+    try {
+      const cepLimpo = cepDigitado.replace(/\D/g, '');
+
+      if (cepLimpo.length !== 8) {
+        return;
+      }
+
+      const response = await fetch(
+        `https://viacep.com.br/ws/${cepLimpo}/json/`
+      );
+
+      const data = await response.json();
+
+      console.log(data);
+
+      if (data.erro) {
+        Alert.alert('CEP não encontrado');
+        return;
+      }
+
+      setUsuario((prev) => ({
+        ...prev,
+        endereco: {
+          ...prev.endereco,
+          cep: formatarCEP(cepDigitado),
+          rua: data.logradouro || '',
+          bairro: data.bairro || '',
+          cidade: data.localidade || '',
+          uf: data.uf || '',
+        },
+      }));
+    } catch (error) {
+      console.log(error);
+
+      Alert.alert(
+        'Erro',
+        'Não foi possível buscar o CEP'
       );
     }
   };
@@ -332,7 +461,7 @@ const MeuPerfil = () => {
 
           <View style={styles.avaliacaodataItem}>
             <Text style={styles.avaliacaodataValor}>
-              {formatarData(usuario.dataCadastro)}
+              {formatarData(usuario.data_cadastro)}
             </Text>
 
             <Text style={styles.avaliacaodataLabel}>
@@ -455,7 +584,7 @@ const MeuPerfil = () => {
                       onChangeText={(text) =>
                         setUsuario({
                           ...usuario,
-                          telefone: text,
+                          telefone: formatarTelefone(text),
                         })
                       }
                     />
@@ -469,15 +598,25 @@ const MeuPerfil = () => {
                     <TextInput
                       style={styles.input}
                       value={usuario.endereco.cep}
-                      onChangeText={(text) =>
-                        setUsuario({
-                          ...usuario,
+                      keyboardType="numeric"
+                      maxLength={9}
+                      onChangeText={(text) => {
+                        const cepFormatado = formatarCEP(text);
+
+                        setUsuario((prev) => ({
+                          ...prev,
                           endereco: {
-                            ...usuario.endereco,
-                            cep: text,
+                            ...prev.endereco,
+                            cep: cepFormatado,
                           },
-                        })
-                      }
+                        }));
+
+                        if (
+                          cepFormatado.replace(/\D/g, '').length === 8
+                        ) {
+                          buscarCEP(cepFormatado);
+                        }
+                      }}
                     />
                   </View>
 

@@ -6,7 +6,8 @@
       "email": "cliente@email.com",
       "senha": "123",
       "tipo": "cliente",
-      "dataCadastro": "2026-05-19T10:00:00"
+      "data_cadastro": "2026-05-19T10:00:00",
+      "telefone": "(12) 34567-8900"
     },
     {
       "id": 2,
@@ -14,7 +15,7 @@
       "email": "prestador@email.com",
       "senha": "123",
       "tipo": "prestador",
-      "dataCadastro": "2026-05-14T10:00:00"
+      "data_cadastro": "2026-05-14T10:00:00"
     }
   ],
   "categorias": [
@@ -131,7 +132,19 @@
       "ativa": true
     }
   ],
-  "clientes": [],
+  "clientes": [
+    {
+      "id_usuario": 1,
+      "cidade": "Contagem",
+      "estado": "MG",
+      "cep": "",
+      "rua": "",
+      "numero": "",
+      "bairro": "",
+      "foto": "",
+      "id": 1
+    }
+  ],
   "prestadores": [],
   "prestadoresPF": [],
   "prestadoresPJ": [],
@@ -146,7 +159,6 @@
   "ordensServico": [],
   "itensSolicitacao": [],
   "avaliacoesServico": [],
-
   "locaisEstoque": [
     {
       "id": 1,
@@ -154,7 +166,7 @@
       "descricao": "Armazém central",
       "endereco": "Sem endereço",
       "ativo": true,
-      "dataCadastro": "2026-05-19T10:00:00",
+      "data_cadastro": "2026-05-19T10:00:00",
       "observacao": "",
       "estoque": 301
     },
@@ -163,7 +175,7 @@
       "endereco": "Oiapoque - BH",
       "observacao": "Box 62",
       "ativo": true,
-      "dataCadastro": "2026-05-19T17:06:08.724Z",
+      "data_cadastro": "2026-05-19T17:06:08.724Z",
       "id": 2,
       "estoque": 1001
     },
@@ -172,7 +184,7 @@
       "endereco": "BR 040, km 521, Kennedy, Contagem/MG",
       "observacao": "Ceasa",
       "ativo": true,
-      "dataCadastro": "2026-05-19T19:59:15.253Z",
+      "data_cadastro": "2026-05-19T19:59:15.253Z",
       "id": 3,
       "estoque": 50
     },
@@ -181,14 +193,12 @@
       "endereco": "",
       "observacao": "",
       "ativo": true,
-      "dataCadastro": "2026-05-19T20:04:20.924Z",
+      "data_cadastro": "2026-05-19T20:04:20.924Z",
       "id": 4,
       "estoque": 200
     }
   ],
-
   "estoque": [],
-
   "movimentacoesEstoque": [
     {
       "tipo": "Entrada",
@@ -236,7 +246,6 @@
       "id": 1779221158500
     }
   ],
-
   "contas": [],
   "contasReceber": [],
   "contasPagar": [],
