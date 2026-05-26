@@ -66,7 +66,6 @@ const styles = StyleSheet.create({
     },
     cardTitle: {
       fontSize: 22,
-      fontWeight: '700',
       color: '#fff',
       fontFamily: 'Poppins_700Bold',
     },

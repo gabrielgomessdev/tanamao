@@ -1,15 +1,23 @@
-import React, { useState, useEffect } from 'react';
-import { View, Text } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Text, View, StyleSheet } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import {
+  BriefcaseBusiness,
+  ClipboardList,
+  Heart,
+  House,
+  Menu,
+  Search,
+  Settings,
+  Handshake,
+} from 'lucide-react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import HomeCliente from '../pages/clientes/Home';
 import Favoritos from '../pages/clientes/Favoritos';
 import SolicitacoesFeitas from '../pages/clientes/Solicitacoes';
-import CadastroCliente from '../pages/clientes/CadastroCliente';
 import HomePrestador from '../pages/prestadores/Home';
 import Gerenciar from '../pages/prestadores/Gerenciamento';
 import SolicitacoesRecebidas from '../pages/prestadores/Solicitacoes';
@@ -23,11 +31,18 @@ import CadastroServicoProduto from '../pages/prestadores/CadastroServicoProduto'
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 
+function EmptyTabScreen() {
+  return <View style={styles.emptyScreen} />;
+}
+
 function HomePrestadorStack() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
-    <Stack.Screen name="HomePrestadorInicial" component={HomePrestador} /> 
-    <Stack.Screen name="CadastroServicoProduto" component={CadastroServicoProduto} />
+      <Stack.Screen name="HomePrestadorInicial" component={HomePrestador} />
+      <Stack.Screen
+        name="CadastroServicoProduto"
+        component={CadastroServicoProduto}
+      />
     </Stack.Navigator>
   );
 }
@@ -39,26 +54,53 @@ function NegocioStack() {
       <Stack.Screen name="Estoque" component={Estoque} />
       <Stack.Screen name="LocaisEstoque" component={LocaisEstoque} />
       <Stack.Screen name="MovimentarEstoque" component={MovimentarEstoque} />
-      <Stack.Screen name="HistoricoMovimentacoes" component={HistoricoMovimentacoes} />
-      <Stack.Screen name="CadastroServicoProduto" component={CadastroServicoProduto} />
+      <Stack.Screen
+        name="HistoricoMovimentacoes"
+        component={HistoricoMovimentacoes}
+      />
+      <Stack.Screen
+        name="CadastroServicoProduto"
+        component={CadastroServicoProduto}
+      />
       <Stack.Screen name="Gerenciamento" component={Gerenciar} />
     </Stack.Navigator>
   );
 }
 
 const tabConfig = {
-  HomeCliente: { icon: 'home', label: 'Início' },
-  SolicitacoesFeitas: { icon: 'cart', label: 'Solicitações' },
-  Favoritos: { icon: 'heart', label: 'Favoritos' },
-  HomePrestador: { icon: 'home', label: 'Início' },
-  Gerenciar: { icon: 'chart-pie', label: 'Gerenciar' },
-  SolicitacoesRecebidas: { icon: 'note-text', label: 'Solicitações' },
-  Negocio: { icon: 'store', label: 'Negócio' },
-  CadastroCliente: { icon: 'account-circle', label: 'CadastroCliente' },
+  HomeCliente: { icon: House, label: 'Inicio' },
+  BuscarCliente: { icon: Search, label: 'Buscar' },
+  SolicitacoesFeitas: { icon: Handshake, label: 'Pedidos' },
+  Favoritos: { icon: Heart, label: 'Favoritos' },
+  MenuCliente: { icon: Menu, label: 'Menu' },
+  HomePrestador: { icon: House, label: 'Inicio' },
+  Gerenciar: { icon: Settings, label: 'Gerenciar' },
+  SolicitacoesRecebidas: { icon: ClipboardList, label: 'Pedidos' },
+  Negocio: { icon: BriefcaseBusiness, label: 'Negocio' },
+  MenuPrestador: { icon: Menu, label: 'Menu' },
 };
+
+function TabIcon({ routeName, focused }) {
+  const config = tabConfig[routeName] || { icon: Menu, label: routeName };
+  const IconComponent = config.icon;
+  const color = focused ? '#0A78D1' : '#5F6875';
+
+  return (
+    <View style={styles.tabContent}>
+      <IconComponent size={26} color={color} strokeWidth={2.1} />
+      <Text
+        style={[styles.tabLabel, focused && styles.tabLabelActive]}
+        numberOfLines={1}
+      >
+        {config.label}
+      </Text>
+    </View>
+  );
+}
 
 const MenuInferior = () => {
   const [tipoUser, setTipoUser] = useState(null);
+  const insets = useSafeAreaInsets();
 
   useEffect(() => {
     const obterPerfil = async () => {
@@ -68,76 +110,121 @@ const MenuInferior = () => {
         setTipoUser(user.tipo);
       }
     };
+
     obterPerfil();
   }, []);
 
-  const insets = useSafeAreaInsets();
-
-  if (!tipoUser) return null;
+  if (!tipoUser) {
+    return null;
+  }
 
   return (
     <Tab.Navigator
-      screenOptions={({ route }) => {
-        const config = tabConfig[route.name] || {
-          icon: 'circle',
-          label: route.name,
-        };
-
-        return {
-          headerShown: false,
-          tabBarStyle: {
-            backgroundColor: '#093A6B',
-            height: 60 + insets.bottom,
-            paddingBottom: insets.bottom,
-          },
-          tabBarItemStyle: {
-            justifyContent: 'center',
-            alignItems: 'center',
-          },
-          tabBarIconStyle: {
-            marginTop: 9,
-          },
-          tabBarActiveTintColor: '#fff',
-          tabBarInactiveTintColor: '#B0C4DE',
-          tabBarShowLabel: false,
-          tabBarIcon: ({ focused }) => (
-            <View style={{ alignItems: 'center' }}>
-              <MaterialCommunityIcons
-                name={config.icon}
-                size={focused ? 32 : 26}
-                color={focused ? '#fff' : '#B0C4DE'}
-              />
-              {focused && (
-                <Text style={{ color: '#fff', fontSize: 11 }}>
-                  {config.label}
-                </Text>
-              )}
-            </View>
-          ),
-        };
-      }}
+      screenOptions={({ route }) => ({
+        headerShown: false,
+        tabBarShowLabel: false,
+        tabBarHideOnKeyboard: true,
+        tabBarStyle: {
+          height: 78 + insets.bottom,
+          paddingTop: 16,
+          paddingBottom: Math.max(insets.bottom, 8),
+          paddingHorizontal: 12,
+          backgroundColor: '#FFFFFF',
+          borderTopWidth: 1,
+          borderTopColor: '#E6E9EF',
+          elevation: 10,
+          shadowColor: '#000',
+          shadowOpacity: 0.05,
+          shadowRadius: 8,
+          shadowOffset: { width: 0, height: -2 },
+        },
+        tabBarItemStyle: {
+          justifyContent: 'center',
+          alignItems: 'center',
+          paddingHorizontal: 0,
+        },
+        tabBarIcon: ({ focused }) => (
+          <TabIcon routeName={route.name} focused={focused} />
+        ),
+      })}
     >
       {tipoUser === 'cliente' ? (
         <>
           <Tab.Screen name="HomeCliente" component={HomeCliente} />
-          <Tab.Screen name="SolicitacoesFeitas" component={SolicitacoesFeitas} />
+          <Tab.Screen name="BuscarCliente" component={HomeCliente} />
+          <Tab.Screen
+            name="SolicitacoesFeitas"
+            component={SolicitacoesFeitas}
+          />
           <Tab.Screen name="Favoritos" component={Favoritos} />
+          <Tab.Screen
+            name="MenuCliente"
+            component={EmptyTabScreen}
+            listeners={({ navigation }) => ({
+              tabPress: (event) => {
+                event.preventDefault();
+                navigation.navigate('MeuPerfil');
+              },
+            })}
+          />
         </>
       ) : (
         <>
-          <Tab.Screen name="HomePrestador" component={HomePrestadorStack}
+          <Tab.Screen
+            name="HomePrestador"
+            component={HomePrestadorStack}
             listeners={({ navigation }) => ({
               tabPress: () => {
-                navigation.navigate('HomePrestador', { screen: 'HomePrestadorInicial' });
+                navigation.navigate('HomePrestador', {
+                  screen: 'HomePrestadorInicial',
+                });
               },
-            })} />      
+            })}
+          />
           <Tab.Screen name="Gerenciar" component={Gerenciar} />
-          <Tab.Screen name="SolicitacoesRecebidas" component={SolicitacoesRecebidas} />
+          <Tab.Screen
+            name="SolicitacoesRecebidas"
+            component={SolicitacoesRecebidas}
+          />
           <Tab.Screen name="Negocio" component={NegocioStack} />
+          <Tab.Screen
+            name="MenuPrestador"
+            component={EmptyTabScreen}
+            listeners={({ navigation }) => ({
+              tabPress: (event) => {
+                event.preventDefault();
+                navigation.navigate('MeuPerfil');
+              },
+            })}
+          />
         </>
       )}
     </Tab.Navigator>
   );
 };
+
+const styles = StyleSheet.create({
+  emptyScreen: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+  },
+  tabContent: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 4,
+    width: 68,
+  },
+  tabLabel: {
+    width: '100%',
+    fontSize: 11,
+    lineHeight: 13,
+    color: '#5F6875',
+    fontFamily: 'Poppins_600SemiBold',
+    textAlign: 'center',
+  },
+  tabLabelActive: {
+    color: '#0A78D1',
+  },
+});
 
 export default MenuInferior;
