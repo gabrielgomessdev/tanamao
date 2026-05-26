@@ -25,9 +25,12 @@ import {
   Wrench,
   Zap,
 } from 'lucide-react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { TinyCategory } from '../../components/home/Category';
 import HomeHeader from '../../components/home/HomeHeader';
+import ServiceCard from '../../components/home/ServiceCard';
+import { API_URL } from '../../services/api';
 import { listarCategorias } from '../../services/categoriasService';
 
 const CATEGORIAS_FALLBACK = [
@@ -54,6 +57,28 @@ const SERVICOS_REFORMAS = [
   { id: 4, titulo: 'Eletricista', empreendedor: 'Empreendedor A' },
 ];
 
+const RECOMMENDATION_FALLBACK = [
+  'Eletricista',
+  'Encanador',
+  'Pintor',
+  'Diarista',
+  'Manicure',
+  'Cabeleireiro',
+];
+
+const RELATED_RECOMMENDATIONS = {
+  Eletricista: ['Encanador', 'Pintor', 'Pedreiro'],
+  Encanador: ['Eletricista', 'Pedreiro', 'Pintor'],
+  Pintor: ['Pedreiro', 'Eletricista', 'Diarista'],
+  Diarista: ['Manicure', 'Cabeleireiro', 'Pintor'],
+  Manicure: ['Cabeleireiro', 'Maquiagem', 'Designer'],
+  Cabeleireiro: ['Manicure', 'Maquiagem', 'Designer'],
+  Pedreiro: ['Pintor', 'Encanador', 'Eletricista'],
+  Designer: ['Assistencia tecnica', 'Desenvolvimento web', 'Pintor'],
+  'Montador de moveis': ['Marceneiro', 'Pedreiro', 'Diarista'],
+  'Assistencia tecnica': ['Eletricista', 'Chaveiro', 'Designer'],
+};
+
 const CATEGORY_ICON_MAP = {
   Eletricista: Zap,
   Encanador: Wrench,
@@ -71,6 +96,76 @@ const CATEGORY_ICON_MAP = {
   'Assistencia tecnica': BriefcaseBusiness,
 };
 
+const normalizarTexto = (texto = '') =>
+  String(texto)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+
+const PREFERENCE_CATEGORY_ALIASES = {
+  [normalizarTexto('Montador de mÃ³veis')]: 'Montador de moveis',
+  [normalizarTexto('Montador de móveis')]: 'Montador de moveis',
+  [normalizarTexto('AssistÃªncia tÃ©cnica')]: 'Assistencia tecnica',
+  [normalizarTexto('Assistência técnica')]: 'Assistencia tecnica',
+  [normalizarTexto('Designer grÃ¡fico')]: 'Designer',
+  [normalizarTexto('Designer gráfico')]: 'Designer',
+  [normalizarTexto('Desenvolvimento web')]: 'Designer',
+  [normalizarTexto('EdiÃ§Ã£o de vÃ­deo')]: 'Designer',
+  [normalizarTexto('Edição de vídeo')]: 'Designer',
+  [normalizarTexto('Desentupidor')]: 'Encanador',
+  [normalizarTexto('Maquiagem')]: 'Manicure',
+};
+
+const encontrarCategoria = (categorias, nome) => {
+  const nomeNormalizado = normalizarTexto(nome);
+  const nomeResolvido = PREFERENCE_CATEGORY_ALIASES[nomeNormalizado] || nome;
+  const nomeResolvidoNormalizado = normalizarTexto(nomeResolvido);
+
+  return categorias.find((categoria) => {
+    const categoriaNormalizada = normalizarTexto(categoria.nome);
+
+    return (
+      categoriaNormalizada === nomeResolvidoNormalizado ||
+      categoriaNormalizada.includes(nomeResolvidoNormalizado) ||
+      nomeResolvidoNormalizado.includes(categoriaNormalizada)
+    );
+  });
+};
+
+const adicionarCategoriaRecomendada = (lista, categorias, nome) => {
+  const categoria = encontrarCategoria(categorias, nome);
+
+  if (!categoria || lista.some((item) => item.id === categoria.id)) {
+    return;
+  }
+
+  lista.push(categoria);
+};
+
+const gerarCategoriasRecomendadas = (categorias, preferencias) => {
+  const recomendacoes = [];
+  const preferenciasValidas = Array.isArray(preferencias) ? preferencias : [];
+
+  preferenciasValidas.forEach((preferencia) => {
+    adicionarCategoriaRecomendada(recomendacoes, categorias, preferencia);
+
+    const categoriaBase = encontrarCategoria(categorias, preferencia);
+    const nomeBase = categoriaBase?.nome || preferencia;
+    const relacionadas = RELATED_RECOMMENDATIONS[nomeBase] || [];
+
+    relacionadas.forEach((relacionada) => {
+      adicionarCategoriaRecomendada(recomendacoes, categorias, relacionada);
+    });
+  });
+
+  RECOMMENDATION_FALLBACK.forEach((nome) => {
+    adicionarCategoriaRecomendada(recomendacoes, categorias, nome);
+  });
+
+  return recomendacoes.slice(0, 10);
+};
+
 const renderCategoryIcon = (nomeCategoria) => {
   const IconComponent = CATEGORY_ICON_MAP[nomeCategoria] || BriefcaseBusiness;
 
@@ -79,6 +174,7 @@ const renderCategoryIcon = (nomeCategoria) => {
 
 const Home = ({ navigation }) => {
   const [categorias, setCategorias] = useState(CATEGORIAS_FALLBACK);
+  const [preferenciasCliente, setPreferenciasCliente] = useState([]);
 
   useEffect(() => {
     let isMounted = true;
@@ -111,6 +207,44 @@ const Home = ({ navigation }) => {
     };
   }, []);
 
+  useEffect(() => {
+    let isMounted = true;
+
+    const carregarPreferenciasCliente = async () => {
+      try {
+        const storage = await AsyncStorage.getItem('@usuario');
+        const usuario = storage ? JSON.parse(storage) : null;
+
+        if (!usuario?.id || usuario.tipo !== 'cliente') {
+          return;
+        }
+
+        const response = await fetch(`${API_URL}/clientes?id_usuario=${usuario.id}`);
+        const clientes = await response.json();
+        const servicosInteresse = clientes?.[0]?.servicos_interesse;
+
+        if (isMounted && Array.isArray(servicosInteresse)) {
+          setPreferenciasCliente(servicosInteresse);
+        }
+      } catch (error) {
+        if (isMounted) {
+          setPreferenciasCliente([]);
+        }
+      }
+    };
+
+    carregarPreferenciasCliente();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const categoriasRecomendadas = gerarCategoriasRecomendadas(
+    categorias,
+    preferenciasCliente,
+  );
+
   return (
     <ScrollView>
       <View
@@ -139,7 +273,7 @@ const Home = ({ navigation }) => {
           contentContainerStyle={styles.categoriesRow}
         >
           <View style={styles.categoriesGrid}>
-            {categorias.map((categoria) => (
+            {categoriasRecomendadas.map((categoria) => (
               <TinyCategory
                 key={categoria.id}
                 icon={renderCategoryIcon(categoria.nome)}
@@ -173,7 +307,7 @@ const Home = ({ navigation }) => {
 
           <View style={styles.servicesSection}>
             <View style={styles.categoryHeader}>
-              <Text style={styles.categoryTitle}>Reformas e Reparos</Text>
+              <Text style={styles.categoryTitle}>Recomendações</Text>
               <Text style={styles.seeAllText}>
                 Ver tudo
               </Text>
@@ -186,24 +320,11 @@ const Home = ({ navigation }) => {
               contentContainerStyle={styles.servicesRow}
             >
               {SERVICOS_REFORMAS.map((servico) => (
-                <TouchableOpacity
+                <ServiceCard
                   key={servico.id}
-                  activeOpacity={0.88}
-                  style={styles.serviceCard}
-                >
-                  <View style={styles.serviceImagePlaceholder} />
-                  <View style={styles.serviceInfo}>
-                    <Text style={styles.serviceTitle} numberOfLines={1}>
-                      {servico.titulo}
-                    </Text>
-                    <View style={styles.serviceOwnerRow}>
-                      <View style={styles.serviceOwnerDot} />
-                      <Text style={styles.serviceOwnerText} numberOfLines={1}>
-                        {servico.empreendedor}
-                      </Text>
-                    </View>
-                  </View>
-                </TouchableOpacity>
+                  title={servico.titulo}
+                  entrepreneur={servico.empreendedor}
+                />
               ))}
             </ScrollView>
           </View>
@@ -321,53 +442,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     paddingBottom: 8,
     columnGap: 8,
-  },
-  serviceCard: {
-    width: 140,
-    height: 170,
-    borderRadius: 10,
-    overflow: 'hidden',
-    backgroundColor: '#FFFFFF',
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.08,
-    shadowRadius: 14,
-    elevation: 3,
-  },
-  serviceImagePlaceholder: {
-    height: 105,
-    backgroundColor: '#D9D9D9',
-  },
-  serviceInfo: {
-    flex: 1,
-    paddingHorizontal: 12,
-    paddingTop: 12,
-    paddingBottom: 10,
-    justifyContent: 'space-between',
-  },
-  serviceTitle: {
-    color: '#1F232E',
-    fontFamily: 'Poppins_500Medium',
-    fontSize: 12,
-    lineHeight: 16,
-  },
-  serviceOwnerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  serviceOwnerDot: {
-    width: 12,
-    height: 12,
-    borderRadius: 6,
-    backgroundColor: '#E5E5E5',
-    marginRight: 5,
-  },
-  serviceOwnerText: {
-    flex: 1,
-    color: '#525866',
-    fontFamily: 'Poppins_400Regular',
-    fontSize: 8,
-    lineHeight: 11,
   },
 });
 
