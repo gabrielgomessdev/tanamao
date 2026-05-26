@@ -5,16 +5,23 @@ import { ChevronLeft } from 'lucide-react-native/icons';
 
 interface ReturnScreenProps {
   backRoute?: string;
+  onBack?: () => void;
   children: React.ReactNode;
 }
 
 export default function ReturnScreen({
   backRoute,
+  onBack,
   children,
 }: ReturnScreenProps) {
   const navigation = useNavigation<any>();
 
   const handleBack = () => {
+    if (onBack) {
+      onBack();
+      return;
+    }
+
     if (backRoute) {
       navigation.navigate(backRoute);
       return;
