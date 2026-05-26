@@ -6,6 +6,7 @@ import ReturnScreen from '../../components/ui/ReturnScreen';
 import { Stepper } from '../../components/ui/Stepper';
 import FormInput from '../../components/ui/FormInput';
 import { useCidades } from '../../hooks/useCidades';
+import { cadastrarCliente } from '../../services/clienteService';
 
 const TIPOS_SERVICO = [
   'Diarista',
@@ -430,16 +431,21 @@ export default function CadastroCliente() {
     return true;
   };
 
-  const handleNextStep = () => {
+  const handleNextStep = async () => {
     if (currentStep === 1 && !validateStepOne()) return;
     if (currentStep === 2 && !validateStepTwo()) return;
 
     if (currentStep === totalSteps) {
-      navigation.navigate('ConfirmacaoCadastroCliente', {
-        email: formData.email,
-      });
-      return;
-    }
+  const resultado = await cadastrarCliente(formData);
+  if (!resultado.sucesso) {
+    Alert.alert('Erro', 'Não foi possível concluir o cadastro. Tente novamente.');
+    return;
+  }
+  navigation.navigate('ConfirmacaoCadastroCliente', {
+    email: formData.email,
+  });
+  return;
+}
 
     setCurrentStep(prev => Math.min(prev + 1, totalSteps));
   };
