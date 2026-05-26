@@ -1,8 +1,14 @@
-import { View, Text, TextInput, StyleSheet, TouchableOpacity, ReturnKeyTypeOptions, TextInputSubmitEditingEventData, NativeSyntheticEvent } from 'react-native'
+import { View, Text, TextInput, StyleSheet, TouchableOpacity, ReturnKeyTypeOptions, TextInputSubmitEditingEventData, NativeSyntheticEvent, DimensionValue } from 'react-native'
 import React, { RefObject, useState } from 'react'
 import { Check } from 'lucide-react-native';
 
 function avaliarSenha(senha: string) {
+  const buildResultado = (
+    nivel: 'fraca' | 'boa' | 'forte',
+    cor: string,
+    largura: DimensionValue,
+  ) => ({ nivel, cor, largura });
+
   const temMaiuscula = /[A-Z]/.test(senha);
   const temMinuscula = /[a-z]/.test(senha);
   const temNumero = /[0-9]/.test(senha);
@@ -12,9 +18,9 @@ function avaliarSenha(senha: string) {
   const criterios = [temMaiuscula, temMinuscula, temNumero, temEspecial, temTamanho];
   const atingidos = criterios.filter(Boolean).length;
 
-  if (atingidos <= 2) return { nivel: 'fraca', cor: '#E53935', largura: '33%' as const };
-if (atingidos <= 4) return { nivel: 'boa', cor: '#FB8C00', largura: '66%' as const };
-return { nivel: 'forte', cor: '#43A047', largura: '100%' as const };
+  if (atingidos <= 2) return buildResultado('fraca', '#E53935', '33%');
+  if (atingidos <= 4) return buildResultado('boa', '#FB8C00', '66%');
+  return buildResultado('forte', '#43A047', '100%');
 }
 
 type FormInputProps = {

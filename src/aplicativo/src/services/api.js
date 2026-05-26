@@ -1,6 +1,8 @@
-// usando o render
-export const API_URL = "https://pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4.onrender.com";
+import Constants from 'expo-constants';
 
-// LOCAL
-//export const API_URL = "http://192.168.18.113:10000";
+const getHostIp = () => {
+  const hostUri = Constants.expoConfig?.hostUri;
+  return hostUri ? hostUri.split(':')[0] : 'localhost';
+};
 
+export const API_URL = `http://${getHostIp()}:10000`;

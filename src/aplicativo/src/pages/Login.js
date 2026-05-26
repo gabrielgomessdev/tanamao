@@ -1,24 +1,55 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, Alert, ActivityIndicator, KeyboardAvoidingView, Platform } from 'react-native';
 import Header from '../components/Header';
+import axios from 'axios';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { API_URL } from '../services/api';
 
 const Login = ({ navigation }) => {
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
     if (email.trim() === '' || senha.trim() === '') {
       Alert.alert('Atenção', 'Por favor, preencha e-mail e senha.');
       return;
     }
 
     setLoading(true);
+    try {
+      const checkUser = await axios.get(`${API_URL}/usuarios`, {
+        params: { email },
+        timeout: 5000
+      });
 
-    setTimeout(() => {
+      if (!checkUser.data || checkUser.data.length === 0) {
+        Alert.alert('Erro', 'Esta conta não está cadastrada.');
+        return;
+      }
+
+      const usuarioLogado = checkUser.data[0];
+
+      if (usuarioLogado.senha === senha) {
+        await AsyncStorage.setItem('@usuario', JSON.stringify(usuarioLogado));
+        navigation.replace('Tabs');
+      } else {
+        Alert.alert('Erro', 'Senha incorreta.');
+      }
+    } catch (error) {
+      if (error.code === 'ECONNABORTED') {
+        Alert.alert('Erro', 'O servidor demorou muito para responder. Verifique sua conexão.');
+      } else if (!error.response) {
+        Alert.alert(
+          'Erro de Conexão', 
+          'Não foi possível alcançar o servidor. Certifique-se que o backend está rodando.',
+        );
+      } else {
+        Alert.alert('Erro', 'Ocorreu um erro inesperado ao tentar fazer login.');
+      }
+    } finally {
       setLoading(false);
-      navigation.replace('Tabs');
-    }, 1200);
+    }
   };
 
   return (
