@@ -29,7 +29,8 @@ function Checkbox({ label, value, onToggle }) {
     </TouchableOpacity>
   );
 }
-const CATEGORIAS = ['Categoria 1', 'Categoria 2', 'Categoria 3', 'Categoria 4', 'Categoria 5'];
+const CATEGORIAS_SERVICO = ['Diarista', 'Eletricista', 'Encanador', 'Pintor', 'Pedreiro', 'Montador de móveis', 'Assistência técnica', 'Desentupidor', 'Manicure', 'Cabeleireiro', 'Maquiagem', 'Designer gráfico', 'Desenvolvimento web', 'Edição de vídeo', 'Aulas particulares', 'Consultoria', 'Outros'];
+const CATEGORIAS_PRODUTO = ['Eletrônicos e Tecnologia', 'Eletrodomésticos e Eletroportáteis', 'Casa,Móveis e Decoração', 'Moda, Calçados e Acessórios', 'Saúde e Beleza', 'Alimentos e Bebidas', 'Ferramentas, Jardim e Construção', 'Esportes e Lazer', 'Cultura, Entretenimento e Papelaria', 'Automotivo e Peças', 'Bebês e Crianças', 'Pet Shop', 'Outros'];
 const ESTADOS_PRODUTO = ['Novo', 'Seminovo', 'Usado', 'Danificado'];
 const HORAS = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0'));
 const MINUTOS = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'));
@@ -129,9 +130,13 @@ function formatarPreco(raw) {
 }
 export default function CadastroServicoProduto() {
   const [nome, setNome] = useState('');
-  const [categoria, setCategoria] = useState('');
+  const [categoriaServicoSelecionada, setCategoriaServicoSelecionada] = useState('');
+  const [categoriaProdutoSelecionada, setCategoriaProdutoSelecionada] = useState('');
   const [modalCategoriaVisivel, setModalCategoriaVisivel] = useState(false);
   const [tipo, setTipo] = useState(null); 
+  const categoriaSelecionada = tipo === 'produto' ? categoriaProdutoSelecionada : categoriaServicoSelecionada;
+  const categoriaLabel = tipo === 'produto' ? 'Categoria de produto' : 'Categoria de serviço';
+  const categoriasDisponiveis = tipo === 'produto' ? CATEGORIAS_PRODUTO : CATEGORIAS_SERVICO;
   const [descricao, setDescricao] = useState('');
   const [precoRaw, setPrecoRaw] = useState('');
   const [modalDuracaoVisivel, setModalDuracaoVisivel] = useState(false);
@@ -139,19 +144,54 @@ export default function CadastroServicoProduto() {
   const [minutos, setMinutos] = useState('00');
   const [estadoProduto, setEstadoProduto] = useState('');
   const [modalEstadoVisivel, setModalEstadoVisivel] = useState(false);
+  const [precoFixo, setPrecoFixo] = useState(false);
+  const [orcamento, setOrcamento] = useState(false);
   const [atendPresencial, setAtendPresencial] = useState(false);
   const [atendOnline, setAtendOnline] = useState(false);
   const [atendDomiciliar, setAtendDomiciliar] = useState(false);
   const [disponivelVenda, setDisponivelVenda] = useState(false);
-  const [exibirMarketplace, setExibirMarketplace] = useState(false);
   const [imagem, setImagem] = useState(null);
   const duracaoTexto = horas === '00' && minutos === '00'
     ? 'Duracao'
     : `${horas}h ${minutos}min`;
   const handleSelecionarTipo = (valor) => {
     setTipo(prev => (prev === valor ? null : valor));
-    if (valor === 'servico') setEstadoProduto('');
-    if (valor === 'produto') { setHoras('00'); setMinutos('00'); }
+    if (valor === 'servico') {
+      setEstadoProduto('');
+    }
+    if (valor === 'produto') {
+      setHoras('00');
+      setMinutos('00');
+      setAtendPresencial(false);
+      setAtendOnline(false);
+      setAtendDomiciliar(false);
+    }
+  };
+
+  const handleSelecionarCategoria = (item) => {
+    if (tipo === 'produto') {
+      setCategoriaProdutoSelecionada(item);
+    } else {
+      setCategoriaServicoSelecionada(item);
+    }
+    setModalCategoriaVisivel(false);
+  };
+  const handleSelecionarPrecoFixo = () => {
+    setPrecoFixo(prev => {
+      const novo = !prev;
+      if (novo) setOrcamento(false);
+      return novo;
+    });
+  };
+  const handleSelecionarOrcamento = () => {
+    setOrcamento(prev => {
+      const novo = !prev;
+      if (novo) {
+        setPrecoRaw('');
+        setPrecoFixo(false);
+      }
+      return novo;
+    });
   };
   const handlePrecoChange = (text) => {
     const digits = text.replace(/\D/g, '');
@@ -180,11 +220,15 @@ export default function CadastroServicoProduto() {
     }
   };
   const handleCadastrar = () => {
-    if (!nome || !categoria || !tipo) {
-      Alert.alert('Erro', 'Preencha o nome, categoria e selecione o tipo.');
+    if (!nome || !tipo) {
+      Alert.alert('Erro', 'Preencha o nome e selecione o tipo.');
       return;
     }
-    if (!precoRaw) {
+    if (tipo && !categoriaSelecionada) {
+      Alert.alert('Erro', `Selecione uma categoria de ${tipo === 'produto' ? 'produto' : 'serviço'}.`);
+      return;
+    }
+    if (precoFixo && !precoRaw) {
       Alert.alert('Erro', 'Informe o preco.');
       return;
     }
@@ -192,7 +236,7 @@ export default function CadastroServicoProduto() {
       Alert.alert('Erro', 'Selecione o estado do produto.');
       return;
     }
-    if (!atendPresencial && !atendOnline && !atendDomiciliar) {
+    if (tipo === 'servico' && !atendPresencial && !atendOnline && !atendDomiciliar) {
       Alert.alert('Erro', 'Selecione pelo menos uma modalidade de atendimento.');
       return;
     }
@@ -214,15 +258,6 @@ export default function CadastroServicoProduto() {
               onChangeText={setNome}
             />
           </View>
-          <TouchableOpacity
-            style={styles.inputRow}
-            onPress={() => setModalCategoriaVisivel(true)}
-          >
-            <Text style={[styles.inputFakeText, !categoria && styles.placeholderColor]}>
-              {categoria || 'Categoria'}
-            </Text>
-            <Ionicons name="chevron-down-outline" size={16} color="#444" />
-          </TouchableOpacity>
           <View style={styles.linhaDouble}>
             <TouchableOpacity
               style={[styles.tipoBtn, tipo === 'servico' && styles.tipoBtnAtivo]}
@@ -261,10 +296,51 @@ export default function CadastroServicoProduto() {
             textAlignVertical="top"
           />
         </View>
+        {tipo && (
+          <View style={styles.secao}>
+            <Text style={styles.secaoTitulo}>{categoriaLabel}</Text>
+            <TouchableOpacity
+              style={styles.inputRow}
+              onPress={() => setModalCategoriaVisivel(true)}
+            >
+              <Text style={[
+                styles.inputFakeText,
+                !categoriaSelecionada && styles.placeholderColor,
+              ]}>
+                {categoriaSelecionada || 'Selecionar categoria'}
+              </Text>
+              <Ionicons name="chevron-down-outline" size={16} color="#444" />
+            </TouchableOpacity>
+          </View>
+        )}
         <View style={styles.secao}>
-          <Text style={styles.secaoTitulo}>Preco e duracao</Text>
+          <Text style={styles.secaoTitulo}>Dados Gerais</Text>
+          <View style={[styles.linhaDouble, { marginBottom: 10 }]}> 
+            <TouchableOpacity
+              style={[styles.tipoBtn, precoFixo && styles.tipoBtnAtivo]}
+              onPress={handleSelecionarPrecoFixo}
+            >
+              <Ionicons
+                name={precoFixo ? 'checkbox-outline' : 'square-outline'}
+                size={20}
+                color="#333"
+              />
+              <Text style={styles.tipoBtnTexto}>Preço fixo</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.tipoBtn, orcamento && styles.tipoBtnAtivo]}
+              onPress={handleSelecionarOrcamento}
+            >
+              <Ionicons
+                name={orcamento ? 'checkbox-outline' : 'square-outline'}
+                size={20}
+                color="#333"
+              />
+              <Text style={styles.tipoBtnTexto}>Orçamento</Text>
+            </TouchableOpacity>
+          </View>
           <View style={styles.linhaDouble}>
-            <View style={[styles.inputRow, styles.inputHalf]}>
+            <View style={[styles.inputRow, styles.inputHalf, (!precoFixo || orcamento) && styles.inputRowDesabilitado]}>
               <TextInput
                 style={styles.input}
                 placeholder="R$ 0,00"
@@ -272,6 +348,7 @@ export default function CadastroServicoProduto() {
                 value={precoExibido}
                 onChangeText={handlePrecoChange}
                 keyboardType="numeric"
+                editable={precoFixo && !orcamento}
               />
             </View>
             <TouchableOpacity
@@ -308,12 +385,14 @@ export default function CadastroServicoProduto() {
             <Ionicons name="chevron-down-outline" size={16} color={tipo === 'produto' ? '#444' : '#aaa'} />
           </TouchableOpacity>
         </View>
-        <View style={styles.secao}>
-          <Text style={styles.secaoTitulo}>Atendimento</Text>
-          <Checkbox label="Presencial" value={atendPresencial} onToggle={() => setAtendPresencial(p => !p)} />
-          <Checkbox label="Online" value={atendOnline} onToggle={() => setAtendOnline(p => !p)} />
-          <Checkbox label="Domiciliar" value={atendDomiciliar} onToggle={() => setAtendDomiciliar(p => !p)} />
-        </View>
+        {tipo === 'servico' && (
+          <View style={styles.secao}>
+            <Text style={styles.secaoTitulo}>Atendimento</Text>
+            <Checkbox label="Presencial" value={atendPresencial} onToggle={() => setAtendPresencial(p => !p)} />
+            <Checkbox label="Online" value={atendOnline} onToggle={() => setAtendOnline(p => !p)} />
+            <Checkbox label="Domiciliar" value={atendDomiciliar} onToggle={() => setAtendDomiciliar(p => !p)} />
+          </View>
+        )}
         <View style={styles.linhaDouble}>
           <TouchableOpacity style={styles.imagemBtn} onPress={handleAdicionarImagem}>
             {imagem ? (
@@ -326,10 +405,9 @@ export default function CadastroServicoProduto() {
               </>
             )}
           </TouchableOpacity>
-          <View style={styles.secaoImagem}>
-            <Text style={styles.secaoTitulo}>Imagem</Text>
-            <Checkbox label="Disponivel para venda?" value={disponivelVenda} onToggle={() => setDisponivelVenda(p => !p)} />
-            <Checkbox label="Exibir no Marketplace?" value={exibirMarketplace} onToggle={() => setExibirMarketplace(p => !p)} />
+          <View style={styles.secaoDisponibilidade}>
+            <Text style={styles.secaoTitulo}>Marketplace</Text>
+            <Checkbox label="Disponível para venda?" value={disponivelVenda} onToggle={() => setDisponivelVenda(p => !p)} />
           </View>
         </View>
         <View style={styles.separador} />
@@ -340,15 +418,20 @@ export default function CadastroServicoProduto() {
       <Modal visible={modalCategoriaVisivel} transparent animationType="fade" onRequestClose={() => setModalCategoriaVisivel(false)}>
         <TouchableOpacity style={styles.modalOverlay} activeOpacity={1} onPress={() => setModalCategoriaVisivel(false)}>
           <View style={styles.modalBox}>
-            {CATEGORIAS.map((item) => (
-              <TouchableOpacity
-                key={item}
-                style={[styles.modalItem, categoria === item && styles.modalItemSelecionado]}
-                onPress={() => { setCategoria(item); setModalCategoriaVisivel(false); }}
-              >
-                <Text style={styles.modalItemTexto}>{item}</Text>
-              </TouchableOpacity>
-            ))}
+            <View style={styles.modalChipsContainer}>
+              {categoriasDisponiveis.map((item) => {
+                const selecionado = categoriaSelecionada === item;
+                return (
+                  <TouchableOpacity
+                    key={item}
+                    style={[styles.modalChip, selecionado && styles.modalChipSelected]}
+                    onPress={() => handleSelecionarCategoria(item)}
+                  >
+                    <Text style={[styles.modalChipText, selecionado && styles.modalChipTextSelected]}>{item}</Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
           </View>
         </TouchableOpacity>
       </Modal>
@@ -441,14 +524,20 @@ const styles = StyleSheet.create({
   imagemPreview: { width: '100%', height: 110, borderRadius: 10, resizeMode: 'cover' },
   imagemTexto: { fontSize: 13, color: '#444', textAlign: 'center', marginTop: 6 },
   imagemFormato: { fontSize: 11, color: '#777', marginTop: 4 },
-  secaoImagem: { flex: 1.5, backgroundColor: '#e0e0e0', borderRadius: 12, padding: 14, justifyContent: 'center' },
+  secaoDisponibilidade: { flex: 1.5, backgroundColor: '#e0e0e0', borderRadius: 12, padding: 14, justifyContent: 'center' },
   separador: { borderTopWidth: 1, borderColor: '#ccc', marginVertical: 16 },
   botao: { backgroundColor: '#d6d6d6', padding: 14, borderRadius: 8, alignItems: 'center', marginBottom: 24 },
   botaoTexto: { color: '#333', fontSize: 15, fontWeight: 'bold', letterSpacing: 1 },
   modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.3)', justifyContent: 'center', alignItems: 'center' },
-  modalBox: { backgroundColor: '#fff', borderRadius: 12, width: 220, overflow: 'hidden', elevation: 6, shadowColor: '#000', shadowOpacity: 0.2, shadowRadius: 8 },
+  modalBox: { backgroundColor: '#fff', borderRadius: 12, width: 300, padding: 16, overflow: 'hidden', elevation: 6, shadowColor: '#000', shadowOpacity: 0.2, shadowRadius: 8 },
+  modalChipsContainer: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center' },
+  modalChip: { paddingHorizontal: 14, paddingVertical: 10, borderRadius: 999, backgroundColor: '#EAEAEA' },
+  modalChipSelected: { backgroundColor: '#1976D2' },
+  modalChipText: { fontSize: 13, color: '#374151' },
+  modalChipTextSelected: { color: '#FFFFFF' },
   modalItem: { paddingVertical: 14, paddingHorizontal: 20, borderBottomWidth: 1, borderBottomColor: '#eee' },
   modalItemSelecionado: { backgroundColor: '#e0e0e0' },
+  modalItemRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   modalItemTexto: { fontSize: 15, color: '#222' },
   timerOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'flex-end' },
   timerBox: { backgroundColor: '#fff', borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 24, paddingBottom: 36 },

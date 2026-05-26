@@ -16,6 +16,7 @@ import MeuPerfil from '../pages/MeuPerfil';
 import Registro from '../pages/registro';
 import CadastroPrestador from '../pages/prestadores/CadastroPrestador';
 import ConfirmacaoCadastroPrestador from '../pages/prestadores/ConfirmacaoCadastroPrestador';
+import ConfirmacaoCadastroCliente from '../pages/clientes/ConfirmacaoCadastroCliente';
 import DashboardFinanceiro from '../pages/prestadores/financeiro/DashboardFinanceiro';
 import HomePrestador from '../pages/prestadores/Home';
 
@@ -33,6 +34,10 @@ const Main = () => {
       <Stack.Screen
         name="ConfirmacaoCadastroPrestador"
         component={ConfirmacaoCadastroPrestador}
+      />
+      <Stack.Screen
+        name="ConfirmacaoCadastroCliente"
+        component={ConfirmacaoCadastroCliente}
       />
       <Stack.Screen name="Registro" component={Registro} />
 
