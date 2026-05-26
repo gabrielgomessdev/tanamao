@@ -15,6 +15,11 @@ const TIPOS_SERVICO = [
   'Cabeleireiro',
   'Designer',
   'Pedreiro',
+  'Jardineiro',
+  'Marceneiro',
+  'Chaveiro',
+  'Montador de moveis',
+  'Assistencia tecnica',
   'Outros',
 ] as const;
 
@@ -506,7 +511,6 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 34,
-    fontWeight: 'bold',
     color: '#1D1D1D',
     marginBottom: 8,
     fontFamily: 'Poppins_700Bold',
@@ -524,7 +528,6 @@ const styles = StyleSheet.create({
   },
   formTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
     color: '#1D1D1D',
     marginBottom: 12,
     fontFamily: 'Poppins_700Bold',

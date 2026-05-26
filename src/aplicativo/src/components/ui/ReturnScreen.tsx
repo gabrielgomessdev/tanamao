@@ -17,33 +17,33 @@ export default function ReturnScreen({
   const navigation = useNavigation<any>();
 
   const handleBack = () => {
-  if (onBack) {
-    onBack();
-    return;
-  }
+    if (onBack) {
+      onBack();
+      return;
+    }
 
-  if (backRoute) {
-    navigation.navigate(backRoute);
-    return;
-  }
+    if (backRoute) {
+      navigation.navigate(backRoute);
+      return;
+    }
 
-  navigation.goBack();
-};
+    navigation.goBack();
+  };
 
   return (
-  <View style={styles.screen}>
-    <TouchableOpacity
-      onPress={handleBack}
-      style={styles.cardButton}
-    >
-      <ChevronLeft color="#006FCB" size={26} />
-      <Text style={{ color: '#006FCB', fontWeight: '700', fontFamily: 'Poppins_700Bold' }}>Voltar</Text>
-    </TouchableOpacity>
     <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
-      <View style={styles.container}>{children}</View>
+      <View style={styles.screen}>
+        <TouchableOpacity
+          onPress={handleBack}
+          style={styles.cardButton}
+        >
+          <ChevronLeft color="#006FCB" size={26} />
+          <Text style={styles.backText}>Voltar</Text>
+        </TouchableOpacity>
+        <View style={styles.container}>{children}</View>
+      </View>
     </TouchableWithoutFeedback>
-  </View>
-);
+  );
 }
 
 const styles = StyleSheet.create({
@@ -60,5 +60,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4
+  },
+  backText: {
+    color: '#006FCB',
+    fontFamily: 'Poppins_700Bold',
   },
 });
