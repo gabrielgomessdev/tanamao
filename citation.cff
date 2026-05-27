@@ -1,29 +1,31 @@
-message: Please cite this software using these metadata.
-title:
+title: Tá na Mão!
 authors:
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
+  - family-names: Fonseca Chaves
+    given-names: Ana Gabriela
+  - family-names: Rodrigues Lima
+    given-names: Gabriel Eduardo
+  - family-names: Gomes de Oliveira
+    given-names: Gabriel
+  - family-names: Santos da Silva
+    given-names: Henrique
+  - family-names: Ribeiro Gomes
+    given-names: Karolainy
+  - family-names: Azevedo Pereira da Silva
+    given-names: Suellen
+  - family-names: Rodrigues
+    given-names: Wesley Fernando
   - name-suffix: Professor
     affiliation: PUC Minas
-    family-names: 
-    given-names: 
-  - name-suffix: Professor
-    affiliation: PUC Minas
-    family-names: 
-    given-names: 
+    family-names: dos Santos Machado
+    given-names: Will Ricardo
 keywords:
-  - 
-  - 
-repository-code: 
+  - marketplace
+  - prestação de serviços
+  - aplicativo mobile
+  - serviços locais
+  - compra e venda
+  - plataforma digital
+  - empreendedorismo
+repository-code: https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4
 version: 1.0.0
-date-released: 2023-10-31
+date-released: 2026-05-31
