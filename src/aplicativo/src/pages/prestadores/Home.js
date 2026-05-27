@@ -21,7 +21,9 @@ const Home = () => {
 
       <TouchableOpacity
         style={styles.botao}
-        onPress={() => navigation.navigate('CadastroServicoProduto')}
+        onPress={() => navigation.navigate('HomePrestador', {
+  screen: 'SelecionarTipoCadastro'
+})}
       >
         <Text style={styles.textoBotao}>Cadastrar Serviço/Produto</Text>
       </TouchableOpacity>

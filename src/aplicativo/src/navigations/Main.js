@@ -5,6 +5,9 @@ import MenuInferior from '../components/Menu';
 import Login from '../pages/Login';
 import CadastroCliente from '../pages/clientes/CadastroCliente';
 import CadastroServicoProduto from '../pages/prestadores/CadastroServicoProduto';
+import SelecionarTipoCadastro from '../pages/prestadores/SelecionarTipoCadastro';
+import CadastroServico from '../pages/prestadores/CadastroServico';
+import CadastroProduto from '../pages/prestadores/CadastroProduto';
 import FinanceiroHome from '../pages/prestadores/financeiro/FinanceiroHome';
 import NovaMovimentacao from '../pages/prestadores/financeiro/NovaMovimentacao';
 import Gerenciamento from '../pages/prestadores/Gerenciamento';
@@ -50,6 +53,18 @@ const Main = () => {
       <Stack.Screen
         name="CadastroServicoProduto"
         component={CadastroServicoProduto}
+      />
+      <Stack.Screen
+        name="SelecionarTipoCadastro"
+        component={SelecionarTipoCadastro}
+      />
+      <Stack.Screen
+        name="CadastroServico"
+        component={CadastroServico}
+      />
+      <Stack.Screen
+        name="CadastroProduto"
+        component={CadastroProduto}
       />
 
       <Stack.Screen name="FinanceiroHome" component={FinanceiroHome} />
