@@ -27,6 +27,9 @@ import LocaisEstoque from '../pages/prestadores/LocaisEstoque';
 import MovimentarEstoque from '../pages/prestadores/MovimentarEstoque';
 import HistoricoMovimentacoes from '../pages/prestadores/HistoricoMovimentacoes';
 import CadastroServicoProduto from '../pages/prestadores/CadastroServicoProduto';
+import SelecionarTipoCadastro from '../pages/prestadores/SelecionarTipoCadastro';
+import CadastroServico from '../pages/prestadores/CadastroServico';
+import CadastroProduto from '../pages/prestadores/CadastroProduto';
 import MeuPerfil from '../pages/MeuPerfil';
 
 const Stack = createNativeStackNavigator();
@@ -40,10 +43,10 @@ function HomePrestadorStack() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="HomePrestadorInicial" component={HomePrestador} />
-      <Stack.Screen
-        name="CadastroServicoProduto"
-        component={CadastroServicoProduto}
-      />
+      <Stack.Screen name="CadastroServicoProduto" component={CadastroServicoProduto} />
+      <Stack.Screen name="SelecionarTipoCadastro" component={SelecionarTipoCadastro} />
+      <Stack.Screen name="CadastroServico" component={CadastroServico} />
+      <Stack.Screen name="CadastroProduto" component={CadastroProduto} />
     </Stack.Navigator>
   );
 }
@@ -59,10 +62,10 @@ function NegocioStack() {
         name="HistoricoMovimentacoes"
         component={HistoricoMovimentacoes}
       />
-      <Stack.Screen
-        name="CadastroServicoProduto"
-        component={CadastroServicoProduto}
-      />
+      <Stack.Screen name="CadastroServicoProduto" component={CadastroServicoProduto} />
+      <Stack.Screen name="SelecionarTipoCadastro" component={SelecionarTipoCadastro} />
+      <Stack.Screen name="CadastroServico" component={CadastroServico} />
+      <Stack.Screen name="CadastroProduto" component={CadastroProduto} />
       <Stack.Screen name="Gerenciamento" component={Gerenciar} />
     </Stack.Navigator>
   );
@@ -162,16 +165,17 @@ const MenuInferior = () => {
       ) : (
         <>
           <Tab.Screen
-            name="HomePrestador"
-            component={HomePrestadorStack}
-            listeners={({ navigation }) => ({
-              tabPress: () => {
-                navigation.navigate('HomePrestador', {
-                  screen: 'HomePrestadorInicial',
-                });
-              },
-            })}
-          />
+  name="HomePrestador"
+  component={HomePrestadorStack}
+  options={{ unmountOnBlur: false }}
+  listeners={({ navigation }) => ({
+    tabPress: () => {
+      navigation.navigate('HomePrestador', {
+        screen: 'HomePrestadorInicial',
+      });
+    },
+  })}
+/>
           <Tab.Screen name="Gerenciar" component={Gerenciar} />
           <Tab.Screen
             name="SolicitacoesRecebidas"
