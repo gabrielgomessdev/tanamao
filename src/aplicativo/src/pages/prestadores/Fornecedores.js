@@ -31,6 +31,10 @@ import { Ionicons } from '@expo/vector-icons';
 
 import { formatarTelefone } from '../../services/utils';
 
+import * as Print from 'expo-print';
+import * as Sharing from 'expo-sharing';
+import * as FileSystem from 'expo-file-system/legacy';
+
 import HomeHeader from '../../components/home/HomeHeader';
 import FormInput from '../../components/ui/FormInput';
 
@@ -67,6 +71,9 @@ const Fornecedores = () => {
         }, [])
     );
 
+    const [menuAberto, setMenuAberto] =
+        useState(false);
+
     const carregarFornecedores =
         async () => {
             try {
@@ -81,6 +88,185 @@ const Fornecedores = () => {
                 console.log(error);
             }
         };
+
+    const logoHTML =
+        `https://lh3.googleusercontent.com/u/0/d/1wkGn8V9oXp8SIUqOSj3imrB5MPTgDrp5`;
+
+    const exportarPDF = async () => {
+
+        const html = `
+        <html>
+            <head>
+                <meta charset="UTF-8" />
+
+                <style>
+                    body {
+                        font-family: Arial;
+                        padding: 24px;
+                        color: #1E293B;
+                    }
+
+                    .logo-area {
+                        width: 100%;
+                        text-align: center;
+                        margin-bottom: 10px;
+                    }
+
+                    .logo {
+                        width: 320px;
+                        height: auto;
+                    }
+
+                    h1 {
+                        text-align: center;
+                        color: #1976D2;
+                        margin-bottom: 5px;
+                    }
+
+                    .subtitle {
+                        text-align: center;
+                        color: #64748B;
+                        margin-bottom: 24px;
+                        font-size: 13px;
+                    }
+
+                    table {
+                        width: 100%;
+                        border-collapse: collapse;
+                    }
+
+                    th {
+                        background: #1976D2;
+                        color: #fff;
+                        padding: 12px;
+                        text-align: left;
+                        font-size: 13px;
+                    }
+
+                    td {
+                        padding: 12px;
+                        border-bottom: 1px solid #E2E8F0;
+                        font-size: 12px;
+                    }
+
+                    .footer {
+                        margin-top: 22px;
+                        text-align: center;
+                        color: #64748B;
+                        font-size: 11px;
+                    }
+                </style>
+            </head>
+
+            <body>
+
+                <div class="logo-area">
+                    <img
+                        src="${logoHTML}"
+                        class="logo"
+                    />
+                </div>
+
+                <h1>
+                    Relatório de Fornecedores
+                </h1>
+
+                <div class="subtitle">
+                    Relatório gerado em
+                    ${new Date().toLocaleDateString('pt-BR')}
+                    às
+                    ${new Date().toLocaleTimeString('pt-BR')}
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Empresa</th>
+                            <th>Telefone</th>
+                            <th>Email</th>
+                            <th>Observação</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        ${fornecedores.map((item) => `
+                            <tr>
+                                <td>${item.nome}</td>
+                                <td>${item.empresa || '-'}</td>
+                                <td>${item.telefone || '-'}</td>
+                                <td>${item.email || '-'}</td>
+                                <td>${item.observacao || '-'}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+
+                <div class="footer">
+                    ${fornecedores.length}
+                    fornecedores exportados.
+                </div>
+
+            </body>
+        </html>
+    `;
+
+        try {
+
+            const { uri } =
+                await Print.printToFileAsync({
+                    html,
+                });
+
+            await Sharing.shareAsync(uri, {
+                mimeType: 'application/pdf',
+                UTI: '.pdf',
+            });
+
+        } catch (error) {
+
+            console.log(error);
+        }
+    };
+
+    const exportarCSV = async () => {
+
+        const header =
+            'Nome,Empresa,Telefone,Email,Observacao\n';
+
+        const rows = fornecedores
+            .map(
+                (item) =>
+                    `"${item.nome}","${item.empresa || '-'}","${item.telefone || '-'}","${item.email || '-'}","${item.observacao || '-'}"`
+            )
+            .join('\n');
+
+        const csv = header + rows;
+
+        const fileUri =
+            FileSystem.documentDirectory +
+            'fornecedores.csv';
+
+        try {
+
+            await FileSystem.writeAsStringAsync(
+                fileUri,
+                csv
+            );
+
+            await Sharing.shareAsync(fileUri, {
+                mimeType: 'text/csv',
+                dialogTitle:
+                    'Exportar fornecedores',
+                UTI:
+                    'public.comma-separated-values-text',
+            });
+
+        } catch (error) {
+
+            console.log(error);
+        }
+    };
 
     const abrirNovoModal = () => {
 
@@ -288,6 +474,75 @@ const Fornecedores = () => {
             </View>
 
             <View style={styles.container}>
+
+                <View style={styles.actionsExport}>
+
+                    <TouchableOpacity
+                        activeOpacity={0.8}
+                        style={styles.exportButton}
+                        onPress={() =>
+                            setMenuAberto(!menuAberto)
+                        }>
+
+                        <Ionicons
+                            name="download-outline"
+                            size={18}
+                            color="#1976D2"
+                        />
+
+                        <Text style={styles.exportButtonText}>
+                            Exportar
+                        </Text>
+
+                    </TouchableOpacity>
+
+                </View>
+
+                {menuAberto && (
+
+                    <View style={styles.menu}>
+
+                        <TouchableOpacity
+                            style={styles.menuItemContainer}
+                            onPress={() => {
+                                setMenuAberto(false);
+                                exportarPDF();
+                            }}>
+
+                            <Ionicons
+                                name="document-text-outline"
+                                size={18}
+                                color="#374151"
+                            />
+
+                            <Text style={styles.menuItem}>
+                                Exportar PDF
+                            </Text>
+
+                        </TouchableOpacity>
+
+                        <TouchableOpacity
+                            style={styles.menuItemContainer}
+                            onPress={() => {
+                                setMenuAberto(false);
+                                exportarCSV();
+                            }}>
+
+                            <Ionicons
+                                name="grid-outline"
+                                size={18}
+                                color="#374151"
+                            />
+
+                            <Text style={styles.menuItem}>
+                                Exportar CSV
+                            </Text>
+
+                        </TouchableOpacity>
+
+                    </View>
+
+                )}
 
                 <View style={styles.infoCard}>
 
@@ -736,5 +991,55 @@ const styles = StyleSheet.create({
         color: '#fff',
         fontSize: 15,
         fontWeight: '700',
+    },
+    exportButton: {
+        width: 160,
+        height: 48,
+        borderRadius: 14,
+        backgroundColor: '#F8FAFC',
+        borderWidth: 1,
+        borderColor: '#DCE5F0',
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 8,
+    },
+
+    exportButtonText: {
+        color: '#1976D2',
+        fontSize: 14,
+        fontWeight: 'bold',
+    },
+
+    menu: {
+        position: 'absolute',
+        top: 315,
+        right: 18,
+        backgroundColor: '#fff',
+        borderRadius: 16,
+        borderWidth: 1,
+        borderColor: '#E2E8F0',
+        elevation: 6,
+        zIndex: 999,
+        minWidth: 220,
+        overflow: 'hidden',
+    },
+
+    menuItemContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 12,
+        paddingHorizontal: 14,
+        paddingVertical: 14,
+    },
+
+    menuItem: {
+        fontSize: 14,
+        color: '#1F2937',
+    },
+    actionsExport: {
+        alignItems: 'center',
+        marginTop: 2,
+        marginBottom: 10,
     },
 });
