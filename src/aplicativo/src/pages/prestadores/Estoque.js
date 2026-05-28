@@ -1,4 +1,13 @@
-import React, { useState } from 'react';
+import React, {
+  useState,
+  useEffect,
+  useCallback
+} from 'react';
+
+import {
+  useFocusEffect,
+} from '@react-navigation/native';
+
 import {
   View,
   StyleSheet,
@@ -18,6 +27,7 @@ import * as Sharing from 'expo-sharing'
 import HomeHeader from '../../components/home/HomeHeader';
 import PesquisaFiltro from '../../components/PesquisaFiltro';
 import ListaEstoque from '../../components/ListaEstoque';
+import { listarEstoque } from '../../services/estoqueService';
 
 const Estoque = () => {
   const navigation = useNavigation();
@@ -30,48 +40,47 @@ const Estoque = () => {
     ordenacao: null,
   });
 
-  const produtos = [
-    {
-      id: '1',
-      codigo: '00000',
-      nome: 'Exemplo 1',
-      estoque: 301,
-      valor: 0.01,
-      local: 'Online',
-    },
-    {
-      id: '2',
-      codigo: 'PET014',
-      nome: 'Exemplo 2',
-      estoque: 0,
-      valor: 1000.47,
-      local: 'Não definido',
-    },
-    {
-      id: '3',
-      codigo: '000647',
-      nome: 'Exemplo 3',
-      estoque: 1001,
-      valor: 56.47,
-      local: 'Loja - Centro',
-    },
-    {
-      id: '4',
-      codigo: '015154',
-      nome: 'Exemplo 4',
-      estoque: 200,
-      valor: 10.0,
-      local: 'Não definido',
-    },
-    {
-      id: '5',
-      codigo: '540255',
-      nome: 'Exemplo 5',
-      estoque: 50,
-      valor: 5.9,
-      local: 'CD - Contagem',
-    },
-  ];
+  const [produtos, setProdutos] =
+    useState([]);
+
+  const [loading, setLoading] =
+    useState(true);
+
+  useFocusEffect(
+    useCallback(() => {
+      carregarEstoque();
+    }, [])
+  );
+
+  const carregarEstoque = async () => {
+    try {
+      setLoading(true);
+
+      const dados =
+        await listarEstoque();
+
+      setProdutos(dados);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (loading) {
+    return (
+      <View
+        style={{
+          flex: 1,
+          justifyContent: 'center',
+          alignItems: 'center',
+        }}>
+        <Text>
+          Carregando estoque...
+        </Text>
+      </View>
+    );
+  }
 
   const toggleSelecionado = (id) => {
     setSelecionados((prev) =>
@@ -86,13 +95,17 @@ const Estoque = () => {
   const handleMovimentar = () => {
     if (!podeMovimentar) return;
 
-    const produtoSelecionado = produtos.find(
-      (p) => p.id === selecionados[0]
-    );
+    const produtoSelecionado =
+      produtosFiltrados.find(
+        (p) => p.id === selecionados[0]
+      );
 
-    navigation.navigate('MovimentarEstoque', {
-      produto: produtoSelecionado,
-    });
+    navigation.navigate(
+      'MovimentarEstoque',
+      {
+        produto: produtoSelecionado,
+      }
+    );
   };
 
   const produtosFiltrados = produtos
