@@ -65,8 +65,12 @@ const Negocio = () => {
           titulo="Produto"
           opcoes={[
             {
+              label: 'Cadastrar produtos',
+              onPress: () => navigation.navigate('CadastroProduto'),
+            },
+            {
               label: 'Gerenciar produtos',
-              onPress: () => navigation.navigate('CadastroServicoProduto'),
+              onPress: () => navigation.navigate(''),
             },
           ]}
         />
@@ -75,8 +79,12 @@ const Negocio = () => {
           titulo="Serviço"
           opcoes={[
             {
+              label: 'Cadastrar serviços',
+              onPress: () => navigation.navigate('CadastroServico'),
+            },
+            {
               label: 'Gerenciar serviços',
-              onPress: () => navigation.navigate('CadastroServicoProduto'),
+              onPress: () => navigation.navigate(''),
             },
           ]}
         />
@@ -100,7 +108,7 @@ const Negocio = () => {
           titulo="Pessoas"
           opcoes={[
             { label: 'Clientes', onPress: () => navigation.navigate('') },
-            { label: 'Fornecedores', onPress: () => navigation.navigate('') },
+            { label: 'Fornecedores', onPress: () => navigation.navigate('Fornecedores') },
           ]}
         />
       </ScrollView>

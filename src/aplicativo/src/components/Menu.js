@@ -11,6 +11,7 @@ import {
   Search,
   Settings,
   Handshake,
+  Users,
 } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -31,6 +32,7 @@ import SelecionarTipoCadastro from '../pages/prestadores/SelecionarTipoCadastro'
 import CadastroServico from '../pages/prestadores/CadastroServico';
 import CadastroProduto from '../pages/prestadores/CadastroProduto';
 import MeuPerfil from '../pages/MeuPerfil';
+import Fornecedores from '../pages/prestadores/Fornecedores';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -67,6 +69,7 @@ function NegocioStack() {
       <Stack.Screen name="CadastroServico" component={CadastroServico} />
       <Stack.Screen name="CadastroProduto" component={CadastroProduto} />
       <Stack.Screen name="Gerenciamento" component={Gerenciar} />
+      <Stack.Screen name="Fornecedores" component={Fornecedores} />
     </Stack.Navigator>
   );
 }
@@ -80,6 +83,7 @@ const tabConfig = {
   Gerenciar: { icon: Settings, label: 'Gerenciar' },
   SolicitacoesRecebidas: { icon: ClipboardList, label: 'Pedidos' },
   Negocio: { icon: BriefcaseBusiness, label: 'Negocio' },
+  Fornecedores: { icon: Users, label: 'Fornecedores' },
   MeuPerfil: { icon: Menu, label: 'Menu' },
 };
 
