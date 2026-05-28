@@ -66,7 +66,7 @@ export async function editarFornecedor(
     const response = await fetch(
       `${API_URL}/fornecedores/${id}`,
       {
-        method: 'PUT',
+        method: 'PATCH',
 
         headers: {
           'Content-Type':

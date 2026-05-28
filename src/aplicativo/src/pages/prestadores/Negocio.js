@@ -107,7 +107,7 @@ const Negocio = () => {
         <BotaoOpcoes
           titulo="Pessoas"
           opcoes={[
-            { label: 'Clientes', onPress: () => navigation.navigate('') },
+            { label: 'Clientes', onPress: () => navigation.navigate('Clientes') },
             { label: 'Fornecedores', onPress: () => navigation.navigate('Fornecedores') },
           ]}
         />
