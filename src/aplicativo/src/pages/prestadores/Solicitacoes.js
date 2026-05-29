@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, FlatList, StyleSheet, TouchableOpacity, ActivityIndicator } from  'react-native';
-import { Card, IconButton, Divider } from 'react-native-paper';
+import { View, Text, FlatList, StyleSheet, TouchableOpacity } from  'react-native';
+import { Card, Divider } from 'react-native-paper';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
 import HomeHeader from '../../components/home/HomeHeader';
@@ -275,10 +275,10 @@ const SolicitacoesRecebidas = ({navigation}) => {
     async function carregarDados() {
       if (idPrestadorLogado === null) return;
       setCarregando(true);
-      console.log('1. iniciando a busca para o prestador: ', idPrestadorLogado);
+      //console.log('1. iniciando a busca para o prestador: ', idPrestadorLogado);
 
       const dados = await ExibirSolicitacoesRecebidas(idPrestadorLogado);
-      console.log('2. dados retornados do service: ', JSON.stringify(dados, null, 2));
+      //console.log('2. dados retornados do service: ', JSON.stringify(dados, null, 2));
 
       setSolicitacoesOriginais(dados);
       setDadosFiltrados(dados);
@@ -324,16 +324,12 @@ const SolicitacoesRecebidas = ({navigation}) => {
     setDadosFiltrados(resultado);
   };
 
-  const coresSeloTipo = {
-    pedido: '#5cd0f8',
-    orçamento: '#f7b45a',
-  };
-
   const coresSeloStatus = {
     'em análise': '#f9f764',
     'aceito': '#65bd6a',
     'recusado': '#fa7f6a',
     'finalizado': '#6cb2f9',
+    'cancelado':'#fa7f6a'
   };
 
   const iconSeloStatus = {
@@ -341,6 +337,7 @@ const SolicitacoesRecebidas = ({navigation}) => {
     'aceito': 'receipt-text-check',
     'recusado': 'close-circle-outline',
     'finalizado': 'package-check',
+    'cancelado': 'cancel'
   };
 
   const coresIconSeloStatus = {
@@ -348,6 +345,7 @@ const SolicitacoesRecebidas = ({navigation}) => {
     'aceito': '#048201',
     'recusado': '#b02e17',
     'finalizado': '#093a6b',
+    'cancelado': '#b02e17'
   };
 
   const formatarData = (dataIso) => {
@@ -394,9 +392,14 @@ const formatarNomeCurto = (nomeCompleto) => {
           </View>
         </View>
 
-        <View style={[styles.info, {marginLeft: 19, marginBottom: 5, alignItems: 'center'}]}>
+        <View style={[styles.info, {marginLeft: 19, alignItems: 'center', marginBottom: 5}]}>
           <MaterialCommunityIcons name="account" size={13} color="#4488cb" style={[styles.icon, {marginBottom: 2}]} />
           <Text style={{fontSize: 11}}>{formatarNomeCurto(item.id_cliente)}</Text>
+        </View>
+
+        <View style={[styles.info, {marginBottom: 5, paddingLeft: 10, alignItems: 'center'}]}>
+          <MaterialCommunityIcons name={item.tipo == 'pedido' ? 'cart' : 'file-find'} size={13} color="#4488cb" style={[styles.icon, {marginBottom: 2}]} />
+          <Text style={{fontSize: 13, textTransform: 'capitalize'}}>{item.tipo}</Text>
         </View>
 
         <View style={styles.cardRowContainer}>
@@ -407,7 +410,7 @@ const formatarNomeCurto = (nomeCompleto) => {
                 {item.itens?.slice(0, 2).map((subItem, index) => (
                   <View style={styles.info}>
                     <Text key={subItem.id_item || index} style={styles.textoItem}>
-                      {subItem.quantidade}x {subItem.nome_item}
+                      {subItem.quantidade}× {subItem.nome_item}
                     </Text>
                   </View>
                 ))}
