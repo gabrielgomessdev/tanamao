@@ -167,6 +167,8 @@ const MovimentarEstoque = ({ route, navigation }) => {
         produto?.preco || produto?.valor || 0
       );
 
+      const dataFormatada = data.toLocaleDateString('pt-BR');
+
       const produtoAtualizado = {
         ...produto,
         marca,
@@ -211,7 +213,7 @@ const MovimentarEstoque = ({ route, navigation }) => {
         estoque_atual: novoEstoque,
         local,
         observacao: obs,
-        data: data.toISOString(),
+        data: dataFormatada,
       });
 
       Alert.alert('Sucesso', 'Movimentação registrada com sucesso.', [
