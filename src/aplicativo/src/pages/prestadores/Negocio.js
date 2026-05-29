@@ -70,7 +70,7 @@ const Negocio = () => {
             },
             {
               label: 'Gerenciar produtos',
-              onPress: () => navigation.navigate(''),
+              onPress: () => navigation.navigate('SelecionarProduto'),
             },
           ]}
         />
@@ -84,7 +84,7 @@ const Negocio = () => {
             },
             {
               label: 'Gerenciar serviços',
-              onPress: () => navigation.navigate(''),
+              onPress: () => navigation.navigate('SelecionarServico'),
             },
           ]}
         />

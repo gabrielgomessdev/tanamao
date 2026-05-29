@@ -1,9 +1,64 @@
-import { View, Image, StyleSheet, TouchableOpacity } from 'react-native';
-import React from 'react';
+import {
+  View,
+  Image,
+  StyleSheet,
+  TouchableOpacity,
+} from 'react-native';
+
+import React, { useEffect, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import axios from 'axios';
+
+const API =
+  'http://pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4.onrender.com';
 
 export default function HomeHeader() {
   const navigation = useNavigation<any>();
+
+  const [foto, setFoto] = useState<string | null>(null);
+
+  useEffect(() => {
+    carregarFoto();
+  }, []);
+
+  const carregarFoto = async () => {
+    try {
+      const storage = await AsyncStorage.getItem('@usuario');
+
+      if (!storage) return;
+
+      const userLogado = JSON.parse(storage);
+
+      const responseUsuario = await axios.get(
+        `${API}/usuarios/${userLogado.id}`
+      );
+
+      const usuarioBase = responseUsuario.data;
+
+      let fotoFinal = null;
+
+      if (usuarioBase.tipo === 'cliente') {
+        const res = await axios.get(
+          `${API}/clientes?id_usuario=${usuarioBase.id}`
+        );
+
+        fotoFinal = res.data[0]?.foto || null;
+      }
+
+      if (usuarioBase.tipo === 'prestador') {
+        const res = await axios.get(
+          `${API}/prestadores?id_usuario=${usuarioBase.id}`
+        );
+
+        fotoFinal = res.data[0]?.foto || null;
+      }
+
+      setFoto(fotoFinal);
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   return (
     <View style={styles.container}>
@@ -19,7 +74,11 @@ export default function HomeHeader() {
       >
         <Image
           style={styles.avatarImage}
-          source={require('../../images/Doce_Beaga_Logo.png')}
+          source={
+            foto
+              ? { uri: foto }
+              : require('../../images/shop.jpg')
+          }
         />
       </TouchableOpacity>
     </View>
@@ -32,7 +91,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     backgroundColor: '#FFFFFF',
-    paddingBlock: 18,
+    paddingVertical: 18,
   },
   logo: {
     width: 114,

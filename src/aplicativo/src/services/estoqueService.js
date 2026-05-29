@@ -67,12 +67,8 @@ export async function listarEstoque() {
                     quantidade:
                         item.quantidade || 0,
 
-                    valor:
-                        ultimaMovimentacao
-                            ?.preco ||
-                        item.preco ||
-                        0,
-
+                    valor: item.preco || 0,
+                    
                     preco:
                         ultimaMovimentacao
                             ?.preco ||

@@ -29,6 +29,9 @@ import PesquisaFiltro from '../../components/PesquisaFiltro';
 import ListaEstoque from '../../components/ListaEstoque';
 import { listarEstoque } from '../../services/estoqueService';
 
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { API_URL } from '../../services/api';
+
 const Estoque = () => {
   const navigation = useNavigation();
 
@@ -51,6 +54,53 @@ const Estoque = () => {
       carregarEstoque();
     }, [])
   );
+
+  const [nomeNegocio, setNomeNegocio] =
+    useState('');
+
+  useEffect(() => {
+    carregarNomeNegocio();
+  }, []);
+
+  const carregarNomeNegocio = async () => {
+    try {
+
+      const userStorage =
+        await AsyncStorage.getItem(
+          '@usuario'
+        );
+
+      const userLogado =
+        userStorage
+          ? JSON.parse(userStorage)
+          : null;
+
+      if (!userLogado) {
+        return;
+      }
+
+      const response = await fetch(
+        `${API_URL}/prestadores/${userLogado.id}`
+      );
+
+      if (!response.ok) {
+        throw new Error(
+          'Erro ao buscar prestador'
+        );
+      }
+
+      const prestador =
+        await response.json();
+
+      setNomeNegocio(
+        prestador.nomeNegocio || ''
+      );
+
+    } catch (error) {
+
+      console.log(error);
+    }
+  };
 
   const carregarEstoque = async () => {
     try {
@@ -391,7 +441,7 @@ const Estoque = () => {
       </View>
 
       <Text style={styles.subtitle}>
-        Nome do estabelecimento
+        {nomeNegocio || 'Nome do negócio não encontrado'}
       </Text>
 
       <View style={styles.grupo}>
@@ -599,8 +649,8 @@ const styles = StyleSheet.create({
   },
 
   content: {
-    padding: 10,
-    paddingBottom: 18,
+    paddingTop: 2,
+    paddingBottom: 8,
   },
 
   subtitle: {
@@ -741,8 +791,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    paddingTop: 10,
-    paddingBottom: 2,
+    paddingTop: 8,
+    paddingBottom: 5,
   },
 
   fimListaTexto: {
