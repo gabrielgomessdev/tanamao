@@ -3,14 +3,13 @@ import { View, Text, FlatList, StyleSheet, TouchableOpacity, ActivityIndicator }
 import { Card, IconButton, Divider } from 'react-native-paper';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
-import Titulo from '../../components/Titulo';
 import HomeHeader from '../../components/home/HomeHeader';
-import Header from '../../components/Header';
 import Container from '../../components/Container';
 import Body from '../../components/Body';
 import PesquisaEFiltroSOL from '../../components/FiltroePesquisaSolicitacoes';
 
 import { ExibirSolicitacoesRecebidas } from '../../services/solicitacoesRecebidas';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const DATA = [
   {
@@ -245,10 +244,36 @@ const SolicitacoesRecebidas = ({navigation}) => {
   const [solicitacoesOriginais, setSolicitacoesOriginais] = useState([]);
   const [dadosFiltrados, setDadosFiltrados] = useState([]);
   const [carregando, setCarregando] = useState(true);
-  const idPrestadorLogado = 2; // Mudar depois de implementação do login completo. Por enquanto esse é o único valor de id_prestador existente no BD
+  const [idPrestadorLogado, setIdPrestadorLogado] = useState(null);
+
+  async function RecuperarUsuarioLogado() {
+    try {
+      const UsuarioString = await AsyncStorage.getItem('@usuario');
+
+      if (UsuarioString !== null) {
+        const usuarioLogado = JSON.parse(UsuarioString);
+
+        if (usuarioLogado.tipo == 'prestador') {
+          setIdPrestadorLogado(usuarioLogado.id);
+          console.log("Prestador Logado: ", idPrestadorLogado);
+        } else {
+          console.log("Usuário logado não é do tipo prestador.")
+        }
+      } else {
+        console.log("Usuário logado não encontrado.")
+      }
+    } catch (error) {
+      console.error("Erro ao buscar dados no AsyncStorage: ", error);
+    }
+  }
+
+  useEffect(() => {
+    RecuperarUsuarioLogado();
+  }, []);
 
   useEffect(() =>{
     async function carregarDados() {
+      if (idPrestadorLogado === null) return;
       setCarregando(true);
       console.log('1. iniciando a busca para o prestador: ', idPrestadorLogado);
 
@@ -262,7 +287,7 @@ const SolicitacoesRecebidas = ({navigation}) => {
 
     carregarDados();
 
-  }, [])
+  }, [idPrestadorLogado])
 
   const handleFiltrar = (filtros) => {
     if(!filtros) return;
