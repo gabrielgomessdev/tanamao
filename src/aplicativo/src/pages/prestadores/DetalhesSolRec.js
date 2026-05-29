@@ -1,17 +1,24 @@
-import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, StyleSheet, ScrollView, Modal, TouchableOpacity, TouchableWithoutFeedback, TextInput } from 'react-native';
 import { Button, Divider } from 'react-native-paper';
 import { useRoute } from '@react-navigation/native';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { MaterialCommunityIcons, Ionicons } from '@expo/vector-icons';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 
 import Titulo from '../../components/Titulo';
+import HomeHeader from '../../components/home/HomeHeader';
 import Header from '../../components/Header';
 import Container from '../../components/Container';
 import Body from '../../components/Body';
 
+import { AceitarSolicitacao, RecusarSolicitacao } from '../../services/solicitacoesRecebidas';
+
 const DetalhesScreen = ({ navigation }) => {
+  const [modalVisible, setModalVisible] = useState(false);
+  const [motivo, setMotivo] = useState('');
+  const [idSelecionado, setIdSelecionado] = useState(null);
+
   const route = useRoute();
 
   const { item } = route.params || {};
@@ -114,7 +121,7 @@ const DetalhesScreen = ({ navigation }) => {
           <div class="elemento"><span class="label">Tipo:</span> <span class="valor" style="text-transform: capitalize;">${item.tipo}</span></div>
         </div>
         <div class="col">
-          <div class="elemento"><span class="label">Recebimento:</span> <span class="valor">${item.data_solicitacao}</span></div>
+          <div class="elemento"><span class="label">Recebimento:</span> <span class="valor">${formatarDataSemHora(item.data_solicitacao)}</span></div>
           <div class="elemento"><span class="label">Status:</span> <span class="valor" style="text-transform: capitalize;">${item.status}</span></div>
         </div>
       </div>
@@ -141,7 +148,7 @@ const DetalhesScreen = ({ navigation }) => {
       <div class="row">
         <div class="col">
           <div class="elemento"><span class="label">Modalidade:</span> <span class="valor" style="text-transform: capitalize;">${item.modalidade}</span></div>
-          <div class="elemento"><span class="label">Prazo:</span> <span class="valor">${item.data_atendimento} às ${item.horario_saida}h</span></div>
+          <div class="elemento"><span class="label">Prazo:</span> <span class="valor">${formatarData(item.data_atendimento)}</span></div>
         </div>
         ${item.modalidade === 'entrega' || item.modalidade === 'visita' ? `
           <div class="col">
@@ -217,9 +224,54 @@ const DetalhesScreen = ({ navigation }) => {
   }
 };
 
+const formatarData = (dataIso) => {
+  if (!dataIso) return '';
+  const [data, hora] = dataIso.split('T');
+  const [ano, mes, dia] = data.split('-');
+  return `${dia}/${mes}/${ano} às ${hora.substring(0, 5)}h`;
+};
+
+const formatarDataSemHora = (dataIso) => {
+  if (!dataIso) return '';
+  const [data, hora] = dataIso.split('T');
+  const [ano, mes, dia] = data.split('-');
+  return `${dia}/${mes}/${ano}`;
+};
+
+function abrirModalRecusa(id) {
+  setIdSelecionado(id);
+  setMotivo('');
+  setModalVisible(true);
+}
+
+async function handleSalvar() {
+  if (!motivo.trim()) return alert("Dê uma justificativa ao cliente!");
+    
+  await recusarSolicitacao(item.id, motivo);
+  setModalVisible(false);
+  navigation.goBack();
+}
+
+async function handleAceitar() {
+  await AceitarSolicitacao(item.id);
+  alert("Solicitação aceita com sucesso!");
+  navigation.goBack();
+}
+
   return (
     <Container>
-      <Header />
+      <View style={styles.fixedHeader}>
+        <View style={styles.headerContent}>
+          <HomeHeader />
+        </View>
+            
+        <View style={styles.titleContainer}>
+          <Text style={styles.title}>
+            Solicitações de Serviço
+          </Text>
+        </View>
+      </View>
+      
       <Titulo
         title={
           item.status === 'aceito' || item.status === 'finalizado'
@@ -239,7 +291,7 @@ const DetalhesScreen = ({ navigation }) => {
                   style={styles.btnAceitar}
                   mode="contained"
                   uppercase={false}
-                  onPress={() => console.log('Pressed')}>
+                  onPress={handleAceitar}>
                   <MaterialCommunityIcons
                     name="receipt-text-check"
                     size={15}
@@ -253,7 +305,10 @@ const DetalhesScreen = ({ navigation }) => {
                 style={styles.btnRecusar}
                 mode="contained"
                 uppercase={false}
-                onPress={() => console.log('Pressed')}>
+                onPress={() => {
+                  setMotivo('');
+                  setModalVisible(true);
+                }}>
                 <MaterialCommunityIcons
                   name="close-circle-outline"
                   size={15}
@@ -266,6 +321,59 @@ const DetalhesScreen = ({ navigation }) => {
             <Divider style={[styles.divisor, { height: 1, marginBottom: 10 }]} />
           </View>
           )}
+
+        <Modal
+            visible={modalVisible}
+            transparent={true}
+            animationType="fade"
+            onRequestClose={() => setModalVisible(false)}
+          >
+
+            <TouchableWithoutFeedback onPress={() => setModalVisible(false)}>
+              <View style={styles.overlay}>
+                <TouchableWithoutFeedback>
+                  <View style={styles.modalContainer}>
+              
+                    <TouchableOpacity style={styles.closeButton} onPress={() => setModalVisible(false)}>
+                      <Ionicons
+                        name="close"
+                        size={22}
+                        color="#64748B"
+                      />
+                      </TouchableOpacity>
+
+                      <Text style={styles.modalTitle}>
+                        Recusar Solicitação de Serviço
+                      </Text>
+
+                      <Text style={styles.modalSubtitle}>
+                        Para recusar uma solicitação é necessário apresentar uma justificativa ao cliente.
+                      </Text>
+
+                      <View style={styles.form}>
+                        <Text style={styles.textLabelInput}>Justifique a recusa</Text>
+                        <TextInput
+                          style={styles.inputArea}
+                          placeholder="Descreva a situação que impede de atender ao pedido do cliente. Ex: Falta de material, indisponibilidade da data, impossibilidade de cumprir o prazo indicado."
+                          value={motivo}
+                          onChangeText={setMotivo}
+                          multiline
+                          numberOfLines={5}
+                        />
+                      </View>
+
+                      <TouchableOpacity
+                        style={styles.saveButton}
+                        onPress={handleSalvar}>
+                        <Text style={styles.saveButtonText}>
+                          Confirmar recusa
+                        </Text>
+                      </TouchableOpacity>
+                    </View>
+                  </TouchableWithoutFeedback>
+                </View>
+              </TouchableWithoutFeedback>
+        </Modal>
 
         <ScrollView style={{marginBottom: 50}}>
           <View style={styles.sectionMarker}>
@@ -319,7 +427,7 @@ const DetalhesScreen = ({ navigation }) => {
                   <Text style={styles.textLabel}>Recebimento:</Text>
                 </View>
                 <Text style={{ paddingVertical: 5, fontSize: 14 }}>
-                  {item.data_solicitacao}
+                  {formatarDataSemHora(item.data_solicitacao)}
                 </Text>
               </View>
 
@@ -362,7 +470,7 @@ const DetalhesScreen = ({ navigation }) => {
             </View>
           )}
 
-          {item.status == 'recusado' || item.status == 'cancelado' && (
+          {(item.status == 'recusado' || item.status == 'cancelado') && (
             <View>
               <Divider style={styles.divisor}/>
               <View style={styles.elemento}>
@@ -456,7 +564,7 @@ const DetalhesScreen = ({ navigation }) => {
                   <Text style={styles.textLabel}>Prazo:</Text>
                 </View>
                 <Text style={{ paddingVertical: 5, fontSize: 14 }}>
-                  {item.data_atendimento} às {item.horario_saida}h
+                  {formatarData(item.data_atendimento)}
                 </Text>
               </View>        
 
@@ -783,6 +891,75 @@ const styles = StyleSheet.create({
     marginTop: 1,
     flexDirection: 'row',
     marginVertical: 3
+  },
+  
+    overlay: {
+    flex: 1,
+    backgroundColor:
+      'rgba(15,23,42,0.45)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 18,
+  },
+
+  modalContainer: {
+    width: '100%',
+    backgroundColor: '#fff',
+    borderRadius: 28,
+    padding: 22,
+  },
+
+  closeButton: {
+    position: 'absolute',
+    top: 14,
+    right: 14,
+    zIndex: 10,
+  },
+
+  modalTitle: {
+    fontSize: 22,
+    fontWeight: '700',
+    color: '#0F172A',
+    marginBottom: 6,
+  },
+
+  modalSubtitle: {
+    fontSize: 14,
+    color: '#64748B',
+    lineHeight: 21,
+    marginBottom: 22,
+  },
+
+  form: {
+    gap: 14,
+  },
+
+  saveButton: {
+    width: '100%',
+    height: 52,
+    borderRadius: 16,
+    backgroundColor: '#1976D2',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 24,
+  },
+  saveButtonText: {
+    color: '#fff',
+    fontSize: 15,
+    fontWeight: '700',
+  },
+  textLabelInput: {
+    fontWeight: 'bold',
+    color: '#00A2AD',
+    marginBottom: 5,
+  },
+  inputArea: {
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
+    borderRadius: 8,
+    padding: 10,
+    textAlignVertical: 'top',
+    height: 100,
   }
 });
 
