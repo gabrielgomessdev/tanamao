@@ -26,6 +26,7 @@ import ConfirmacaoCadastroPrestador from '../pages/prestadores/ConfirmacaoCadast
 import ConfirmacaoCadastroCliente from '../pages/clientes/ConfirmacaoCadastroCliente';
 import DashboardFinanceiro from '../pages/prestadores/financeiro/DashboardFinanceiro';
 import HomePrestador from '../pages/prestadores/Home';
+import SolicitacaoServico from '../pages/clientes/SolicitacaoServico';
 
 const Stack = createNativeStackNavigator();
 
@@ -113,6 +114,11 @@ const Main = () => {
       <Stack.Screen
         name="DashboardFinanceiro"
         component={DashboardFinanceiro}
+      />
+
+      <Stack.Screen
+        name="SolicitacaoServico"
+        component={SolicitacaoServico}
       />
 
     </Stack.Navigator>
