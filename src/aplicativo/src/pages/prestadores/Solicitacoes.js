@@ -1,13 +1,16 @@
-import React, { useState } from 'react';
-import { View, Text, FlatList, StyleSheet, TouchableOpacity } from  'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, FlatList, StyleSheet, TouchableOpacity, ActivityIndicator } from  'react-native';
 import { Card, IconButton, Divider } from 'react-native-paper';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
 import Titulo from '../../components/Titulo';
+import HomeHeader from '../../components/home/HomeHeader';
 import Header from '../../components/Header';
 import Container from '../../components/Container';
 import Body from '../../components/Body';
 import PesquisaEFiltroSOL from '../../components/FiltroePesquisaSolicitacoes';
+
+import { ExibirSolicitacoesRecebidas } from '../../services/solicitacoesRecebidas';
 
 const DATA = [
   {
@@ -239,31 +242,56 @@ const DATA = [
 
 const SolicitacoesRecebidas = ({navigation}) => {
 
-  const [dadosFiltrados, setDadosFiltrados] = useState(DATA);
+  const [solicitacoesOriginais, setSolicitacoesOriginais] = useState([]);
+  const [dadosFiltrados, setDadosFiltrados] = useState([]);
+  const [carregando, setCarregando] = useState(true);
+  const idPrestadorLogado = 2; // Mudar depois de implementação do login completo. Por enquanto esse é o único valor de id_prestador existente no BD
+
+  useEffect(() =>{
+    async function carregarDados() {
+      setCarregando(true);
+      console.log('1. iniciando a busca para o prestador: ', idPrestadorLogado);
+
+      const dados = await ExibirSolicitacoesRecebidas(idPrestadorLogado);
+      console.log('2. dados retornados do service: ', JSON.stringify(dados, null, 2));
+
+      setSolicitacoesOriginais(dados);
+      setDadosFiltrados(dados);
+      setCarregando(false);
+    }
+
+    carregarDados();
+
+  }, [])
+
   const handleFiltrar = (filtros) => {
+    if(!filtros) return;
+
     const { busca, tipo, status, dataAtendimento, dataSolicitacao } = filtros;
-    let resultado = DATA.filter((item) => {
-        
+
+    let resultado = solicitacoesOriginais.filter((item) => {
+
         const matchBusca = !busca || 
-          item.id_cliente.toLowerCase().includes(busca.toLowerCase()) || 
-          item.id.toString().includes(busca) ||
-          item.itens.some(produto => 
-            produto.nome_item.toLowerCase().includes(busca.toLowerCase())
-          ) ||
-          item.observacao.toLowerCase().includes(busca.toLowerCase()) ||
-          item.itens.some(produto =>
-            produto.observacao_item.toLocaleLowerCase().includes(busca.toLowerCase())
+          (item.id_cliente?.toLowerCase().includes(busca.toLowerCase())) || 
+          item.id?.toString().includes(busca) ||
+          item.observacao?.toLowerCase().includes(busca.toLowerCase()) ||
+          item.itens?.some(subItem => 
+            subItem.nome_item?.toLowerCase().includes(busca.toLowerCase()) ||
+            subItem.observacao_item?.toLowerCase().includes(busca.toLowerCase())
           );
         
-        const matchTipo = !tipo || item.tipo.toLowerCase() === tipo.toLowerCase();
+        const matchTipo = !tipo || item.tipo?.toLowerCase() === tipo.toLowerCase();
 
-        const matchStatus = !status || item.status.toLowerCase() === status.toLowerCase();
+        const matchStatus = !status || item.status?.toLowerCase() === status.toLowerCase();
 
         const matchDataAtend = !dataAtendimento || 
-          item.data_atendimento === dataAtendimento.toLocaleDateString('pt-BR');
+          (item.data_atendimento &&
+            new Date(item.data_atendimento).toLocaleDateString('pt-BR') === new Date (dataAtendimento).toLocaleDateString('pt-BR'));
+        
         
         const matchDataSolicit = !dataSolicitacao || 
-        item.data_solicitacao === dataSolicitacao.toLocaleDateString('pt-BR');
+          (item.data_solicitacao &&
+            new Date(item.data_solicitacao).toLocaleDateString('pt-BR') === new Date(dataSolicitacao).toLocaleDateString('pt-BR'));
 
       return matchBusca && matchTipo && matchStatus && matchDataAtend && matchDataSolicit;
     });
@@ -297,74 +325,104 @@ const SolicitacoesRecebidas = ({navigation}) => {
     'finalizado': '#093a6b',
   };
 
+  const formatarData = (dataIso) => {
+    if (!dataIso) return '';
+    const [data, hora] = dataIso.split('T');
+    const [ano, mes, dia] = data.split('-');
+    return `${dia}/${mes}/${ano} às ${hora.substring(0, 5)}h`;
+  };
+
+
+const formatarNomeCurto = (nomeCompleto) => {
+  if (!nomeCompleto) return '';
+  
+  const partesDoNome = nomeCompleto.trim().split(/\s+/);
+  
+  if (partesDoNome.length <= 1) return nomeCompleto;
+  
+  const primeiroNome = partesDoNome[0];
+  const ultimoNome = partesDoNome[partesDoNome.length - 1];
+  
+  return `${primeiroNome} ${ultimoNome}`;
+};
+
   const renderItem = ({ item }) => (
     <Card style={styles.card}>
       <TouchableOpacity onPress={() => navigation.navigate('DetalhesSolRec', { item: item })}>
 
-        <View style={{flexDirection: 'row', alignItems: 'center', marginVertical: 5}}>
-          <View style={[styles.seloCard, {textTransform: 'capitalize', backgroundColor: coresSeloTipo[item.tipo]}]}>
-            <MaterialCommunityIcons name={item.tipo === 'pedido' ? 'cart' : 'file-find'} size={11} color={item.tipo === 'pedido' ? '#1a84a7' : '#ab6c19'} style={{marginRight: 4}} />
-            <Text style={styles.textoSelo}>{item.tipo}</Text>
-          </View>
+        <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 10, justifyContent: 'space-between'}}>
 
-          <View style={[styles.seloCard, {textTransform: 'capitalize', backgroundColor: coresSeloStatus[item.status]}]}>
-            <MaterialCommunityIcons name={iconSeloStatus[item.status]} size={11} color={coresIconSeloStatus[item.status]} style={{marginRight: 4}} />
-            <Text style={styles.textoSelo}>{item.status}</Text>
-          </View>
+          <Text style={[styles.titulo, {paddingLeft: 10}]}>Solicitação #{item.id}</Text>
 
-          {item.status === 'finalizado' && item.avaliacao && (
-            <View style={[styles.seloCard, {backgroundColor: '#f9e476'}]}>
-              <MaterialCommunityIcons name='star' size={11} color='#c0a200' style={{marginRight: 4}} />
-              <Text style={styles.textoSelo}>{item.avaliacao}</Text>
+          <View style={{flexDirection: 'row'}}>
+            <View style={[styles.seloCard, {textTransform: 'capitalize', backgroundColor: coresSeloStatus[item.status]}]}>
+              <MaterialCommunityIcons name={iconSeloStatus[item.status]} size={11} color={coresIconSeloStatus[item.status]} style={{marginRight: 4}} />
+              <Text style={styles.textoSelo}>{item.status}</Text>
             </View>
-          )}
 
+            {item.status === 'finalizado' && item.avaliacao && (
+              <View style={[styles.seloCard, {backgroundColor: '#f9e476'}]}>
+                <MaterialCommunityIcons name='star' size={11} color='#c0a200' style={{marginRight: 4}} />
+                <Text style={styles.textoSelo}>{item.avaliacao}</Text>
+              </View>
+            )}
+          </View>
+        </View>
+
+        <View style={[styles.info, {marginLeft: 19, marginBottom: 5, alignItems: 'center'}]}>
+          <MaterialCommunityIcons name="account" size={13} color="#4488cb" style={[styles.icon, {marginBottom: 2}]} />
+          <Text style={{fontSize: 11}}>{formatarNomeCurto(item.id_cliente)}</Text>
         </View>
 
         <View style={styles.cardRowContainer}>
           <View style={styles.colunaConteudo}>
             <View style={styles.row}>
               <View style={styles.content}>
-                  <Text style={styles.titulo}>Solicitação #{item.id}</Text>
+                    
+                {item.itens?.slice(0, 2).map((subItem, index) => (
                   <View style={styles.info}>
-                    <MaterialCommunityIcons name="account" size={14} color="black" style={styles.icon} />
-                    <Text style={styles.rotulo}>Cliente: </Text>
-                    <Text>{item.id_cliente}</Text>
+                    <Text key={subItem.id_item || index} style={styles.textoItem}>
+                      {subItem.quantidade}x {subItem.nome_item}
+                    </Text>
                   </View>
-                  <View style={styles.info}>
-                    <MaterialCommunityIcons name="dolly" size={14} color="black" style={styles.icon} />
-                    <Text style={styles.rotulo}>Modalidade: </Text>
-                    <Text style={{textTransform: 'capitalize'}}>{item.modalidade}</Text>
-                  </View>
-                  <View style={styles.info}>
-                    <MaterialCommunityIcons name="package" size={14} color="black" style={styles.icon} />
-                    <Text style={styles.rotulo}>Atendimento: </Text>
-                    <Text>{item.data_atendimento} às {item.horario_saida}h</Text>
-                  </View>
-                  <View style={styles.info}>
-                    <MaterialCommunityIcons name="cash-multiple" size={14} color="black" style={styles.icon} />
-                    <Text style={styles.rotulo}>Valor: </Text>
-                    <Text>R${item.valor_total.toFixed(2)}</Text>
-                  </View>
-                  {item.observacao !== '' &&(
-                  <View>
-                    <View style={styles.info}>
-                      <MaterialCommunityIcons name="comment-processing" size={14} color="black" style={styles.icon} />            
-                      <Text style={styles.rotulo}>Observação: </Text>
-                    </View>
-                    <Text>{item.observacao}</Text>
-                  </View>
-                  )}
-                
-              </View>
+                ))}
 
-              <Text style={styles.data}>{item.dataentrega}</Text>
-            
+                {item.itens?.length > 2 && (
+                  <View style={styles.info}>
+                    <Text style={styles.textoReticencias}>
+                      e mais {item.itens.length - 2} {item.itens?.length - 2 === 1 ? "item" : "itens"}
+                    </Text>
+                  </View>
+                )}
+
+                {item.observacao && (
+                  <View style={[styles.info, {marginTop: 5}]}>
+                    <MaterialCommunityIcons name="comment-processing" size={13} color="#4488cb" style={[styles.icon, {opacity: 0.5}]} />
+                    <Text style={styles.obs}>{item.observacao}</Text>
+                  </View>
+                )}
+
+                <Divider style={{height: 1, marginVertical: 8, width: "95%", alignSelf: "center"}}/>
+
+                <View style={[styles.row, {justifyContent: 'space-between', paddingRight: 10}]}>
+
+                  <View style={styles.info}>
+                    <MaterialCommunityIcons name="package" size={13} color="#4488cb" style={styles.icon} />
+                    <Text style={{fontSize: 13}}>{formatarData(item.data_atendimento)}</Text>
+                  </View>
+
+                  <View style={styles.info}>
+                    <MaterialCommunityIcons name={item.modalidade == 'visita'? 'truck' : item.modalidade == 'entrega'? 'moped' : "storefront"} size={13} color="#4488cb" style={styles.icon} />
+                    <Text style={{textTransform: 'capitalize', fontSize: 13}}>{item.modalidade}</Text>
+                  </View>
+
+                </View>
+              </View>
             </View>
           </View>
 
           <View style={styles.colunaSeta}>
-            <MaterialCommunityIcons name="chevron-right" size={25} color="#888" /> 
+            <MaterialCommunityIcons name="chevron-right" size={25} color="#888" style={{marginBottom: 40}} /> 
           </View>
 
         </View>
@@ -375,8 +433,18 @@ const SolicitacoesRecebidas = ({navigation}) => {
 
   return (
     <Container>
-      <Header />
-      <Titulo title="Solicitações de serviço" />
+      <View style={styles.fixedHeader}>
+        <View style={styles.headerContent}>
+          <HomeHeader />
+        </View>
+      
+        <View style={styles.titleContainer}>
+          <Text style={styles.title}>
+            Solicitações de Serviço
+          </Text>
+        </View>
+      </View>
+
       <Body>
         <PesquisaEFiltroSOL onFiltrar={handleFiltrar} />
         <Text>
@@ -399,10 +467,11 @@ const SolicitacoesRecebidas = ({navigation}) => {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#eaedee',
+    backgroundColor: 'white',
     margin: 10,
     padding: 5,
-    borderRadius: 15
+    borderRadius: 15,
+    paddingBottom: 10
   },
   row: {
     flexDirection: 'row',
@@ -416,7 +485,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: 'bold',
     color: '#093A6B',
-    paddingBottom: 5,
+    paddingRight: 3
   },
   data: {
     fontSize: 12,
@@ -435,14 +504,16 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 10,
-    paddingVertical: 3,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
     borderRadius: 8,
-    marginHorizontal: 5
+    marginHorizontal: 5,
+    opacity: 0.7
   },
   textoSelo: {
     fontSize: 10,
-    textTransform: 'capitalize'
+    textTransform: 'capitalize',
+    opacity: 0.7
   },
   cardRowContainer: {
     flexDirection: 'row',
@@ -456,6 +527,51 @@ const styles = StyleSheet.create({
   colunaSeta: {
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  textoItem:{
+    marginLeft: 15,
+    fontSize: 13,
+    color: "#0000008a",
+    borderStyle: 'solid',
+    borderLeftColor: "#4487cb7e",
+    borderLeftWidth: 1,
+    paddingLeft: 5
+  },
+  textoReticencias:{
+    fontSize: 11,
+    marginLeft: 30,
+    color:"#a5a5a5",
+    fontStyle: 'italic'
+  },
+  obs: {
+    fontSize: 13
+  },
+  fixedHeader: {
+    top: 0,
+    left: 0,
+    right: 0,
+    zIndex: 999,
+    backgroundColor: '#FFFFFF',
+  },
+
+  headerContent: {
+    paddingHorizontal: 24,
+    paddingTop: 30,
+    backgroundColor: '#FFFFFF',
+  },
+
+  titleContainer: {
+    width: '100%',
+    backgroundColor: '#00A2AD',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 10,
+  },
+
+  title: {
+    color: '#FFFFFF',
+    fontSize: 22,
+    fontWeight: 'bold',
   }
 });
 

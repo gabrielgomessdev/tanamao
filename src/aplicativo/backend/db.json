@@ -1,25 +1,38 @@
 {
   "usuarios": [
     {
-      "id": 1,
+      "id": "1",
       "nome": "Cliente Exemplo",
       "email": "cliente@email.com",
       "senha": "123",
       "tipo": "cliente",
-      "data_cadastro": "2026-05-19T10:00:00"
+      "dataCadastro": "2026-05-19T10:00:00",
+      "ativo": true
     },
     {
-      "id": 2,
+      "id": "2",
       "nome": "Prestador Exemplo",
       "email": "prestador@email.com",
       "senha": "123",
       "tipo": "prestador",
-      "data_cadastro": "2026-05-14T10:00:00"
+      "dataCadastro": "2026-05-14T10:00:00",
+      "ativo": true
+    },
+    {
+      "id": "3",
+      "nome": "Doce Beagá",
+      "email": "docebh@email.com",
+      "senha": "123",
+      "telefone": "(31) 9 3623-2242",
+      "avaliacao_media": 4.8,
+      "dataCadastro": "2026-05-01T09:00:00",
+      "ativo": true,
+      "tipo": "prestador"
     }
   ],
   "categorias": [
     {
-      "id": 1,
+      "id": "1",
       "nome": "Eletricista",
       "slug": "eletricista",
       "fixada": true,
@@ -27,7 +40,7 @@
       "ativa": true
     },
     {
-      "id": 2,
+      "id": "2",
       "nome": "Encanador",
       "slug": "encanador",
       "fixada": true,
@@ -35,7 +48,7 @@
       "ativa": true
     },
     {
-      "id": 3,
+      "id": "3",
       "nome": "Pintor",
       "slug": "pintor",
       "fixada": true,
@@ -43,7 +56,7 @@
       "ativa": true
     },
     {
-      "id": 4,
+      "id": "4",
       "nome": "Diarista",
       "slug": "diarista",
       "fixada": true,
@@ -51,7 +64,7 @@
       "ativa": true
     },
     {
-      "id": 5,
+      "id": "5",
       "nome": "Manicure",
       "slug": "manicure",
       "fixada": true,
@@ -59,7 +72,7 @@
       "ativa": true
     },
     {
-      "id": 6,
+      "id": "6",
       "nome": "Cabeleireiro",
       "slug": "cabeleireiro",
       "fixada": true,
@@ -67,7 +80,7 @@
       "ativa": true
     },
     {
-      "id": 7,
+      "id": "7",
       "nome": "Designer",
       "slug": "designer",
       "fixada": true,
@@ -75,7 +88,7 @@
       "ativa": true
     },
     {
-      "id": 8,
+      "id": "8",
       "nome": "Pedreiro",
       "slug": "pedreiro",
       "fixada": true,
@@ -83,7 +96,7 @@
       "ativa": true
     },
     {
-      "id": 9,
+      "id": "9",
       "nome": "Outros",
       "slug": "outros",
       "fixada": true,
@@ -91,7 +104,7 @@
       "ativa": true
     },
     {
-      "id": 10,
+      "id": "10",
       "nome": "Jardineiro",
       "slug": "jardineiro",
       "fixada": false,
@@ -99,7 +112,7 @@
       "ativa": true
     },
     {
-      "id": 11,
+      "id": "11",
       "nome": "Marceneiro",
       "slug": "marceneiro",
       "fixada": false,
@@ -107,7 +120,7 @@
       "ativa": true
     },
     {
-      "id": 12,
+      "id": "12",
       "nome": "Chaveiro",
       "slug": "chaveiro",
       "fixada": false,
@@ -115,7 +128,7 @@
       "ativa": true
     },
     {
-      "id": 13,
+      "id": "13",
       "nome": "Montador de moveis",
       "slug": "montador-de-moveis",
       "fixada": false,
@@ -123,7 +136,7 @@
       "ativa": true
     },
     {
-      "id": 14,
+      "id": "14",
       "nome": "Assistencia tecnica",
       "slug": "assistencia-tecnica",
       "fixada": false,
@@ -144,24 +157,321 @@
       "id": 1
     }
   ],
-  "prestadores": [],
+  "prestadores": [
+    {
+      "id_prestador": 3,
+      "ramo": 9,
+      "descricao": "A hospitalidade mineira em forma de doce. Desfrute do verdadeiro aconchego de Minas Gerais através de nossas receitas.",
+      "id": "UjCQuM5-LgE"
+    }
+  ],
   "prestadoresPF": [],
-  "prestadoresPJ": [],
+  "prestadoresPJ": [
+    {
+      "id_empresario": 3,
+      "cnpj": "045982103000176",
+      "nome_fantasia": "Doce Beagá",
+      "nome_responsavel": "Dono Doce Beagá",
+      "id": "vpgBZs14Y9A"
+    }
+  ],
   "relacaoUsuarios": [],
   "notificacoes": [],
-  "servicos": [],
-  "produtos": [],
+  "servicos": [
+    {
+      "id": "1",
+      "nome": "Troca de tomada",
+      "descricao": null,
+      "preco_base": 35,
+      "id_prestador": 2,
+      "disponivel": true,
+      "duracao_atendimento": "00:10:00"
+    },
+    {
+      "id": "2",
+      "nome": "Revisão elétrica",
+      "descricao": "Diagnóstico completo do sistema elétrico domiciliar e comercial, com inspeção de fiações, quadros de distribuição, tomadas, disjuntores e aterramento, identificando pontos de aquecimento, fugas de corrente ou desgastes",
+      "preco_base": 120,
+      "id_prestador": 2,
+      "disponivel": true,
+      "duracao_atendimento": "01:00:00"
+    },
+    {
+      "id": "3",
+      "nome": "Poda de jardim",
+      "descricao": null,
+      "preco_base": 180,
+      "id_prestador": 2,
+      "disponivel": true,
+      "duracao_atendimento": "01:30:00"
+    },
+    {
+      "id": "4",
+      "nome": "Plantio de mudas",
+      "descricao": "Plantio de mudas em solo ou vaso fornecido pelo cliente. Adubação inclusa.",
+      "preco_base": 15,
+      "id_prestador": 2,
+      "disponivel": true,
+      "duracao_atendimento": "00:05:00"
+    }
+  ],
+  "produtos": [
+    {
+      "id": "1",
+      "nome": "Bolo de aniversário personalizado 2KG",
+      "descricao": "Bolo de aniversário personalizável, que serve até 15 pessoas. Sabores disponíveis: 1) recheio de doce de leite com cobertura de chantilly de doce de leite com ameixa ou raspas de chocolate; 2) recheio de creme de queijo com geleia de goiaba e cobertura de goiabada cremosa e lascas de queijo canastra; 3) recheio duplo de brigadeiro tradicional e brigadeiro de ninho com cobertura de chocolate belga.",
+      "quantidade": 1,
+      "preco": 95,
+      "estoque": null,
+      "id_prestador": 3,
+      "imagem": null,
+      "disponível": true
+    },
+    {
+      "id": "2",
+      "nome": "Docinhos gourmet para festa",
+      "descricao": "50 unidades de deliciosos docinhos entregues com embalagem individual. Sabores disponíveis: 1) Ninho com Nutella; 2) Brigadeiro; 3) Brigadeiro misto; 4) Bananada com canela; 5) Camafeu de nozes ao doce de leite",
+      "quantidade": 50,
+      "preco": 120,
+      "estoque": null,
+      "id_prestador": 3,
+      "imagem": null,
+      "disponível": true
+    }
+  ],
   "fornecedores": [],
   "unidadesMedida": [],
   "materiais": [],
-  "solicitacoesServico": [],
+  "solicitacoesServico": [
+    {
+      "id": "1",
+      "tipo": "pedido",
+      "status": "finalizado",
+      "id_prestador": 2,
+      "avaliacao": 4.8,
+      "comentario": "Resolveu a queda de energia rapidamente.",
+      "data_solicitacao": "2026-05-01T10:00:00",
+      "data_atendimento": "2026-05-03T09:00:00",
+      "horario_saida": "2026-05-03T09:00:00",
+      "id_cliente": 1,
+      "contato": "(31) 98888-1111",
+      "modalidade": "visita",
+      "endereco_completo": "Rua Sergipe, 550, Funcionários - Belo Horizonte/MG",
+      "taxa_entrega_visita": 20,
+      "status_pagamento": "pago",
+      "forma_pagamento": "PIX",
+      "observacao": "Tomadas da cozinha sem funcionar.",
+      "valor_total": 280
+    },
+    {
+      "id": "2",
+      "tipo": "orçamento",
+      "status": "aceito",
+      "id_prestador": 2,
+      "avaliacao": null,
+      "comentario": null,
+      "data_solicitacao": "2026-05-02T15:30:00",
+      "data_atendimento": "2026-05-06T14:20:00",
+      "horario_saida": "2026-05-06T14:20:00",
+      "id_cliente": 1,
+      "contato": "(31) 98888-1111",
+      "modalidade": "visita",
+      "endereco_completo": "Rua Sergipe, 550, Funcionários - Belo Horizonte/MG",
+      "taxa_entrega_visita": 15,
+      "status_pagamento": "pendente",
+      "forma_pagamento": "dinheiro",
+      "observacao": "Preciso podar cerca viva e plantar flores.",
+      "valor_total": 375
+    },
+    {
+      "id": "3",
+      "tipo": "pedido",
+      "status": "em análise",
+      "id_prestador": 3,
+      "avaliacao": null,
+      "comentario": null,
+      "data_solicitacao": "2026-05-13T15:40:00",
+      "data_atendimento": "2026-05-23T18:15:00",
+      "horario_saida": "2026-05-23T18:15:00",
+      "id_cliente": 1,
+      "contato": "(31) 98888-1111",
+      "modalidade": "retirada",
+      "endereco_completo": "Rua Sergipe, 550, Funcionários - Belo Horizonte/MG",
+      "taxa_entrega_visita": null,
+      "status_pagamento": "pendente",
+      "forma_pagamento": "dinheiro",
+      "observacao": "Retirada acontecerá por meio de terceiro autorizado, em posse da solicitação de serviço.",
+      "valor_total": 375
+    }
+  ],
   "ordensServico": [],
-  "itensSolicitacao": [],
+  "itensSolicitacao": [
+    {
+      "id": "1",
+      "quantidade": 4,
+      "observacao": null,
+      "preco_unitario": 35,
+      "id_solicitacao": 1,
+      "id_produto": null,
+      "id_servico": 1,
+      "id_ordem_servico": 1,
+      "avaliacao_item": null
+    },
+    {
+      "id": "2",
+      "quantidade": 1,
+      "observacao": null,
+      "preco_unitario": 120,
+      "id_solicitacao": 1,
+      "id_produto": null,
+      "id_servico": 2,
+      "id_ordem_servico": 1,
+      "avaliacao_item": null
+    },
+    {
+      "id": "3",
+      "quantidade": 1,
+      "observacao": null,
+      "preco_unitario": 180,
+      "id_solicitacao": 2,
+      "id_produto": null,
+      "id_servico": 3,
+      "id_ordem_servico": 2,
+      "avaliacao_item": null
+    },
+    {
+      "id": "4",
+      "quantidade": 12,
+      "observacao": "Flores de variadas espécies, algumas em canteiro e outras em vasos já disponíveis.",
+      "preco_unitario": 15,
+      "id_solicitacao": 2,
+      "id_produto": null,
+      "id_servico": 4,
+      "id_ordem_servico": 2,
+      "avaliacao_item": null
+    },
+    {
+      "id": "5",
+      "quantidade": 1,
+      "observacao": "tema floral lilás",
+      "preco_unitario": 95,
+      "id_solicitacao": 3,
+      "id_produto": 1,
+      "id_servico": null,
+      "id_ordem_servico": 3,
+      "avaliacao_item": null
+    },
+    {
+      "id": "6",
+      "quantidade": 1,
+      "observacao": "se possível, embalagens nas cores branca e/ou lilás.",
+      "preco_unitario": 120,
+      "id_solicitacao": 3,
+      "id_produto": 2,
+      "id_servico": null,
+      "id_ordem_servico": 3,
+      "avaliacao_item": null
+    }
+  ],
   "avaliacoesServico": [],
-  "locaisEstoque": [],
+  "locaisEstoque": [
+    {
+      "id": "1",
+      "nome": "Online",
+      "descricao": "Armazém central",
+      "endereco": "Sem endereço",
+      "ativo": true,
+      "dataCadastro": "2026-05-19T10:00:00",
+      "observacao": "",
+      "estoque": 301
+    },
+    {
+      "nome": "Loja - Centro",
+      "endereco": "Oiapoque - BH",
+      "observacao": "Box 62",
+      "ativo": true,
+      "dataCadastro": "2026-05-19T17:06:08.724Z",
+      "id": "2",
+      "estoque": 1001
+    },
+    {
+      "nome": "CD - Contagem",
+      "endereco": "BR 040, km 521, Kennedy, Contagem/MG",
+      "observacao": "Ceasa",
+      "ativo": true,
+      "dataCadastro": "2026-05-19T19:59:15.253Z",
+      "id": "3",
+      "estoque": 50
+    },
+    {
+      "nome": "Não definido",
+      "endereco": "",
+      "observacao": "",
+      "ativo": true,
+      "dataCadastro": "2026-05-19T20:04:20.924Z",
+      "id": "4",
+      "estoque": 200
+    }
+  ],
   "estoque": [],
-  "movimentacoesEstoque": [],
-  "contas": [],
+  "movimentacoesEstoque": [
+    {
+      "tipo": "Entrada",
+      "produto": "Exemplo 1",
+      "quantidade": 301,
+      "local": "Online",
+      "observacao": "",
+      "data": "19/05/2026",
+      "id": "1779220872481"
+    },
+    {
+      "tipo": "Entrada",
+      "produto": "Exemplo 5",
+      "quantidade": 50,
+      "local": "CD - Contagem",
+      "observacao": "",
+      "data": "19/05/2026",
+      "id": "1779220880189"
+    },
+    {
+      "tipo": "Entrada",
+      "produto": "Exemplo 3",
+      "quantidade": 1001,
+      "local": "Loja - Centro",
+      "observacao": "",
+      "data": "19/05/2026",
+      "id": "1779220939138"
+    },
+    {
+      "tipo": "Entrada",
+      "produto": "Exemplo 4",
+      "quantidade": 200,
+      "local": "Não definido",
+      "observacao": "",
+      "data": "19/05/2026",
+      "id": "1779221123036"
+    },
+    {
+      "tipo": "Saída",
+      "produto": "Exemplo 4",
+      "quantidade": 200,
+      "local": "Não definido",
+      "observacao": "",
+      "data": "19/05/2026",
+      "id": "1779221158500"
+    }
+  ],
+  "contas": [
+    {
+      "id": "LkKqjJxuwBg",
+      "titulo": "Reposição de estoque - Chocolate",
+      "valor": 150.8,
+      "tipo": "pagar",
+      "categoria": "Fornecedor",
+      "vencimento": "2026-05-28T01:13:19.456Z",
+      "status": "Pendente"
+    }
+  ],
   "contasReceber": [],
   "contasPagar": [],
   "diasTrabalho": [],

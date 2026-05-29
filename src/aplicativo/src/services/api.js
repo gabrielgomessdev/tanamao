@@ -6,4 +6,4 @@ const getHostIp = () => {
 };
 
 //export const API_URL = `http://${getHostIp()}:10000`;
-export const API_URL = `https://pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4.onrender.com`;
+export const API_URL = `http://192.168.2.36:3000`;
