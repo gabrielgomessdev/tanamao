@@ -68,6 +68,21 @@ const SolicitacaoServico = ({ navigation, route }) => {
     return `${dia}/${mes}/${ano}`;
   };
 
+  const formatarDuracao = (minutos) => {
+    if (minutos === undefined || minutos === null) return 'Não informada';
+    const horas = Math.floor(minutos / 60);
+    const restantes = minutos % 60;
+    if (horas > 0 && restantes > 0) return `${horas}h ${restantes}min`;
+    if (horas > 0) return `${horas}h`;
+    if (restantes > 0) return `${restantes}min`;
+    return 'Não informada';
+  };
+
+  const obterDisponibilidade = (disponivel) => {
+    if (disponivel === undefined || disponivel === null) return 'Não informada';
+    return disponivel ? 'Disponível' : 'Indisponível';
+  };
+
   const handleSolicitacao = async () => {
     if (!servico || !usuario) {
       Alert.alert('Erro', 'Dados inválidos.');
@@ -177,7 +192,40 @@ const SolicitacaoServico = ({ navigation, route }) => {
                       : '-'}
                 </Text>
               </View>
+              {servico.descricao ? (
+                <Text style={styles.servicoDescricao}>
+                  {servico.descricao}
+                </Text>
+              ) : null}
+
+              <View style={styles.servicoResumo}>
+                <View style={styles.servicoResumoItem}>
+                  <Text style={styles.resumoLabel}>Duração</Text>
+                  <Text style={styles.resumoValue}>
+                    {formatarDuracao(servico.duracao_atendimento)}
+                  </Text>
+                </View>
+                <View style={styles.servicoResumoItem}>
+                  <Text style={styles.resumoLabel}>Disponibilidade</Text>
+                  <Text style={styles.resumoValue}>
+                    {obterDisponibilidade(servico.disponivel)}
+                  </Text>
+                </View>
+                <View style={styles.servicoResumoItem}>
+                  <Text style={styles.resumoLabel}>Prazo de alteração</Text>
+                  <Text style={styles.resumoValue}>
+                    {servico.prazo_alteracao != null ? `${servico.prazo_alteracao} dias` : 'Não informado'}
+                  </Text>
+                </View>
+              </View>
             </View>
+          </View>
+
+          <View style={styles.detailAlertBox}>
+            <Ionicons name="information-circle-outline" size={20} color="#1976D2" />
+            <Text style={styles.detailAlertText}>
+              Confira todas as informações do serviço acima antes de enviar sua solicitação.
+            </Text>
           </View>
 
           {/* Descrição da Solicitação */}
@@ -466,6 +514,53 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontFamily: 'Poppins_600SemiBold',
     color: '#1976D2',
+  },
+  servicoDescricao: {
+    fontSize: 14,
+    fontFamily: 'Poppins_400Regular',
+    color: '#334155',
+    lineHeight: 20,
+    marginTop: 12,
+  },
+  servicoResumo: {
+    marginTop: 16,
+    borderTopWidth: 1,
+    borderTopColor: '#E5E5E5',
+    paddingTop: 16,
+    gap: 12,
+  },
+  servicoResumoItem: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  resumoLabel: {
+    fontSize: 13,
+    fontFamily: 'Poppins_400Regular',
+    color: '#5B6470',
+  },
+  resumoValue: {
+    fontSize: 14,
+    fontFamily: 'Poppins_600SemiBold',
+    color: '#1D1D1D',
+  },
+  detailAlertBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#E3F2FD',
+    borderRadius: 12,
+    borderLeftWidth: 4,
+    borderLeftColor: '#1976D2',
+    padding: 14,
+    marginBottom: 24,
+    gap: 10,
+  },
+  detailAlertText: {
+    flex: 1,
+    fontSize: 13,
+    fontFamily: 'Poppins_400Regular',
+    color: '#0D47A1',
+    lineHeight: 20,
   },
 
   // Seção
