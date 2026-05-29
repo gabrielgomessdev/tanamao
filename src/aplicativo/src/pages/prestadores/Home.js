@@ -1,19 +1,50 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
 
 import HomeHeader from '../../components/home/HomeHeader';
 
 const Home = () => {
   const navigation = useNavigation();
+  
+  const [usuario, setUsuario] = useState({});
+
+  useEffect(() => {
+      carregarDados();
+    }, []);
+
+  const carregarDados = async () => {
+  try {
+    const storage = await AsyncStorage.getItem('@usuario');
+
+    if (!storage) {
+      navigation.replace('Login');
+      return;
+    }
+
+    const userLogado = JSON.parse(storage);
+
+    const response = await fetch(
+      `http://pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4.onrender.com/usuarios/${userLogado.id}`
+    );
+
+    const usuarioAPI = await response.json();
+
+    setUsuario(usuarioAPI);
+  } catch (error) {
+    console.error('Erro ao buscar dados do usuário:', error);
+  }
+};
 
   return (
     <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
       <View style={styles.container}>
         <HomeHeader />
         <View style={styles.welcomeBlock}>
-          <Text style={styles.welcomeTitle}>Boas-vindas, prestador!</Text>
+          <Text style={styles.welcomeTitle}>Boas-vindas, {usuario.nome || 'prestador'}!</Text>
           <Text style={styles.welcomeSubtitle}>
             Aqui você pode gerenciar seus serviços e produtos com rapidez.
           </Text>
