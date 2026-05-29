@@ -78,9 +78,28 @@ const SolicitacaoServico = ({ navigation, route }) => {
     return 'Não informada';
   };
 
-  const obterDisponibilidade = (disponivel) => {
-    if (disponivel === undefined || disponivel === null) return 'Não informada';
-    return disponivel ? 'Disponível' : 'Indisponível';
+  const obterDisponibilidade = (servico) => {
+    if (!servico) return 'Não informada';
+    const abreviacao = {
+      'Segunda-feira': 'Seg',
+      'Terça-feira': 'Ter',
+      'Quarta-feira': 'Quar',
+      'Quinta-feira': 'Qui',
+      'Sexta-feira': 'Sex',
+      'Sábado': 'Sáb',
+      'Domingo': 'Dom',
+    };
+
+    const dias = servico.dias_disponiveis || servico.diasDisponiveis || [];
+    if (Array.isArray(dias) && dias.length > 0) {
+      return dias
+        .map((dia) => abreviacao[dia] || dia)
+        .join(', ');
+    }
+    if (servico.disponivel !== undefined && servico.disponivel !== null) {
+      return servico.disponivel ? 'Disponível' : 'Indisponível';
+    }
+    return 'Não informada';
   };
 
   const handleSolicitacao = async () => {
@@ -208,7 +227,7 @@ const SolicitacaoServico = ({ navigation, route }) => {
                 <View style={styles.servicoResumoItem}>
                   <Text style={styles.resumoLabel}>Disponibilidade</Text>
                   <Text style={styles.resumoValue}>
-                    {obterDisponibilidade(servico.disponivel)}
+                    {obterDisponibilidade(servico)}
                   </Text>
                 </View>
                 <View style={styles.servicoResumoItem}>
