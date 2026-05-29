@@ -185,6 +185,9 @@ const Home = ({ navigation }) => {
                   preco_base={servico.preco_base}
                   orcamento={servico.orcamento}
                   imagem={servico.imagem}
+                  onPress={() =>
+                    navigation.navigate('SolicitacaoServico', { servico })
+                  }
                 />
               ))}
             </ScrollView>
@@ -209,6 +212,9 @@ const Home = ({ navigation }) => {
                   preco_base={servico.preco_base}
                   orcamento={servico.orcamento}
                   imagem={servico.imagem}
+                  onPress={() =>
+                    navigation.navigate('SolicitacaoServico', { servico })
+                  }
                 />
               ))}
             </ScrollView>
