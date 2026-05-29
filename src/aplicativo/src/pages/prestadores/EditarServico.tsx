@@ -19,6 +19,16 @@ const CATEGORIAS_SERVICO = [
   'Consultoria', 'Outros',
 ];
 
+const DIAS_DA_SEMANA = [
+  'Segunda-feira',
+  'Terça-feira',
+  'Quarta-feira',
+  'Quinta-feira',
+  'Sexta-feira',
+  'Sábado',
+  'Domingo',
+];
+
 const HORAS = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0'));
 const MINUTOS = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'));
 
@@ -50,6 +60,7 @@ export default function EditarServico() {
     modalidadePresencial: false,
     modalidadeOnline: false,
     modalidadeDomiciliar: false,
+    diasDisponiveis: [] as string[],
     disponivelVenda: false,
     imagem: null as string | null,
   });
@@ -71,6 +82,7 @@ export default function EditarServico() {
         modalidadePresencial: servico.modalidade_presencial || false,
         modalidadeOnline: servico.modalidade_online || false,
         modalidadeDomiciliar: servico.modalidade_domiciliar || false,
+        diasDisponiveis: servico.dias_disponiveis || servico.diasDisponiveis || [],
         disponivelVenda: servico.disponivel_venda || false,
         imagem: servico.imagem || null,
       });
@@ -80,6 +92,22 @@ export default function EditarServico() {
   const updateField = (field: keyof typeof formData, value: any) => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
+
+  const toggleDiaDisponivel = (dia: string) => {
+    setFormData(prev => {
+      const selecionado = prev.diasDisponiveis.includes(dia);
+      return {
+        ...prev,
+        diasDisponiveis: selecionado
+          ? prev.diasDisponiveis.filter(item => item !== dia)
+          : [...prev.diasDisponiveis, dia],
+      };
+    });
+  };
+
+  const diasDisponiveisTexto = formData.diasDisponiveis.length > 0
+    ? formData.diasDisponiveis.join(', ')
+    : 'Não informada';
 
   const precoExibido = formData.precoRaw ? formatarPreco(formData.precoRaw) : '';
   const duracaoTexto = formData.horas === '00' && formData.minutos === '00'
@@ -146,6 +174,7 @@ export default function EditarServico() {
           modalidade_presencial: formData.modalidadePresencial,
           modalidade_online: formData.modalidadeOnline,
           modalidade_domiciliar: formData.modalidadeDomiciliar,
+          dias_disponiveis: formData.diasDisponiveis,
           disponivel_venda: formData.disponivelVenda,
           imagem: formData.imagem,
         });
@@ -302,6 +331,21 @@ export default function EditarServico() {
                   );
                 })}
 
+                <Text style={[styles.checkboxTitle, { marginTop: 12 }]}>Dias de disponibilidade</Text>
+                {DIAS_DA_SEMANA.map((dia) => (
+                  <TouchableOpacity
+                    key={dia}
+                    style={styles.checkboxRow}
+                    onPress={() => toggleDiaDisponivel(dia)}
+                  >
+                    <Ionicons
+                      name={formData.diasDisponiveis.includes(dia) ? 'checkbox-outline' : 'square-outline'}
+                      size={22} color="#333333"
+                    />
+                    <Text style={styles.checkboxLabel}>{dia}</Text>
+                  </TouchableOpacity>
+                ))}
+
                 <Text style={[styles.checkboxTitle, { marginTop: 12 }]}>Imagem (opcional)</Text>
                 <TouchableOpacity style={styles.imagemBtn} onPress={handleAdicionarImagem}>
                   {formData.imagem ? (
@@ -366,6 +410,10 @@ export default function EditarServico() {
                   <View style={styles.reviewItem}>
                     <Text style={styles.reviewLabel}>Modalidade</Text>
                     <Text style={styles.reviewValue}>{modalidadesSelecionadas || '-'}</Text>
+                  </View>
+                  <View style={styles.reviewItem}>
+                    <Text style={styles.reviewLabel}>Dias disponíveis</Text>
+                    <Text style={styles.reviewValue}>{diasDisponiveisTexto}</Text>
                   </View>
                   <View style={styles.reviewItem}>
                     <Text style={styles.reviewLabel}>Marketplace</Text>
