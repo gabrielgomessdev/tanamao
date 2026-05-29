@@ -115,10 +115,6 @@ export default function EditarProduto() {
       Alert.alert('Campo obrigatório', 'Selecione o estado do produto.');
       return false;
     }
-    if (!formData.quantidade || parseInt(formData.quantidade, 10) <= 0) {
-      Alert.alert('Campo obrigatório', 'Informe a quantidade do produto.');
-      return false;
-    }
     return true;
   };
 
@@ -255,14 +251,6 @@ export default function EditarProduto() {
                     keyboardType="numeric"
                   />
                 )}
-
-                <FormInput
-                  label="Quantidade em estoque"
-                  placeholder="Ex: 10"
-                  value={formData.quantidade}
-                  onChange={(v) => updateField('quantidade', v.replace(/\D/g, ''))}
-                  keyboardType="numeric"
-                />
 
                 <Text style={styles.inputLikeLabel}>Estado do produto</Text>
                 <TouchableOpacity

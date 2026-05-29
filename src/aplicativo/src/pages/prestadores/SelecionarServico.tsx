@@ -1,6 +1,6 @@
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, FlatList, ActivityIndicator, Alert } from 'react-native';
-import React, { useState, useEffect } from 'react';
-import { useNavigation } from '@react-navigation/native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, FlatList, ActivityIndicator, Alert, Image } from 'react-native';
+import React, { useState, useEffect, useCallback } from 'react';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import ReturnScreen from '../../components/ui/ReturnScreen';
 import { listarServicos } from '../../services/servicoProdutoService';
@@ -28,6 +28,12 @@ export default function SelecionarServico() {
   useEffect(() => {
     carregarServicos();
   }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      carregarServicos();
+    }, [])
+  );
 
   const carregarServicos = async () => {
     try {
@@ -87,7 +93,11 @@ export default function SelecionarServico() {
               >
                 <View style={styles.servicoContent}>
                   <View style={styles.servicoIconContainer}>
-                    <Ionicons name="construct-outline" size={24} color="#1976D2" />
+                    {item.imagem ? (
+                      <Image source={{ uri: item.imagem }} style={styles.servicoImage} />
+                    ) : (
+                      <Ionicons name="construct-outline" size={24} color="#1976D2" />
+                    )}
                   </View>
                   <View style={styles.servicoInfo}>
                     <Text style={styles.servicoNome}>{item.nome}</Text>
@@ -204,6 +214,12 @@ const styles = StyleSheet.create({
     backgroundColor: '#EBF3FF',
     alignItems: 'center',
     justifyContent: 'center',
+    overflow: 'hidden',
+  },
+  servicoImage: {
+    width: '100%',
+    height: '100%',
+    resizeMode: 'cover',
   },
   servicoInfo: {
     flex: 1,
