@@ -1,6 +1,6 @@
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, FlatList, ActivityIndicator, Alert } from 'react-native';
-import React, { useState, useEffect } from 'react';
-import { useNavigation } from '@react-navigation/native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, FlatList, ActivityIndicator, Alert, Image } from 'react-native';
+import React, { useState, useEffect, useCallback } from 'react';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import ReturnScreen from '../../components/ui/ReturnScreen';
 import { listarProdutos } from '../../services/servicoProdutoService';
@@ -12,6 +12,7 @@ interface Produto {
   preco?: number;
   estoque?: number;
   quantidade?: number;
+  imagem?: string | null;
 }
 
 
@@ -23,6 +24,12 @@ export default function SelecionarProduto() {
   useEffect(() => {
     carregarProdutos();
   }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      carregarProdutos();
+    }, [])
+  );
 
   const carregarProdutos = async () => {
     try {
@@ -82,7 +89,11 @@ export default function SelecionarProduto() {
               >
                 <View style={styles.produtoContent}>
                   <View style={styles.produtoIconContainer}>
-                    <Ionicons name="cube-outline" size={24} color="#1976D2" />
+                    {item.imagem ? (
+                      <Image source={{ uri: item.imagem }} style={styles.produtoImage} />
+                    ) : (
+                      <Ionicons name="cube-outline" size={24} color="#1976D2" />
+                    )}
                   </View>
                   <View style={styles.produtoInfo}>
                     <Text style={styles.produtoNome}>{item.nome}</Text>
@@ -204,6 +215,12 @@ const styles = StyleSheet.create({
     backgroundColor: '#EBF3FF',
     alignItems: 'center',
     justifyContent: 'center',
+    overflow: 'hidden',
+  },
+  produtoImage: {
+    width: '100%',
+    height: '100%',
+    resizeMode: 'cover',
   },
   produtoInfo: {
     flex: 1,

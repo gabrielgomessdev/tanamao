@@ -3,24 +3,23 @@ import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from 'react-nati
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 
-import Titulo from '../../components/Titulo';
-import Header from '../../components/Header';
+import HomeHeader from '../../components/home/HomeHeader';
 
 const Home = () => {
   const navigation = useNavigation();
 
   return (
-    <ScrollView style={styles.container}>
-      <Header />
-      <Titulo title="Home" />
-      <Text style={styles.welcomeText}>Olá, prestador! Seja bem-vindo à tela "Home".</Text>
-      <Text style={styles.descriptionText}>
-        Aqui você terá acesso a atalhos para facilitar sua gestão, além de uma
-        barra de busca em todo o aplicativo e análises sobre os seus clientes e
-        produtos.
-      </Text>
+    <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
+      <View style={styles.container}>
+        <HomeHeader />
+        <View style={styles.welcomeBlock}>
+          <Text style={styles.welcomeTitle}>Boas-vindas, prestador!</Text>
+          <Text style={styles.welcomeSubtitle}>
+            Aqui você pode gerenciar seus serviços e produtos com rapidez.
+          </Text>
+        </View>
 
-      <View style={styles.optionsContainer}>
+        <View style={styles.optionsContainer}>
         <TouchableOpacity
           style={styles.card}
           onPress={() => navigation.navigate('HomePrestador', {
@@ -74,14 +73,22 @@ const Home = () => {
           <Ionicons name="chevron-forward-outline" size={20} color="#9CA3AF" />
         </TouchableOpacity>
       </View>
+    </View>
     </ScrollView>
   );
 };
 
 const styles = StyleSheet.create({
+  scrollView: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+  },
   container: {
     flex: 1,
-    backgroundColor: '#F4F6F9',
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 24,
+    paddingTop: 42,
+    paddingBottom: 32,
   },
   welcomeText: {
     fontSize: 16,
@@ -131,6 +138,23 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: '#1D1D1D',
     fontFamily: 'Poppins_700Bold',
+  },
+  welcomeBlock: {
+    paddingTop: 24,
+    paddingBottom: 16,
+  },
+  welcomeTitle: {
+    fontSize: 32,
+    fontWeight: '700',
+    color: '#1D1D1D',
+    fontFamily: 'Poppins_600SemiBold',
+    marginBottom: 6,
+  },
+  welcomeSubtitle: {
+    fontSize: 14,
+    color: '#5B6470',
+    lineHeight: 21,
+    fontFamily: 'Poppins_400Regular',
   },
   cardDescription: {
     fontSize: 12,
