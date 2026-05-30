@@ -28,6 +28,7 @@ import DashboardFinanceiro from '../pages/prestadores/financeiro/DashboardFinanc
 import HomePrestador from '../pages/prestadores/Home';
 import SolicitacaoServico from '../pages/clientes/SolicitacaoServico';
 import SolicitacaoProduto from '../pages/clientes/SolicitacaoProduto';
+import ItensPrestador from '../pages/clientes/ItensPrestador';
 
 const Stack = createNativeStackNavigator();
 
@@ -125,7 +126,10 @@ const Main = () => {
         name="SolicitacaoProduto"
         component={SolicitacaoProduto}
       />
-
+      <Stack.Screen
+        name="ItensPrestador"
+        component={ItensPrestador}
+      />
     </Stack.Navigator>
   );
 };
