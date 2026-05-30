@@ -2,9 +2,10 @@ import {
   View, Text, StyleSheet, ScrollView, KeyboardAvoidingView,
   Platform, TouchableOpacity, Alert, Modal, Image,
 } from 'react-native';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as ImagePicker from 'expo-image-picker';
 import ReturnScreen from '../../components/ui/ReturnScreen';
 import { Stepper } from '../../components/ui/Stepper';
@@ -36,6 +37,7 @@ export default function CadastroProduto() {
   const totalSteps = 3;
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [prestadorId, setPrestadorId] = useState<number | null>(null);
 
   const [formData, setFormData] = useState({
     nome: '',
@@ -55,6 +57,17 @@ export default function CadastroProduto() {
   const updateField = (field: keyof typeof formData, value: any) => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
+
+  useEffect(() => {
+    const loadUsuario = async () => {
+      const usuarioStorage = await AsyncStorage.getItem('@usuario');
+      if (!usuarioStorage) return;
+      const usuario = JSON.parse(usuarioStorage);
+      const id = usuario?.id ? parseInt(usuario.id, 10) : null;
+      setPrestadorId(id);
+    };
+    loadUsuario();
+  }, []);
 
   const precoExibido = formData.precoRaw ? formatarPreco(formData.precoRaw) : '';
   const precoDecimal = formData.precoRaw ? parseInt(formData.precoRaw, 10) / 100 : 0;
@@ -122,6 +135,7 @@ export default function CadastroProduto() {
           estado: formData.estado,
           disponivel_venda: formData.disponivelVenda,
           imagem: formData.imagem,
+          id_prestador: prestadorId,
         });
         navigation.goBack();
         Alert.alert('Sucesso', `"${formData.nome}" cadastrado com sucesso!`);
