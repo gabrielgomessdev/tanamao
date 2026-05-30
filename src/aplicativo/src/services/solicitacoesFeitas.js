@@ -47,6 +47,31 @@ export async function CriarSolicitacaoServico(dados) {
     }
 }
 
+// CREATE: Registrar uma solicitação de produto
+export async function CriarSolicitacaoProduto(dados) {
+    try {
+        const response = await fetch(
+            `${API_URL}/solicitacoesServico`,
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(dados)
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error('Erro ao criar solicitação de produto');
+        }
+
+        return await response.json();
+    } catch (error) {
+        console.log('Erro ao criar solicitação de produto:', error);
+        throw error;
+    }
+}
+
 // UPDATE: Cancelar uma solicitação feita
 export async function CancelarSolicitacaoFeita(id, motivo) {
     try {
