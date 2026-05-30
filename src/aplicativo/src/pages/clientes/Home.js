@@ -121,9 +121,6 @@ const Home = ({ navigation }) => {
         <Text style={styles.title}>
           Boas-vindas{primeiroNome ? `, ${primeiroNome}` : ''}!
         </Text>
-        {cidade ? (
-          <Text style={styles.cidade}>Veja o que está sendo ofertado em {cidade}</Text>
-        ) : null}
 
         <View style={styles.searchBox}>
           <Search size={20} color="#1F232E" />
@@ -133,6 +130,22 @@ const Home = ({ navigation }) => {
             style={styles.searchInput}
           />
         </View>
+
+        <TouchableOpacity
+          activeOpacity={0.92}
+          style={styles.accessCard}
+          onPress={() => navigation.navigate('SolicitacoesFeitas')}
+        >
+          <View style={styles.accessTextBlock}>
+            <Text style={styles.accessTitle}>Acessar</Text>
+            <Text style={styles.accessSubtitle}>
+              Acompanhe suas solicitações
+            </Text>
+          </View>
+          <View style={styles.accessArrowCircle}>
+            <ChevronRight size={30} color="#FFFFFF" strokeWidth={2.5} />
+          </View>
+        </TouchableOpacity>
 
         {interesses.length > 0 && (
           <View style={styles.section}>
@@ -153,29 +166,14 @@ const Home = ({ navigation }) => {
           </View>
         )}
 
-        <View style={{ paddingHorizontal: 0 }}>
-          <TouchableOpacity
-            activeOpacity={0.92}
-            style={styles.accessCard}
-            onPress={() => navigation.navigate('SolicitacoesFeitas')}
-          >
-            <View style={styles.accessTextBlock}>
-              <Text style={styles.accessTitle}>Acessar</Text>
-              <Text style={styles.accessSubtitle}>
-                Acompanhe suas solicitações
-              </Text>
-            </View>
-            <View style={styles.accessArrowCircle}>
-              <ChevronRight size={30} color="#FFFFFF" strokeWidth={2.5} />
-            </View>
-          </TouchableOpacity>
-        </View>
-
         {servicosRecomendados.length > 0 && (
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionTitle}>Recomendados para você</Text>
             </View>
+            {cidade ? (
+              <Text style={styles.cidade}>Veja o que está sendo ofertado em {cidade}</Text>
+            ) : null}
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
@@ -289,8 +287,8 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: '#5B6470',
     fontFamily: 'Poppins_400Regular',
-    marginTop: 2,
-    marginBottom: 4,
+    marginTop: 0,
+    marginBottom: 8,
   },
   searchBox: {
     flexDirection: 'row',
@@ -331,7 +329,6 @@ const styles = StyleSheet.create({
     paddingBottom: 4,
   },
   accessCard: {
-    marginTop: 24,
     backgroundColor: '#19B4AE',
     borderRadius: 20,
     minHeight: 106,
