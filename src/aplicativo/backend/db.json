@@ -530,6 +530,222 @@
       "categoria": "Fornecedor",
       "vencimento": "2026-05-28T01:13:19.456Z",
       "status": "Pendente"
+    },
+    {
+      "id": "seed-fin-2026-01-01",
+      "titulo": "Venda de servico eletrico",
+      "valor": 820,
+      "tipo": "receber",
+      "categoria": "Servicos",
+      "vencimento": "2026-01-12T12:00:00.000Z",
+      "status": "Recebido"
+    },
+    {
+      "id": "seed-fin-2026-01-02",
+      "titulo": "Compra de ferramentas",
+      "valor": 310.5,
+      "tipo": "pagar",
+      "categoria": "Equipamentos",
+      "vencimento": "2026-01-18T12:00:00.000Z",
+      "status": "Pago"
+    },
+    {
+      "id": "seed-fin-2026-02-01",
+      "titulo": "Pedido de manutencao residencial",
+      "valor": 460,
+      "tipo": "receber",
+      "categoria": "Servicos",
+      "vencimento": "2026-02-07T12:00:00.000Z",
+      "status": "Recebido"
+    },
+    {
+      "id": "seed-fin-2026-02-02",
+      "titulo": "Assinatura de software",
+      "valor": 89.9,
+      "tipo": "pagar",
+      "categoria": "Assinaturas",
+      "vencimento": "2026-02-20T12:00:00.000Z",
+      "status": "Pago"
+    },
+    {
+      "id": "seed-fin-2026-03-01",
+      "titulo": "Venda de produto personalizado",
+      "valor": 735,
+      "tipo": "receber",
+      "categoria": "Vendas",
+      "vencimento": "2026-03-11T12:00:00.000Z",
+      "status": "Recebido"
+    },
+    {
+      "id": "seed-fin-2026-03-02",
+      "titulo": "Anuncio em rede social",
+      "valor": 180,
+      "tipo": "pagar",
+      "categoria": "Marketing",
+      "vencimento": "2026-03-23T12:00:00.000Z",
+      "status": "Pago"
+    },
+    {
+      "id": "seed-fin-2026-04-01",
+      "titulo": "Orcamento aprovado - pintura",
+      "valor": 1250,
+      "tipo": "receber",
+      "categoria": "Servicos",
+      "vencimento": "2026-04-15T12:00:00.000Z",
+      "status": "Recebido"
+    },
+    {
+      "id": "seed-fin-2026-04-02",
+      "titulo": "Materia-prima para producao",
+      "valor": 520,
+      "tipo": "pagar",
+      "categoria": "Fornecedor",
+      "vencimento": "2026-04-25T12:00:00.000Z",
+      "status": "Pago"
+    },
+    {
+      "id": "seed-fin-2026-05-01",
+      "titulo": "Reposicao de estoque - Chocolate",
+      "valor": 150.8,
+      "tipo": "pagar",
+      "categoria": "Fornecedor",
+      "vencimento": "2026-05-28T12:00:00.000Z",
+      "status": "Pendente"
+    },
+    {
+      "id": "seed-fin-2026-05-02",
+      "titulo": "Pedido em aberto - festa corporativa",
+      "valor": 980,
+      "tipo": "receber",
+      "categoria": "Vendas",
+      "vencimento": "2026-05-31T12:00:00.000Z",
+      "status": "Pendente"
+    },
+    {
+      "id": "seed-fin-2026-06-01",
+      "titulo": "Contrato mensal de manutencao",
+      "valor": 1400,
+      "tipo": "receber",
+      "categoria": "Servicos",
+      "vencimento": "2026-06-10T12:00:00.000Z",
+      "status": "Pendente"
+    },
+    {
+      "id": "seed-fin-2026-06-02",
+      "titulo": "Imposto mensal DAS",
+      "valor": 75.6,
+      "tipo": "pagar",
+      "categoria": "Impostos",
+      "vencimento": "2026-06-20T12:00:00.000Z",
+      "status": "Pendente"
+    },
+    {
+      "id": "seed-fin-2026-07-01",
+      "titulo": "Venda de kit promocional",
+      "valor": 640,
+      "tipo": "receber",
+      "categoria": "Vendas",
+      "vencimento": "2026-07-08T12:00:00.000Z",
+      "status": "Pendente"
+    },
+    {
+      "id": "seed-fin-2026-07-02",
+      "titulo": "Frete de entregas",
+      "valor": 230,
+      "tipo": "pagar",
+      "categoria": "Entregas",
+      "vencimento": "2026-07-19T12:00:00.000Z",
+      "status": "Pendente"
+    },
+    {
+      "id": "seed-fin-2026-08-01",
+      "titulo": "Servico de consultoria",
+      "valor": 2100,
+      "tipo": "receber",
+      "categoria": "Servicos",
+      "vencimento": "2026-08-14T12:00:00.000Z",
+      "status": "Pendente"
+    },
+    {
+      "id": "seed-fin-2026-08-02",
+      "titulo": "Manutencao de equipamentos",
+      "valor": 390,
+      "tipo": "pagar",
+      "categoria": "Equipamentos",
+      "vencimento": "2026-08-22T12:00:00.000Z",
+      "status": "Pendente"
+    },
+    {
+      "id": "seed-fin-2026-09-01",
+      "titulo": "Venda para cliente recorrente",
+      "valor": 1180,
+      "tipo": "receber",
+      "categoria": "Vendas",
+      "vencimento": "2026-09-09T12:00:00.000Z",
+      "status": "Pendente"
+    },
+    {
+      "id": "seed-fin-2026-09-02",
+      "titulo": "Campanha de divulgacao",
+      "valor": 450,
+      "tipo": "pagar",
+      "categoria": "Marketing",
+      "vencimento": "2026-09-27T12:00:00.000Z",
+      "status": "Pendente"
+    },
+    {
+      "id": "seed-fin-2026-10-01",
+      "titulo": "Evento de fim de ano - entrada",
+      "valor": 1750,
+      "tipo": "receber",
+      "categoria": "Eventos",
+      "vencimento": "2026-10-13T12:00:00.000Z",
+      "status": "Pendente"
+    },
+    {
+      "id": "seed-fin-2026-10-02",
+      "titulo": "Compra de embalagens",
+      "valor": 610,
+      "tipo": "pagar",
+      "categoria": "Fornecedor",
+      "vencimento": "2026-10-24T12:00:00.000Z",
+      "status": "Pendente"
+    },
+    {
+      "id": "seed-fin-2026-11-01",
+      "titulo": "Venda Black Friday",
+      "valor": 2600,
+      "tipo": "receber",
+      "categoria": "Vendas",
+      "vencimento": "2026-11-18T12:00:00.000Z",
+      "status": "Pendente"
+    },
+    {
+      "id": "seed-fin-2026-11-02",
+      "titulo": "Taxas de plataforma",
+      "valor": 320,
+      "tipo": "pagar",
+      "categoria": "Taxas",
+      "vencimento": "2026-11-26T12:00:00.000Z",
+      "status": "Pendente"
+    },
+    {
+      "id": "seed-fin-2026-12-01",
+      "titulo": "Encomendas de dezembro",
+      "valor": 3400,
+      "tipo": "receber",
+      "categoria": "Eventos",
+      "vencimento": "2026-12-12T12:00:00.000Z",
+      "status": "Pendente"
+    },
+    {
+      "id": "seed-fin-2026-12-02",
+      "titulo": "Reposicao final de estoque",
+      "valor": 940,
+      "tipo": "pagar",
+      "categoria": "Fornecedor",
+      "vencimento": "2026-12-21T12:00:00.000Z",
+      "status": "Pendente"
     }
   ],
   "contasReceber": [],
