@@ -200,6 +200,12 @@ const Home = ({ navigation }) => {
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionTitle}>Todos os serviços</Text>
+              <TouchableOpacity
+                onPress={() => navigation.navigate('TodosServicos')}
+                activeOpacity={0.8}
+              >
+                <Text style={styles.verMaisText}>Ver mais</Text>
+              </TouchableOpacity>
             </View>
             <ScrollView
               horizontal
@@ -227,6 +233,12 @@ const Home = ({ navigation }) => {
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionTitle}>Todos os produtos</Text>
+              <TouchableOpacity
+                onPress={() => navigation.navigate('TodosProdutos')}
+                activeOpacity={0.8}
+              >
+                <Text style={styles.verMaisText}>Ver mais</Text>
+              </TouchableOpacity>
             </View>
             <ScrollView
               horizontal
@@ -239,7 +251,7 @@ const Home = ({ navigation }) => {
                   nome={produto.nome}
                   ramo={produto.descricao ? produto.descricao.slice(0, 30) + '...' : 'Produto'}
                   preco_base={produto.preco}
-                  orcamento={false}
+                  orcamento={produto.orcamento === true}
                   imagem={produto.imagem}
                   onPress={() => navigation.navigate('SolicitacaoProduto', { produto })}
                 />
@@ -328,6 +340,11 @@ const styles = StyleSheet.create({
   },
   cardsRow: {
     paddingBottom: 4,
+  },
+  verMaisText: {
+    fontSize: 14,
+    fontFamily: 'Poppins_600SemiBold',
+    color: '#1976D2',
   },
   accessCard: {
     backgroundColor: '#19B4AE',
