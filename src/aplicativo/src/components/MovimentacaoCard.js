@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   Modal,
 } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 
 import {
   salvarMovimentacao,
@@ -14,6 +15,7 @@ import {
 import {
   isPendente,
   obterStatusFinal,
+  formatarMoeda,
 } from "../pages/prestadores/financeiro/utilsFinanceiro";
 
 export default function MovimentacaoCard({
@@ -33,6 +35,8 @@ export default function MovimentacaoCard({
 
   const statusFinal = obterStatusFinal(item);
   const statusPendente = isPendente(item);
+  const valorFormatado = formatarMoeda(item.valor);
+  const dataFormatada = new Date(item.vencimento).toLocaleDateString("pt-BR");
 
   return (
     <View
@@ -46,8 +50,8 @@ export default function MovimentacaoCard({
       <View style={styles.topo}>
         <Text style={styles.titulo}>
           {contaReceber
-            ? "CONTA A RECEBER"
-            : "CONTA A PAGAR"}
+            ? "Conta a receber"
+            : "Conta a pagar"}
         </Text>
 
         <View
@@ -86,25 +90,12 @@ export default function MovimentacaoCard({
         <Text style={styles.info}>
           Valor:{" "}
           <Text style={styles.valor}>
-            {Number(
-              item.valor
-            ).toLocaleString(
-              "pt-BR",
-              {
-                style: "currency",
-                currency: "BRL",
-              }
-            )}
+            {valorFormatado}
           </Text>
         </Text>
 
         <Text style={styles.info}>
-          Vencimento:{" "}
-          {new Date(
-            item.vencimento
-          ).toLocaleDateString(
-            "pt-BR"
-          )}
+          Vencimento: {dataFormatada}
         </Text>
       </View>
 
@@ -123,8 +114,9 @@ export default function MovimentacaoCard({
             )
           }
         >
+          <Ionicons name="create-outline" size={14} color="#334155" />
           <Text style={styles.textoBotao}>
-            EDITAR
+            Editar
           </Text>
         </TouchableOpacity>
 
@@ -149,12 +141,17 @@ export default function MovimentacaoCard({
             onAtualizar(atualizado);
           }}
         >
+          <Ionicons
+            name={statusPendente ? "checkmark-circle-outline" : "refresh-outline"}
+            size={14}
+            color="#166534"
+          />
           <Text style={styles.textoBotao}>
             {statusPendente
               ? contaReceber
-                ? "RECEBIDO"
-                : "PAGAR"
-              : "DESFAZER"}
+                ? "Recebido"
+                : "Pagar"
+              : "Desfazer"}
           </Text>
         </TouchableOpacity>
 
@@ -167,8 +164,9 @@ export default function MovimentacaoCard({
             setModalDetalhes(true)
           }
         >
+          <Ionicons name="information-circle-outline" size={14} color="#1D4ED8" />
           <Text style={styles.textoBotao}>
-            DETALHES
+            Detalhes
           </Text>
         </TouchableOpacity>
 
@@ -181,12 +179,13 @@ export default function MovimentacaoCard({
             setModalExcluir(true)
           }
         >
+          <Ionicons name="trash-outline" size={14} color="#C62828" />
           <Text
             style={
               styles.textoBotaoExcluir
             }
           >
-            EXCLUIR
+            Excluir
           </Text>
         </TouchableOpacity>
       </View>
@@ -194,47 +193,68 @@ export default function MovimentacaoCard({
       <Modal
         visible={modalDetalhes}
         transparent
-        animationType="slide"
+        animationType="fade"
       >
         <View style={styles.modalContainer}>
           <View style={styles.modalContent}>
-            <Text style={styles.modalTitulo}>
-              {item.titulo}
+            <View style={styles.modalHeader}>
+              <View
+                style={[
+                  styles.modalIcone,
+                  {
+                    backgroundColor: contaReceber ? "#DCFCE7" : "#FEE2E2",
+                  },
+                ]}
+              >
+                <Ionicons
+                  name={contaReceber ? "trending-up" : "trending-down"}
+                  size={22}
+                  color={corTipo}
+                />
+              </View>
+
+              <TouchableOpacity
+                style={styles.modalClose}
+                onPress={() => setModalDetalhes(false)}
+              >
+                <Ionicons name="close" size={20} color="#64748B" />
+              </TouchableOpacity>
+            </View>
+
+            <Text style={styles.modalTipo}>
+              {contaReceber ? "Conta a receber" : "Conta a pagar"}
             </Text>
 
-            <Text style={styles.modalItem}>
-              Valor:{" "}
-              {Number(
-                item.valor
-              ).toLocaleString(
-                "pt-BR",
-                {
-                  style: "currency",
-                  currency: "BRL",
-                }
-              )}
+            <Text style={styles.modalTitulo}>{item.titulo}</Text>
+
+            <Text
+              style={[
+                styles.modalValor,
+                { color: contaReceber ? "#16A34A" : "#DC2626" },
+              ]}
+            >
+              {valorFormatado}
             </Text>
 
-            <Text style={styles.modalItem}>
-              Vencimento:{" "}
-              {new Date(
-                item.vencimento
-              ).toLocaleDateString(
-                "pt-BR"
-              )}
-            </Text>
+            <View style={styles.modalDetalhesBox}>
+              <DetalheLinha
+                icon="calendar-outline"
+                label="Vencimento"
+                value={dataFormatada}
+              />
 
-            <Text style={styles.modalItem}>
-              Status:{" "}
-              {statusPendente
-                ? "Pendente"
-                : statusFinal}
-            </Text>
+              <DetalheLinha
+                icon="flag-outline"
+                label="Status"
+                value={statusPendente ? "Pendente" : statusFinal}
+              />
 
-            <Text style={styles.modalItem}>
-              Categoria:{" "}
-              {item.categoria || "Sem categoria"}
-            </Text>
+              <DetalheLinha
+                icon="pricetag-outline"
+                label="Categoria"
+                value={item.categoria || "Sem categoria"}
+              />
+            </View>
 
             <TouchableOpacity
               style={styles.btnFechar}
@@ -243,12 +263,9 @@ export default function MovimentacaoCard({
               }
             >
               <Text
-                style={{
-                  color: "#fff",
-                  fontWeight: "bold",
-                }}
+                style={styles.btnFecharTexto}
               >
-                FECHAR
+                Fechar
               </Text>
             </TouchableOpacity>
           </View>
@@ -331,13 +348,30 @@ export default function MovimentacaoCard({
   );
 }
 
+function DetalheLinha({ icon, label, value }) {
+  return (
+    <View style={styles.detalheLinha}>
+      <View style={styles.detalheIcone}>
+        <Ionicons name={icon} size={17} color="#1976D2" />
+      </View>
+
+      <View style={styles.detalheTextoArea}>
+        <Text style={styles.detalheLabel}>{label}</Text>
+        <Text style={styles.detalheValor}>{value}</Text>
+      </View>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   card: {
     backgroundColor: "#FFFFFF",
     marginHorizontal: 10,
     marginVertical: 6,
     padding: 14,
-    borderRadius: 18,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: "#DCE5F0",
     borderLeftWidth: 5,
     shadowColor: "#000",
     shadowOffset: {
@@ -359,7 +393,7 @@ const styles = StyleSheet.create({
 
   titulo: {
     fontWeight: "bold",
-    fontSize: 16,
+    fontSize: 14,
     color: "#111827",
   },
 
@@ -398,8 +432,8 @@ const styles = StyleSheet.create({
 
   botoes: {
     flexDirection: "row",
-    justifyContent:
-      "space-between",
+    flexWrap: "wrap",
+    gap: 8,
     alignItems: "center",
     marginTop: 4,
   },
@@ -408,24 +442,27 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 10,
     borderRadius: 10,
-    minWidth: 70,
+    minWidth: 78,
     alignItems: "center",
+    justifyContent: "center",
+    flexDirection: "row",
+    gap: 5,
   },
 
   botaoEditar: {
-    backgroundColor: "#E0E0E0",
+    backgroundColor: "#F1F5F9",
   },
 
   botaoPagar: {
-    backgroundColor: "#C8E6C9",
+    backgroundColor: "#DCFCE7",
   },
 
   botaoDetalhes: {
-    backgroundColor: "#BBDEFB",
+    backgroundColor: "#DBEAFE",
   },
 
   botaoExcluir: {
-    backgroundColor: "#FFCDD2",
+    backgroundColor: "#FEE2E2",
   },
 
   textoBotao: {
@@ -449,31 +486,109 @@ const styles = StyleSheet.create({
   },
 
   modalContent: {
-    width: "85%",
+    width: "88%",
+    maxWidth: 420,
     backgroundColor: "#fff",
-    padding: 22,
-    borderRadius: 18,
+    padding: 20,
+    borderRadius: 20,
+  },
+
+  modalHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 14,
+  },
+
+  modalIcone: {
+    width: 48,
+    height: 48,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  modalClose: {
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    backgroundColor: "#F1F5F9",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  modalTipo: {
+    color: "#64748B",
+    fontSize: 12,
+    fontWeight: "700",
+    marginBottom: 4,
   },
 
   modalTitulo: {
     fontWeight: "bold",
     fontSize: 20,
     color: "#0B1F3A",
-    marginBottom: 14,
+    marginBottom: 8,
   },
 
-  modalItem: {
-    marginBottom: 8,
-    color: "#444",
-    fontSize: 15,
+  modalValor: {
+    fontSize: 28,
+    fontWeight: "800",
+    marginBottom: 18,
+  },
+
+  modalDetalhesBox: {
+    backgroundColor: "#F8FAFC",
+    borderWidth: 1,
+    borderColor: "#DCE5F0",
+    borderRadius: 16,
+    padding: 12,
+  },
+
+  detalheLinha: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: 8,
+  },
+
+  detalheIcone: {
+    width: 34,
+    height: 34,
+    borderRadius: 10,
+    backgroundColor: "#EBF3FF",
+    alignItems: "center",
+    justifyContent: "center",
+    marginRight: 10,
+  },
+
+  detalheTextoArea: {
+    flex: 1,
+  },
+
+  detalheLabel: {
+    color: "#64748B",
+    fontSize: 12,
+    fontWeight: "600",
+  },
+
+  detalheValor: {
+    color: "#1E293B",
+    fontSize: 14,
+    fontWeight: "700",
+    marginTop: 2,
   },
 
   btnFechar: {
-    backgroundColor: "#0B1F3A",
+    backgroundColor: "#1976D2",
     padding: 12,
     alignItems: "center",
     borderRadius: 12,
     marginTop: 20,
+  },
+
+  btnFecharTexto: {
+    color: "#fff",
+    fontWeight: "bold",
   },
 
   areaBotoesModal: {
