@@ -241,6 +241,7 @@ const Home = ({ navigation }) => {
                   preco_base={produto.preco}
                   orcamento={false}
                   imagem={produto.imagem}
+                  onPress={() => navigation.navigate('SolicitacaoProduto', { produto })}
                 />
               ))}
             </ScrollView>
