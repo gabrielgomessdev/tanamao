@@ -3,6 +3,7 @@ import {
   Platform, TouchableOpacity, Alert, Modal, Image,
 } from 'react-native';
 import React, { useState, useEffect } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
@@ -49,8 +50,10 @@ export default function EditarProduto() {
     estado: '',
     disponivelVenda: false,
     imagem: null as string | null,
+    id_prestador: null as number | null,
   });
 
+  const [isAllowedToEdit, setIsAllowedToEdit] = useState<boolean | null>(null);
   const [modalCategoriaVisivel, setModalCategoriaVisivel] = useState(false);
   const [modalEstadoVisivel, setModalEstadoVisivel] = useState(false);
 
@@ -67,9 +70,35 @@ export default function EditarProduto() {
         estado: produto.estado || '',
         disponivelVenda: produto.disponivel_venda || false,
         imagem: produto.imagem || null,
+        id_prestador: produto.id_prestador ? Number(produto.id_prestador) : null,
       });
     }
   }, [produto]);
+
+  useEffect(() => {
+    const verifyOwnership = async () => {
+      const usuarioStorage = await AsyncStorage.getItem('@usuario');
+      if (!usuarioStorage || !produto) {
+        setIsAllowedToEdit(false);
+        return;
+      }
+
+      const usuario = JSON.parse(usuarioStorage);
+      const prestadorId = usuario?.id ? parseInt(usuario.id, 10) : null;
+      const produtoPrestadorId = produto.id_prestador ? Number(produto.id_prestador) : null;
+
+      if (!prestadorId || !produtoPrestadorId || prestadorId !== produtoPrestadorId) {
+        Alert.alert('Acesso negado', 'Você não pode editar este produto.');
+        setIsAllowedToEdit(false);
+        navigation.goBack();
+        return;
+      }
+
+      setIsAllowedToEdit(true);
+    };
+
+    verifyOwnership();
+  }, [produto, navigation]);
 
   const updateField = (field: keyof typeof formData, value: any) => {
     setFormData(prev => ({ ...prev, [field]: value }));
@@ -137,6 +166,7 @@ export default function EditarProduto() {
           estado: formData.estado,
           disponivel_venda: formData.disponivelVenda,
           imagem: formData.imagem,
+          id_prestador: formData.id_prestador,
         });
         navigation.goBack();
         Alert.alert('Sucesso', `"${formData.nome}" atualizado com sucesso!`);
@@ -150,6 +180,10 @@ export default function EditarProduto() {
 
     setCurrentStep(prev => Math.min(prev + 1, totalSteps));
   };
+
+  if (isAllowedToEdit === null) {
+    return null;
+  }
 
   return (
     <ReturnScreen

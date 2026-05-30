@@ -3,6 +3,7 @@ import {
   Platform, TouchableOpacity, Alert, Modal, Image,
 } from 'react-native';
 import React, { useState, useEffect } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
@@ -63,8 +64,10 @@ export default function EditarServico() {
     diasDisponiveis: [] as string[],
     disponivelVenda: false,
     imagem: null as string | null,
+    id_prestador: null as number | null,
   });
 
+  const [isAllowedToEdit, setIsAllowedToEdit] = useState<boolean | null>(null);
   const [modalCategoriaVisivel, setModalCategoriaVisivel] = useState(false);
   const [modalDuracaoVisivel, setModalDuracaoVisivel] = useState(false);
 
@@ -85,9 +88,35 @@ export default function EditarServico() {
         diasDisponiveis: servico.dias_disponiveis || servico.diasDisponiveis || [],
         disponivelVenda: servico.disponivel_venda || false,
         imagem: servico.imagem || null,
+        id_prestador: servico.id_prestador ? Number(servico.id_prestador) : null,
       });
     }
   }, [servico]);
+
+  useEffect(() => {
+    const verifyOwnership = async () => {
+      const usuarioStorage = await AsyncStorage.getItem('@usuario');
+      if (!usuarioStorage || !servico) {
+        setIsAllowedToEdit(false);
+        return;
+      }
+
+      const usuario = JSON.parse(usuarioStorage);
+      const prestadorId = usuario?.id ? parseInt(usuario.id, 10) : null;
+      const servicoPrestadorId = servico.id_prestador ? Number(servico.id_prestador) : null;
+
+      if (!prestadorId || !servicoPrestadorId || prestadorId !== servicoPrestadorId) {
+        Alert.alert('Acesso negado', 'Você não pode editar este serviço.');
+        setIsAllowedToEdit(false);
+        navigation.goBack();
+        return;
+      }
+
+      setIsAllowedToEdit(true);
+    };
+
+    verifyOwnership();
+  }, [servico, navigation]);
 
   const updateField = (field: keyof typeof formData, value: any) => {
     setFormData(prev => ({ ...prev, [field]: value }));
@@ -177,6 +206,7 @@ export default function EditarServico() {
           dias_disponiveis: formData.diasDisponiveis,
           disponivel_venda: formData.disponivelVenda,
           imagem: formData.imagem,
+          id_prestador: formData.id_prestador,
         });
         navigation.goBack();
         Alert.alert('Sucesso', `"${formData.nome}" atualizado com sucesso!`);
@@ -196,6 +226,10 @@ export default function EditarServico() {
     formData.modalidadeOnline && 'Online',
     formData.modalidadeDomiciliar && 'Domiciliar',
   ].filter(Boolean).join(', ');
+
+  if (isAllowedToEdit === null) {
+    return null;
+  }
 
   return (
     <ReturnScreen
