@@ -32,6 +32,7 @@ import { TinyCategory } from '../../components/home/Category';
 import HomeHeader from '../../components/home/HomeHeader';
 import ServiceCard from '../../components/home/ServiceCard';
 import { buscarDadosCliente, listarServicos, listarServicosRecomendados } from '../../services/servicosService';
+import { listarProdutos } from '../../services/servicoProdutoService';
 
 const CATEGORY_ICON_MAP = {
   Eletricista: Zap,
@@ -62,6 +63,7 @@ const Home = ({ navigation }) => {
   const [dadosCliente, setDadosCliente] = useState(null);
   const [servicosRecomendados, setServicosRecomendados] = useState([]);
   const [todosServicos, setTodosServicos] = useState([]);
+  const [todosProdutos, setTodosProdutos] = useState([]);
   const [carregando, setCarregando] = useState(true);
 
   useEffect(() => {
@@ -77,13 +79,15 @@ const Home = ({ navigation }) => {
         setDadosCliente(cliente);
 
         const interesses = cliente?.servicos_interesse ?? [];
-        const [recomendados, todos] = await Promise.all([
+        const [recomendados, todos, produtos] = await Promise.all([
           listarServicosRecomendados(interesses),
           listarServicos(),
+          listarProdutos(),
         ]);
 
         setServicosRecomendados(recomendados);
         setTodosServicos(todos);
+        setTodosProdutos(produtos);
       } catch (error) {
         console.error('Erro ao carregar home:', error);
       } finally {
@@ -118,8 +122,8 @@ const Home = ({ navigation }) => {
           Boas-vindas{primeiroNome ? `, ${primeiroNome}` : ''}!
         </Text>
         {cidade ? (
-  <Text style={styles.cidade}>Veja o que está sendo ofertado em {cidade}</Text>
-) : null}
+          <Text style={styles.cidade}>Veja o que está sendo ofertado em {cidade}</Text>
+        ) : null}
 
         <View style={styles.searchBox}>
           <Search size={20} color="#1F232E" />
@@ -221,10 +225,34 @@ const Home = ({ navigation }) => {
           </View>
         )}
 
-        {todosServicos.length === 0 && !carregando && (
+        {todosProdutos.length > 0 && (
+          <View style={styles.section}>
+            <View style={styles.sectionHeader}>
+              <Text style={styles.sectionTitle}>Todos os produtos</Text>
+            </View>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.cardsRow}
+            >
+              {todosProdutos.map((produto) => (
+                <ServiceCard
+                  key={produto.id}
+                  nome={produto.nome}
+                  ramo={produto.descricao ? produto.descricao.slice(0, 30) + '...' : 'Produto'}
+                  preco_base={produto.preco}
+                  orcamento={false}
+                  imagem={produto.imagem}
+                />
+              ))}
+            </ScrollView>
+          </View>
+        )}
+
+        {todosServicos.length === 0 && todosProdutos.length === 0 && !carregando && (
           <View style={styles.emptyContainer}>
             <Text style={styles.emptyText}>
-              Nenhum serviço disponível no momento.
+              Nenhum serviço ou produto disponível no momento.
             </Text>
           </View>
         )}
