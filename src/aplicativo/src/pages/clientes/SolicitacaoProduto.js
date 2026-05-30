@@ -16,6 +16,7 @@ import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { CriarSolicitacaoProduto } from '../../services/solicitacoesFeitas';
+import { buscarNomeUsuario } from '../../services/perfilService';
 import Header from '../../components/Header';
 
 const FORMAS_PAGAMENTO = [
@@ -27,7 +28,8 @@ const FORMAS_PAGAMENTO = [
 ];
 
 const SolicitacaoProduto = ({ navigation, route }) => {
-  const { produto } = route.params || {};
+  const { produto, prestadorNome: prestadorNomeParam } = route.params || {};
+  const [prestadorNome, setPrestadorNome] = useState(prestadorNomeParam || 'Prestador');
   const [usuario, setUsuario] = useState(null);
   const [descricao, setDescricao] = useState('');
   const [endereco, setEndereco] = useState('');
@@ -53,6 +55,36 @@ const SolicitacaoProduto = ({ navigation, route }) => {
 
     carregarUsuario();
   }, []);
+
+  useEffect(() => {
+    const carregarPrestador = async () => {
+      const prestadorId = produto?.id_prestador ? Number(produto.id_prestador) : null;
+      if (!prestadorId) return;
+
+      if (prestadorNomeParam) {
+        setPrestadorNome(prestadorNomeParam);
+        return;
+      }
+
+      try {
+        const nome = await buscarNomeUsuario(prestadorId);
+        setPrestadorNome(nome);
+      } catch (error) {
+        console.error('Erro ao carregar nome do prestador:', error);
+      }
+    };
+
+    carregarPrestador();
+  }, [produto, prestadorNomeParam]);
+
+  const handleVerItensPrestador = () => {
+    const prestadorId = produto?.id_prestador ? Number(produto.id_prestador) : null;
+    if (!prestadorId) return;
+    navigation.navigate('ItensPrestador', {
+      prestadorId,
+      prestadorNome,
+    });
+  };
 
   const handleDateChange = (event, selectedDate) => {
     setShowDatePicker(false);
@@ -197,6 +229,15 @@ const SolicitacaoProduto = ({ navigation, route }) => {
               <Text style={styles.servicoRamo}>
                 {produto.categoria || 'Produto'}
               </Text>
+              <TouchableOpacity
+                style={styles.botaoPrestador}
+                onPress={handleVerItensPrestador}
+                activeOpacity={0.8}
+              >
+                <Text style={styles.botaoPrestadorTexto}>
+                  Ver itens de {prestadorNome}
+                </Text>
+              </TouchableOpacity>
               <View style={styles.precoContainer}>
                 <Text style={styles.preco}>{precoFormatado}</Text>
               </View>
@@ -484,6 +525,12 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins_600SemiBold',
     color: '#1D1D1D',
   },
+  prestadorLink: {
+    fontSize: 14,
+    fontFamily: 'Poppins_500Medium',
+    color: '#1976D2',
+    textDecorationLine: 'underline',
+  },
   servicoRamo: {
     fontSize: 14,
     fontFamily: 'Poppins_400Regular',
@@ -728,6 +775,19 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 8,
     marginBottom: 12,
+  },
+  botaoPrestador: {
+    backgroundColor: '#1976D2',
+    borderRadius: 12,
+    paddingVertical: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 12,
+  },
+  botaoPrestadorTexto: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontFamily: 'Poppins_600SemiBold',
   },
   botaoEnviarDisabled: {
     opacity: 0.6,
