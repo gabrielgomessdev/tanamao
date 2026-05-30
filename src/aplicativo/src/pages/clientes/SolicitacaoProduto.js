@@ -193,11 +193,13 @@ const SolicitacaoProduto = ({ navigation, route }) => {
     );
   }
 
-  const precoFormatado = produto.preco != null
-    ? `R$ ${parseFloat(produto.preco).toFixed(2).replace('.', ',')}`
-    : produto.preco_base != null
-      ? `R$ ${parseFloat(produto.preco_base).toFixed(2).replace('.', ',')}`
-      : '-';
+  const precoFormatado = produto.orcamento
+    ? 'Sob orçamento'
+    : produto.preco != null
+      ? `R$ ${parseFloat(produto.preco).toFixed(2).replace('.', ',')}`
+      : produto.preco_base != null
+        ? `R$ ${parseFloat(produto.preco_base).toFixed(2).replace('.', ',')}`
+        : '-';
 
   return (
     <View style={styles.container}>
@@ -229,15 +231,18 @@ const SolicitacaoProduto = ({ navigation, route }) => {
               <Text style={styles.servicoRamo}>
                 {produto.categoria || 'Produto'}
               </Text>
-              <TouchableOpacity
-                style={styles.botaoPrestador}
-                onPress={handleVerItensPrestador}
-                activeOpacity={0.8}
-              >
-                <Text style={styles.botaoPrestadorTexto}>
-                  Ver itens de {prestadorNome}
+              <View style={styles.prestadorRow}>
+                <Text style={styles.prestadorLabel}>
+                  Prestador: "{prestadorNome}"
                 </Text>
-              </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.prestadorVerMaisButton}
+                  onPress={handleVerItensPrestador}
+                  activeOpacity={0.8}
+                >
+                  <Text style={styles.prestadorVerMaisText}>Ver mais</Text>
+                </TouchableOpacity>
+              </View>
               <View style={styles.precoContainer}>
                 <Text style={styles.preco}>{precoFormatado}</Text>
               </View>
@@ -776,15 +781,28 @@ const styles = StyleSheet.create({
     gap: 8,
     marginBottom: 12,
   },
-  botaoPrestador: {
-    backgroundColor: '#1976D2',
-    borderRadius: 12,
-    paddingVertical: 12,
+  prestadorRow: {
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'space-between',
     marginTop: 12,
   },
-  botaoPrestadorTexto: {
+  prestadorLabel: {
+    flex: 1,
+    fontSize: 14,
+    fontFamily: 'Poppins_600SemiBold',
+    color: '#0D47A1',
+    marginRight: 10,
+  },
+  prestadorVerMaisButton: {
+    backgroundColor: '#1976D2',
+    borderRadius: 12,
+    paddingVertical: 8,
+    paddingHorizontal: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  prestadorVerMaisText: {
     color: '#FFFFFF',
     fontSize: 14,
     fontFamily: 'Poppins_600SemiBold',

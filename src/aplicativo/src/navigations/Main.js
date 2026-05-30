@@ -29,6 +29,8 @@ import HomePrestador from '../pages/prestadores/Home';
 import SolicitacaoServico from '../pages/clientes/SolicitacaoServico';
 import SolicitacaoProduto from '../pages/clientes/SolicitacaoProduto';
 import ItensPrestador from '../pages/clientes/ItensPrestador';
+import TodosServicos from '../pages/clientes/TodosServicos';
+import TodosProdutos from '../pages/clientes/TodosProdutos';
 
 const Stack = createNativeStackNavigator();
 
@@ -129,6 +131,14 @@ const Main = () => {
       <Stack.Screen
         name="ItensPrestador"
         component={ItensPrestador}
+      />
+      <Stack.Screen
+        name="TodosServicos"
+        component={TodosServicos}
+      />
+      <Stack.Screen
+        name="TodosProdutos"
+        component={TodosProdutos}
       />
     </Stack.Navigator>
   );
