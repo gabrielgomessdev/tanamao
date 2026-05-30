@@ -28,7 +28,7 @@ import DashboardFinanceiro from '../pages/prestadores/financeiro/DashboardFinanc
 import HomePrestador from '../pages/prestadores/Home';
 import SolicitacaoServico from '../pages/clientes/SolicitacaoServico';
 import SolicitacaoProduto from '../pages/clientes/SolicitacaoProduto';
-import ItensPrestador from '../pages/clientes/ItensPrestador';
+import VitrinePrestador from '../pages/clientes/VitrinePrestador';
 import TodosServicos from '../pages/clientes/TodosServicos';
 import TodosProdutos from '../pages/clientes/TodosProdutos';
 
@@ -129,8 +129,8 @@ const Main = () => {
         component={SolicitacaoProduto}
       />
       <Stack.Screen
-        name="ItensPrestador"
-        component={ItensPrestador}
+        name="VitrinePrestador"
+        component={VitrinePrestador}
       />
       <Stack.Screen
         name="TodosServicos"

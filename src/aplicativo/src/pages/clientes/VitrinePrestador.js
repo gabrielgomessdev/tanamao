@@ -13,7 +13,7 @@ import ServiceCard from '../../components/home/ServiceCard';
 import { listarProdutos, listarServicos } from '../../services/servicoProdutoService';
 import { API_URL } from '../../services/api';
 
-export default function ItensPrestador() {
+export default function VitrinePrestador() {
   const navigation = useNavigation();
   const route = useRoute();
   const { prestadorId, prestadorNome: prestadorNomeParam } = route.params || {};

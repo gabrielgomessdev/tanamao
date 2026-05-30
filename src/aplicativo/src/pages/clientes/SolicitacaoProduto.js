@@ -77,10 +77,10 @@ const SolicitacaoProduto = ({ navigation, route }) => {
     carregarPrestador();
   }, [produto, prestadorNomeParam]);
 
-  const handleVerItensPrestador = () => {
+  const handleVerVitrinePrestador = () => {
     const prestadorId = produto?.id_prestador ? Number(produto.id_prestador) : null;
     if (!prestadorId) return;
-    navigation.navigate('ItensPrestador', {
+    navigation.navigate('VitrinePrestador', {
       prestadorId,
       prestadorNome,
     });
@@ -237,7 +237,7 @@ const SolicitacaoProduto = ({ navigation, route }) => {
                 </Text>
                 <TouchableOpacity
                   style={styles.prestadorVerMaisButton}
-                  onPress={handleVerItensPrestador}
+                  onPress={handleVerVitrinePrestador}
                   activeOpacity={0.8}
                 >
                   <Text style={styles.prestadorVerMaisText}>Ver mais</Text>
