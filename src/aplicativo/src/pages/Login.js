@@ -84,6 +84,13 @@ const Login = ({ navigation }) => {
           />
 
           <TouchableOpacity
+            style={styles.forgotPasswordButton}
+            onPress={() => navigation.navigate('RecuperarSenha')}
+          >
+            <Text style={styles.forgotPasswordText}>Esqueci minha senha</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
             style={[styles.button, loading && styles.buttonDisabled]}
             onPress={handleLogin}
             disabled={loading}
@@ -151,6 +158,17 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     color: '#212121',
   },
+  forgotPasswordButton: {
+    alignSelf: 'flex-end',
+    paddingVertical: 8,
+    marginBottom: 12,
+    marginTop: -4,
+  },
+  forgotPasswordText: {
+    color: '#093A6B',
+    fontSize: 14,
+    fontWeight: '600',
+  },
   button: {
     width: '100%',
     height: 52,
@@ -158,7 +176,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#093A6B',
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 4,
   },
   buttonDisabled: {
     backgroundColor: '#6b84a6',

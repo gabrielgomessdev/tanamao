@@ -3,6 +3,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import MenuInferior from '../components/Menu';
 import Login from '../pages/Login';
+import RecuperarSenha from '../pages/RecuperarSenha';
 import CadastroCliente from '../pages/clientes/CadastroCliente';
 import CadastroServicoProduto from '../pages/prestadores/CadastroServicoProduto';
 import SelecionarTipoCadastro from '../pages/prestadores/SelecionarTipoCadastro';
@@ -40,6 +41,7 @@ const Main = () => {
       initialRouteName="Login"
       screenOptions={{ headerShown: false }}>
       <Stack.Screen name="Login" component={Login} />
+      <Stack.Screen name="RecuperarSenha" component={RecuperarSenha} />
 
       <Stack.Screen name="CadastroCliente" component={CadastroCliente} />
       <Stack.Screen name="CadastroPrestador" component={CadastroPrestador} />
