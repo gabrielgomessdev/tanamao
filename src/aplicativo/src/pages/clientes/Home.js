@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import {
   ScrollView,
   StyleSheet,
@@ -6,6 +6,7 @@ import {
   TextInput,
   TouchableOpacity,
   View,
+  Alert,
   ActivityIndicator,
 } from 'react-native';
 import {
@@ -26,6 +27,7 @@ import {
   Wrench,
   Zap,
 } from 'lucide-react-native';
+import { useFocusEffect } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { TinyCategory } from '../../components/home/Category';
@@ -65,6 +67,27 @@ const Home = ({ navigation }) => {
   const [todosServicos, setTodosServicos] = useState([]);
   const [todosProdutos, setTodosProdutos] = useState([]);
   const [carregando, setCarregando] = useState(true);
+  const [favoritosIds, setFavoritosIds] = useState([]);
+
+  const carregarFavoritos = async () => {
+    try {
+      const favsStored = await AsyncStorage.getItem('@favoritos');
+      if (favsStored) {
+        const favs = JSON.parse(favsStored);
+        setFavoritosIds(favs.map(f => String(f.id)));
+      } else {
+        setFavoritosIds([]);
+      }
+    } catch (error) {
+      console.error('Erro ao carregar favoritos:', error);
+    }
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      carregarFavoritos();
+    }, [])
+  );
 
   useEffect(() => {
     const carregarDados = async () => {
@@ -97,6 +120,26 @@ const Home = ({ navigation }) => {
 
     carregarDados();
   }, []);
+
+  const toggleFavorite = async (item) => {
+    try {
+      const stored = await AsyncStorage.getItem('@favoritos');
+      let lista = stored ? JSON.parse(stored) : [];
+      const itemId = String(item.id);
+      const isFav = lista.some(f => String(f.id) === itemId);
+
+      if (isFav) {
+        lista = lista.filter(f => String(f.id) !== itemId);
+      } else {
+        lista.push(item);
+      }
+
+      await AsyncStorage.setItem('@favoritos', JSON.stringify(lista));
+      setFavoritosIds(lista.map(f => String(f.id)));
+    } catch (e) {
+      console.error('Erro ao salvar favorito:', e);
+    }
+  };
 
   const primeiroNome = usuario?.nome?.split(' ')[0] ?? '';
   const interesses = dadosCliente?.servicos_interesse ?? [];
@@ -187,6 +230,8 @@ const Home = ({ navigation }) => {
                   preco_base={servico.preco_base}
                   orcamento={servico.orcamento}
                   imagem={servico.imagem}
+                  isFavorite={favoritosIds.includes(String(servico.id))}
+                  onFavorite={() => toggleFavorite(servico)}
                   onPress={() =>
                     navigation.navigate('SolicitacaoServico', { servico })
                   }
@@ -220,6 +265,8 @@ const Home = ({ navigation }) => {
                   preco_base={servico.preco_base}
                   orcamento={servico.orcamento}
                   imagem={servico.imagem}
+                  isFavorite={favoritosIds.includes(String(servico.id))}
+                  onFavorite={() => toggleFavorite(servico)}
                   onPress={() =>
                     navigation.navigate('SolicitacaoServico', { servico })
                   }
@@ -253,6 +300,8 @@ const Home = ({ navigation }) => {
                   preco_base={produto.preco}
                   orcamento={produto.orcamento === true}
                   imagem={produto.imagem}
+                  isFavorite={favoritosIds.includes(String(produto.id))}
+                  onFavorite={() => toggleFavorite(produto)}
                   onPress={() => navigation.navigate('SolicitacaoProduto', { produto })}
                 />
               ))}

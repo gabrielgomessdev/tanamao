@@ -39,6 +39,7 @@ const SolicitacaoProduto = ({ navigation, route }) => {
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [showPagamentoModal, setShowPagamentoModal] = useState(false);
   const [carregando, setCarregando] = useState(false);
+  const [isFavorite, setIsFavorite] = useState(false);
 
   useEffect(() => {
     const carregarUsuario = async () => {
@@ -76,6 +77,41 @@ const SolicitacaoProduto = ({ navigation, route }) => {
 
     carregarPrestador();
   }, [produto, prestadorNomeParam]);
+
+  useEffect(() => {
+    const verificarFavorito = async () => {
+      try {
+        const stored = await AsyncStorage.getItem('@favoritos');
+        if (stored) {
+          const lista = JSON.parse(stored);
+          setIsFavorite(lista.some(f => String(f.id) === String(produto.id)));
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    verificarFavorito();
+  }, [produto.id]);
+
+  const toggleFavorite = async () => {
+    try {
+      const stored = await AsyncStorage.getItem('@favoritos');
+      let lista = stored ? JSON.parse(stored) : [];
+      const itemId = String(produto.id);
+      const isFav = lista.some(f => String(f.id) === itemId);
+
+      if (isFav) {
+        lista = lista.filter(f => String(f.id) !== itemId);
+      } else {
+        lista.push(produto);
+      }
+
+      await AsyncStorage.setItem('@favoritos', JSON.stringify(lista));
+      setIsFavorite(!isFav);
+    } catch (e) {
+      console.error(e);
+    }
+  };
 
   const handleVerVitrinePrestador = () => {
     const prestadorId = produto?.id_prestador ? Number(produto.id_prestador) : null;
@@ -227,7 +263,16 @@ const SolicitacaoProduto = ({ navigation, route }) => {
             )}
 
             <View style={styles.servicoInfo}>
-              <Text style={styles.servicoNome}>{produto.nome}</Text>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                <Text style={styles.servicoNome}>{produto.nome}</Text>
+                <TouchableOpacity onPress={toggleFavorite} activeOpacity={0.7}>
+                  <Ionicons 
+                    name={isFavorite ? "heart" : "heart-outline"} 
+                    size={28} 
+                    color={isFavorite ? "#e53935" : "#1F232E"} 
+                  />
+                </TouchableOpacity>
+              </View>
               <Text style={styles.servicoRamo}>
                 {produto.categoria || 'Produto'}
               </Text>

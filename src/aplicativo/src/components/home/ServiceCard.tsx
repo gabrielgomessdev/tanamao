@@ -8,6 +8,8 @@ interface ServiceCardProps {
   preco_base?: number | null;
   orcamento?: boolean;
   imagem?: string | null;
+  isFavorite?: boolean;
+  onFavorite?: () => void;
   onPress?: () => void;
 }
 
@@ -17,6 +19,8 @@ export default function ServiceCard({
   preco_base,
   orcamento,
   imagem,
+  isFavorite,
+  onFavorite,
   onPress,
 }: ServiceCardProps) {
   return (
@@ -30,6 +34,15 @@ export default function ServiceCard({
           </View>
         )}
       </View>
+
+      <TouchableOpacity
+        style={styles.favoriteButton}
+        onPress={onFavorite}
+        activeOpacity={0.7}
+      >
+        <Ionicons name={isFavorite ? "heart" : "heart-outline"} size={22} color={isFavorite ? "#e53935" : "#1F232E"} />
+      </TouchableOpacity>
+
       <View style={styles.info}>
         <Text style={styles.nome} numberOfLines={1}>{nome}</Text>
         <Text style={styles.ramo} numberOfLines={1}>{ramo}</Text>
@@ -66,6 +79,19 @@ const styles = StyleSheet.create({
     backgroundColor: '#F4F6F8',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  favoriteButton: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+    borderRadius: 20,
+    padding: 6,
+    elevation: 4,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.15,
+    shadowRadius: 4,
   },
   info: {
     padding: 12,

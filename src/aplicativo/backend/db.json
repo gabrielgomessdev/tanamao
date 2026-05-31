@@ -6,8 +6,8 @@
       "email": "cliente@email.com",
       "senha": "123",
       "tipo": "cliente",
-      "dataCadastro": "2026-05-19T10:00:00",
-      "ativo": true
+      "data_cadastro": "2026-05-19T10:00:00",
+      "ativo": true 
     },
     {
       "id": "2",
@@ -15,7 +15,7 @@
       "email": "prestador@email.com",
       "senha": "123",
       "tipo": "prestador",
-      "dataCadastro": "2026-05-14T10:00:00",
+      "data_cadastro": "2026-05-14T10:00:00",
       "ativo": true
     },
     {
@@ -25,7 +25,7 @@
       "senha": "123",
       "telefone": "(31) 9 3623-2242",
       "avaliacao_media": 4.8,
-      "dataCadastro": "2026-05-01T09:00:00",
+      "data_cadastro": "2026-05-01T09:00:00",
       "ativo": true,
       "tipo": "prestador"
     }
@@ -144,19 +144,7 @@
       "ativa": true
     }
   ],
-  "clientes": [
-    {
-      "id_usuario": 1,
-      "cidade": "Contagem",
-      "estado": "MG",
-      "cep": "",
-      "rua": "",
-      "numero": "",
-      "bairro": "",
-      "foto": "",
-      "id": 1
-    }
-  ],
+  "clientes": [],
   "prestadores": [
     {
       "id_prestador": 3,
@@ -434,93 +422,9 @@
     }
   ],
   "avaliacoesServico": [],
-  "locaisEstoque": [
-    {
-      "id": "1",
-      "nome": "Online",
-      "descricao": "Armazém central",
-      "endereco": "Sem endereço",
-      "ativo": true,
-      "dataCadastro": "2026-05-19T10:00:00",
-      "observacao": "",
-      "estoque": 301
-    },
-    {
-      "nome": "Loja - Centro",
-      "endereco": "Oiapoque - BH",
-      "observacao": "Box 62",
-      "ativo": true,
-      "dataCadastro": "2026-05-19T17:06:08.724Z",
-      "id": "2",
-      "estoque": 1001
-    },
-    {
-      "nome": "CD - Contagem",
-      "endereco": "BR 040, km 521, Kennedy, Contagem/MG",
-      "observacao": "Ceasa",
-      "ativo": true,
-      "dataCadastro": "2026-05-19T19:59:15.253Z",
-      "id": "3",
-      "estoque": 50
-    },
-    {
-      "nome": "Não definido",
-      "endereco": "",
-      "observacao": "",
-      "ativo": true,
-      "dataCadastro": "2026-05-19T20:04:20.924Z",
-      "id": "4",
-      "estoque": 200
-    }
-  ],
+  "locaisEstoque": [],
   "estoque": [],
-  "movimentacoesEstoque": [
-    {
-      "tipo": "Entrada",
-      "produto": "Exemplo 1",
-      "quantidade": 301,
-      "local": "Online",
-      "observacao": "",
-      "data": "19/05/2026",
-      "id": "1779220872481"
-    },
-    {
-      "tipo": "Entrada",
-      "produto": "Exemplo 5",
-      "quantidade": 50,
-      "local": "CD - Contagem",
-      "observacao": "",
-      "data": "19/05/2026",
-      "id": "1779220880189"
-    },
-    {
-      "tipo": "Entrada",
-      "produto": "Exemplo 3",
-      "quantidade": 1001,
-      "local": "Loja - Centro",
-      "observacao": "",
-      "data": "19/05/2026",
-      "id": "1779220939138"
-    },
-    {
-      "tipo": "Entrada",
-      "produto": "Exemplo 4",
-      "quantidade": 200,
-      "local": "Não definido",
-      "observacao": "",
-      "data": "19/05/2026",
-      "id": "1779221123036"
-    },
-    {
-      "tipo": "Saída",
-      "produto": "Exemplo 4",
-      "quantidade": 200,
-      "local": "Não definido",
-      "observacao": "",
-      "data": "19/05/2026",
-      "id": "1779221158500"
-    }
-  ],
+  "movimentacoesEstoque": [],
   "contas": [
     {
       "id": "LkKqjJxuwBg",

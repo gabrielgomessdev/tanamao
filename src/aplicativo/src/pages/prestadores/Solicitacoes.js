@@ -582,7 +582,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
   },
 
-  headerContent: {
+  headerContent: { 
     paddingHorizontal: 24,
     paddingTop: 30,
     backgroundColor: '#FFFFFF',
