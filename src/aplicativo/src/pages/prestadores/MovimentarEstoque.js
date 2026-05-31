@@ -120,6 +120,8 @@ const MovimentarEstoque = ({
     new Date()
   );
 
+  const dataFormatada = data.toLocaleDateString('pt-BR');
+
   const [showDate, setShowDate] =
     useState(false);
 
@@ -197,7 +199,7 @@ const MovimentarEstoque = ({
       );
 
       setSituacao(
-        produto?.disponivel_venda
+        produto?.disponivel
           ? 'Ativo'
           : 'Inativo'
       );
@@ -368,7 +370,7 @@ const MovimentarEstoque = ({
           classificacao:
             'Produto',
 
-          disponivel_venda:
+          disponivel:
             situacao === 'Ativo',
 
           quantidade:
@@ -384,7 +386,7 @@ const MovimentarEstoque = ({
 
           observacao: obs,
 
-          data: data.toISOString(),
+          data: dataFormatada,
         });
 
         Alert.alert(
