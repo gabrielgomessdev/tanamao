@@ -2,7 +2,8 @@ import {
   View, Text, StyleSheet, ScrollView, KeyboardAvoidingView,
   Platform, TouchableOpacity, Alert, Modal, TextInput, Image,
 } from 'react-native';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
@@ -17,6 +18,16 @@ const CATEGORIAS_SERVICO = [
   'Manicure', 'Cabeleireiro', 'Maquiagem', 'Designer gráfico',
   'Desenvolvimento web', 'Edição de vídeo', 'Aulas particulares',
   'Consultoria', 'Outros',
+];
+
+const DIAS_DA_SEMANA = [
+  'Segunda-feira',
+  'Terça-feira',
+  'Quarta-feira',
+  'Quinta-feira',
+  'Sexta-feira',
+  'Sábado',
+  'Domingo',
 ];
 
 const HORAS = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0'));
@@ -36,6 +47,7 @@ export default function CadastroServico() {
   const totalSteps = 3;
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [prestadorId, setPrestadorId] = useState<number | null>(null);
 
   const [formData, setFormData] = useState({
     nome: '',
@@ -48,6 +60,7 @@ export default function CadastroServico() {
     modalidadePresencial: false,
     modalidadeOnline: false,
     modalidadeDomiciliar: false,
+    diasDisponiveis: [] as string[],
     disponivelVenda: false,
     imagem: null as string | null,
   });
@@ -58,6 +71,34 @@ export default function CadastroServico() {
   const updateField = (field: keyof typeof formData, value: any) => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
+
+  useEffect(() => {
+    const loadUsuario = async () => {
+      const usuarioStorage = await AsyncStorage.getItem('@usuario');
+      if (!usuarioStorage) return;
+      const usuario = JSON.parse(usuarioStorage);
+      const id = usuario?.id ? parseInt(usuario.id, 10) : null;
+      setPrestadorId(id);
+    };
+
+    loadUsuario();
+  }, []);
+
+  const toggleDiaDisponivel = (dia: string) => {
+    setFormData(prev => {
+      const selecionado = prev.diasDisponiveis.includes(dia);
+      return {
+        ...prev,
+        diasDisponiveis: selecionado
+          ? prev.diasDisponiveis.filter(item => item !== dia)
+          : [...prev.diasDisponiveis, dia],
+      };
+    });
+  };
+
+  const diasDisponiveisTexto = formData.diasDisponiveis.length > 0
+    ? formData.diasDisponiveis.join(', ')
+    : 'Não informada';
 
   const precoExibido = formData.precoRaw ? formatarPreco(formData.precoRaw) : '';
   const duracaoTexto = formData.horas === '00' && formData.minutos === '00'
@@ -112,6 +153,10 @@ export default function CadastroServico() {
 
     if (currentStep === totalSteps) {
       if (isSubmitting) return;
+      if (!prestadorId) {
+        Alert.alert('Erro', 'Não foi possível identificar seu usuário. Faça login novamente.');
+        return;
+      }
       setIsSubmitting(true);
       try {
         await cadastrarServico({
@@ -124,8 +169,10 @@ export default function CadastroServico() {
           modalidade_presencial: formData.modalidadePresencial,
           modalidade_online: formData.modalidadeOnline,
           modalidade_domiciliar: formData.modalidadeDomiciliar,
+          dias_disponiveis: formData.diasDisponiveis,
           disponivel_venda: formData.disponivelVenda,
           imagem: formData.imagem,
+          id_prestador: prestadorId,
         });
         navigation.goBack();
         Alert.alert('Sucesso', `"${formData.nome}" cadastrado com sucesso!`);
@@ -163,6 +210,7 @@ export default function CadastroServico() {
         <ScrollView
           contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag"
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.header}>
@@ -280,6 +328,21 @@ export default function CadastroServico() {
                   );
                 })}
 
+                <Text style={[styles.checkboxTitle, { marginTop: 12 }]}>Disponibilidade de dias</Text>
+                {DIAS_DA_SEMANA.map((dia) => (
+                  <TouchableOpacity
+                    key={dia}
+                    style={styles.checkboxRow}
+                    onPress={() => toggleDiaDisponivel(dia)}
+                  >
+                    <Ionicons
+                      name={formData.diasDisponiveis.includes(dia) ? 'checkbox-outline' : 'square-outline'}
+                      size={22} color="#333333"
+                    />
+                    <Text style={styles.checkboxLabel}>{dia}</Text>
+                  </TouchableOpacity>
+                ))}
+
                 <Text style={[styles.checkboxTitle, { marginTop: 12 }]}>Imagem (opcional)</Text>
                 <TouchableOpacity style={styles.imagemBtn} onPress={handleAdicionarImagem}>
                   {formData.imagem ? (
@@ -344,6 +407,10 @@ export default function CadastroServico() {
                   <View style={styles.reviewItem}>
                     <Text style={styles.reviewLabel}>Modalidade</Text>
                     <Text style={styles.reviewValue}>{modalidadesSelecionadas || '-'}</Text>
+                  </View>
+                  <View style={styles.reviewItem}>
+                    <Text style={styles.reviewLabel}>Dias disponíveis</Text>
+                    <Text style={styles.reviewValue}>{diasDisponiveisTexto}</Text>
                   </View>
                   <View style={styles.reviewItem}>
                     <Text style={styles.reviewLabel}>Marketplace</Text>

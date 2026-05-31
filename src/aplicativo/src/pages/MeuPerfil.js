@@ -224,54 +224,52 @@ const MeuPerfil = () => {
           'Permissão necessária',
           'Permita o acesso à galeria.'
         );
-
         return;
       }
 
       const resultado =
         await ImagePicker.launchImageLibraryAsync({
-          mediaTypes:
-            ImagePicker.MediaTypeOptions.Images,
+          mediaTypes: ImagePicker.MediaTypeOptions.Images,
           allowsEditing: true,
           aspect: [1, 1],
           quality: 0.7,
-          base64: true,
         });
 
-      if (!resultado.canceled) {
-        const imagemBase64 = `data:image/jpeg;base64,${resultado.assets[0].base64}`;
+      if (resultado.canceled) return;
 
-        const storage =
-          await AsyncStorage.getItem('@usuario');
+      const asset = resultado.assets?.[0];
 
-        const userLogado = JSON.parse(storage);
-
-        await atualizarFotoPerfil(
-          userLogado.id,
-          userLogado.tipo,
-          imagemBase64
-        );
-
-        const novoUsuario = {
-          ...usuario,
-          foto: imagemBase64,
-        };
-
-        setUsuario(novoUsuario);
-
-        await AsyncStorage.setItem(
-          '@usuario',
-          JSON.stringify({
-            ...userLogado,
-            foto: imagemBase64,
-          })
-        );
-
-        Alert.alert(
-          'Sucesso',
-          'Foto atualizada com sucesso'
-        );
+      if (!asset?.uri) {
+        Alert.alert('Erro', 'Imagem inválida.');
+        return;
       }
+
+      const imagemUri = asset.uri;
+
+      const storage = await AsyncStorage.getItem('@usuario');
+      if (!storage) return;
+
+      const userLogado = JSON.parse(storage);
+
+      await atualizarFotoPerfil(
+        userLogado.id,
+        userLogado.tipo,
+        imagemUri
+      );
+
+      const usuarioAtualizado = {
+        ...userLogado,
+        foto: imagemUri,
+      };
+
+      await AsyncStorage.setItem(
+        '@usuario',
+        JSON.stringify(usuarioAtualizado)
+      );
+
+      setUsuario(usuarioAtualizado);
+
+      Alert.alert('Sucesso', 'Foto atualizada com sucesso');
     } catch (error) {
       console.log(error);
 

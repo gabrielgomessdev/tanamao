@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import {
   ScrollView,
   StyleSheet,
@@ -6,6 +6,8 @@ import {
   TextInput,
   TouchableOpacity,
   View,
+  Alert,
+  ActivityIndicator,
 } from 'react-native';
 import {
   BriefcaseBusiness,
@@ -20,33 +22,19 @@ import {
   Palette,
   PencilRuler,
   Scissors,
-  Scroll,
   Search,
   Sparkles,
   Wrench,
   Zap,
 } from 'lucide-react-native';
+import { useFocusEffect } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { TinyCategory } from '../../components/home/Category';
 import HomeHeader from '../../components/home/HomeHeader';
-import { listarCategorias } from '../../services/categoriasService';
-
-const CATEGORIAS_FALLBACK = [
-  { id: 1, nome: 'Eletricista' },
-  { id: 2, nome: 'Encanador' },
-  { id: 3, nome: 'Pintor' },
-  { id: 4, nome: 'Diarista' },
-  { id: 5, nome: 'Manicure' },
-  { id: 6, nome: 'Cabeleireiro' },
-  { id: 7, nome: 'Designer' },
-  { id: 8, nome: 'Pedreiro' },
-  { id: 9, nome: 'Outros' },
-  { id: 10, nome: 'Jardineiro' },
-  { id: 11, nome: 'Marceneiro' },
-  { id: 12, nome: 'Chaveiro' },
-  { id: 13, nome: 'Montador de moveis' },
-  { id: 14, nome: 'Assistencia tecnica' },
-];
+import ServiceCard from '../../components/home/ServiceCard';
+import { buscarDadosCliente, listarServicos, listarServicosRecomendados } from '../../services/servicosService';
+import { listarProdutos } from '../../services/servicoProdutoService';
 
 const CATEGORY_ICON_MAP = {
   Eletricista: Zap,
@@ -56,138 +44,331 @@ const CATEGORY_ICON_MAP = {
   Manicure: Hand,
   Cabeleireiro: Scissors,
   Designer: Palette,
+  'Designer gráfico': Palette,
   Pedreiro: Hammer,
   Outros: CircleEllipsis,
   Jardineiro: Flower2,
   Marceneiro: PencilRuler,
   Chaveiro: KeyRound,
-  'Montador de moveis': PackagePlus,
+  'Montador de móveis': PackagePlus,
+  'Assistência técnica': BriefcaseBusiness,
   'Assistencia tecnica': BriefcaseBusiness,
 };
 
 const renderCategoryIcon = (nomeCategoria) => {
   const IconComponent = CATEGORY_ICON_MAP[nomeCategoria] || BriefcaseBusiness;
-
   return <IconComponent size={24} color="#1F232E" strokeWidth={1.8} />;
 };
 
+const filtrarMarketplace = (items) =>
+  Array.isArray(items) ? items.filter(item => item?.disponivel_venda === true) : [];
+
 const Home = ({ navigation }) => {
-  const [categorias, setCategorias] = useState(CATEGORIAS_FALLBACK);
+  const [usuario, setUsuario] = useState(null);
+  const [dadosCliente, setDadosCliente] = useState(null);
+  const [servicosRecomendados, setServicosRecomendados] = useState([]);
+  const [todosServicos, setTodosServicos] = useState([]);
+  const [todosProdutos, setTodosProdutos] = useState([]);
+  const [carregando, setCarregando] = useState(true);
+  const [favoritosIds, setFavoritosIds] = useState([]);
+  const [textoBusca, setTextoBusca] = useState('');
+
+  const carregarFavoritos = async () => {
+    try {
+      const favsStored = await AsyncStorage.getItem('@favoritos');
+      if (favsStored) {
+        const favs = JSON.parse(favsStored);
+        setFavoritosIds(favs.map(f => String(f.id)));
+      } else {
+        setFavoritosIds([]);
+      }
+    } catch (error) {
+      console.error('Erro ao carregar favoritos:', error);
+    }
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      carregarFavoritos();
+    }, [])
+  );
 
   useEffect(() => {
-    let isMounted = true;
-
-    const carregarCategorias = async () => {
+    const carregarDados = async () => {
       try {
-        const data = await listarCategorias();
-        const categoriasAtivas = Array.isArray(data)
-          ? data.filter((categoria) => categoria.ativa !== false)
-          : [];
+        const storage = await AsyncStorage.getItem('@usuario');
+        if (!storage) return;
 
-        if (!isMounted) {
-          return;
-        }
+        const usuarioLogado = JSON.parse(storage);
+        setUsuario(usuarioLogado);
 
-        setCategorias(
-          categoriasAtivas.length > 0 ? categoriasAtivas : CATEGORIAS_FALLBACK,
-        );
+        const cliente = await buscarDadosCliente(usuarioLogado.id);
+        setDadosCliente(cliente);
+
+        const interesses = cliente?.servicos_interesse ?? [];
+        const [recomendados, todos, produtos] = await Promise.all([
+          listarServicosRecomendados(interesses),
+          listarServicos(),
+          listarProdutos(),
+        ]);
+
+        setServicosRecomendados(filtrarMarketplace(recomendados));
+        setTodosServicos(filtrarMarketplace(todos));
+        setTodosProdutos(filtrarMarketplace(produtos));
       } catch (error) {
-        if (!isMounted) {
-          return;
-        }
+        console.error('Erro ao carregar home:', error);
+      } finally {
+        setCarregando(false);
       }
     };
 
-    carregarCategorias();
-
-    return () => {
-      isMounted = false;
-    };
+    carregarDados();
   }, []);
 
+  const toggleFavorite = async (item) => {
+    try {
+      const stored = await AsyncStorage.getItem('@favoritos');
+      let lista = stored ? JSON.parse(stored) : [];
+      const itemId = String(item.id);
+      const isFav = lista.some(f => String(f.id) === itemId);
+
+      if (isFav) {
+        lista = lista.filter(f => String(f.id) !== itemId);
+      } else {
+        lista.push(item);
+      }
+
+      await AsyncStorage.setItem('@favoritos', JSON.stringify(lista));
+      setFavoritosIds(lista.map(f => String(f.id)));
+    } catch (e) {
+      console.error('Erro ao salvar favorito:', e);
+    }
+  };
+
+  const normalizar = (texto) =>
+    texto?.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') ?? '';
+
+  const busca = normalizar(textoBusca);
+
+  const filtrarPorBusca = (items) => {
+    if (!busca) return items;
+    return items.filter(item =>
+      normalizar(item.nome).includes(busca) ||
+      normalizar(item.ramo).includes(busca) ||
+      normalizar(item.descricao).includes(busca)
+    );
+  };
+
+  const servicosRecomendadosFiltrados = filtrarPorBusca(servicosRecomendados);
+  const todosServicosFiltrados = filtrarPorBusca(todosServicos);
+  const todosProdutosFiltrados = filtrarPorBusca(todosProdutos);
+
+  const primeiroNome = usuario?.nome?.split(' ')[0] ?? '';
+  const interesses = dadosCliente?.servicos_interesse ?? [];
+  const cidade = dadosCliente?.cidade ?? '';
+
+  if (carregando) {
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color="#1976D2" />
+      </View>
+    );
+  }
+
   return (
-    <ScrollView>
-      <View
-        style={styles.container}
-        contentContainerStyle={styles.content}
-        showsVerticalScrollIndicator={false}
-      >
+    <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
+      <View style={styles.container}>
         <HomeHeader />
 
-        <Text style={styles.title}>Boas-vindas</Text>
+        <Text style={styles.title}>
+          Boas-vindas{primeiroNome ? `, ${primeiroNome}` : ''}!
+        </Text>
 
         <View style={styles.searchBox}>
           <Search size={20} color="#1F232E" />
           <TextInput
-            placeholder="O que voce precisa?"
+            placeholder="O que você precisa?"
             placeholderTextColor="#707070"
             style={styles.searchInput}
+            value={textoBusca}
+            onChangeText={setTextoBusca}
           />
         </View>
 
-        <ScrollView
-          horizontal
-          nestedScrollEnabled
-          style={styles.categoriesScroll}
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.categoriesRow}
+        <TouchableOpacity
+          activeOpacity={0.92}
+          style={styles.accessCard}
+          onPress={() => navigation.navigate('SolicitacoesFeitas')}
         >
-          <View style={styles.categoriesGrid}>
-            {categorias.map((categoria) => (
-              <TinyCategory
-                key={categoria.id}
-                icon={renderCategoryIcon(categoria.nome)}
-                title={categoria.nome}
-              />
-            ))}
+          <View style={styles.accessTextBlock}>
+            <Text style={styles.accessTitle}>Acessar</Text>
+            <Text style={styles.accessSubtitle}>Acompanhe suas solicitações</Text>
           </View>
-        </ScrollView>
-      </View>
+          <View style={styles.accessArrowCircle}>
+            <ChevronRight size={30} color="#FFFFFF" strokeWidth={2.5} />
+          </View>
+        </TouchableOpacity>
 
-      <View styles={{ backgroundColor: 'F7F8FA' }}>
-        <View style={{ paddingHorizontal: 24 }}>
-          <TouchableOpacity
-            activeOpacity={0.92}
-            style={styles.accessCard}
-            onPress={() => navigation.navigate('SolicitacoesFeitas')}
-          >
-            <View style={styles.accessTextBlock}>
-              <Text style={styles.accessTitle}>Acessar</Text>
-              <Text style={styles.accessSubtitle}>
-                Acompanhe suas solicitacoes
-              </Text>
+        {interesses.length > 0 && (
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>Seus interesses</Text>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.categoriesRow}
+            >
+              {interesses.map((interesse, index) => (
+                <TinyCategory
+                  key={index}
+                  icon={renderCategoryIcon(interesse)}
+                  title={interesse}
+                />
+              ))}
+            </ScrollView>
+          </View>
+        )}
+
+        {servicosRecomendadosFiltrados.length > 0 && (
+          <View style={styles.section}>
+            <View style={styles.sectionHeader}>
+              <Text style={styles.sectionTitle}>Recomendados para você</Text>
             </View>
+            {cidade ? (
+              <Text style={styles.cidade}>Veja o que está sendo ofertado em {cidade}</Text>
+            ) : null}
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.cardsRow}
+            >
+              {servicosRecomendadosFiltrados.map((servico) => (
+                <ServiceCard
+                  key={servico.id}
+                  nome={servico.nome}
+                  ramo={servico.ramo}
+                  preco_base={servico.preco_base}
+                  orcamento={servico.orcamento}
+                  imagem={servico.imagem}
+                  isFavorite={favoritosIds.includes(String(servico.id))}
+                  onFavorite={() => toggleFavorite(servico)}
+                  onPress={() => navigation.navigate('SolicitacaoServico', { servico })}
+                />
+              ))}
+            </ScrollView>
+          </View>
+        )}
 
-            <View style={styles.accessArrowCircle}>
-              <ChevronRight size={30} color="#FFFFFF" strokeWidth={2.5} />
+        {todosServicosFiltrados.length > 0 && (
+          <View style={styles.section}>
+            <View style={styles.sectionHeader}>
+              <Text style={styles.sectionTitle}>Todos os serviços</Text>
+              <TouchableOpacity
+                onPress={() => navigation.navigate('TodosServicos')}
+                activeOpacity={0.8}
+              >
+                <Text style={styles.verMaisText}>Ver mais</Text>
+              </TouchableOpacity>
             </View>
-          </TouchableOpacity>
-        </View>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.cardsRow}
+            >
+              {todosServicosFiltrados.map((servico) => (
+                <ServiceCard
+                  key={servico.id}
+                  nome={servico.nome}
+                  ramo={servico.ramo}
+                  preco_base={servico.preco_base}
+                  orcamento={servico.orcamento}
+                  imagem={servico.imagem}
+                  isFavorite={favoritosIds.includes(String(servico.id))}
+                  onFavorite={() => toggleFavorite(servico)}
+                  onPress={() => navigation.navigate('SolicitacaoServico', { servico })}
+                />
+              ))}
+            </ScrollView>
+          </View>
+        )}
 
-        <Text>&nbsp;</Text>
+        {todosProdutosFiltrados.length > 0 && (
+          <View style={styles.section}>
+            <View style={styles.sectionHeader}>
+              <Text style={styles.sectionTitle}>Todos os produtos</Text>
+              <TouchableOpacity
+                onPress={() => navigation.navigate('TodosProdutos')}
+                activeOpacity={0.8}
+              >
+                <Text style={styles.verMaisText}>Ver mais</Text>
+              </TouchableOpacity>
+            </View>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.cardsRow}
+            >
+              {todosProdutosFiltrados.map((produto) => (
+                <ServiceCard
+                  key={produto.id}
+                  nome={produto.nome}
+                  ramo={produto.descricao ? produto.descricao.slice(0, 30) + '...' : 'Produto'}
+                  preco_base={produto.preco}
+                  orcamento={produto.orcamento === true}
+                  imagem={produto.imagem}
+                  isFavorite={favoritosIds.includes(String(produto.id))}
+                  onFavorite={() => toggleFavorite(produto)}
+                  onPress={() => navigation.navigate('SolicitacaoProduto', { produto })}
+                  isProduto
+                />
+              ))}
+            </ScrollView>
+          </View>
+        )}
+
+        {todosServicosFiltrados.length === 0 && todosProdutosFiltrados.length === 0 && !carregando && (
+          <View style={styles.emptyContainer}>
+            <Text style={styles.emptyText}>
+              {textoBusca
+                ? `Nenhum resultado encontrado para "${textoBusca}".`
+                : 'Nenhum serviço ou produto disponível no momento.'}
+            </Text>
+          </View>
+        )}
       </View>
-
     </ScrollView>
   );
 };
 
 const styles = StyleSheet.create({
+  scrollView: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+  },
   container: {
     flex: 1,
     backgroundColor: '#FFFFFF',
-    paddingHorizontal:24,
-    paddingTop: 42,
-    paddingBottom:16
-  },
-  content: {
-    paddingTop: 42,
     paddingHorizontal: 24,
-    paddingBottom: 36,
+    paddingTop: 42,
+    paddingBottom: 32,
+  },
+  loadingContainer: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#FFFFFF',
   },
   title: {
     fontSize: 32,
     fontFamily: 'Poppins_600SemiBold',
     color: '#1D1D1D',
+    marginTop: 8,
+  },
+  cidade: {
+    fontSize: 13,
+    color: '#5B6470',
+    fontFamily: 'Poppins_400Regular',
+    marginTop: 0,
+    marginBottom: 8,
   },
   searchBox: {
     flexDirection: 'row',
@@ -206,17 +387,33 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins_400Regular',
     fontSize: 14,
   },
-  categoriesScroll: {
-    marginHorizontal: -24,
+  section: {
+    marginTop: 24,
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 12,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontFamily: 'Poppins_600SemiBold',
+    color: '#1D1D1D',
   },
   categoriesRow: {
-    paddingHorizontal: 24,
+    gap: 8,
+    paddingBottom: 4,
   },
-  categoriesGrid: {
-    flexDirection: 'row',
+  cardsRow: {
+    paddingBottom: 4,
+  },
+  verMaisText: {
+    fontSize: 14,
+    fontFamily: 'Poppins_600SemiBold',
+    color: '#1976D2',
   },
   accessCard: {
-    marginTop: 28,
     backgroundColor: '#19B4AE',
     borderRadius: 20,
     minHeight: 106,
@@ -248,6 +445,16 @@ const styles = StyleSheet.create({
     backgroundColor: '#109992',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  emptyContainer: {
+    marginTop: 32,
+    alignItems: 'center',
+  },
+  emptyText: {
+    fontSize: 14,
+    color: '#5B6470',
+    fontFamily: 'Poppins_400Regular',
+    textAlign: 'center',
   },
 });
 

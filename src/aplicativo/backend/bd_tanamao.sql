@@ -88,13 +88,14 @@ CREATE TABLE Produto (
     disponivel BOOLEAN,
     prazo_alteracao INT,
     FOREIGN KEY (id_prestador) REFERENCES Prestador(id_prestador)
-);
+); 
 
 
 CREATE TABLE Fornecedor (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(150),
-    endereco TEXT,
+    empresa VARCHAR(150),
+    observacao TEXT,
     telefone VARCHAR(20)
 );
 
@@ -189,7 +190,8 @@ CREATE TABLE AvaliacaoServico (
 
 CREATE TABLE LocalEstoque (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    nome_local VARCHAR(150),
+    nome VARCHAR(150),
+    endereco TEXT,
     observacao TEXT
 );
 

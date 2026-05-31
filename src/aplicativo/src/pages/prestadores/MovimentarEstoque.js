@@ -120,6 +120,8 @@ const MovimentarEstoque = ({
     new Date()
   );
 
+  const dataFormatada = data.toLocaleDateString('pt-BR');
+
   const [showDate, setShowDate] =
     useState(false);
 
@@ -197,7 +199,7 @@ const MovimentarEstoque = ({
       );
 
       setSituacao(
-        produto?.disponivel_venda
+        produto?.disponivel
           ? 'Ativo'
           : 'Inativo'
       );
@@ -368,7 +370,7 @@ const MovimentarEstoque = ({
           classificacao:
             'Produto',
 
-          disponivel_venda:
+          disponivel:
             situacao === 'Ativo',
 
           quantidade:
@@ -384,7 +386,7 @@ const MovimentarEstoque = ({
 
           observacao: obs,
 
-          data: data.toISOString(),
+          data: dataFormatada,
         });
 
         Alert.alert(
@@ -683,12 +685,30 @@ const MovimentarEstoque = ({
                 label="Local"
                 value={local}
                 onChange={setLocal}
-                options={locais.map(
-                  (item) => ({
-                    label: item.nome,
-                  })
-                )}
+                options={locais.map((item) => ({
+                  label: item.nome,
+                }))}
               />
+
+              {locais.length === 0 && (
+                <View style={styles.avisoLocal}>
+                  <Ionicons
+                    name="alert-circle-outline"
+                    size={16}
+                    color="#F59E0B"
+                  />
+
+                  <TouchableOpacity
+                    onPress={() =>
+                      navigation.navigate('LocaisEstoque')
+                    }
+                  >
+                    <Text style={styles.avisoLocalTexto}>
+                      Produto não alocado. Clique aqui e adicione um local de estoque.
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              )}
             </View>
 
             <View
@@ -1001,5 +1021,18 @@ const styles = StyleSheet.create({
   optionText: {
     fontSize: 14,
     color: '#1E293B',
+  },
+  avisoLocal: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 6,
+    gap: 4,
+  },
+
+  avisoLocalTexto: {
+    fontSize: 12,
+    color: '#F59E0B',
+    fontWeight: '600',
+    textDecorationLine: 'underline',
   },
 })

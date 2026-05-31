@@ -15,7 +15,7 @@ const styles = StyleSheet.create({
 
   container:{
     flex:1,
-    backgroundColor: 'white'
+    backgroundColor: '#F4F6F9'
   }
 
 });

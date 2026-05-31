@@ -58,21 +58,13 @@ const ESTADOS_BRASIL = [
   { sigla: 'TO', nome: 'Tocantins' },
 ];
 
-function formatarCpfOuCnpj(valor: string) {
-  const digits = valor.replace(/\D/g, '').slice(0, 14);
+function formatarCpf(valor: string) {
+  const digits = valor.replace(/\D/g, '').slice(0, 11);
 
-  if (digits.length <= 11) {
-    if (digits.length <= 3) return digits;
-    if (digits.length <= 6) return `${digits.slice(0, 3)}.${digits.slice(3)}`;
-    if (digits.length <= 9) return `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6)}`;
-    return `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6, 9)}-${digits.slice(9)}`;
-  }
-
-  if (digits.length <= 2) return digits;
-  if (digits.length <= 5) return `${digits.slice(0, 2)}.${digits.slice(2)}`;
-  if (digits.length <= 8) return `${digits.slice(0, 2)}.${digits.slice(2, 5)}.${digits.slice(5)}`;
-  if (digits.length <= 12) return `${digits.slice(0, 2)}.${digits.slice(2, 5)}.${digits.slice(5, 8)}/${digits.slice(8)}`;
-  return `${digits.slice(0, 2)}.${digits.slice(2, 5)}.${digits.slice(5, 8)}/${digits.slice(8, 12)}-${digits.slice(12)}`;
+  if (digits.length <= 3) return digits;
+  if (digits.length <= 6) return `${digits.slice(0, 3)}.${digits.slice(3)}`;
+  if (digits.length <= 9) return `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6)}`;
+  return `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6, 9)}-${digits.slice(9)}`;
 }
 
 function formatarTelefone(valor: string) {
@@ -327,8 +319,8 @@ export default function CadastroCliente() {
     buscarCidades(sigla);
   };
   const handleCpfOuCnpjChange = (text: string) => {
-    updateField('cpfOuCnpj', formatarCpfOuCnpj(text));
-  };
+  updateField('cpfOuCnpj', formatarCpf(text));
+};
 
   const handleTelefoneChange = (text: string) => {
     updateField('telefone', formatarTelefone(text));

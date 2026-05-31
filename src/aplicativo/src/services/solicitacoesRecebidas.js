@@ -3,21 +3,67 @@ import { API_URL } from "./api";
 //READ: Exibição das solicitações recebidas pelo prestador
 export async function ExibirSolicitacoesRecebidas(idPrestador) {
     try {
-        const response = await fetch(
-            `${API_URL}/solicitacoesServico?id_prestador=${idPrestador}`
-        );
+        const [resSolicitacoes, resItens, resServicos, resProdutos, resClientes] = await Promise.all([
+            fetch( `${API_URL}/solicitacoesServico?id_prestador=${idPrestador}`),
+            fetch(`${API_URL}/itensSolicitacao`),
+            fetch(`${API_URL}/servicos`),
+            fetch(`${API_URL}/produtos`),
+            fetch(`${API_URL}/usuarios`)
+        ]);
 
-        if (!response.ok) {
-            throw new Error("Erro ao buscar solicitações recebidas");
+        if (!resSolicitacoes.ok || !resItens.ok || !resServicos.ok || !resProdutos.ok || !resClientes.ok) {
+            throw new Error("Erro ao buscar dados do servidor");
         }
 
-        return await response.json();
+        const solicitacoes = await resSolicitacoes.json();
+        const todosOsItens = await resItens.json();
+        const todosOsServicos = await resServicos.json();
+        const todosOsProdutos = await resProdutos.json();
+        const todosOsClientes = await resClientes.json();
+
+        const dadosFormatados = solicitacoes.map((solicitacao) => {
+            const infoCliente = todosOsClientes.find(c => c.id?.toString() === solicitacao.id_cliente.toString());
+
+            const itensDaSolicitacao = todosOsItens
+                .filter(item => item.id_solicitacao?.toString() === solicitacao.id?.toString())
+                .map(item => {
+                    let nomeItemIdentificado = 'Item desconhecido';
+
+                    if (item.id_servico) {
+                        const infoServico = todosOsServicos.find(s => s.id?.toString() === item.id_servico?.toString());
+                        if (infoServico) {
+                            nomeItemIdentificado = infoServico.nome;
+                        }
+                    } else if (item.id_produto) {
+                        const infoProduto = todosOsProdutos.find(p => p.id?.toString() === item.id_produto?.toString());
+                        if (infoProduto) {
+                            nomeItemIdentificado = infoProduto.nome;
+                        }
+                    }
+
+                return {
+                    id_item: item.id,
+                    nome_item: nomeItemIdentificado,
+                    quantidade: item.quantidade,
+                    preco_un: item.preco_unitario,
+                    observacao_item: item.observacao || ""
+                };
+                    
+            });
+
+            return {
+                ...solicitacao,
+                id_cliente: infoCliente ? infoCliente.nome : `Cliente #{solicitacao.id_cliente}`,
+                itens: itensDaSolicitacao,
+                valor_total: solicitacao.valor_total
+            };
+        });
+
+
+        return dadosFormatados;
 
     } catch(error) {
-        console.log(
-            "Erro ao carregar solicitações recebidas: ", error
-        );
-
+        console.log("Erro ao carregar solicitações recebidas: ", error);
         return [];
     }
 }
