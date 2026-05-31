@@ -6,6 +6,7 @@ import {
   ActivityIndicator,
   ScrollView,
   TouchableOpacity,
+  Image,
 } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
@@ -18,9 +19,11 @@ export default function VitrinePrestador() {
   const { prestadorId, prestadorNome: prestadorNomeParam } = route.params || {};
 
   const [prestadorNome, setPrestadorNome] = useState(prestadorNomeParam || 'Prestador');
+  const [usuario, setUsuario] = useState(null);
   const [prestador, setPrestador] = useState(null);
   const [produtos, setProdutos] = useState([]);
   const [servicos, setServicos] = useState([]);
+  const [avaliacoes, setAvaliacoes] = useState([]);
   const [carregando, setCarregando] = useState(true);
 
   useEffect(() => {
@@ -31,15 +34,17 @@ export default function VitrinePrestador() {
       }
 
       try {
-        const [usuarioRes, prestadorRes, servicosRes, produtosRes] = await Promise.all([
+        const [usuarioRes, prestadorRes, servicosRes, produtosRes, avaliacoesRes] = await Promise.all([
           fetch(`${API_URL}/usuarios/${prestadorId}`),
           fetch(`${API_URL}/prestadores?id_prestador=${prestadorId}`),
           fetch(`${API_URL}/servicos?id_prestador=${prestadorId}`),
           fetch(`${API_URL}/produtos?id_prestador=${prestadorId}`),
+          fetch(`${API_URL}/solicitacoesServico?id_prestador=${prestadorId}`),
         ]);
 
         if (usuarioRes.ok) {
           const usuario = await usuarioRes.json();
+          setUsuario(usuario);
           setPrestadorNome(usuario.nome || prestadorNomeParam || 'Prestador');
         }
 
@@ -56,6 +61,11 @@ export default function VitrinePrestador() {
         if (produtosRes.ok) {
           const produtosDados = await produtosRes.json();
           setProdutos(produtosDados || []);
+        }
+
+        if (avaliacoesRes.ok) {
+          const avaliacoesDados = await avaliacoesRes.json();
+          setAvaliacoes((avaliacoesDados || []).filter((item) => item.avaliacao != null));
         }
       } catch (error) {
         console.error('Erro ao carregar vitrine:', error);
@@ -88,8 +98,29 @@ export default function VitrinePrestador() {
       if (h > 0) return `${h}h`;
       return `${m}min`;
     }
+    if (typeof duracao === 'string' && duracao.includes(':')) {
+      const [hours, minutes] = duracao.split(':').map(Number);
+      if (hours > 0 && minutes > 0) return `${hours}h ${minutes}min`;
+      if (hours > 0) return `${hours}h`;
+      return `${minutes}min`;
+    }
     return duracao;
   };
+
+  const fotoPerfil = prestador?.foto || prestador?.imagem || usuario?.foto || null;
+  const localizacao = prestador?.cidade && prestador?.estado
+    ? `${prestador.cidade}, ${prestador.estado}`
+    : 'Belo Horizonte, MG';
+
+  const mediaAvaliacoes = avaliacoes.length > 0
+    ? avaliacoes.reduce((total, item) => total + Number(item.avaliacao), 0) / avaliacoes.length
+    : prestador?.avaliacao_media != null
+      ? Number(prestador.avaliacao_media)
+      : 0;
+
+  const notaMediaFormatada = mediaAvaliacoes > 0
+    ? mediaAvaliacoes.toFixed(1).replace('.', ',')
+    : '0,0';
 
   if (carregando) {
     return (
@@ -101,24 +132,43 @@ export default function VitrinePrestador() {
 
   return (
     <ReturnScreen onBack={() => navigation.goBack()}>
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
 
-        <View style={styles.bannerContainer}>
-          <View style={styles.banner} />
-          <View style={styles.avatarWrapper}>
-            <View style={styles.avatar}>
-              <Text style={styles.avatarText}>{iniciais}</Text>
+        <View style={styles.profileCard}>
+          <View style={styles.profileHeader}>
+            <View style={styles.avatarWrapper}>
+              {fotoPerfil ? (
+                <Image source={{ uri: fotoPerfil }} style={styles.avatarImage} />
+              ) : (
+                <View style={styles.avatar}>
+                  <Text style={styles.avatarText}>{iniciais}</Text>
+                </View>
+              )}
             </View>
-          </View>
-        </View>
 
-        <View style={styles.profileInfo}>
-          <View style={styles.profileRow}>
             <View style={styles.profileTexts}>
               <Text style={styles.nome}>{prestadorNome}</Text>
               {prestador?.ramo ? (
-                <Text style={styles.ramo}>{prestador.ramo}</Text>
+                <Text style={styles.subTitle}>{prestador.ramo}</Text>
               ) : null}
+              <Text style={styles.location}>{localizacao}</Text>
+            </View>
+
+            <View style={styles.ratingBadge}>
+              <Ionicons name="star" size={12} color="#FFD700" />
+              <Text style={styles.ratingText}>{notaMediaFormatada}</Text>
+            </View>
+          </View>
+
+          <View style={styles.modalitiesRow}>
+            <View style={styles.modalityChip}>
+              <Text style={styles.modalityText}>Presencial</Text>
+            </View>
+            <View style={styles.modalityChip}>
+              <Text style={styles.modalityText}>Online</Text>
+            </View>
+            <View style={styles.modalityChip}>
+              <Text style={styles.modalityText}>Domiciliar</Text>
             </View>
           </View>
 
@@ -196,6 +246,32 @@ export default function VitrinePrestador() {
           </View>
         )}
 
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Avaliações</Text>
+          {avaliacoes.length > 0 ? (
+            avaliacoes.map((item) => (
+              <View key={String(item.id)} style={styles.reviewCard}>
+                <View style={styles.reviewHeader}>
+                  <Text style={styles.reviewRating}>⭐ {Number(item.avaliacao).toFixed(1).replace('.', ',')}</Text>
+                  <Text style={styles.reviewAuthor}>Cliente {item.id_cliente ?? 'Anônimo'}</Text>
+                </View>
+                {item.comentario ? (
+                  <Text style={styles.reviewComment}>{item.comentario}</Text>
+                ) : (
+                  <Text style={styles.reviewComment}>Sem comentário adicional.</Text>
+                )}
+              </View>
+            ))
+          ) : (
+            <View style={styles.emptyContainer}>
+              <Ionicons name="star" size={40} color="#D1D5DB" />
+              <Text style={styles.emptyText}>
+                Ainda não há avaliações para este prestador.
+              </Text>
+            </View>
+          )}
+        </View>
+
         {servicos.length === 0 && produtos.length === 0 && (
           <View style={styles.emptyContainer}>
             <Ionicons name="cube-outline" size={40} color="#D1D5DB" />
@@ -218,6 +294,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
   },
+  scrollContent: {
+    paddingHorizontal: 16,
+    paddingBottom: 32,
+  },
   bannerContainer: {
     position: 'relative',
     marginBottom: 36,
@@ -228,34 +308,38 @@ const styles = StyleSheet.create({
     borderRadius: 0,
   },
   avatarWrapper: {
-    position: 'absolute',
-    bottom: -28,
-    left: 24,
+    marginRight: 16,
   },
   avatar: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    backgroundColor: '#EBF3FF',
-    borderWidth: 3,
-    borderColor: '#FFFFFF',
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: '#1976D2',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  avatarText: {
-    fontSize: 20,
-    fontFamily: 'Poppins_600SemiBold',
-    color: '#1976D2',
+  avatarImage: {
+    width: 72,
+    height: 72,
+    borderRadius: 36,
+    backgroundColor: '#9CA3AF',
   },
-  profileInfo: {
-    paddingHorizontal: 24,
+  avatarText: {
+    fontSize: 22,
+    fontFamily: 'Poppins_700Bold',
+    color: '#FFFFFF',
+  },
+  profileCard: {
+    backgroundColor: '#E3F2FD',
+    borderRadius: 20,
+    padding: 20,
+    marginTop: 24,
     marginBottom: 16,
   },
-  profileRow: {
+  profileHeader: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
-    justifyContent: 'space-between',
-    marginBottom: 8,
+    alignItems: 'center',
+    marginBottom: 16,
   },
   profileTexts: {
     flex: 1,
@@ -263,29 +347,65 @@ const styles = StyleSheet.create({
   nome: {
     fontSize: 20,
     fontFamily: 'Poppins_700Bold',
-    color: '#1D1D1D',
+    color: '#0F172A',
   },
-  ramo: {
+  subTitle: {
     fontSize: 13,
+    fontFamily: 'Poppins_600SemiBold',
+    color: '#475569',
+    marginTop: 6,
+  },
+  location: {
+    fontSize: 12,
     fontFamily: 'Poppins_400Regular',
-    color: '#5B6470',
-    marginTop: 2,
+    color: '#64748B',
+    marginTop: 4,
+  },
+  ratingBadge: {
+    backgroundColor: '#1976D2',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  ratingText: {
+    fontSize: 13,
+    fontFamily: 'Poppins_600SemiBold',
+    color: '#FFFFFF',
+    marginLeft: 6,
+  },
+  modalitiesRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginBottom: 16,
+  },
+  modalityChip: {
+    backgroundColor: '#1976D2',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 14,
+  },
+  modalityText: {
+    fontSize: 12,
+    fontFamily: 'Poppins_600SemiBold',
+    color: '#FFFFFF',
   },
   descricao: {
     fontSize: 13,
     fontFamily: 'Poppins_400Regular',
-    color: '#5B6470',
+    color: '#475569',
     lineHeight: 20,
     marginTop: 8,
   },
   divider: {
     height: 1,
     backgroundColor: '#E5E5E5',
-    marginHorizontal: 24,
     marginVertical: 8,
   },
   section: {
-    paddingHorizontal: 24,
     paddingVertical: 16,
   },
   sectionTitle: {
@@ -332,8 +452,38 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins_400Regular',
     color: '#9CA3AF',
   },
+  reviewCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+  },
+  reviewHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 8,
+  },
+  reviewRating: {
+    fontSize: 14,
+    fontFamily: 'Poppins_700Bold',
+    color: '#1976D2',
+  },
+  reviewAuthor: {
+    fontSize: 12,
+    fontFamily: 'Poppins_600SemiBold',
+    color: '#475569',
+  },
+  reviewComment: {
+    fontSize: 13,
+    fontFamily: 'Poppins_400Regular',
+    color: '#475569',
+    lineHeight: 20,
+  },
   botaoSolicitar: {
-    backgroundColor: '#EBF3FF',
+    backgroundColor: '#1976D2',
     borderRadius: 10,
     paddingVertical: 6,
     paddingHorizontal: 12,
@@ -341,7 +491,7 @@ const styles = StyleSheet.create({
   botaoSolicitarTexto: {
     fontSize: 12,
     fontFamily: 'Poppins_600SemiBold',
-    color: '#1976D2',
+    color: '#FFFFFF',
   },
   botaoComprar: {
     backgroundColor: '#E8F5E9',
@@ -358,7 +508,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 48,
-    paddingHorizontal: 24,
     gap: 12,
   },
   emptyText: {
