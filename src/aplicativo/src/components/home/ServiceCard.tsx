@@ -11,6 +11,7 @@ interface ServiceCardProps {
   isFavorite?: boolean;
   onFavorite?: () => void;
   onPress?: () => void;
+  isProduto?: boolean;
 }
 
 export default function ServiceCard({
@@ -22,6 +23,7 @@ export default function ServiceCard({
   isFavorite,
   onFavorite,
   onPress,
+  isProduto = false,
 }: ServiceCardProps) {
   return (
     <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.85}>
@@ -30,7 +32,7 @@ export default function ServiceCard({
           <Image source={{ uri: imagem }} style={styles.imagem} />
         ) : (
           <View style={styles.imagemPlaceholder}>
-            <Ionicons name="construct-outline" size={28} color="#9CA3AF" />
+            <Ionicons name={isProduto ? "pricetag-outline" : "construct-outline"} size={28} color="#9CA3AF" />
           </View>
         )}
       </View>

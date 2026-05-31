@@ -44,6 +44,7 @@ export default function TodosProdutos({ navigation }) {
               preco_base={item.preco}
               orcamento={false}
               imagem={item.imagem}
+              isProduto
               onPress={() => navigation.navigate('SolicitacaoProduto', { produto: item })}
             />
           )}
