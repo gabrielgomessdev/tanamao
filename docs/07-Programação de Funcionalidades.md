@@ -78,9 +78,26 @@ Também ajustei os estilos das telas conforme as atualizações que fizemos nos 
   <img src="./img/meu-perfil-4.jpeg" width="250">
 </p>
 
-- Henrique Santos <br>
+- Henrique Santos e Karolainy Ribeiro<br>
+Na etapa 4, continuamos o desenvolvimento das telas de cadastro de clientes, cadastro de produtos e serviços. Além disso, realizamos alterações nas telas de home do prestador e home do cliente. Também criamos novas telas, sendo elas: edição de produto e serviço; listagem de todos os serviços (com filtro para exibir todos os serviços cadastrados); listagem de todos os produtos (com filtro para exibir todos os produtos cadastrados); vitrine do prestador (tela dedicada a exibir todos os produtos e serviços de um prestador específico, junto de suas informações e avaliação); e tela de visualização de um produto ou serviço para o cliente.
+Nessas telas, realizamos a integração dos dados de criação e edição dos itens com o banco de dados desenvolvido pelo Gabriel Gomes, implementamos filtros de pesquisa e ocultamos para os clientes os produtos e serviços cuja disponibilidade não está confirmada. Por fim, organizamos a disposição dos itens nas telas garantindo uma responsividade agradável. Tivemos problemas com a relação entre o ID do prestador e os IDs de serviço e produto, o que fazia com que qualquer prestador conseguisse visualizar e editar itens que não eram seus. Foi resolvido estabelecendo uma relação entre esses IDs no momento do cadastro e da edição. Outro problema foi com a rolagem da tela, onde em algumas telas o scroll não funcionava, isso estava relacionado à forma como o ScrollView estava sendo utilizado. Outro problema identificado foi que itens sem o atributo de disponibilidade estavam sendo exibidos para o cliente no marketplace. Para corrigir isso, a tela de home do cliente recebeu um filtro que garante a exibição apenas dos itens que possuem esse atributo ativo.
 
-- Karolainy Ribeiro <br>
+<p align="center">
+  <img src="./img/homeprestador.jpeg" width="250">
+  <img src="./img/selecaocadastroprodutoservico.jpeg" width="250">
+  <img src="./img/cadastrosprodutoservico1.jpeg" width="250">
+  <img src="./img/cadastroprodutoservico2.jpeg" width="250">
+  <img src="./img/cadastroprodutoservico2.1.jpeg" width="250">
+  <img src="./img/cadastroprodutoservico3.jpeg" width="250">
+  <img src="./img/cadastroprodutoservico3.1.jpeg" width="250">
+  <img src="./img/cadastroprodutoservicorealizado.jpeg" width="250">
+  <img src="./img/selecaoedicaoservico.jpeg" width="250">
+  <img src="./img/homecliente.jpeg" width="250">
+  <img src="./img/vizualizaçãodeprodutoservico.jpeg" width="250">
+  <img src="./img/vitrineprestador.jpeg" width="250">
+  <img src="./img/todosservicos.jpeg" width="250">
+  <img src="./img/todosprodutos.jpeg" width="250">
+</p>
 
 - Suellen Azevedo <br>
 
