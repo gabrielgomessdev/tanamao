@@ -96,7 +96,11 @@ Nessas telas, realizamos a integração dos dados de criação e edição dos it
   <img src="./img/vizualizaçãodeprodutoservico.jpeg" width="250">
   <img src="./img/vitrineprestador.jpeg" width="250">
   <img src="./img/todosservicos.jpeg" width="250">
-  <img src="./img/todosprodutos.jpeg" width="250">
+  <img src="./img/cadastrocliente1.jpeg" width="250">
+  <img src="./img/cadastrocliente2.jpeg" width="250">
+  <img src="./img/cadastrocliente2.1.jpeg" width="250">
+  <img src="./img/cadastrocliente3.jpeg" width="250">
+  <img src="./img/cadastrocliente3.1.jpeg" width="250">
 </p>
 
 - Suellen Azevedo <br>
