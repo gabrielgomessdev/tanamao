@@ -19,7 +19,7 @@ O Diagrama de Classes referente ao Software "Tá na mão!" pode ser visualizado 
 
 ## Modelo Físico
 
-[Banco de Dados](src/bd/bd_tanamao.sql)
+[Banco de Dados](../src/aplicativo/backend/bd_tanamao.sql)
 
 Arquivo .sql contendo os scripts de criação das tabelas do banco de dados da aplicação "Tá na Mão!". O arquivo pode ser localizado dentro da pasta src/bd.
 
@@ -93,15 +93,70 @@ Explique como a hospedagem e o lançamento da plataforma foi feita.
 
 ## Qualidade de Software
 
-Conceituar qualidade de fato é uma tarefa complexa, mas ela pode ser vista como um método gerencial que através de procedimentos disseminados por toda a organização, busca garantir um produto final que satisfaça às expectativas dos stakeholders.
+Para garantir a qualidade do sistema desenvolvido, a equipe adotará como referência algumas subcaracterísticas da norma ISO/IEC 25010, selecionadas de acordo com os objetivos e necessidades do projeto.
 
-No contexto de desenvolvimento de software, qualidade pode ser entendida como um conjunto de características a serem satisfeitas, de modo que o produto de software atenda às necessidades de seus usuários. Entretanto, tal nível de satisfação nem sempre é alcançado de forma espontânea, devendo ser continuamente construído. Assim, a qualidade do produto depende fortemente do seu respectivo processo de desenvolvimento.
+### 1. Adequação Funcional – Completude Funcional
 
-A norma internacional ISO/IEC 25010, que é uma atualização da ISO/IEC 9126, define oito características e 30 subcaracterísticas de qualidade para produtos de software.
-Com base nessas características e nas respectivas sub-características, identifique as sub-características que sua equipe utilizará como base para nortear o desenvolvimento do projeto de software considerando-se alguns aspectos simples de qualidade. Justifique as subcaracterísticas escolhidas pelo time e elenque as métricas que permitirão a equipe avaliar os objetos de interesse.
+O sistema deve disponibilizar todas as funcionalidades necessárias para o gerenciamento de clientes, fornecedores, estoque, ordens de serviço e demais processos do negócio.
 
-> **Links Úteis**:
->
-> - [ISO/IEC 25010:2011 - Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — System and software quality models](https://www.iso.org/standard/35733.html/)
-> - [Análise sobre a ISO 9126 – NBR 13596](https://www.tiespecialistas.com.br/analise-sobre-iso-9126-nbr-13596/)
-> - [Qualidade de Software - Engenharia de Software 29](https://www.devmedia.com.br/qualidade-de-software-engenharia-de-software-29/18209/)
+**Justificativa:** As funcionalidades implementadas devem atender integralmente aos requisitos definidos para o sistema.
+
+**Métricas:**
+- Percentual de requisitos implementados.
+- Número de funcionalidades concluídas em relação ao planejamento.
+- Quantidade de requisitos pendentes.
+
+### 2. Usabilidade – Operabilidade
+
+A interface deve ser intuitiva e permitir que os usuários realizem suas tarefas de forma simples e eficiente.
+
+**Justificativa:** O sistema será utilizado diariamente para operações administrativas e de controle, exigindo facilidade de uso.
+
+**Métricas:**
+- Tempo médio para executar tarefas comuns.
+- Quantidade de erros de utilização relatados.
+- Índice de satisfação dos usuários durante testes.
+
+### 3. Eficiência de Desempenho – Tempo de Resposta
+
+As telas e operações do sistema devem responder rapidamente às ações dos usuários.
+
+**Justificativa:** A lentidão pode impactar a produtividade e a experiência de uso.
+
+**Métricas:**
+- Tempo médio de carregamento das telas.
+- Tempo médio de resposta das APIs.
+- Quantidade de operações processadas por minuto.
+
+### 4. Confiabilidade – Disponibilidade
+
+O sistema deve permanecer disponível e funcionar corretamente durante sua utilização.
+
+**Justificativa:** A indisponibilidade do sistema pode prejudicar o controle de estoque, atendimento de clientes e gerenciamento dos serviços.
+
+**Métricas:**
+- Percentual de disponibilidade do sistema.
+- Número de falhas registradas por mês.
+- Tempo médio de recuperação após falhas.
+
+### 5. Segurança – Confidencialidade
+
+As informações dos usuários e dos negócios cadastrados devem ser protegidas contra acessos não autorizados.
+
+**Justificativa:** O sistema armazena dados de clientes, prestadores e informações operacionais que exigem proteção.
+
+**Métricas:**
+- Quantidade de tentativas de acesso não autorizado detectadas.
+- Número de vulnerabilidades identificadas em testes.
+- Percentual de usuários autenticados corretamente.
+
+### 6. Manutenibilidade – Modificabilidade
+
+O sistema deve permitir correções e evoluções futuras sem comprometer seu funcionamento.
+
+**Justificativa:** Novas funcionalidades poderão ser adicionadas ao longo do desenvolvimento e após a implantação.
+
+**Métricas:**
+- Tempo médio para correção de defeitos.
+- Tempo médio para implementação de melhorias.
+- Quantidade de erros encontrados após atualizações.
