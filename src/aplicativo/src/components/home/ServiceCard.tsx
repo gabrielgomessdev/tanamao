@@ -11,7 +11,6 @@ interface ServiceCardProps {
   isFavorite?: boolean;
   onFavorite?: () => void;
   onPress?: () => void;
-  isProduto?: boolean;
 }
 
 export default function ServiceCard({
@@ -23,7 +22,6 @@ export default function ServiceCard({
   isFavorite,
   onFavorite,
   onPress,
-  isProduto = false,
 }: ServiceCardProps) {
   return (
     <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.85}>
@@ -32,7 +30,7 @@ export default function ServiceCard({
           <Image source={{ uri: imagem }} style={styles.imagem} />
         ) : (
           <View style={styles.imagemPlaceholder}>
-            <Ionicons name={isProduto ? "pricetag-outline" : "construct-outline"} size={28} color="#9CA3AF" />
+            <Ionicons name="construct-outline" size={28} color="#9CA3AF" />
           </View>
         )}
       </View>
@@ -46,7 +44,7 @@ export default function ServiceCard({
       </TouchableOpacity>
 
       <View style={styles.info}>
-        <Text style={styles.nome} numberOfLines={1}>{nome}</Text>
+        <Text style={styles.nome}>{nome}</Text>
         <Text style={styles.ramo} numberOfLines={1}>{ramo}</Text>
         <Text style={styles.preco}>
           {orcamento ? 'Sob orçamento' : preco_base ? `R$ ${preco_base.toFixed(2).replace('.', ',')}` : '-'}
