@@ -809,7 +809,7 @@ const styles = StyleSheet.create({
     },
 
     container: {
-        paddingTop: 220,
+        paddingTop: 200,
         paddingHorizontal: 10,
         paddingBottom: 190,
     },
