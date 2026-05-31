@@ -105,9 +105,15 @@ const ListaEstoque = ({
         scrollEnabled={false}
         ListFooterComponent={
           <View style={styles.footer}>
-            <Text style={styles.footerText}>
-              {dados.length} itens no
-              estoque
+           <Text style={styles.footerText}>
+              {' '} 
+              {dados
+                .reduce((total, item) => {
+                  const estoque =
+                    Number(item.estoque) || 0;
+                  return total + estoque;
+                }, 0)
+                .toLocaleString('pt-BR')} itens em estoque
             </Text>
           </View>
         }
@@ -121,7 +127,7 @@ export default ListaEstoque;
 const styles = StyleSheet.create({
   container: {
     paddingHorizontal: 15,
-    paddingBottom: 90,
+    paddingBottom: 10,
   },
 
   card: {
@@ -219,7 +225,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     alignItems: 'center',
     marginTop: 10,
-    marginBottom: 30,
+    marginBottom: 2,
   },
 
   footerText: {

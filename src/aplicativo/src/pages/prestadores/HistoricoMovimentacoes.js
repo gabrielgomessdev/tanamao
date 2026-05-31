@@ -19,6 +19,8 @@ import { Ionicons } from '@expo/vector-icons';
 
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
+import * as FileSystem from 'expo-file-system/legacy';
+
 
 import HomeHeader from '../../components/home/HomeHeader';
 import PesquisaFiltro from '../../components/PesquisaFiltro';
@@ -53,7 +55,6 @@ const HistoricoMovimentacoes = () => {
   const aplicarFiltro = () => {
     let lista = [...movimentacoes];
 
-    // BUSCA
     if (filtro.busca) {
       lista = lista.filter((item) =>
         (
@@ -66,14 +67,13 @@ const HistoricoMovimentacoes = () => {
       );
     }
 
-    // TIPO
+
     if (filtro.tipo) {
       lista = lista.filter(
         (item) => item.tipo === filtro.tipo
       );
     }
 
-    // DATA
     if (filtro.data) {
       const dataFiltro =
         new Date(filtro.data)
@@ -84,7 +84,6 @@ const HistoricoMovimentacoes = () => {
       );
     }
 
-    // ORDENAÇÃO
     if (filtro.ordenacao === 'az') {
       lista.sort((a, b) =>
         (a.produto || '').localeCompare(
@@ -275,6 +274,45 @@ const HistoricoMovimentacoes = () => {
     }
   };
 
+  const exportarCSV = async () => {
+
+    const header =
+      'Tipo,Produto,Quantidade,Data,Local,Observacao\n';
+
+    const rows = listaFiltrada
+      .map(
+        (item) =>
+          `"${item.tipo}","${item.produto}",${item.quantidade},"${item.data}","${item.local}","${item.observacao || '-'}"`
+      )
+      .join('\n');
+
+    const csv = header + rows;
+
+    const fileUri =
+      FileSystem.documentDirectory +
+      'historico_movimentacoes.csv';
+
+    try {
+
+      await FileSystem.writeAsStringAsync(
+        fileUri,
+        csv
+      );
+
+      await Sharing.shareAsync(fileUri, {
+        mimeType: 'text/csv',
+        dialogTitle:
+          'Exportar histórico',
+        UTI:
+          'public.comma-separated-values-text',
+      });
+
+    } catch (error) {
+
+      console.log(error);
+    }
+  };
+
   const renderItem = ({ item }) => {
     const entrada =
       item.tipo?.toLowerCase() ===
@@ -421,7 +459,11 @@ const HistoricoMovimentacoes = () => {
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={styles.menuItemContainer}>
+            style={styles.menuItemContainer}
+            onPress={() => {
+              setMenuAberto(false);
+              exportarCSV();
+            }}>
             <Ionicons
               name="grid-outline"
               size={18}
