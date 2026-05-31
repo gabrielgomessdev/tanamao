@@ -14,7 +14,7 @@ const Favoritos = ({ navigation }) => {
     try {
       const stored = await AsyncStorage.getItem('@favoritos');
       const lista = stored ? JSON.parse(stored) : [];
-      setFavoritos((lista || []).filter(item => item?.disponivel_venda === true));
+      setFavoritos(lista || []);
     } catch (error) {
       console.error('Erro ao carregar favoritos:', error);
     }
@@ -26,7 +26,7 @@ const Favoritos = ({ navigation }) => {
     }, [])
   );
 
-  const removerFavorito = async (id) => {
+  const removerFavorito = async (item) => {
     Alert.alert(
       'Remover Favorito',
       'Deseja remover este prestador da sua lista?',
@@ -36,7 +36,10 @@ const Favoritos = ({ navigation }) => {
           text: 'Remover', 
               style: 'destructive',
               onPress: async () => {
-                const novaLista = favoritos.filter(item => String(item.id) !== String(id));
+                const isServico = item.preco_base !== undefined;
+                const novaLista = favoritos.filter(f => 
+                  !(String(f.id) === String(item.id) && (isServico ? f.preco_base !== undefined : f.preco_base === undefined))
+                );
                 setFavoritos(novaLista);
                 await AsyncStorage.setItem('@favoritos', JSON.stringify(novaLista));
               },
@@ -69,7 +72,7 @@ const Favoritos = ({ navigation }) => {
       </View>
       <TouchableOpacity 
         style={styles.favButton} 
-        onPress={() => removerFavorito(String(item.id))}
+        onPress={() => removerFavorito(item)}
       >
         <Ionicons name="heart" size={28} color="#e53935" />
       </TouchableOpacity>

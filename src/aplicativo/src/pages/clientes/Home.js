@@ -59,10 +59,6 @@ const renderCategoryIcon = (nomeCategoria) => {
   const IconComponent = CATEGORY_ICON_MAP[nomeCategoria] || BriefcaseBusiness;
   return <IconComponent size={24} color="#1F232E" strokeWidth={1.8} />;
 };
-
-const filtrarMarketplace = (items) =>
-  Array.isArray(items) ? items.filter(item => item?.disponivel_venda === true) : [];
-
 const Home = ({ navigation }) => {
   const [usuario, setUsuario] = useState(null);
   const [dadosCliente, setDadosCliente] = useState(null);
@@ -78,7 +74,9 @@ const Home = ({ navigation }) => {
       const favsStored = await AsyncStorage.getItem('@favoritos');
       if (favsStored) {
         const favs = JSON.parse(favsStored);
-        setFavoritosIds(favs.map(f => String(f.id)));
+        setFavoritosIds(favs.map(f => 
+          f.preco_base !== undefined ? `servico_${f.id}` : `produto_${f.id}`
+        ));
       } else {
         setFavoritosIds([]);
       }
@@ -112,9 +110,9 @@ const Home = ({ navigation }) => {
           listarProdutos(),
         ]);
 
-        setServicosRecomendados(filtrarMarketplace(recomendados));
-        setTodosServicos(filtrarMarketplace(todos));
-        setTodosProdutos(filtrarMarketplace(produtos));
+        setServicosRecomendados(recomendados || []);
+        setTodosServicos(todos || []);
+        setTodosProdutos(produtos || []);
       } catch (error) {
         console.error('Erro ao carregar home:', error);
       } finally {
@@ -129,17 +127,22 @@ const Home = ({ navigation }) => {
     try {
       const stored = await AsyncStorage.getItem('@favoritos');
       let lista = stored ? JSON.parse(stored) : [];
-      const itemId = String(item.id);
-      const isFav = lista.some(f => String(f.id) === itemId);
+      const isServico = item.preco_base !== undefined;
+      const isFav = lista.some(f => 
+        String(f.id) === String(item.id) && 
+        (isServico ? f.preco_base !== undefined : f.preco_base === undefined)
+      );
 
       if (isFav) {
-        lista = lista.filter(f => String(f.id) !== itemId);
+        lista = lista.filter(f => 
+          !(String(f.id) === String(item.id) && (isServico ? f.preco_base !== undefined : f.preco_base === undefined))
+        );
       } else {
         lista.push(item);
       }
 
       await AsyncStorage.setItem('@favoritos', JSON.stringify(lista));
-      setFavoritosIds(lista.map(f => String(f.id)));
+      setFavoritosIds(lista.map(f => f.preco_base !== undefined ? `servico_${f.id}` : `produto_${f.id}`));
     } catch (e) {
       console.error('Erro ao salvar favorito:', e);
     }
@@ -249,7 +252,7 @@ const Home = ({ navigation }) => {
                   preco_base={servico.preco_base}
                   orcamento={servico.orcamento}
                   imagem={servico.imagem}
-                  isFavorite={favoritosIds.includes(String(servico.id))}
+                  isFavorite={favoritosIds.includes(`servico_${servico.id}`)}
                   onFavorite={() => toggleFavorite(servico)}
                   onPress={() => navigation.navigate('SolicitacaoServico', { servico })}
                 />
@@ -282,7 +285,7 @@ const Home = ({ navigation }) => {
                   preco_base={servico.preco_base}
                   orcamento={servico.orcamento}
                   imagem={servico.imagem}
-                  isFavorite={favoritosIds.includes(String(servico.id))}
+                  isFavorite={favoritosIds.includes(`servico_${servico.id}`)}
                   onFavorite={() => toggleFavorite(servico)}
                   onPress={() => navigation.navigate('SolicitacaoServico', { servico })}
                 />
@@ -315,7 +318,7 @@ const Home = ({ navigation }) => {
                   preco_base={produto.preco}
                   orcamento={produto.orcamento === true}
                   imagem={produto.imagem}
-                  isFavorite={favoritosIds.includes(String(produto.id))}
+                  isFavorite={favoritosIds.includes(`produto_${produto.id}`)}
                   onFavorite={() => toggleFavorite(produto)}
                   onPress={() => navigation.navigate('SolicitacaoProduto', { produto })}
                   isProduto
