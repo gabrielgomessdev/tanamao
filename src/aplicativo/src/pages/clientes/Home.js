@@ -303,6 +303,7 @@ const Home = ({ navigation }) => {
                   isFavorite={favoritosIds.includes(String(produto.id))}
                   onFavorite={() => toggleFavorite(produto)}
                   onPress={() => navigation.navigate('SolicitacaoProduto', { produto })}
+                  isProduto
                 />
               ))}
             </ScrollView>
