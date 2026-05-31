@@ -233,28 +233,26 @@ const SolicitacaoServico = ({ navigation, route }) => {
 
             <View style={styles.servicoInfo}>
               <Text style={styles.servicoNome}>{servico.nome}</Text>
-              <Text style={styles.servicoRamo}>{servico.ramo}</Text>
-              <View style={styles.prestadorRow}>
-                <Text style={styles.prestadorLabel}>
-                  Prestador: "{prestadorNome}"
-                </Text>
-                <TouchableOpacity
-                  style={styles.prestadorVerMaisButton}
-                  onPress={handleVerVitrinePrestador}
-                  activeOpacity={0.8}
-                >
-                  <Text style={styles.prestadorVerMaisText}>Ver mais</Text>
-                </TouchableOpacity>
-              </View>
-              <View style={styles.precoContainer}>
-                <Text style={styles.preco}>
-                  {servico.orcamento
-                    ? 'Sob orçamento'
-                    : servico.preco_base
-                      ? `R$ ${servico.preco_base.toFixed(2).replace('.', ',')}`
-                      : '-'}
-                </Text>
-              </View>
+<View style={styles.precoContainer}>
+  <Text style={styles.preco}>
+    {servico.orcamento
+      ? 'Sob orçamento'
+      : servico.preco_base
+        ? `R$ ${servico.preco_base.toFixed(2).replace('.', ',')}`
+        : '-'}
+  </Text>
+</View>
+<Text style={styles.prestadorLabel}>
+  Prestado por {prestadorNome}
+</Text>
+<TouchableOpacity
+  style={styles.prestadorVerMaisButton}
+  onPress={handleVerVitrinePrestador}
+  activeOpacity={0.8}
+>
+  <Text style={styles.prestadorVerMaisText}>Ver perfil do prestador</Text>
+</TouchableOpacity>
+<Text style={styles.servicoRamo}>{servico.ramo}</Text>
               {servico.descricao ? (
                 <Text style={styles.servicoDescricao}>
                   {servico.descricao}
@@ -832,29 +830,25 @@ const styles = StyleSheet.create({
     gap: 8,
     marginBottom: 12,
   },
-  prestadorRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginTop: 12,
-  },
   prestadorLabel: {
-    flex: 1,
     fontSize: 14,
-    fontFamily: 'Poppins_600SemiBold',
-    color: '#0D47A1',
-    marginRight: 10,
+    fontFamily: 'Poppins_400Regular',
+    color: '#5B6470',
+    marginTop: 4,
+    marginBottom: 8,
   },
   prestadorVerMaisButton: {
-    backgroundColor: '#1976D2',
+    backgroundColor: '#EBF3FF',
     borderRadius: 12,
-    paddingVertical: 8,
-    paddingHorizontal: 14,
+    paddingVertical: 10,
+    paddingHorizontal: 16,
     alignItems: 'center',
     justifyContent: 'center',
+    alignSelf: 'flex-start',
+    marginBottom: 12,
   },
   prestadorVerMaisText: {
-    color: '#FFFFFF',
+    color: '#1976D2',
     fontSize: 14,
     fontFamily: 'Poppins_600SemiBold',
   },
