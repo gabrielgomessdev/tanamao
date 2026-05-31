@@ -71,6 +71,7 @@ const Home = ({ navigation }) => {
   const [todosProdutos, setTodosProdutos] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [favoritosIds, setFavoritosIds] = useState([]);
+  const [textoBusca, setTextoBusca] = useState('');
 
   const carregarFavoritos = async () => {
     try {
@@ -144,6 +145,24 @@ const Home = ({ navigation }) => {
     }
   };
 
+  const normalizar = (texto) =>
+    texto?.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') ?? '';
+
+  const busca = normalizar(textoBusca);
+
+  const filtrarPorBusca = (items) => {
+    if (!busca) return items;
+    return items.filter(item =>
+      normalizar(item.nome).includes(busca) ||
+      normalizar(item.ramo).includes(busca) ||
+      normalizar(item.descricao).includes(busca)
+    );
+  };
+
+  const servicosRecomendadosFiltrados = filtrarPorBusca(servicosRecomendados);
+  const todosServicosFiltrados = filtrarPorBusca(todosServicos);
+  const todosProdutosFiltrados = filtrarPorBusca(todosProdutos);
+
   const primeiroNome = usuario?.nome?.split(' ')[0] ?? '';
   const interesses = dadosCliente?.servicos_interesse ?? [];
   const cidade = dadosCliente?.cidade ?? '';
@@ -157,10 +176,7 @@ const Home = ({ navigation }) => {
   }
 
   return (
-    <ScrollView
-      style={styles.scrollView}
-      showsVerticalScrollIndicator={false}
-    >
+    <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
       <View style={styles.container}>
         <HomeHeader />
 
@@ -174,6 +190,8 @@ const Home = ({ navigation }) => {
             placeholder="O que você precisa?"
             placeholderTextColor="#707070"
             style={styles.searchInput}
+            value={textoBusca}
+            onChangeText={setTextoBusca}
           />
         </View>
 
@@ -184,9 +202,7 @@ const Home = ({ navigation }) => {
         >
           <View style={styles.accessTextBlock}>
             <Text style={styles.accessTitle}>Acessar</Text>
-            <Text style={styles.accessSubtitle}>
-              Acompanhe suas solicitações
-            </Text>
+            <Text style={styles.accessSubtitle}>Acompanhe suas solicitações</Text>
           </View>
           <View style={styles.accessArrowCircle}>
             <ChevronRight size={30} color="#FFFFFF" strokeWidth={2.5} />
@@ -212,7 +228,7 @@ const Home = ({ navigation }) => {
           </View>
         )}
 
-        {servicosRecomendados.length > 0 && (
+        {servicosRecomendadosFiltrados.length > 0 && (
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionTitle}>Recomendados para você</Text>
@@ -225,7 +241,7 @@ const Home = ({ navigation }) => {
               showsHorizontalScrollIndicator={false}
               contentContainerStyle={styles.cardsRow}
             >
-              {servicosRecomendados.map((servico) => (
+              {servicosRecomendadosFiltrados.map((servico) => (
                 <ServiceCard
                   key={servico.id}
                   nome={servico.nome}
@@ -235,16 +251,14 @@ const Home = ({ navigation }) => {
                   imagem={servico.imagem}
                   isFavorite={favoritosIds.includes(String(servico.id))}
                   onFavorite={() => toggleFavorite(servico)}
-                  onPress={() =>
-                    navigation.navigate('SolicitacaoServico', { servico })
-                  }
+                  onPress={() => navigation.navigate('SolicitacaoServico', { servico })}
                 />
               ))}
             </ScrollView>
           </View>
         )}
 
-        {todosServicos.length > 0 && (
+        {todosServicosFiltrados.length > 0 && (
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionTitle}>Todos os serviços</Text>
@@ -260,7 +274,7 @@ const Home = ({ navigation }) => {
               showsHorizontalScrollIndicator={false}
               contentContainerStyle={styles.cardsRow}
             >
-              {todosServicos.map((servico) => (
+              {todosServicosFiltrados.map((servico) => (
                 <ServiceCard
                   key={servico.id}
                   nome={servico.nome}
@@ -270,16 +284,14 @@ const Home = ({ navigation }) => {
                   imagem={servico.imagem}
                   isFavorite={favoritosIds.includes(String(servico.id))}
                   onFavorite={() => toggleFavorite(servico)}
-                  onPress={() =>
-                    navigation.navigate('SolicitacaoServico', { servico })
-                  }
+                  onPress={() => navigation.navigate('SolicitacaoServico', { servico })}
                 />
               ))}
             </ScrollView>
           </View>
         )}
 
-        {todosProdutos.length > 0 && (
+        {todosProdutosFiltrados.length > 0 && (
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionTitle}>Todos os produtos</Text>
@@ -295,7 +307,7 @@ const Home = ({ navigation }) => {
               showsHorizontalScrollIndicator={false}
               contentContainerStyle={styles.cardsRow}
             >
-              {todosProdutos.map((produto) => (
+              {todosProdutosFiltrados.map((produto) => (
                 <ServiceCard
                   key={produto.id}
                   nome={produto.nome}
@@ -313,10 +325,12 @@ const Home = ({ navigation }) => {
           </View>
         )}
 
-        {todosServicos.length === 0 && todosProdutos.length === 0 && !carregando && (
+        {todosServicosFiltrados.length === 0 && todosProdutosFiltrados.length === 0 && !carregando && (
           <View style={styles.emptyContainer}>
             <Text style={styles.emptyText}>
-              Nenhum serviço ou produto disponível no momento.
+              {textoBusca
+                ? `Nenhum resultado encontrado para "${textoBusca}".`
+                : 'Nenhum serviço ou produto disponível no momento.'}
             </Text>
           </View>
         )}
