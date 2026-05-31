@@ -79,7 +79,7 @@ function NegocioStack() {
 const tabConfig = {
   HomeCliente: { icon: House, label: 'Inicio' },
   BuscarCliente: { icon: Search, label: 'Buscar' },
-  SolicitacoesFeitas: { icon: Handshake, label: 'Pedidos' },
+  SolicitacoesFeitas: { icon: Handshake, label: 'Serviços' },
   Favoritos: { icon: Heart, label: 'Favoritos' },
   HomePrestador: { icon: House, label: 'Inicio' },
   Gerenciar: { icon: Settings, label: 'Gerenciar' },
