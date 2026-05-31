@@ -56,37 +56,47 @@ const Favoritos = ({ navigation }) => {
     }
   };
 
-  const renderItem = ({ item }) => (
-    <TouchableOpacity 
-      style={styles.card} 
-      onPress={() => handlePress(item)}
-      activeOpacity={0.7}
-    >
-      <View style={styles.imageContainer}>
-        {item.imagem ? (
-          <Image source={{ uri: item.imagem }} style={styles.cardImage} />
-        ) : (
-          <View style={styles.imagePlaceholder}>
-            <Ionicons name="construct-outline" size={24} color="#9CA3AF" />
-          </View>
-        )}
-      </View>
-      <View style={styles.cardInfo}>
-        <Text style={styles.cardTitle}>{item.nome}</Text>
-        <Text style={styles.cardSubtitle}>{item.ramo || item.descricao || 'Serviço/Produto'}</Text>
-        <View style={styles.ratingRow}>
-          <Ionicons name="star" size={14} color="#FFD700" />
-          <Text style={styles.ratingText}>{item.avaliacao_media || '5.0'}</Text>
-        </View>
-      </View>
+  const renderItem = ({ item }) => {
+    const valor = item.preco_base ?? item.preco;
+    const precoExibicao = item.orcamento 
+      ? 'Sob orçamento' 
+      : valor != null 
+        ? `R$ ${parseFloat(valor).toFixed(2).replace('.', ',')}` 
+        : '-';
+
+    return (
       <TouchableOpacity 
-        style={styles.favButton} 
-        onPress={() => removerFavorito(item)}
+        style={styles.card} 
+        onPress={() => handlePress(item)}
+        activeOpacity={0.7}
       >
-        <Heart size={24} color="#e53935" fill="#e53935" />
+        <View style={styles.imageContainer}>
+          {item.imagem ? (
+            <Image source={{ uri: item.imagem }} style={styles.cardImage} />
+          ) : (
+            <View style={styles.imagePlaceholder}>
+              <Ionicons name="construct-outline" size={24} color="#9CA3AF" />
+            </View>
+          )}
+        </View>
+        <View style={styles.cardInfo}>
+          <Text style={styles.cardTitle}>{item.nome}</Text>
+          <Text style={styles.cardSubtitle}>{item.ramo || item.descricao || 'Serviço/Produto'}</Text>
+          <Text style={styles.cardPrice}>{precoExibicao}</Text>
+          <View style={styles.ratingRow}>
+            <Ionicons name="star" size={14} color="#FFD700" />
+            <Text style={styles.ratingText}>{item.avaliacao_media || '5.0'}</Text>
+          </View>
+        </View>
+        <TouchableOpacity 
+          style={styles.favButton} 
+          onPress={() => removerFavorito(item)}
+        >
+          <Heart size={24} color="#e53935" fill="#e53935" />
+        </TouchableOpacity>
       </TouchableOpacity>
-    </TouchableOpacity>
-  );
+    );
+  };
 
   return (
     <View style={styles.container}>
@@ -166,6 +176,12 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#5B6470',
     fontFamily: 'Poppins_400Regular',
+  },
+  cardPrice: {
+    fontSize: 14,
+    fontFamily: 'Poppins_600SemiBold',
+    color: '#1976D2',
+    marginTop: 2,
   },
   ratingRow: {
     flexDirection: 'row',
