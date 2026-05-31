@@ -251,7 +251,7 @@ const MovimentarEstoque = ({ route, navigation }) => {
           </Text>
 
           <Text style={styles.infoDescription}>
-            Atualize as informações do produto e registre entradas ou saídas do estoque.
+            Registre entradas ou saídas do estoque de seus produtos para manter um controle preciso e atualizado.
           </Text>
         </View>
 
@@ -462,7 +462,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   container: {
-    paddingTop: 220,
+    paddingTop: 200,
     paddingHorizontal: 10,
     paddingBottom: 30,
   },

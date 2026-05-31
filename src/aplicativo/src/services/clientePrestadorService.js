@@ -39,7 +39,7 @@ export async function listarClientesPrestador(
         solicitacoes.forEach((item) => {
 
             if (
-                Number(item.prestador_id) ===
+                Number(item.id_prestador) ===
                 Number(prestadorId)
             ) {
 
@@ -47,7 +47,7 @@ export async function listarClientesPrestador(
                     usuarios.find(
                         (user) =>
                             Number(user.id) ===
-                            Number(item.cliente_id)
+                            Number(item.id_cliente)
                     );
 
                 if (cliente) {
@@ -79,7 +79,7 @@ export async function listarClientesPrestador(
         ordens.forEach((item) => {
 
             if (
-                Number(item.prestador_id) ===
+                Number(item.id_prestador) ===
                 Number(prestadorId)
             ) {
 
@@ -87,7 +87,7 @@ export async function listarClientesPrestador(
                     usuarios.find(
                         (user) =>
                             Number(user.id) ===
-                            Number(item.cliente_id)
+                            Number(item.id_cliente)
                     );
 
                 if (cliente) {
