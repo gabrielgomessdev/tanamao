@@ -68,8 +68,22 @@ Exemplificação: A equipe utiliza metodologias ágeis, tendo escolhido o Scrum 
 
 ### Processo
 
-Coloque  informações sobre detalhes da implementação do Scrum seguido pelo grupo. O grupo deverá fazer uso do recurso de gerenciamento de projeto oferecido pelo GitHub, que permite acompanhar o andamento do projeto, a execução das tarefas e o status de desenvolvimento da solução.
- 
+Na organização e na distribuição das tarefas do projeto, o grupo utiliza o aplicativo de gerenciamento de projetos GitHub Projects, onde o mesmo está estruturado com as seguintes listas:
+
+Backlog: local onde são adicionadas as tarefas a serem trabalhadas pela equipe, assim como as tarefas que forem identificadas no andamento do projeto. Este item ainda não foi iniciado.
+
+Ready: representa o Sprint Backlog atual, contendo as tarefas que estão prontas para serem iniciadas pela equipe.
+
+In Progress: tarefas que foram iniciadas são adicionadas nessa lista, indicando que estão sendo ativamente trabalhadas.
+
+In Review: lista das tarefas que foram concluídas e estão em processo de revisão, cabendo uma verificação de qualidade antes de sua finalização.
+
+Done: nesta lista são adicionadas as tarefas que passaram pela revisão, estando prontas para serem entregues.
+
+O quadro gerenciado pelo grupo no GitHub Projects está disponível através da URL https://github.com/orgs/ICEI-PUC-Minas-PMV-ADS/projects/2595. A caracterização da estrutura montada se fundamentou no artigo escrito por Littlefield (2016), assim como nos conceitos de Scrum de Schwaber e Sutherland (2020).
+
+<img src="./img/kanban.png">
+
 > **Links Úteis**:
 > - [Planejamento e Gestáo Ágil de Projetos](https://pucminas.instructure.com/courses/87878/pages/unidade-2-tema-2-utilizacao-de-ferramentas-para-controle-de-versoes-de-software)
 > - [Sobre quadros de projeto](https://docs.github.com/pt/issues/organizing-your-work-with-project-boards/managing-project-boards/about-project-boards)
