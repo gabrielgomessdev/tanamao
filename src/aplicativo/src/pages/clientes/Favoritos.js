@@ -13,7 +13,8 @@ const Favoritos = ({ navigation }) => {
   const carregarFavoritos = async () => {
     try {
       const stored = await AsyncStorage.getItem('@favoritos');
-      setFavoritos(stored ? JSON.parse(stored) : []);
+      const lista = stored ? JSON.parse(stored) : [];
+      setFavoritos((lista || []).filter(item => item?.disponivel_venda === true));
     } catch (error) {
       console.error('Erro ao carregar favoritos:', error);
     }

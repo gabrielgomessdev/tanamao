@@ -29,6 +29,7 @@ const FORMAS_PAGAMENTO = [
 
 const SolicitacaoProduto = ({ navigation, route }) => {
   const { produto, prestadorNome: prestadorNomeParam } = route.params || {};
+  const produtoVisivel = produto?.disponivel_venda === true;
   const [prestadorNome, setPrestadorNome] = useState(prestadorNomeParam || 'Prestador');
   const [usuario, setUsuario] = useState(null);
   const [descricao, setDescricao] = useState('');
@@ -58,6 +59,13 @@ const SolicitacaoProduto = ({ navigation, route }) => {
   }, []);
 
   useEffect(() => {
+    if (!produtoVisivel) {
+      Alert.alert('Acesso negado', 'Este produto não está disponível no marketplace.', [
+        { text: 'OK', onPress: () => navigation.goBack() },
+      ]);
+      return;
+    }
+
     const carregarPrestador = async () => {
       const prestadorId = produto?.id_prestador ? Number(produto.id_prestador) : null;
       if (!prestadorId) return;
@@ -76,7 +84,11 @@ const SolicitacaoProduto = ({ navigation, route }) => {
     };
 
     carregarPrestador();
-  }, [produto, prestadorNomeParam]);
+  }, [produto, prestadorNomeParam, produtoVisivel, navigation]);
+
+  if (!produtoVisivel) {
+    return null;
+  }
 
   useEffect(() => {
     const verificarFavorito = async () => {

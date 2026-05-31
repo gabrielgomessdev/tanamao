@@ -29,6 +29,7 @@ const FORMAS_PAGAMENTO = [
 
 const SolicitacaoServico = ({ navigation, route }) => {
   const { servico, prestadorNome: prestadorNomeParam } = route.params || {};
+  const servicoVisivel = servico?.disponivel_venda === true;
   const [prestadorNome, setPrestadorNome] = useState(prestadorNomeParam || 'Prestador');
   const [usuario, setUsuario] = useState(null);
   const [descricao, setDescricao] = useState('');
@@ -58,6 +59,13 @@ const SolicitacaoServico = ({ navigation, route }) => {
   }, []);
 
   useEffect(() => {
+    if (!servicoVisivel) {
+      Alert.alert('Acesso negado', 'Este serviço não está disponível no marketplace.', [
+        { text: 'OK', onPress: () => navigation.goBack() },
+      ]);
+      return;
+    }
+
     const carregarPrestador = async () => {
       const prestadorId = servico?.id_prestador ? Number(servico.id_prestador) : null;
       if (!prestadorId) return;
@@ -76,7 +84,11 @@ const SolicitacaoServico = ({ navigation, route }) => {
     };
 
     carregarPrestador();
-  }, [servico, prestadorNomeParam]);
+  }, [servico, prestadorNomeParam, servicoVisivel, navigation]);
+
+  if (!servicoVisivel) {
+    return null;
+  }
 
   useEffect(() => {
     const verificarFavorito = async () => {
