@@ -1,7 +1,15 @@
-import React, { useEffect, useState } from 'react';
+import React, {
+  useEffect,
+  useState,
+} from 'react';
 
-import { listarLocaisEstoque } from '../../services/locaisEstoqueService';
-import { registrarMovimentacao } from '../../services/movimentacoesService';
+import {
+  listarLocaisEstoque,
+} from '../../services/locaisEstoqueService';
+
+import {
+  registrarMovimentacao,
+} from '../../services/movimentacoesService';
 
 import {
   View,
@@ -20,29 +28,39 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import { Ionicons } from '@expo/vector-icons';
 import HomeHeader from '../../components/home/HomeHeader';
 
-const Select = ({ label, value, options, onChange }) => {
+const Select = ({
+  label,
+  value,
+  options,
+  onChange,
+}) => {
   const [open, setOpen] = useState(false);
 
   return (
     <View style={styles.field}>
-      <Text style={styles.label}>{label}</Text>
+      <Text style={styles.label}>
+        {label}
+      </Text>
 
       <TouchableOpacity
         activeOpacity={0.8}
         style={styles.selectInput}
-        onPress={() => setOpen(true)}
-      >
+        onPress={() => setOpen(true)}>
         <Text
           style={[
             styles.selectText,
-            !value && styles.selectPlaceholder,
-          ]}
-        >
+            !value &&
+            styles.selectPlaceholder,
+          ]}>
           {value || 'Selecionar'}
         </Text>
 
         <Ionicons
-          name={open ? 'chevron-up' : 'chevron-down'}
+          name={
+            open
+              ? 'chevron-up'
+              : 'chevron-down'
+          }
           size={18}
           color="#64748B"
         />
@@ -52,30 +70,37 @@ const Select = ({ label, value, options, onChange }) => {
         transparent
         visible={open}
         animationType="fade"
-        onRequestClose={() => setOpen(false)}
-      >
-        <Pressable style={styles.overlay} onPress={() => setOpen(false)}>
+        onRequestClose={() =>
+          setOpen(false)
+        }>
+        <Pressable
+          style={styles.overlay}
+          onPress={() => setOpen(false)}>
           <Pressable style={styles.modal}>
-            {options.map((item, index) => (
-              <TouchableOpacity
-                key={index}
-                activeOpacity={0.8}
-                style={[
-                  styles.option,
-                  index === options.length - 1 && {
-                    borderBottomWidth: 0,
-                  },
-                ]}
-                onPress={() => {
-                  onChange(item.label);
-                  setOpen(false);
-                }}
-              >
-                <Text style={styles.optionText}>
-                  {item.label}
-                </Text>
-              </TouchableOpacity>
-            ))}
+            {options.map(
+              (item, index) => (
+                <TouchableOpacity
+                  key={index}
+                  activeOpacity={0.8}
+                  style={[
+                    styles.option,
+                    index ===
+                    options.length -
+                    1 && {
+                      borderBottomWidth: 0,
+                    },
+                  ]}
+                  onPress={() => {
+                    onChange(item.label);
+                    setOpen(false);
+                  }}>
+                  <Text
+                    style={styles.optionText}>
+                    {item.label}
+                  </Text>
+                </TouchableOpacity>
+              )
+            )}
           </Pressable>
         </Pressable>
       </Modal>
@@ -83,39 +108,115 @@ const Select = ({ label, value, options, onChange }) => {
   );
 };
 
-const MovimentarEstoque = ({ route, navigation }) => {
-  const { produto } = route.params || {};
+const MovimentarEstoque = ({
+  route,
+  navigation,
+}) => {
+  const { produto } =
+    route.params || {};
 
   const [tipo, setTipo] = useState('');
-  const [data, setData] = useState(new Date());
-  const [showDate, setShowDate] = useState(false);
+  const [data, setData] = useState(
+    new Date()
+  );
 
-  const [estoque, setEstoque] = useState('');
+  const [showDate, setShowDate] =
+    useState(false);
+
+  const [nome, setNome] = useState(
+    produto?.nome || ''
+  );
+
+  const [codigo, setCodigo] =
+    useState('');
+
+  const [marca, setMarca] = useState(
+    ''
+  );
+
+  const [valor, setValor] = useState('');
+
+  const [embalagem, setEmbalagem] = useState(
+    ''
+  );
+
+  const [peso, setPeso] = useState(
+    ''
+  );
+
+  const [classificacao] = useState(
+    'Produto'
+  );
+
+  const [situacao, setSituacao] =
+    useState('');
+
+  const [local, setLocal] = useState(
+    ''
+  );
+
+  const [estoque, setEstoque] =
+    useState('');
+
   const [obs, setObs] = useState('');
-  const [local, setLocal] = useState('');
-  const [situacao, setSituacao] = useState('');
-  const [locais, setLocais] = useState([]);
 
-  const nome = produto?.nome || '';
-  const codigo =
-    produto?.codigo?.toString() ||
-    produto?.id?.toString() ||
-    '';
-  const marca = produto?.marca || '';
-  const embalagem = produto?.embalagem || '';
-  const peso = produto?.peso?.toString() || '';
-  const classificacao = 'Produto';
+  const [locais, setLocais] =
+    useState([]);
 
-  const valorFormatado = Number(
-    produto?.preco || produto?.valor || 0
-  ).toLocaleString('pt-BR', {
-    minimumFractionDigits: 2,
-  });
+  const formatarMoeda = (valor) => {
+    const numero = valor.replace(
+      /\D/g,
+      ''
+    );
+
+    return (
+      Number(numero) / 100
+    ).toLocaleString('pt-BR', {
+      minimumFractionDigits: 2,
+    });
+  };
 
   useEffect(() => {
     if (produto) {
-      setSituacao(produto.disponivel_venda ? 'Ativo' : 'Inativo');
-      setLocal(produto.local || '');
+
+      setCodigo(
+        produto?.codigo?.toString() ||
+        produto?.id?.toString() ||
+        ''
+      );
+
+      const preco =
+        produto?.preco ||
+        produto?.valor ||
+        0;
+
+      setValor(
+        Number(preco)
+          .toFixed(2)
+          .replace('.', ',')
+      );
+
+      setSituacao(
+        produto?.disponivel_venda
+          ? 'Ativo'
+          : 'Inativo'
+      );
+
+      setLocal(
+        produto?.local || ''
+      );
+
+      setMarca(
+        produto?.marca || ''
+      );
+
+      setEmbalagem(
+        produto?.embalagem || ''
+      );
+
+      setPeso(
+        produto?.peso?.toString() || ''
+      );
     }
   }, [produto]);
 
@@ -123,110 +224,191 @@ const MovimentarEstoque = ({ route, navigation }) => {
     carregarLocais();
   }, []);
 
-  const carregarLocais = async () => {
-    try {
-      const dados = await listarLocaisEstoque();
-      setLocais(dados);
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  const carregarLocais =
+    async () => {
+      try {
+        const dados =
+          await listarLocaisEstoque();
 
-  const handleMovimentar = async () => {
-    if (!tipo || !nome || !local || !estoque) {
-      Alert.alert(
-        'Campos obrigatórios',
-        'Preencha os campos obrigatórios para continuar.'
-      );
-      return;
-    }
+        setLocais(dados);
+      } catch (error) {
+        console.log(error);
+      }
+    };
 
-    try {
-      const quantidadeMovimentada = Number(estoque);
+  const handleMovimentar =
+    async () => {
 
-      const estoqueAtual = Number(
-        produto?.estoque || produto?.quantidade || 0
-      );
+      if (
+        !tipo ||
+        !nome ||
+        !local ||
+        !estoque
+      ) {
+        Alert.alert(
+          'Campos obrigatórios',
+          'Preencha os campos obrigatórios para continuar.'
+        );
 
-      let novoEstoque = estoqueAtual;
-
-      if (tipo === 'Entrada') {
-        novoEstoque = estoqueAtual + quantidadeMovimentada;
+        return;
       }
 
-      if (tipo === 'Saída') {
-        novoEstoque = estoqueAtual - quantidadeMovimentada;
+      try {
 
-        if (novoEstoque < 0) {
-          Alert.alert('Erro', 'Estoque insuficiente.');
-          return;
+        const quantidadeMovimentada =
+          Number(estoque);
+
+        const estoqueAtual = Number(
+          produto?.estoque ||
+          produto?.quantidade ||
+          0
+        );
+
+        let novoEstoque =
+          estoqueAtual;
+
+        if (tipo === 'Entrada') {
+
+          novoEstoque =
+            estoqueAtual +
+            quantidadeMovimentada;
         }
-      }
 
-      const precoFormatado = Number(
-        produto?.preco || produto?.valor || 0
-      );
+        if (tipo === 'Saída') {
 
-      const dataFormatada = data.toLocaleDateString('pt-BR');
+          novoEstoque =
+            estoqueAtual -
+            quantidadeMovimentada;
 
-      const produtoAtualizado = {
-        ...produto,
-        marca,
-        embalagem,
-        peso,
-        quantidade: novoEstoque,
-        estoque: novoEstoque,
-      };
+          if (novoEstoque < 0) {
 
-      const response = await fetch(
-        `http://pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4.onrender.com/produtos/${
-          produto.originalId || produto.id
-        }`,
-        {
-          method: 'PATCH',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(produtoAtualizado),
+            Alert.alert(
+              'Erro',
+              'Estoque insuficiente.'
+            );
+
+            return;
+          }
         }
-      );
 
-      if (!response.ok) {
-        const erro = await response.text();
-        console.log('ERRO BACKEND:', erro);
-        throw new Error('Erro ao atualizar produto');
+        const precoFormatado =
+          valor
+            ? Number(
+              valor
+                .replace(/\./g, '')
+                .replace(',', '.')
+            )
+            : 0;
+
+        const produtoAtualizado = {
+
+          ...produto,
+
+          marca: marca,
+
+          embalagem: embalagem,
+
+          peso: peso,
+
+          quantidade: novoEstoque,
+
+          estoque: novoEstoque,
+        };
+
+        const response = await fetch(
+          `http://pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4.onrender.com/produtos/${produto.originalId || produto.id}`,
+          {
+            method: 'PATCH',
+
+            headers: {
+              'Content-Type':
+                'application/json',
+            },
+
+            body: JSON.stringify(
+              produtoAtualizado
+            ),
+          }
+        );
+
+        if (!response.ok) {
+
+          const erro =
+            await response.text();
+
+          console.log(
+            'ERRO BACKEND:',
+            erro
+          );
+
+          throw new Error(
+            'Erro ao atualizar produto'
+          );
+        }
+
+        await registrarMovimentacao({
+          tipo,
+
+          produto: nome,
+
+          produto_id:
+            produto.originalId ||
+            produto.id,
+
+          codigo: codigo,
+
+          preco: precoFormatado,
+
+          marca: marca,
+
+          embalagem: embalagem,
+
+          peso: peso,
+
+          classificacao:
+            'Produto',
+
+          disponivel_venda:
+            situacao === 'Ativo',
+
+          quantidade:
+            quantidadeMovimentada,
+
+          estoque_anterior:
+            estoqueAtual,
+
+          estoque_atual:
+            novoEstoque,
+
+          local,
+
+          observacao: obs,
+
+          data: data.toISOString(),
+        });
+
+        Alert.alert(
+          'Sucesso',
+          'Movimentação registrada com sucesso.',
+          [
+            {
+              text: 'OK',
+              onPress: () =>
+                navigation.goBack(),
+            },
+          ]
+        );
+
+      } catch (error) {
+
+        console.log(error);
+
+        Alert.alert(
+          'Erro',
+          'Não foi possível registrar a movimentação.'
+        );
       }
-
-      await registrarMovimentacao({
-        tipo,
-        produto: nome,
-        produto_id: produto.originalId || produto.id,
-        codigo,
-        preco: precoFormatado,
-        marca,
-        embalagem,
-        peso,
-        classificacao,
-        disponivel_venda: situacao === 'Ativo',
-        quantidade: quantidadeMovimentada,
-        estoque_anterior: estoqueAtual,
-        estoque_atual: novoEstoque,
-        local,
-        observacao: obs,
-        data: dataFormatada,
-      });
-
-      Alert.alert('Sucesso', 'Movimentação registrada com sucesso.', [
-        {
-          text: 'OK',
-          onPress: () => navigation.goBack(),
-        },
-      ]);
-    } catch (error) {
-      console.log(error);
-      Alert.alert('Erro', 'Não foi possível registrar a movimentação.');
-    }
-  };
+    };
 
   return (
     <View style={styles.page}>
@@ -235,23 +417,34 @@ const MovimentarEstoque = ({ route, navigation }) => {
           <HomeHeader />
         </View>
 
-        <View style={styles.titleContainer}>
-          <Text style={styles.title}>Movimentar estoque</Text>
+        <View
+          style={styles.titleContainer}>
+          <Text style={styles.title}>
+            Movimentar estoque
+          </Text>
         </View>
       </View>
 
       <ScrollView
         style={{ flex: 1 }}
-        contentContainerStyle={styles.container}
-        showsVerticalScrollIndicator={false}
-      >
+        contentContainerStyle={
+          styles.container
+        }
+        showsVerticalScrollIndicator={
+          false
+        }>
         <View style={styles.infoCard}>
           <Text style={styles.infoTitle}>
             Movimentação de estoque
           </Text>
 
-          <Text style={styles.infoDescription}>
-            Registre entradas ou saídas do estoque de seus produtos para manter um controle preciso e atualizado.
+          <Text
+            style={
+              styles.infoDescription
+            }>
+            Atualize as informações do
+            produto e registre entradas
+            ou saídas do estoque.
           </Text>
         </View>
 
@@ -263,19 +456,38 @@ const MovimentarEstoque = ({ route, navigation }) => {
               label="Entrada ou saída"
               value={tipo}
               onChange={setTipo}
-              options={[{ label: 'Entrada' }, { label: 'Saída' }]}
+              options={[
+                {
+                  label: 'Entrada',
+                },
+                {
+                  label: 'Saída',
+                },
+              ]}
             />
 
-            <View style={[styles.field, { marginRight: 0 }]}>
-              <Text style={styles.label}>Data</Text>
+            <View
+              style={[
+                styles.field,
+                { marginRight: 0 },
+              ]}>
+              <Text style={styles.label}>
+                Data
+              </Text>
 
               <TouchableOpacity
                 activeOpacity={0.8}
                 style={styles.input}
-                onPress={() => setShowDate(true)}
-              >
-                <Text style={styles.inputText}>
-                  {data.toLocaleDateString('pt-BR')}
+                onPress={() =>
+                  setShowDate(true)
+                }>
+                <Text
+                  style={
+                    styles.inputText
+                  }>
+                  {data.toLocaleDateString(
+                    'pt-BR'
+                  )}
                 </Text>
 
                 <Ionicons
@@ -285,77 +497,154 @@ const MovimentarEstoque = ({ route, navigation }) => {
                 />
               </TouchableOpacity>
 
-              {Platform.OS !== 'web' && showDate && (
-                <DateTimePicker
-                  value={data}
-                  mode="date"
-                  display="default"
-                  onChange={(event, selectedDate) => {
-                    setShowDate(false);
-                    if (selectedDate) setData(selectedDate);
-                  }}
-                />
-              )}
+              {Platform.OS !== 'web' &&
+                showDate && (
+                  <DateTimePicker
+                    value={data}
+                    mode="date"
+                    display="default"
+                    onChange={(
+                      event,
+                      selectedDate
+                    ) => {
+                      setShowDate(
+                        false
+                      );
+
+                      if (
+                        selectedDate
+                      ) {
+                        setData(
+                          selectedDate
+                        );
+                      }
+                    }}
+                  />
+                )}
             </View>
           </View>
 
-          <View style={styles.fieldFull}>
-            <Text style={styles.label}>Nome do produto</Text>
+          <View
+            style={styles.fieldFull}>
+            <Text style={styles.label}>
+              Nome do produto
+            </Text>
+
             <TextInput
-              style={[styles.input, styles.inputDisabled]}
+              style={[
+                styles.input,
+                styles.inputDisabled,
+              ]}
               value={nome}
               editable={false}
+              onChangeText={setNome}
+              placeholder="Digite o nome"
+              placeholderTextColor="#94A3B8"
             />
           </View>
 
           <View style={styles.row}>
             <View style={styles.field}>
-              <Text style={styles.label}>Código</Text>
+              <Text style={styles.label}>
+                Código
+              </Text>
+
               <TextInput
-                style={[styles.input, styles.inputDisabled]}
+                style={[
+                  styles.input,
+                  styles.inputDisabled,
+                ]}
                 value={codigo}
+                onChangeText={setCodigo}
                 editable={false}
+                keyboardType="numeric"
+                placeholder="0000"
+                placeholderTextColor="#94A3B8"
               />
             </View>
 
-            <View style={[styles.field, { marginRight: 0 }]}>
-              <Text style={styles.label}>Marca</Text>
+            <View
+              style={[
+                styles.field,
+                { marginRight: 0 },
+              ]}>
+              <Text style={styles.label}>
+                Marca
+              </Text>
+
               <TextInput
-                style={[styles.input, styles.inputDisabled]}
+                style={[
+                  styles.input,
+                  styles.inputDisabled,
+                ]}
                 value={marca}
                 editable={false}
+                onChangeText={setMarca}
+                placeholder="Marca"
+                placeholderTextColor="#94A3B8"
               />
             </View>
           </View>
 
           <View style={styles.row}>
             <View style={styles.field}>
-              <Text style={styles.label}>Valor</Text>
+              <Text style={styles.label}>
+                Valor
+              </Text>
+
               <TextInput
-                style={[styles.input, styles.inputDisabled]}
-                value={valorFormatado}
+                style={[
+                  styles.input,
+                  styles.inputDisabled,
+                ]}
+                value={valor}
                 editable={false}
+                onChangeText={(text) =>
+                  setValor(
+                    formatarMoeda(
+                      text
+                    )
+                  )
+                }
+                keyboardType="numeric"
+                placeholder="0,00"
+                placeholderTextColor="#94A3B8"
               />
             </View>
 
             <Select
               label="Embalagem"
               value={embalagem}
-              onChange={() => {}}
+              onChange={setEmbalagem}
               options={[
-                { label: 'Unidade' },
-                { label: 'Caixa' },
-                { label: 'Pacote' },
+                {
+                  label: 'Unidade',
+                },
+                {
+                  label: 'Caixa',
+                },
+                {
+                  label: 'Pacote',
+                },
               ]}
             />
 
-            <View style={[styles.field, { marginRight: 0 }]}>
-              <Text style={styles.label}>Peso</Text>
+            <View
+              style={[
+                styles.field,
+                { marginRight: 0 },
+              ]}>
+              <Text style={styles.label}>
+                Peso
+              </Text>
+
               <TextInput
                 style={styles.input}
                 value={peso}
-                onChangeText={() => {}}
+                onChangeText={setPeso}
                 keyboardType="numeric"
+                placeholder="em kg"
+                placeholderTextColor="#94A3B8"
               />
             </View>
           </View>
@@ -364,15 +653,27 @@ const MovimentarEstoque = ({ route, navigation }) => {
             <Select
               label="Classificação"
               value={classificacao}
-              onChange={() => {}}
-              options={[{ label: 'Produto' }]}
+              editable={false}
+              onChange={() => { }}
+              options={[
+                {
+                  label: 'Produto',
+                },
+              ]}
             />
 
             <Select
               label="Situação"
               value={situacao}
               onChange={setSituacao}
-              options={[{ label: 'Ativo' }, { label: 'Inativo' }]}
+              options={[
+                {
+                  label: 'Ativo',
+                },
+                {
+                  label: 'Inativo',
+                },
+              ]}
             />
           </View>
 
@@ -386,43 +687,98 @@ const MovimentarEstoque = ({ route, navigation }) => {
                   label: item.nome,
                 }))}
               />
+
+              {locais.length === 0 && (
+                <View style={styles.avisoLocal}>
+                  <Ionicons
+                    name="alert-circle-outline"
+                    size={16}
+                    color="#F59E0B"
+                  />
+
+                  <TouchableOpacity
+                    onPress={() =>
+                      navigation.navigate('LocaisEstoque')
+                    }
+                  >
+                    <Text style={styles.avisoLocalTexto}>
+                      Produto não alocado. Clique aqui e adicione um local de estoque.
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              )}
             </View>
 
-            <View style={[styles.field, { marginRight: 0 }]}>
-              <Text style={styles.label}>Estoque</Text>
+            <View
+              style={[
+                styles.field,
+                { marginRight: 0 },
+              ]}>
+              <Text style={styles.label}>
+                Estoque
+              </Text>
 
               <TextInput
                 style={styles.input}
                 value={estoque}
-                onChangeText={setEstoque}
+                onChangeText={
+                  setEstoque
+                }
                 keyboardType="numeric"
+                placeholder="0"
+                placeholderTextColor="#94A3B8"
               />
             </View>
           </View>
 
-          <View style={styles.fieldFull}>
-            <Text style={styles.label}>Observação</Text>
+          <View
+            style={styles.fieldFull}>
+            <Text style={styles.label}>
+              Observação
+            </Text>
 
             <TextInput
               style={styles.textArea}
               multiline
               value={obs}
               onChangeText={setObs}
+              placeholder="Informações adicionais"
+              placeholderTextColor="#94A3B8"
+              textAlignVertical="top"
             />
           </View>
         </View>
 
         <View style={styles.footer}>
           <TouchableOpacity
+            activeOpacity={0.8}
             style={styles.btnCancel}
-            onPress={() => navigation.goBack()}
-          >
-            <Text style={styles.btnCancelText}>Cancelar</Text>
+            onPress={() =>
+              navigation.goBack()
+            }>
+            <Text
+              style={
+                styles.btnCancelText
+              }>
+              Cancelar
+            </Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.btnOk} onPress={handleMovimentar}>
-            <Ionicons name="swap-horizontal" size={18} color="#fff" />
-            <Text style={styles.btnOkText}>Movimentar</Text>
+          <TouchableOpacity
+            activeOpacity={0.8}
+            style={styles.btnOk}
+            onPress={
+              handleMovimentar
+            }>
+            <Ionicons
+              name="swap-horizontal"
+              size={18}
+              color="#fff"
+            />
+
+            <Text style={styles.btnOkText}>
+              Movimentar
+            </Text>
           </TouchableOpacity>
         </View>
       </ScrollView>
@@ -433,8 +789,17 @@ const MovimentarEstoque = ({ route, navigation }) => {
 export default MovimentarEstoque;
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#fff' },
-  page: { flex: 1, backgroundColor: '#FFFFFF' },
+  screen: {
+    flex: 1,
+    backgroundColor: '#fff',
+  },
+
+
+  page: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+  },
+
   fixedHeader: {
     position: 'absolute',
     top: 0,
@@ -443,12 +808,14 @@ const styles = StyleSheet.create({
     zIndex: 999,
     backgroundColor: '#FFFFFF',
   },
+
   headerContent: {
     paddingHorizontal: 24,
     paddingTop: 42,
     paddingBottom: 12,
     backgroundColor: '#FFFFFF',
   },
+
   titleContainer: {
     width: '100%',
     backgroundColor: '#00A2AD',
@@ -456,16 +823,19 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingVertical: 10,
   },
+
   title: {
     color: '#FFFFFF',
     fontSize: 22,
     fontWeight: 'bold',
   },
+
   container: {
-    paddingTop: 200,
+    paddingTop: 220,
     paddingHorizontal: 10,
     paddingBottom: 30,
   },
+
   infoCard: {
     backgroundColor: '#F8FAFC',
     borderRadius: 16,
@@ -474,8 +844,20 @@ const styles = StyleSheet.create({
     padding: 18,
     marginTop: 6,
   },
-  infoTitle: { fontSize: 15, fontWeight: 'bold', color: '#1D1D1D', marginBottom: 4 },
-  infoDescription: { fontSize: 14, color: '#64748B', lineHeight: 21 },
+
+  infoTitle: {
+    fontSize: 15,
+    fontWeight: 'bold',
+    color: '#1D1D1D',
+    marginBottom: 4,
+  },
+
+  infoDescription: {
+    fontSize: 14,
+    color: '#64748B',
+    lineHeight: 21,
+  },
+
   divider: {
     height: 1,
     width: '82%',
@@ -484,11 +866,33 @@ const styles = StyleSheet.create({
     marginTop: 12,
     marginBottom: 14,
   },
-  formCard: { backgroundColor: '#fff', borderRadius: 18 },
-  row: { flexDirection: 'row', marginBottom: 14 },
-  field: { flex: 1, marginRight: 10 },
-  fieldFull: { marginBottom: 14 },
-  label: { fontSize: 13, fontWeight: '700', color: '#334155', marginBottom: 6 },
+
+  formCard: {
+    backgroundColor: '#fff',
+    borderRadius: 18,
+  },
+
+  row: {
+    flexDirection: 'row',
+    marginBottom: 14,
+  },
+
+  field: {
+    flex: 1,
+    marginRight: 10,
+  },
+
+  fieldFull: {
+    marginBottom: 14,
+  },
+
+  label: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#334155',
+    marginBottom: 6,
+  },
+
   input: {
     height: 50,
     backgroundColor: '#F8FAFC',
@@ -502,11 +906,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  inputText: { color: '#1E293B', fontSize: 14 },
+
+  inputText: {
+    color: '#1E293B',
+    fontSize: 14,
+  },
+
   inputDisabled: {
     backgroundColor: '#E2E8F0',
+    color: '#64748B',
     borderColor: '#CBD5E1',
   },
+
   selectInput: {
     height: 50,
     backgroundColor: '#F8FAFC',
@@ -518,8 +929,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  selectText: { color: '#1E293B', fontSize: 14 },
-  selectPlaceholder: { color: '#94A3B8' },
+
+  selectText: {
+    color: '#1E293B',
+    fontSize: 14,
+  },
+
+  selectPlaceholder: {
+    color: '#94A3B8',
+  },
+
   textArea: {
     minHeight: 110,
     backgroundColor: '#F8FAFC',
@@ -531,12 +950,14 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#1E293B',
   },
+
   footer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     gap: 10,
     marginTop: 26,
   },
+
   btnCancel: {
     flex: 1,
     height: 52,
@@ -547,7 +968,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  btnCancelText: { color: '#475569', fontSize: 14, fontWeight: 'bold' },
+
+  btnCancelText: {
+    color: '#475569',
+    fontSize: 14,
+    fontWeight: 'bold',
+  },
+
   btnOk: {
     flex: 1,
     height: 52,
@@ -558,7 +985,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 8,
   },
-  btnOkText: { color: '#fff', fontSize: 14, fontWeight: 'bold' },
+
+  btnOkText: {
+    color: '#fff',
+    fontSize: 14,
+    fontWeight: 'bold',
+  },
+
   overlay: {
     flex: 1,
     backgroundColor: 'rgba(15,23,42,0.35)',
@@ -566,6 +999,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 24,
   },
+
   modal: {
     width: '100%',
     backgroundColor: '#fff',
@@ -574,11 +1008,29 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#E2E8F0',
   },
+
   option: {
     paddingHorizontal: 18,
     paddingVertical: 16,
     borderBottomWidth: 1,
     borderBottomColor: '#F1F5F9',
   },
-  optionText: { fontSize: 14, color: '#1E293B' },
-});
+
+  optionText: {
+    fontSize: 14,
+    color: '#1E293B',
+  },
+  avisoLocal: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 6,
+    gap: 4,
+  },
+
+  avisoLocalTexto: {
+    fontSize: 12,
+    color: '#F59E0B',
+    fontWeight: '600',
+    textDecorationLine: 'underline',
+  },
+})
