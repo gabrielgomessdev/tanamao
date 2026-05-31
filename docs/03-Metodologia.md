@@ -70,7 +70,7 @@ Exemplificação: A equipe utiliza metodologias ágeis, tendo escolhido o Scrum 
 
 Na organização e na distribuição das tarefas do projeto, o grupo utiliza o aplicativo de gerenciamento de projetos GitHub Projects, onde o mesmo está estruturado com as seguintes listas:
 
-Backlog: local onde são adicionadas as tarefas a serem trabalhadas pela equipe, assim como as tarefas que forem identificadas no andamento do projeto. Este item ainda não foi iniciado.
+Backlog: local onde são adicionadas as tarefas a serem trabalhadas pela equipe, assim como as tarefas que forem identificadas no andamento do projeto.
 
 Ready: representa o Sprint Backlog atual, contendo as tarefas que estão prontas para serem iniciadas pela equipe.
 
