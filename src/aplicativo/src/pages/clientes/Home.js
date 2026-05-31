@@ -60,6 +60,9 @@ const renderCategoryIcon = (nomeCategoria) => {
   return <IconComponent size={24} color="#1F232E" strokeWidth={1.8} />;
 };
 
+const filtrarMarketplace = (items) =>
+  Array.isArray(items) ? items.filter(item => item?.disponivel_venda === true) : [];
+
 const Home = ({ navigation }) => {
   const [usuario, setUsuario] = useState(null);
   const [dadosCliente, setDadosCliente] = useState(null);
@@ -108,9 +111,9 @@ const Home = ({ navigation }) => {
           listarProdutos(),
         ]);
 
-        setServicosRecomendados(recomendados);
-        setTodosServicos(todos);
-        setTodosProdutos(produtos);
+        setServicosRecomendados(filtrarMarketplace(recomendados));
+        setTodosServicos(filtrarMarketplace(todos));
+        setTodosProdutos(filtrarMarketplace(produtos));
       } catch (error) {
         console.error('Erro ao carregar home:', error);
       } finally {

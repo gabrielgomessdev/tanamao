@@ -55,12 +55,12 @@ export default function VitrinePrestador() {
 
         if (servicosRes.ok) {
           const servicosDados = await servicosRes.json();
-          setServicos(servicosDados || []);
+          setServicos((servicosDados || []).filter(item => item?.disponivel_venda === true));
         }
 
         if (produtosRes.ok) {
           const produtosDados = await produtosRes.json();
-          setProdutos(produtosDados || []);
+          setProdutos((produtosDados || []).filter(item => item?.disponivel_venda === true));
         }
 
         if (avaliacoesRes.ok) {

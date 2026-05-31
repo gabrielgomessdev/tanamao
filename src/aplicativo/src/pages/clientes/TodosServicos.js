@@ -11,7 +11,7 @@ export default function TodosServicos({ navigation }) {
     const carregarServicos = async () => {
       try {
         const lista = await listarServicos();
-        setServicos(lista || []);
+        setServicos((lista || []).filter(item => item?.disponivel_venda === true));
       } catch (error) {
         console.error('Erro ao carregar todos os serviços:', error);
       } finally {

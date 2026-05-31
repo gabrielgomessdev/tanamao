@@ -11,7 +11,7 @@ export default function TodosProdutos({ navigation }) {
     const carregarProdutos = async () => {
       try {
         const lista = await listarProdutos();
-        setProdutos(lista || []);
+        setProdutos((lista || []).filter(item => item?.disponivel_venda === true));
       } catch (error) {
         console.error('Erro ao carregar todos os produtos:', error);
       } finally {
