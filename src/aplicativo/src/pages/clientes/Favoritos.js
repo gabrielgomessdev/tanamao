@@ -7,7 +7,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import Titulo from '../../components/Titulo';
 import Header from '../../components/Header';
 
-const Favoritos = () => {
+const Favoritos = ({ navigation }) => {
   const [favoritos, setFavoritos] = useState([]);
 
   const carregarFavoritos = async () => {
@@ -44,8 +44,20 @@ const Favoritos = () => {
     );
   };
 
+  const handlePress = (item) => {
+    if (item.preco_base !== undefined) {
+      navigation.navigate('SolicitacaoServico', { servico: item });
+    } else {
+      navigation.navigate('SolicitacaoProduto', { produto: item });
+    }
+  };
+
   const renderItem = ({ item }) => (
-    <View style={styles.card}>
+    <TouchableOpacity 
+      style={styles.card} 
+      onPress={() => handlePress(item)}
+      activeOpacity={0.7}
+    >
       <View style={styles.cardInfo}>
         <Text style={styles.cardTitle}>{item.nome}</Text>
         <Text style={styles.cardSubtitle}>{item.ramo || item.descricao || 'Serviço/Produto'}</Text>
@@ -60,7 +72,7 @@ const Favoritos = () => {
       >
         <Ionicons name="heart" size={28} color="#e53935" />
       </TouchableOpacity>
-    </View>
+    </TouchableOpacity>
   );
 
   return (
