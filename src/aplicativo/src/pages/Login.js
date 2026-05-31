@@ -56,8 +56,6 @@ const Login = ({ navigation }) => {
 
   return (
     <View style={styles.screen}>
-      <Header mostrarAvatar={false}/>
-
       <KeyboardAvoidingView
         style={styles.content}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}

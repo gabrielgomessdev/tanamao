@@ -22,8 +22,6 @@ const RecuperarSenha = ({ navigation }) => {
 
   return (
     <View style={styles.screen}>
-      <Header mostrarAvatar={false} />
-
       <KeyboardAvoidingView
         style={styles.content}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -77,7 +75,7 @@ const styles = StyleSheet.create({
     padding: 0,
   },
   title: {
-    fontSize: 34,
+    fontSize: 40,
     fontFamily: 'Poppins_700Bold',
     color: '#1D1D1D',
     marginBottom: 8,

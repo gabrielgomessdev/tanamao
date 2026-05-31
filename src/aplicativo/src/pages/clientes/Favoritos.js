@@ -1,11 +1,11 @@
 import React, { useState, useCallback } from 'react';
 import { View, Text, StyleSheet, FlatList, TouchableOpacity, Alert, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { Heart, HeartOff } from 'lucide-react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from '@react-navigation/native';
 
-import Titulo from '../../components/Titulo';
-import Header from '../../components/Header';
+import HomeHeader from '../../components/home/HomeHeader';
 
 const Favoritos = ({ navigation }) => {
   const [favoritos, setFavoritos] = useState([]);
@@ -83,15 +83,15 @@ const Favoritos = ({ navigation }) => {
         style={styles.favButton} 
         onPress={() => removerFavorito(item)}
       >
-        <Ionicons name="heart" size={28} color="#e53935" />
+        <Heart size={24} color="#e53935" fill="#e53935" />
       </TouchableOpacity>
     </TouchableOpacity>
   );
 
   return (
     <View style={styles.container}>
-      <Header mostrarVoltar />
-      <Titulo title="Favoritos" />
+      <HomeHeader />
+      <Text style={styles.title}>Favoritos</Text>
       <FlatList
         data={favoritos}
         keyExtractor={(item) => String(item.id)}
@@ -99,7 +99,7 @@ const Favoritos = ({ navigation }) => {
         contentContainerStyle={styles.listContent}
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
-            <Ionicons name="heart-dislike-outline" size={64} color="#D1D5DB" />
+            <HeartOff size={64} color="#D1D5DB" strokeWidth={1.5} />
             <Text style={styles.emptyText}>Sua lista de favoritos está vazia.</Text>
           </View>
         }
@@ -112,9 +112,17 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#FFFFFF',
+    paddingHorizontal: 24,
+    paddingTop: 42,
   },
   listContent: {
-    padding: 24,
+    paddingVertical: 24,
+  },
+  title: {
+    fontSize: 32,
+    fontFamily: 'Poppins_600SemiBold',
+    color: '#1D1D1D',
+    marginTop: 8,
   },
   card: {
     backgroundColor: '#FFFFFF',
