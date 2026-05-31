@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, Alert, ActivityIndicator, KeyboardAvoidingView, Platform } from 'react-native';
 import Header from '../components/Header';
+import { Ionicons } from '@expo/vector-icons';
 import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { API_URL } from '../services/api';
@@ -9,6 +10,7 @@ const Login = ({ navigation }) => {
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
   const [loading, setLoading] = useState(false);
+  const [mostrarSenha, setMostrarSenha] = useState(false);
 
   const handleLogin = async () => {
     if (email.trim() === '' || senha.trim() === '') {
@@ -74,14 +76,22 @@ const Login = ({ navigation }) => {
             placeholderTextColor="#7a7a7a"
           />
 
-          <TextInput
-            style={styles.input}
-            placeholder="Senha"
-            secureTextEntry
-            value={senha}
-            onChangeText={setSenha}
-            placeholderTextColor="#7a7a7a"
-          />
+          <View style={styles.passwordContainer}>
+            <TextInput
+              style={styles.passwordInput}
+              placeholder="Senha"
+              secureTextEntry={!mostrarSenha}
+              value={senha}
+              onChangeText={setSenha}
+              placeholderTextColor="#7a7a7a"
+            />
+            <TouchableOpacity 
+              onPress={() => setMostrarSenha(!mostrarSenha)}
+              activeOpacity={0.7}
+            >
+              <Ionicons name={mostrarSenha ? "eye-outline" : "eye-off-outline"} size={22} color="#7a7a7a" />
+            </TouchableOpacity>
+          </View>
 
           <TouchableOpacity
             style={styles.forgotPasswordButton}
@@ -156,6 +166,23 @@ const styles = StyleSheet.create({
     backgroundColor: '#f8fafc',
     paddingHorizontal: 16,
     marginBottom: 16,
+    color: '#212121',
+  },
+  passwordContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '100%',
+    height: 50,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#d9dbe1',
+    backgroundColor: '#f8fafc',
+    paddingHorizontal: 16,
+    marginBottom: 16,
+  },
+  passwordInput: {
+    flex: 1,
+    height: '100%',
     color: '#212121',
   },
   forgotPasswordButton: {
