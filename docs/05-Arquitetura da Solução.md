@@ -25,9 +25,60 @@ Arquivo .sql contendo os scripts de criação das tabelas do banco de dados da a
 
 ## Tecnologias Utilizadas
 
-Descreva aqui qual(is) tecnologias você vai usar para resolver o seu problema, ou seja, implementar a sua solução. Liste todas as tecnologias envolvidas, linguagens a serem utilizadas, serviços web, frameworks, bibliotecas, IDEs de desenvolvimento, e ferramentas.
+Para o desenvolvimento da solução proposta, serão utilizadas tecnologias voltadas para aplicações móveis, desenvolvimento web e hospedagem de serviços. A interface do aplicativo será desenvolvida utilizando **React Native**, permitindo a criação de um aplicativo multiplataforma compatível com dispositivos Android e iOS. 
 
-Apresente também uma figura explicando como as tecnologias estão relacionadas ou como uma interação do usuário com o sistema vai ser conduzida, por onde ela passa até retornar uma resposta ao usuário.
+Durante a fase de prototipação e testes rápidos, será utilizada a plataforma **Expo Snack**, que permite executar e compartilhar aplicações React Native diretamente pelo navegador. O ambiente de desenvolvimento adotado será o **Visual Studio Code**, devido à sua ampla compatibilidade com extensões e ferramentas voltadas ao desenvolvimento de software.
+
+Para a construção da interface serão utilizadas bibliotecas do ecossistema React Native, responsáveis por fornecer componentes visuais, navegação entre telas e recursos auxiliares para a aplicação. Já o backend será hospedado na plataforma **Render**, responsável por disponibilizar os serviços web e realizar o processamento das informações da aplicação.
+
+### Principais Tecnologias
+
+- React Native
+- TypeScript
+- Expo Snack
+- Visual Studio Code
+- Bibliotecas do ecossistema React Native
+- Backend hospedado no Render
+- APIs Web para comunicação entre aplicativo e servidor
+
+```
+┌─────────────┐
+│   Usuário   │
+└──────┬──────┘
+       │
+       ▼
+┌─────────────┐
+│ Aplicativo  │
+│ React Native│
+└──────┬──────┘
+       │ Requisições HTTP
+       ▼
+┌─────────────┐
+│ API Backend │
+│   (Render)  │
+└──────┬──────┘
+       │
+       ▼
+┌─────────────┐
+│ Banco/Dados │
+└──────┬──────┘
+       │
+       ▼
+┌─────────────┐
+│ API Backend │
+└──────┬──────┘
+       │ Resposta
+       ▼
+┌─────────────┐
+│ Aplicativo  │
+└──────┬──────┘
+       │
+       ▼
+┌─────────────┐
+│   Usuário   │
+└─────────────┘
+
+```
 
 ## Hospedagem
 
