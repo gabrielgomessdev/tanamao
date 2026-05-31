@@ -65,14 +65,14 @@ const Login = ({ navigation }) => {
         <View style={styles.card}>
           <View style={styles.logoContainer}>
             <Image
-              source={require('../images/logo-splash.png')}
+              source={require('../images/logo-full.png')}
               style={styles.logo}
               resizeMode="contain"
             />
           </View>
 
-          <Text style={styles.title}>Bem-vindo</Text>
-          <Text style={styles.subtitle}>Faça login</Text>
+          <Text style={styles.title}>Acesse sua conta</Text>
+          <Text style={styles.subtitle}>Faça login para continuar</Text>
 
           <TextInput
             style={styles.input}
@@ -137,7 +137,7 @@ const Login = ({ navigation }) => {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: '#f2f4f8',
+    backgroundColor: '#FFFFFF',
   },
   content: {
     flex: 1,
@@ -145,54 +145,52 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
   },
   card: {
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     borderRadius: 20,
-    padding: 24,
-    shadowColor: '#000',
-    shadowOpacity: 0.08,
-    shadowRadius: 16,
-    shadowOffset: { width: 0, height: 8 },
-    elevation: 12,
+    padding: 0,
   },
   logoContainer: {
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: 24,
   },
   logo: {
-    width: 120,
-    height: 80,
+    width: 300,
+    height: 85,
   },
   title: {
-    fontSize: 28,
-    fontWeight: '700',
-    color: '#093A6B',
+    fontSize: 40,
+    fontFamily: 'Poppins_700Bold',
+    color: '#1D1D1D',
     marginBottom: 8,
   },
   subtitle: {
     fontSize: 14,
-    color: '#5b6470',
-    marginBottom: 24,
+    color: '#1D1D1D',
+    opacity: 0.7,
+    fontFamily: 'Poppins_400Regular',
+    marginBottom: 32,
   },
   input: {
     width: '100%',
-    height: 50,
-    borderRadius: 12,
+    height: 52,
+    borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#d9dbe1',
-    backgroundColor: '#f8fafc',
+    borderColor: '#D1D5DB',
+    backgroundColor: '#F4F6F8',
     paddingHorizontal: 16,
     marginBottom: 16,
     color: '#212121',
+    fontFamily: 'Poppins_400Regular',
   },
   passwordContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     width: '100%',
-    height: 50,
-    borderRadius: 12,
+    height: 52,
+    borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#d9dbe1',
-    backgroundColor: '#f8fafc',
+    borderColor: '#D1D5DB',
+    backgroundColor: '#F4F6F8',
     paddingHorizontal: 16,
     marginBottom: 16,
   },
@@ -200,45 +198,47 @@ const styles = StyleSheet.create({
     flex: 1,
     height: '100%',
     color: '#212121',
+    fontFamily: 'Poppins_400Regular',
   },
   forgotPasswordButton: {
     alignSelf: 'flex-end',
     paddingVertical: 8,
     marginBottom: 12,
-    marginTop: -4,
   },
   forgotPasswordText: {
-    color: '#093A6B',
+    color: '#1976D2',
     fontSize: 14,
-    fontWeight: '600',
+    fontFamily: 'Poppins_600SemiBold',
   },
   button: {
     width: '100%',
-    height: 52,
+    height: 56,
     borderRadius: 12,
-    backgroundColor: '#093A6B',
+    backgroundColor: '#1976D2',
     justifyContent: 'center',
     alignItems: 'center',
+    marginTop: 16,
   },
   buttonDisabled: {
-    backgroundColor: '#6b84a6',
+    backgroundColor: '#9CA3AF',
   },
   buttonText: {
     color: '#fff',
     fontSize: 16,
-    fontWeight: '700',
+    fontFamily: 'Poppins_700Bold',
   },
   signupButton: {
-    marginTop: 24,
+    marginTop: 32,
     alignItems: 'center',
   },
   signupText: {
     fontSize: 14,
-    color: '#5b6470',
+    color: '#5B6470',
+    fontFamily: 'Poppins_400Regular',
   },
   signupLink: {
-    color: '#093A6B',
-    fontWeight: '700',
+    color: '#1976D2',
+    fontFamily: 'Poppins_700Bold',
   },
 });
 
