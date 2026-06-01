@@ -7,6 +7,12 @@ interface CategoryProps {
   onPress?: () => void;
 }
 
+interface LargeCategoryProps {
+  icon: React.ReactNode;
+  title: string;
+  onPress?: () => void;
+}
+
 export function TinyCategory({ icon, title, onPress }: CategoryProps) {
   return (
     <TouchableOpacity
@@ -21,11 +27,19 @@ export function TinyCategory({ icon, title, onPress }: CategoryProps) {
   );
 }
 
-export function LargeCategory() {
+export function LargeCategory({ icon, title, onPress }: LargeCategoryProps) {
   return (
-    <View>
-      <Text>ab</Text>
-    </View>
+    <TouchableOpacity
+      style={styles.largeContainer}
+      activeOpacity={0.85}
+      disabled={!onPress}
+      onPress={onPress}
+    >
+      <View style={styles.largeIconWrap}>{icon}</View>
+      <Text style={styles.largeCategoryText} numberOfLines={2}>
+        {title}
+      </Text>
+    </TouchableOpacity>
   );
 }
 
@@ -50,6 +64,25 @@ const styles = StyleSheet.create({
     fontSize: 11,
     lineHeight: 14,
     textAlign: 'center',
+    color: '#404040',
+    fontFamily: 'Poppins_400Regular',
+  },
+  largeContainer: {
+    minHeight: 84,
+    borderWidth: 1.5,
+    borderColor: '#E5E5E5',
+    borderRadius: 12,
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 14,
+    paddingVertical: 14,
+    justifyContent: 'center',
+  },
+  largeIconWrap: {
+    marginBottom: 10,
+  },
+  largeCategoryText: {
+    fontSize: 13,
+    lineHeight: 18,
     color: '#404040',
     fontFamily: 'Poppins_400Regular',
   },
