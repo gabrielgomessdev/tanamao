@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from 'react';
-import { View, Text, StyleSheet, FlatList, TouchableOpacity, Alert } from 'react-native';
+import { View, Text, StyleSheet, FlatList, TouchableOpacity, Alert, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from '@react-navigation/native';
@@ -14,7 +14,7 @@ const Favoritos = ({ navigation }) => {
     try {
       const stored = await AsyncStorage.getItem('@favoritos');
       const lista = stored ? JSON.parse(stored) : [];
-      setFavoritos((lista || []).filter(item => item?.disponivel_venda === true));
+      setFavoritos(lista || []);
     } catch (error) {
       console.error('Erro ao carregar favoritos:', error);
     }
@@ -26,7 +26,7 @@ const Favoritos = ({ navigation }) => {
     }, [])
   );
 
-  const removerFavorito = async (id) => {
+  const removerFavorito = async (item) => {
     Alert.alert(
       'Remover Favorito',
       'Deseja remover este prestador da sua lista?',
@@ -36,7 +36,10 @@ const Favoritos = ({ navigation }) => {
           text: 'Remover', 
               style: 'destructive',
               onPress: async () => {
-                const novaLista = favoritos.filter(item => String(item.id) !== String(id));
+                const isServico = item.preco_base !== undefined;
+                const novaLista = favoritos.filter(f => 
+                  !(String(f.id) === String(item.id) && (isServico ? f.preco_base !== undefined : f.preco_base === undefined))
+                );
                 setFavoritos(novaLista);
                 await AsyncStorage.setItem('@favoritos', JSON.stringify(novaLista));
               },
@@ -59,6 +62,15 @@ const Favoritos = ({ navigation }) => {
       onPress={() => handlePress(item)}
       activeOpacity={0.7}
     >
+      <View style={styles.imageContainer}>
+        {item.imagem ? (
+          <Image source={{ uri: item.imagem }} style={styles.cardImage} />
+        ) : (
+          <View style={styles.imagePlaceholder}>
+            <Ionicons name="construct-outline" size={24} color="#9CA3AF" />
+          </View>
+        )}
+      </View>
       <View style={styles.cardInfo}>
         <Text style={styles.cardTitle}>{item.nome}</Text>
         <Text style={styles.cardSubtitle}>{item.ramo || item.descricao || 'Serviço/Produto'}</Text>
@@ -69,7 +81,7 @@ const Favoritos = ({ navigation }) => {
       </View>
       <TouchableOpacity 
         style={styles.favButton} 
-        onPress={() => removerFavorito(String(item.id))}
+        onPress={() => removerFavorito(item)}
       >
         <Ionicons name="heart" size={28} color="#e53935" />
       </TouchableOpacity>
@@ -82,12 +94,12 @@ const Favoritos = ({ navigation }) => {
       <Titulo title="Favoritos" />
       <FlatList
         data={favoritos}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(item) => String(item.id)}
         renderItem={renderItem}
         contentContainerStyle={styles.listContent}
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
-            <Ionicons name="heart-dislike-outline" size={64} color="#ccc" />
+            <Ionicons name="heart-dislike-outline" size={64} color="#D1D5DB" />
             <Text style={styles.emptyText}>Sua lista de favoritos está vazia.</Text>
           </View>
         }
@@ -99,55 +111,67 @@ const Favoritos = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f2f4f8',
+    backgroundColor: '#FFFFFF',
   },
   listContent: {
-    padding: 20,
+    padding: 24,
   },
   card: {
-    backgroundColor: '#fff',
-    borderRadius: 12,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
     flexDirection: 'row',
     padding: 16,
     marginBottom: 16,
     alignItems: 'center',
-    elevation: 3,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
+    borderWidth: 1,
+    borderColor: '#E5E5E5',
+  },
+  imageContainer: {
+    width: 60,
+    height: 60,
+    borderRadius: 8,
+    marginRight: 12,
+    overflow: 'hidden',
+  },
+  cardImage: {
+    width: '100%',
+    height: '100%',
+    resizeMode: 'cover',
+  },
+  imagePlaceholder: {
+    width: '100%',
+    height: '100%',
+    backgroundColor: '#F4F6F8',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   cardInfo: {
     flex: 1,
+    gap: 2,
   },
   cardTitle: {
     fontSize: 16,
-    fontWeight: '700',
-    color: '#093A6B',
+    fontFamily: 'Poppins_600SemiBold',
+    color: '#1D1D1D',
   },
   cardSubtitle: {
     fontSize: 14,
-    color: '#666',
-    marginVertical: 2,
+    color: '#5B6470',
+    fontFamily: 'Poppins_400Regular',
   },
   ratingRow: {
     flexDirection: 'row',
     alignItems: 'center',
+    marginTop: 4,
   },
   ratingText: {
     fontSize: 13,
     marginLeft: 4,
-    color: '#444',
+    color: '#1D1D1D',
+    fontFamily: 'Poppins_400Regular',
   },
   favButton: {
-    padding: 8,
-  },
-  description: {
-    fontSize: 14,
-    color: '#5b6470',
-    paddingHorizontal: 20,
-    marginBottom: 10,
-    textAlign: 'center',
+    padding: 4,
   },
   emptyContainer: {
     marginTop: 100,
@@ -155,9 +179,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   emptyText: {
-    fontSize: 16,
-    color: '#777',
+    fontSize: 14,
+    color: '#5B6470',
+    fontFamily: 'Poppins_400Regular',
     marginTop: 16,
+    textAlign: 'center',
   },
 });
 

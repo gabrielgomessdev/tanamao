@@ -193,7 +193,11 @@ export default function Home({ navigation }) {
       const favsStored = await AsyncStorage.getItem('@favoritos');
       if (favsStored) {
         const favs = JSON.parse(favsStored);
-        setFavoritosIds(favs.map((item) => String(item.id)));
+        setFavoritosIds(
+          favs.map((item) =>
+            item.preco_base !== undefined ? `servico_${item.id}` : `produto_${item.id}`,
+          ),
+        );
       } else {
         setFavoritosIds([]);
       }
@@ -255,17 +259,31 @@ export default function Home({ navigation }) {
     try {
       const stored = await AsyncStorage.getItem('@favoritos');
       let lista = stored ? JSON.parse(stored) : [];
-      const itemId = String(item.id);
-      const isFav = lista.some((favorito) => String(favorito.id) === itemId);
+      const isServico = item.preco_base !== undefined;
+      const isFav = lista.some(
+        (favorito) =>
+          String(favorito.id) === String(item.id) &&
+          (isServico ? favorito.preco_base !== undefined : favorito.preco_base === undefined),
+      );
 
       if (isFav) {
-        lista = lista.filter((favorito) => String(favorito.id) !== itemId);
+        lista = lista.filter(
+          (favorito) =>
+            !(
+              String(favorito.id) === String(item.id) &&
+              (isServico ? favorito.preco_base !== undefined : favorito.preco_base === undefined)
+            ),
+        );
       } else {
         lista.push(item);
       }
 
       await AsyncStorage.setItem('@favoritos', JSON.stringify(lista));
-      setFavoritosIds(lista.map((favorito) => String(favorito.id)));
+      setFavoritosIds(
+        lista.map((favorito) =>
+          favorito.preco_base !== undefined ? `servico_${favorito.id}` : `produto_${favorito.id}`,
+        ),
+      );
     } catch (error) {
       console.error('Erro ao salvar favorito:', error);
     }
@@ -381,7 +399,7 @@ export default function Home({ navigation }) {
                   preco_base={servico.preco_base}
                   orcamento={servico.orcamento}
                   imagem={servico.imagem}
-                  isFavorite={favoritosIds.includes(String(servico.id))}
+                  isFavorite={favoritosIds.includes(`servico_${servico.id}`)}
                   onFavorite={() => toggleFavorite(servico)}
                   onPress={() => navigation.navigate('SolicitacaoServico', { servico })}
                 />
@@ -414,7 +432,7 @@ export default function Home({ navigation }) {
                   preco_base={servico.preco_base}
                   orcamento={servico.orcamento}
                   imagem={servico.imagem}
-                  isFavorite={favoritosIds.includes(String(servico.id))}
+                  isFavorite={favoritosIds.includes(`servico_${servico.id}`)}
                   onFavorite={() => toggleFavorite(servico)}
                   onPress={() => navigation.navigate('SolicitacaoServico', { servico })}
                 />
@@ -447,7 +465,7 @@ export default function Home({ navigation }) {
                   preco_base={produto.preco}
                   orcamento={produto.orcamento === true}
                   imagem={produto.imagem}
-                  isFavorite={favoritosIds.includes(String(produto.id))}
+                  isFavorite={favoritosIds.includes(`produto_${produto.id}`)}
                   onFavorite={() => toggleFavorite(produto)}
                   onPress={() => navigation.navigate('SolicitacaoProduto', { produto })}
                   isProduto

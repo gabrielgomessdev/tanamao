@@ -29,8 +29,8 @@ const RecuperarSenha = ({ navigation }) => {
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
         <View style={styles.card}>
-          <Text style={styles.title}>Recuperar Senha</Text>
-          <Text style={styles.subtitle}>Digite seu e-mail cadastrado e enviaremos um link de recuperação.</Text>
+          <Text style={styles.title}>Esqueceu a senha?</Text>
+          <Text style={styles.subtitle}>Digite seu e-mail cadastrado e enviaremos um link para você definir uma nova senha.</Text>
 
           <TextInput
             style={styles.input}
@@ -64,7 +64,7 @@ const RecuperarSenha = ({ navigation }) => {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: '#f2f4f8',
+    backgroundColor: '#FFFFFF',
   },
   content: {
     flex: 1,
@@ -72,55 +72,58 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
   },
   card: {
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     borderRadius: 20,
-    padding: 24,
-    elevation: 12,
+    padding: 0,
   },
   title: {
-    fontSize: 24,
-    fontWeight: '700',
-    color: '#093A6B',
+    fontSize: 34,
+    fontFamily: 'Poppins_700Bold',
+    color: '#1D1D1D',
     marginBottom: 8,
   },
   subtitle: {
     fontSize: 14,
-    color: '#5b6470',
-    marginBottom: 24,
-    lineHeight: 20,
+    color: '#1D1D1D',
+    opacity: 0.7,
+    fontFamily: 'Poppins_400Regular',
+    marginBottom: 32,
+    lineHeight: 22,
   },
   input: {
     width: '100%',
-    height: 50,
-    borderRadius: 12,
+    height: 52,
+    borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#d9dbe1',
-    backgroundColor: '#f8fafc',
+    borderColor: '#D1D5DB',
+    backgroundColor: '#F4F6F8',
     paddingHorizontal: 16,
     marginBottom: 16,
     color: '#212121',
+    fontFamily: 'Poppins_400Regular',
   },
   button: {
     width: '100%',
-    height: 52,
+    height: 56,
     borderRadius: 12,
-    backgroundColor: '#093A6B',
+    backgroundColor: '#1976D2',
     justifyContent: 'center',
     alignItems: 'center',
+    marginTop: 8,
   },
   buttonText: {
     color: '#fff',
     fontSize: 16,
-    fontWeight: '700',
+    fontFamily: 'Poppins_700Bold',
   },
   backButton: {
-    marginTop: 20,
+    marginTop: 24,
     alignItems: 'center',
   },
   backText: {
-    color: '#5b6470',
+    color: '#1976D2',
     fontSize: 14,
-    fontWeight: '600',
+    fontFamily: 'Poppins_600SemiBold',
   },
 });
 

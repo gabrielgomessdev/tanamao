@@ -29,7 +29,6 @@ const FORMAS_PAGAMENTO = [
 
 const SolicitacaoServico = ({ navigation, route }) => {
   const { servico, prestadorNome: prestadorNomeParam } = route.params || {};
-  const servicoVisivel = servico?.disponivel_venda === true;
   const [prestadorNome, setPrestadorNome] = useState(prestadorNomeParam || 'Prestador');
   const [usuario, setUsuario] = useState(null);
   const [descricao, setDescricao] = useState('');
@@ -59,13 +58,6 @@ const SolicitacaoServico = ({ navigation, route }) => {
   }, []);
 
   useEffect(() => {
-    if (!servicoVisivel) {
-      Alert.alert('Acesso negado', 'Este serviço não está disponível no marketplace.', [
-        { text: 'OK', onPress: () => navigation.goBack() },
-      ]);
-      return;
-    }
-
     const carregarPrestador = async () => {
       const prestadorId = servico?.id_prestador ? Number(servico.id_prestador) : null;
       if (!prestadorId) return;
@@ -84,11 +76,7 @@ const SolicitacaoServico = ({ navigation, route }) => {
     };
 
     carregarPrestador();
-  }, [servico, prestadorNomeParam, servicoVisivel, navigation]);
-
-  if (!servicoVisivel) {
-    return null;
-  }
+  }, [servico, prestadorNomeParam]);
 
   useEffect(() => {
     const verificarFavorito = async () => {
@@ -96,7 +84,9 @@ const SolicitacaoServico = ({ navigation, route }) => {
         const stored = await AsyncStorage.getItem('@favoritos');
         if (stored) {
           const lista = JSON.parse(stored);
-          setIsFavorite(lista.some(f => String(f.id) === String(servico.id)));
+          setIsFavorite(lista.some(f => 
+            String(f.id) === String(servico.id) && f.preco_base !== undefined
+          ));
         }
       } catch (error) {
         console.error(error);
@@ -109,11 +99,14 @@ const SolicitacaoServico = ({ navigation, route }) => {
     try {
       const stored = await AsyncStorage.getItem('@favoritos');
       let lista = stored ? JSON.parse(stored) : [];
-      const itemId = String(servico.id);
-      const isFav = lista.some(f => String(f.id) === itemId);
+      const isFav = lista.some(f => 
+        String(f.id) === String(servico.id) && f.preco_base !== undefined
+      );
 
       if (isFav) {
-        lista = lista.filter(f => String(f.id) !== itemId);
+        lista = lista.filter(f => 
+          !(String(f.id) === String(servico.id) && f.preco_base !== undefined)
+        );
       } else {
         lista.push(servico);
       }
@@ -280,9 +273,11 @@ const SolicitacaoServico = ({ navigation, route }) => {
             )}
 
             <View style={styles.servicoInfo}>
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                <Text style={styles.servicoNome}>{servico.nome}</Text>
-                <TouchableOpacity onPress={toggleFavorite} activeOpacity={0.7}>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                <View style={{ flex: 1, marginRight: 12 }}>
+                  <Text style={styles.servicoNome}>{servico.nome}</Text>
+                </View>
+                <TouchableOpacity onPress={toggleFavorite} activeOpacity={0.7} style={{ flexShrink: 0 }}>
                   <Ionicons 
                     name={isFavorite ? "heart" : "heart-outline"} 
                     size={28} 
