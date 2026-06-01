@@ -384,7 +384,7 @@ export default function Home({ navigation }) {
               <Text style={styles.sectionTitle}>Recomendações</Text>
             </View>
             {cidade ? (
-              <Text style={styles.cidade}>Veja o que esta sendo ofertado em {cidade}</Text>
+              <Text style={styles.cidade}>Veja o que está sendo ofertado em {cidade}</Text>
             ) : null}
             <ScrollView
               horizontal
@@ -411,7 +411,7 @@ export default function Home({ navigation }) {
         {todosServicosFiltrados.length > 0 && (
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
-              <Text style={styles.sectionTitle}>Todos os servicos</Text>
+              <Text style={styles.sectionTitle}>Todos os serviços</Text>
               <TouchableOpacity
                 onPress={() => navigation.navigate('TodosServicos')}
                 activeOpacity={0.8}
@@ -549,6 +549,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 18,
+    paddingBottom: 14,
     fontFamily: 'Poppins_600SemiBold',
     color: '#1D1D1D',
   },
