@@ -31,11 +31,9 @@ import {
   atualizarPerfil,
   atualizarFotoPerfil,
 } from '../services/perfilService';
+import { API_URL } from '../services/api';
 
 import { formatarTelefone } from '../services/utils';
-
-const API =
-  'http://pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4.onrender.com';
 
 const MeuPerfil = () => {
   const navigation = useNavigation();
@@ -108,7 +106,7 @@ const MeuPerfil = () => {
       const userLogado = JSON.parse(storage);
 
       const responseUsuario = await axios.get(
-        `${API}/usuarios/${userLogado.id}`
+        `${API_URL}/usuarios/${userLogado.id}`
       );
 
       const usuarioBase = responseUsuario.data;
@@ -117,7 +115,7 @@ const MeuPerfil = () => {
 
       if (usuarioBase.tipo === 'cliente') {
         const responseCliente = await axios.get(
-          `${API}/clientes?id_usuario=${usuarioBase.id}`
+          `${API_URL}/clientes?id_usuario=${usuarioBase.id}`
         );
 
         dadosComplementares =
@@ -126,7 +124,7 @@ const MeuPerfil = () => {
 
       if (usuarioBase.tipo === 'prestador') {
         const responsePrestador = await axios.get(
-          `${API}/prestadores?id_usuario=${usuarioBase.id}`
+          `${API_URL}/prestadores?id_usuario=${usuarioBase.id}`
         );
 
         dadosComplementares =
@@ -378,7 +376,7 @@ const MeuPerfil = () => {
       const userLogado = JSON.parse(storage);
 
       await axios.patch(
-        `${API}/usuarios/${userLogado.id}`,
+        `${API_URL}/usuarios/${userLogado.id}`,
         {
           senha: novaSenha,
         }
@@ -460,7 +458,7 @@ const MeuPerfil = () => {
                 JSON.parse(storage);
 
               await axios.delete(
-                `${API}/usuarios/${userLogado.id}`
+                `${API_URL}/usuarios/${userLogado.id}`
               );
 
               await AsyncStorage.removeItem(

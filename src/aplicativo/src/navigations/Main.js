@@ -3,6 +3,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import MenuInferior from '../components/Menu';
 import Login from '../pages/Login';
+import RecuperarSenha from '../pages/RecuperarSenha';
 import CadastroCliente from '../pages/clientes/CadastroCliente';
 import CadastroServicoProduto from '../pages/prestadores/CadastroServicoProduto';
 import SelecionarTipoCadastro from '../pages/prestadores/SelecionarTipoCadastro';
@@ -27,6 +28,10 @@ import ConfirmacaoCadastroCliente from '../pages/clientes/ConfirmacaoCadastroCli
 import DashboardFinanceiro from '../pages/prestadores/financeiro/DashboardFinanceiro';
 import HomePrestador from '../pages/prestadores/Home';
 import SolicitacaoServico from '../pages/clientes/SolicitacaoServico';
+import SolicitacaoProduto from '../pages/clientes/SolicitacaoProduto';
+import VitrinePrestador from '../pages/clientes/VitrinePrestador';
+import TodosServicos from '../pages/clientes/TodosServicos';
+import TodosProdutos from '../pages/clientes/TodosProdutos';
 
 const Stack = createNativeStackNavigator();
 
@@ -36,6 +41,7 @@ const Main = () => {
       initialRouteName="Login"
       screenOptions={{ headerShown: false }}>
       <Stack.Screen name="Login" component={Login} />
+      <Stack.Screen name="RecuperarSenha" component={RecuperarSenha} />
 
       <Stack.Screen name="CadastroCliente" component={CadastroCliente} />
       <Stack.Screen name="CadastroPrestador" component={CadastroPrestador} />
@@ -120,7 +126,22 @@ const Main = () => {
         name="SolicitacaoServico"
         component={SolicitacaoServico}
       />
-
+      <Stack.Screen
+        name="SolicitacaoProduto"
+        component={SolicitacaoProduto}
+      />
+      <Stack.Screen
+        name="VitrinePrestador"
+        component={VitrinePrestador}
+      />
+      <Stack.Screen
+        name="TodosServicos"
+        component={TodosServicos}
+      />
+      <Stack.Screen
+        name="TodosProdutos"
+        component={TodosProdutos}
+      />
     </Stack.Navigator>
   );
 };

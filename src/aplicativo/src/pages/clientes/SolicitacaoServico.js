@@ -13,9 +13,11 @@ import {
   FlatList,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { Heart } from 'lucide-react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { CriarSolicitacaoServico } from '../../services/solicitacoesFeitas';
+import { buscarNomeUsuario } from '../../services/perfilService';
 import Header from '../../components/Header';
 
 const FORMAS_PAGAMENTO = [
@@ -27,7 +29,8 @@ const FORMAS_PAGAMENTO = [
 ];
 
 const SolicitacaoServico = ({ navigation, route }) => {
-  const { servico } = route.params || {};
+  const { servico, prestadorNome: prestadorNomeParam } = route.params || {};
+  const [prestadorNome, setPrestadorNome] = useState(prestadorNomeParam || 'Prestador');
   const [usuario, setUsuario] = useState(null);
   const [descricao, setDescricao] = useState('');
   const [endereco, setEndereco] = useState('');
@@ -37,6 +40,7 @@ const SolicitacaoServico = ({ navigation, route }) => {
   const [orcamentoProposto, setOrcamentoProposto] = useState('');
   const [showPagamentoModal, setShowPagamentoModal] = useState(false);
   const [carregando, setCarregando] = useState(false);
+  const [isFavorite, setIsFavorite] = useState(false);
 
   useEffect(() => {
     const carregarUsuario = async () => {
@@ -53,6 +57,76 @@ const SolicitacaoServico = ({ navigation, route }) => {
 
     carregarUsuario();
   }, []);
+
+  useEffect(() => {
+    const carregarPrestador = async () => {
+      const prestadorId = servico?.id_prestador ? Number(servico.id_prestador) : null;
+      if (!prestadorId) return;
+
+      if (prestadorNomeParam) {
+        setPrestadorNome(prestadorNomeParam);
+        return;
+      }
+
+      try {
+        const nome = await buscarNomeUsuario(prestadorId);
+        setPrestadorNome(nome);
+      } catch (error) {
+        console.error('Erro ao carregar nome do prestador:', error);
+      }
+    };
+
+    carregarPrestador();
+  }, [servico, prestadorNomeParam]);
+
+  useEffect(() => {
+    const verificarFavorito = async () => {
+      try {
+        const stored = await AsyncStorage.getItem('@favoritos');
+        if (stored) {
+          const lista = JSON.parse(stored);
+          setIsFavorite(lista.some(f => 
+            String(f.id) === String(servico.id) && f.preco_base !== undefined
+          ));
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    verificarFavorito();
+  }, [servico.id]);
+
+  const toggleFavorite = async () => {
+    try {
+      const stored = await AsyncStorage.getItem('@favoritos');
+      let lista = stored ? JSON.parse(stored) : [];
+      const isFav = lista.some(f => 
+        String(f.id) === String(servico.id) && f.preco_base !== undefined
+      );
+
+      if (isFav) {
+        lista = lista.filter(f => 
+          !(String(f.id) === String(servico.id) && f.preco_base !== undefined)
+        );
+      } else {
+        lista.push(servico);
+      }
+
+      await AsyncStorage.setItem('@favoritos', JSON.stringify(lista));
+      setIsFavorite(!isFav);
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  const handleVerVitrinePrestador = () => {
+    const prestadorId = servico?.id_prestador ? Number(servico.id_prestador) : null;
+    if (!prestadorId) return;
+    navigation.navigate('VitrinePrestador', {
+      prestadorId,
+      prestadorNome,
+    });
+  };
 
   const handleDateChange = (event, selectedDate) => {
     setShowDatePicker(false);
@@ -200,17 +274,39 @@ const SolicitacaoServico = ({ navigation, route }) => {
             )}
 
             <View style={styles.servicoInfo}>
-              <Text style={styles.servicoNome}>{servico.nome}</Text>
-              <Text style={styles.servicoRamo}>{servico.ramo}</Text>
-              <View style={styles.precoContainer}>
-                <Text style={styles.preco}>
-                  {servico.orcamento
-                    ? 'Sob orçamento'
-                    : servico.preco_base
-                      ? `R$ ${servico.preco_base.toFixed(2).replace('.', ',')}`
-                      : '-'}
-                </Text>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                <View style={{ flex: 1, marginRight: 12 }}>
+                  <Text style={styles.servicoNome}>{servico.nome}</Text>
+                </View>
+                <TouchableOpacity onPress={toggleFavorite} activeOpacity={0.7} style={{ flexShrink: 0 }}>
+                  <Heart 
+                    size={24} 
+                    color={isFavorite ? "#e53935" : "#1F232E"} 
+                    fill={isFavorite ? "#e53935" : "none"}
+                    strokeWidth={2}
+                  />
+                </TouchableOpacity>
               </View>
+<View style={styles.precoContainer}>
+  <Text style={styles.preco}>
+    {servico.orcamento
+      ? 'Sob orçamento'
+      : servico.preco_base
+        ? `R$ ${servico.preco_base.toFixed(2).replace('.', ',')}`
+        : '-'}
+  </Text>
+</View>
+<Text style={styles.prestadorLabel}>
+  Prestado por {prestadorNome}
+</Text>
+<TouchableOpacity
+  style={styles.prestadorVerMaisButton}
+  onPress={handleVerVitrinePrestador}
+  activeOpacity={0.8}
+>
+  <Text style={styles.prestadorVerMaisText}>Ver perfil do prestador</Text>
+</TouchableOpacity>
+<Text style={styles.servicoRamo}>{servico.ramo}</Text>
               {servico.descricao ? (
                 <Text style={styles.servicoDescricao}>
                   {servico.descricao}
@@ -521,6 +617,12 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins_600SemiBold',
     color: '#1D1D1D',
   },
+  prestadorLink: {
+    fontSize: 14,
+    fontFamily: 'Poppins_500Medium',
+    color: '#1976D2',
+    textDecorationLine: 'underline',
+  },
   servicoRamo: {
     fontSize: 14,
     fontFamily: 'Poppins_400Regular',
@@ -781,6 +883,28 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 8,
     marginBottom: 12,
+  },
+  prestadorLabel: {
+    fontSize: 14,
+    fontFamily: 'Poppins_400Regular',
+    color: '#5B6470',
+    marginTop: 4,
+    marginBottom: 8,
+  },
+  prestadorVerMaisButton: {
+    backgroundColor: '#EBF3FF',
+    borderRadius: 12,
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'flex-start',
+    marginBottom: 12,
+  },
+  prestadorVerMaisText: {
+    color: '#1976D2',
+    fontSize: 14,
+    fontFamily: 'Poppins_600SemiBold',
   },
   botaoEnviarDisabled: {
     opacity: 0.6,

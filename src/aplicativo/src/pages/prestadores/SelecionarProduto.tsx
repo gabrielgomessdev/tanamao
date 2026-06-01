@@ -1,5 +1,6 @@
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, FlatList, ActivityIndicator, Alert, Image } from 'react-native';
 import React, { useState, useEffect, useCallback } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import ReturnScreen from '../../components/ui/ReturnScreen';
@@ -20,21 +21,41 @@ export default function SelecionarProduto() {
   const navigation = useNavigation<any>();
   const [produtos, setProdutos] = useState<Produto[]>([]);
   const [carregando, setCarregando] = useState(true);
+  const [prestadorId, setPrestadorId] = useState<number | null>(null);
 
   useEffect(() => {
-    carregarProdutos();
+    const loadUsuario = async () => {
+      const usuarioStorage = await AsyncStorage.getItem('@usuario');
+      if (!usuarioStorage) {
+        setCarregando(false);
+        return;
+      }
+
+      const usuario = JSON.parse(usuarioStorage);
+      const id = usuario?.id ? parseInt(usuario.id, 10) : null;
+      setPrestadorId(id);
+      await carregarProdutos(id);
+    };
+
+    loadUsuario();
   }, []);
 
   useFocusEffect(
     useCallback(() => {
-      carregarProdutos();
-    }, [])
+      if (prestadorId) {
+        carregarProdutos(prestadorId);
+      }
+    }, [prestadorId])
   );
 
-  const carregarProdutos = async () => {
+  const carregarProdutos = async (idPrestador: number | null = null) => {
     try {
       setCarregando(true);
-      const dados = await listarProdutos();
+      if (!idPrestador) {
+        setProdutos([]);
+        return;
+      }
+      const dados = await listarProdutos(idPrestador);
       setProdutos(dados || []);
     } catch (error) {
       Alert.alert('Erro', 'Não foi possível carregar os produtos.');

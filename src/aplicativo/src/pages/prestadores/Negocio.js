@@ -44,6 +44,20 @@ const Negocio = () => {
         </View>
 
         <BotaoOpcoes
+          titulo="Produto"
+          opcoes={[
+            {
+              label: 'Cadastrar produtos',
+              onPress: () => navigation.navigate('CadastroProduto'),
+            },
+            {
+              label: 'Gerenciar produtos',
+              onPress: () => navigation.navigate('SelecionarProduto'),
+            },
+          ]}
+        />
+
+        <BotaoOpcoes
           titulo="Estoque"
           opcoes={[
             {
@@ -57,20 +71,6 @@ const Negocio = () => {
             {
               label: 'Histórico de Movimentações',
               onPress: () => navigation.navigate('HistoricoMovimentacoes'),
-            },
-          ]}
-        />
-
-        <BotaoOpcoes
-          titulo="Produto"
-          opcoes={[
-            {
-              label: 'Cadastrar produtos',
-              onPress: () => navigation.navigate('CadastroProduto'),
-            },
-            {
-              label: 'Gerenciar produtos',
-              onPress: () => navigation.navigate('SelecionarProduto'),
             },
           ]}
         />
@@ -90,26 +90,16 @@ const Negocio = () => {
         />
 
         <BotaoOpcoes
-          titulo="Relatórios"
-          opcoes={[{ label: '', onPress: () => navigation.navigate('') }]}
-        />
-
-        <BotaoOpcoes
-          titulo="Gerenciamento"
-          opcoes={[
-            {
-              label: 'Financeiro',
-              onPress: () => navigation.navigate('Gerenciamento'),
-            },
-          ]}
-        />
-
-        <BotaoOpcoes
           titulo="Pessoas"
           opcoes={[
             { label: 'Clientes', onPress: () => navigation.navigate('Clientes') },
             { label: 'Fornecedores', onPress: () => navigation.navigate('Fornecedores') },
           ]}
+        />
+
+        <BotaoOpcoes
+          titulo="Relatórios"
+          opcoes={[{ label: 'Financeiro', onPress: () => navigation.navigate('DashboardFinanceiro') }]}
         />
       </ScrollView>
     </View>
@@ -171,7 +161,7 @@ const styles = StyleSheet.create({
   },
 
   container: {
-    paddingTop: 220,
+    paddingTop: 190,
     paddingHorizontal: 10,
     paddingBottom: 30,
   },
