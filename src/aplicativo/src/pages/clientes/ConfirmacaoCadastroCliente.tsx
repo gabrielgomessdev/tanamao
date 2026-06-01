@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import ReturnScreen from '../../components/ui/ReturnScreen';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function ConfirmacaoCadastroCliente() {
   const navigation = useNavigation<any>();
@@ -38,24 +39,24 @@ export default function ConfirmacaoCadastroCliente() {
     setCodigo(text.replace(/\D/g, '').slice(0, 6));
   };
 
-  const handleConfirmar = () => {
+  const handleConfirmar = async () => {
     if (!codigo.trim()) {
       Alert.alert('Código obrigatório', 'Digite o código de confirmação.');
       return;
     }
 
+    await AsyncStorage.setItem('@usuario', JSON.stringify({ tipo: 'cliente' }));
     navigation.replace('Tabs');
   };
-
   const handleReenviar = () => {
-  if (resendCooldown > 0) {
-    return;
-  }
+    if (resendCooldown > 0) {
+      return;
+    }
 
-  setCodigo('');
-  setResendCooldown(nextResendCooldown);
-  setNextResendCooldown(prev => prev + 30);
-};
+    setCodigo('');
+    setResendCooldown(nextResendCooldown);
+    setNextResendCooldown(prev => prev + 30);
+  };
 
   const openKeyboard = () => {
     hiddenInputRef.current?.focus();

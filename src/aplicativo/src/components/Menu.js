@@ -11,6 +11,7 @@ import {
   Search,
   Settings,
   Handshake,
+  Users,
 } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -27,7 +28,12 @@ import LocaisEstoque from '../pages/prestadores/LocaisEstoque';
 import MovimentarEstoque from '../pages/prestadores/MovimentarEstoque';
 import HistoricoMovimentacoes from '../pages/prestadores/HistoricoMovimentacoes';
 import CadastroServicoProduto from '../pages/prestadores/CadastroServicoProduto';
+import SelecionarTipoCadastro from '../pages/prestadores/SelecionarTipoCadastro';
+import CadastroServico from '../pages/prestadores/CadastroServico';
+import CadastroProduto from '../pages/prestadores/CadastroProduto';
 import MeuPerfil from '../pages/MeuPerfil';
+import Fornecedores from '../pages/prestadores/Fornecedores';
+import Clientes from '../pages/prestadores/Clientes';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -40,10 +46,10 @@ function HomePrestadorStack() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="HomePrestadorInicial" component={HomePrestador} />
-      <Stack.Screen
-        name="CadastroServicoProduto"
-        component={CadastroServicoProduto}
-      />
+      <Stack.Screen name="CadastroServicoProduto" component={CadastroServicoProduto} />
+      <Stack.Screen name="SelecionarTipoCadastro" component={SelecionarTipoCadastro} />
+      <Stack.Screen name="CadastroServico" component={CadastroServico} />
+      <Stack.Screen name="CadastroProduto" component={CadastroProduto} />
     </Stack.Navigator>
   );
 }
@@ -59,11 +65,13 @@ function NegocioStack() {
         name="HistoricoMovimentacoes"
         component={HistoricoMovimentacoes}
       />
-      <Stack.Screen
-        name="CadastroServicoProduto"
-        component={CadastroServicoProduto}
-      />
+      <Stack.Screen name="CadastroServicoProduto" component={CadastroServicoProduto} />
+      <Stack.Screen name="SelecionarTipoCadastro" component={SelecionarTipoCadastro} />
+      <Stack.Screen name="CadastroServico" component={CadastroServico} />
+      <Stack.Screen name="CadastroProduto" component={CadastroProduto} />
       <Stack.Screen name="Gerenciamento" component={Gerenciar} />
+      <Stack.Screen name="Fornecedores" component={Fornecedores} />
+      <Stack.Screen name="Clientes" component={Clientes} />
     </Stack.Navigator>
   );
 }
@@ -77,6 +85,8 @@ const tabConfig = {
   Gerenciar: { icon: Settings, label: 'Gerenciar' },
   SolicitacoesRecebidas: { icon: ClipboardList, label: 'Pedidos' },
   Negocio: { icon: BriefcaseBusiness, label: 'Negocio' },
+  Fornecedores: { icon: Users, label: 'Fornecedores' },
+  Clientes: { icon: Users, label: 'Clientes' },
   MeuPerfil: { icon: Menu, label: 'Menu' },
 };
 
@@ -162,16 +172,17 @@ const MenuInferior = () => {
       ) : (
         <>
           <Tab.Screen
-            name="HomePrestador"
-            component={HomePrestadorStack}
-            listeners={({ navigation }) => ({
-              tabPress: () => {
-                navigation.navigate('HomePrestador', {
-                  screen: 'HomePrestadorInicial',
-                });
-              },
-            })}
-          />
+  name="HomePrestador"
+  component={HomePrestadorStack}
+  options={{ unmountOnBlur: false }}
+  listeners={({ navigation }) => ({
+    tabPress: () => {
+      navigation.navigate('HomePrestador', {
+        screen: 'HomePrestadorInicial',
+      });
+    },
+  })}
+/>
           <Tab.Screen name="Gerenciar" component={Gerenciar} />
           <Tab.Screen
             name="SolicitacoesRecebidas"

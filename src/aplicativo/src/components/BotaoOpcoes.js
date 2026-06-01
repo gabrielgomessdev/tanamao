@@ -6,7 +6,7 @@ const BotaoOpcoes = ({ titulo, opcoes }) => {
 
   return (
     <View style={styles.container}>
-      
+
       <TouchableOpacity
         style={styles.botao}
         onPress={() => setAberto(!aberto)}
@@ -16,24 +16,23 @@ const BotaoOpcoes = ({ titulo, opcoes }) => {
 
       {aberto && (
         <View style={styles.lista}>
-          <FlatList
-            data={opcoes}
-            keyExtractor={(_, index) => index.toString()}
-            renderItem={({ item }) => (
+          <View>
+            {opcoes.map((item, index) => (
               <TouchableOpacity
+                key={index}
                 style={styles.item}
                 onPress={() => {
                   item.onPress();
-                  setAberto(false); 
+                  setAberto(false);
                 }}
               >
                 <Text style={styles.itemTexto}>{item.label}</Text>
               </TouchableOpacity>
-            )}
-          />
+            ))}
+          </View>
         </View>
       )}
-      
+
     </View>
   );
 };
@@ -49,7 +48,7 @@ const styles = StyleSheet.create({
     padding: 15,
     borderRadius: 10,
     alignItems: 'center',
-    
+
   },
   texto: {
     fontWeight: 'bold',
@@ -66,6 +65,6 @@ const styles = StyleSheet.create({
     padding: 12,
   },
   itemTexto: {
-  color: '#fff',
-},
+    color: '#fff',
+  },
 });

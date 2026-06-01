@@ -166,7 +166,7 @@ const PesquisaFiltro = ({ onFiltrar }) => {
               )}
 
               <View style={styles.botoes}>
-                <Button mode="text" textColor="FFA1A1" onPress={limparFiltro}>
+                <Button mode="text" textColor="#00A2AD" onPress={limparFiltro}>
                   Limpar
                 </Button>
                 <Button
@@ -196,7 +196,7 @@ const styles = StyleSheet.create({
   pesquisa: {
     flex: 1,
     borderRadius: 30,
-    backgroundColor: '#D9D9D9',
+    backgroundColor: 'white',
   },
 
   filtro: {
@@ -204,9 +204,12 @@ const styles = StyleSheet.create({
     height: 45,
     marginLeft: 5,
     borderRadius: 50,
-    backgroundColor: '#D9D9D9',
+    backgroundColor: 'white',
     justifyContent: 'center',
     alignItems: 'center',
+    borderStyle: 'solid',
+    borderColor: '#dcdcdc',
+    borderWidth: 1,
   },
 
   overlay: {

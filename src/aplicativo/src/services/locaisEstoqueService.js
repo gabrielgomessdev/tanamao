@@ -64,7 +64,7 @@ export async function editarLocalEstoque(
     const response = await fetch(
       `${API_URL}/locaisEstoque/${id}`,
       {
-        method: "PUT",
+        method: "PATCH",
 
         headers: {
           "Content-Type":

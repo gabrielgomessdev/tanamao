@@ -1,22 +1,32 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { View, Text, StyleSheet, FlatList, TouchableOpacity, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useFocusEffect } from '@react-navigation/native';
 
 import Titulo from '../../components/Titulo';
 import Header from '../../components/Header';
 
-const FAVORITOS_INICIAIS = [
-  { id: '1', nome: 'Ana Souza', categoria: 'Manicure e Design', avaliacao: 4.8 },
-  { id: '2', nome: 'Rafael Torres', categoria: 'Eletricista', avaliacao: 4.9 },
-  { id: '3', nome: 'Márcia Oliveira', categoria: 'Confeitaria', avaliacao: 5.0 },
-  { id: '4', nome: 'Carlos Mendes', categoria: 'Desenvolvedor Freelancer', avaliacao: 4.7 },
-  { id: '5', nome: 'Juliana Castro', categoria: 'Diarista', avaliacao: 4.6 },
-];
+const Favoritos = ({ navigation }) => {
+  const [favoritos, setFavoritos] = useState([]);
 
-const Favoritos = () => {
-  const [favoritos, setFavoritos] = useState(FAVORITOS_INICIAIS);
+  const carregarFavoritos = async () => {
+    try {
+      const stored = await AsyncStorage.getItem('@favoritos');
+      const lista = stored ? JSON.parse(stored) : [];
+      setFavoritos((lista || []).filter(item => item?.disponivel_venda === true));
+    } catch (error) {
+      console.error('Erro ao carregar favoritos:', error);
+    }
+  };
 
-  const removerFavorito = (id) => {
+  useFocusEffect(
+    useCallback(() => {
+      carregarFavoritos();
+    }, [])
+  );
+
+  const removerFavorito = async (id) => {
     Alert.alert(
       'Remover Favorito',
       'Deseja remover este prestador da sua lista?',
@@ -24,30 +34,46 @@ const Favoritos = () => {
         { text: 'Cancelar', style: 'cancel' },
         { 
           text: 'Remover', 
-          onPress: () => setFavoritos(prev => prev.filter(item => item.id !== id)),
-          style: 'destructive' 
+              style: 'destructive',
+              onPress: async () => {
+                const novaLista = favoritos.filter(item => String(item.id) !== String(id));
+                setFavoritos(novaLista);
+                await AsyncStorage.setItem('@favoritos', JSON.stringify(novaLista));
+              },
         },
       ]
     );
   };
 
+  const handlePress = (item) => {
+    if (item.preco_base !== undefined) {
+      navigation.navigate('SolicitacaoServico', { servico: item });
+    } else {
+      navigation.navigate('SolicitacaoProduto', { produto: item });
+    }
+  };
+
   const renderItem = ({ item }) => (
-    <View style={styles.card}>
+    <TouchableOpacity 
+      style={styles.card} 
+      onPress={() => handlePress(item)}
+      activeOpacity={0.7}
+    >
       <View style={styles.cardInfo}>
         <Text style={styles.cardTitle}>{item.nome}</Text>
-        <Text style={styles.cardSubtitle}>{item.categoria}</Text>
+        <Text style={styles.cardSubtitle}>{item.ramo || item.descricao || 'Serviço/Produto'}</Text>
         <View style={styles.ratingRow}>
           <Ionicons name="star" size={14} color="#FFD700" />
-          <Text style={styles.ratingText}>{item.avaliacao}</Text>
+          <Text style={styles.ratingText}>{item.avaliacao_media || '5.0'}</Text>
         </View>
       </View>
       <TouchableOpacity 
         style={styles.favButton} 
-        onPress={() => removerFavorito(item.id)}
+        onPress={() => removerFavorito(String(item.id))}
       >
         <Ionicons name="heart" size={28} color="#e53935" />
       </TouchableOpacity>
-    </View>
+    </TouchableOpacity>
   );
 
   return (
