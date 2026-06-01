@@ -229,8 +229,17 @@ const MovimentarEstoque = ({
   const carregarLocais =
     async () => {
       try {
+        const usuario =
+          JSON.parse(
+            await AsyncStorage.getItem(
+              '@usuario'
+            )
+          );
+
         const dados =
-          await listarLocaisEstoque();
+          await listarLocaisEstoque(
+            usuario.id
+          );
 
         setLocais(dados);
       } catch (error) {

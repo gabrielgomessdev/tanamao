@@ -35,6 +35,8 @@ import FormInput from '../../components/ui/FormInput';
 
 import LocalEstoque from '../../components/LocalEstoque';
 
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
 const LocaisEstoque = () => {
   const [modalVisible, setModalVisible] =
     useState(false);
@@ -63,8 +65,17 @@ const LocaisEstoque = () => {
 
   const carregarLocais = async () => {
     try {
+      const usuario =
+        JSON.parse(
+          await AsyncStorage.getItem(
+            '@usuario'
+          )
+        );
+
       const locaisData =
-        await listarLocaisEstoque();
+        await listarLocaisEstoque(
+          usuario.id
+        );
 
       const movimentacoes =
         await listarMovimentacoes();
@@ -150,10 +161,18 @@ const LocaisEstoque = () => {
           }
         );
       } else {
+        const usuario =
+          JSON.parse(
+            await AsyncStorage.getItem(
+              '@usuario'
+            )
+          );
+
         await cadastrarLocalEstoque({
           nome,
           endereco,
           observacao,
+          prestadorId: usuario.id,
         });
       }
 
