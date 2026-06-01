@@ -16,7 +16,7 @@ const Body = ({children}) => {
 const styles = StyleSheet.create({
   body: {
     flex: 1,
-    backgroundColor: '#FFF',
+    backgroundColor: '#F4F6F9',
     margin: 10,
   }
 });

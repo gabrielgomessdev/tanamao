@@ -7,9 +7,11 @@ import {
   StyleSheet,
   Alert,
   Platform,
+  ScrollView,
 } from 'react-native';
 
 import DateTimePicker from '@react-native-community/datetimepicker';
+import { Ionicons } from '@expo/vector-icons';
 import { salvarMovimentacao } from './ServicoFinanceiro';
 import { normalizarValor, STATUS } from './utilsFinanceiro';
 
@@ -59,122 +61,337 @@ export default function NovaMovimentacao({ navigation, route }) {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.label}>Tipo</Text>
-
-      <View style={styles.row}>
+      <View style={styles.header}>
         <TouchableOpacity
-          style={[styles.tipoBtn, tipo === 'receber' && styles.selectedReceber]}
-          onPress={() => setTipo('receber')}
+          style={styles.headerButton}
+          onPress={() => navigation.goBack()}
         >
-          <Text>Receber</Text>
+          <Ionicons name="arrow-back" size={22} color="#FFFFFF" />
         </TouchableOpacity>
 
-        <TouchableOpacity
-          style={[styles.tipoBtn, tipo === 'pagar' && styles.selectedPagar]}
-          onPress={() => setTipo('pagar')}
-        >
-          <Text>Pagar</Text>
-        </TouchableOpacity>
+        <Text style={styles.headerTitle}>
+          {movimentacao ? 'Editar movimentacao' : 'Nova movimentacao'}
+        </Text>
+
+        <View style={styles.headerButton} />
       </View>
 
-      <TextInput
-        placeholder="Descricao"
-        style={styles.input}
-        value={titulo}
-        onChangeText={setTitulo}
-      />
-
-      <TextInput
-        placeholder="Valor (ex: 100,50)"
-        style={styles.input}
-        keyboardType="decimal-pad"
-        value={valor}
-        onChangeText={setValor}
-      />
-
-      <TextInput
-        placeholder="Categoria"
-        style={styles.input}
-        value={categoria}
-        onChangeText={setCategoria}
-      />
-
-      <TouchableOpacity style={styles.input} onPress={() => setMostrarPicker(true)}>
-        <Text>{data ? data.toLocaleDateString('pt-BR') : 'Selecionar data'}</Text>
-      </TouchableOpacity>
-
-      {mostrarPicker && (
-        <DateTimePicker
-          value={data}
-          mode="date"
-          display={Platform.OS === 'ios' ? 'spinner' : 'default'}
-          onChange={(event, selectedDate) => {
-            setMostrarPicker(false);
-            if (selectedDate) {
-              setData(selectedDate);
-            }
-          }}
-        />
-      )}
-
-      <TouchableOpacity
-        style={{ marginBottom: 10, alignItems: 'center' }}
-        onPress={() => navigation.goBack()}
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.content}
       >
-        <Text style={{ color: 'red' }}>Cancelar</Text>
-      </TouchableOpacity>
+        <View style={styles.infoCard}>
+          <Text style={styles.infoTitle}>Dados financeiros</Text>
+          <Text style={styles.infoDescription}>
+            Registre entradas e saidas para acompanhar saldo, pendencias e
+            vencimentos.
+          </Text>
+        </View>
 
-      <TouchableOpacity style={styles.salvarBtn} onPress={salvar}>
-        <Text style={{ color: '#fff' }}>
-          {movimentacao ? 'ATUALIZAR' : 'SALVAR'}
-        </Text>
-      </TouchableOpacity>
+        <Text style={styles.label}>Tipo</Text>
+
+        <View style={styles.tipoGroup}>
+          <TouchableOpacity
+            activeOpacity={0.8}
+            style={[
+              styles.tipoBtn,
+              tipo === 'receber' && styles.selectedReceber,
+            ]}
+            onPress={() => setTipo('receber')}
+          >
+            <Ionicons
+              name="trending-up"
+              size={18}
+              color={tipo === 'receber' ? '#FFFFFF' : '#16A34A'}
+            />
+            <Text
+              style={[
+                styles.tipoText,
+                tipo === 'receber' && styles.tipoTextSelected,
+              ]}
+            >
+              Receber
+            </Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            activeOpacity={0.8}
+            style={[styles.tipoBtn, tipo === 'pagar' && styles.selectedPagar]}
+            onPress={() => setTipo('pagar')}
+          >
+            <Ionicons
+              name="trending-down"
+              size={18}
+              color={tipo === 'pagar' ? '#FFFFFF' : '#DC2626'}
+            />
+            <Text
+              style={[
+                styles.tipoText,
+                tipo === 'pagar' && styles.tipoTextSelected,
+              ]}
+            >
+              Pagar
+            </Text>
+          </TouchableOpacity>
+        </View>
+
+        <Campo label="Descricao">
+          <TextInput
+            placeholder="Ex: Venda de bolo personalizado"
+            placeholderTextColor="#94A3B8"
+            style={styles.input}
+            value={titulo}
+            onChangeText={setTitulo}
+          />
+        </Campo>
+
+        <Campo label="Valor">
+          <TextInput
+            placeholder="Ex: 100,50"
+            placeholderTextColor="#94A3B8"
+            style={styles.input}
+            keyboardType="decimal-pad"
+            value={valor}
+            onChangeText={setValor}
+          />
+        </Campo>
+
+        <Campo label="Categoria">
+          <TextInput
+            placeholder="Ex: Fornecedor, venda, taxa"
+            placeholderTextColor="#94A3B8"
+            style={styles.input}
+            value={categoria}
+            onChangeText={setCategoria}
+          />
+        </Campo>
+
+        <Campo label="Vencimento">
+          <TouchableOpacity
+            activeOpacity={0.8}
+            style={styles.dateInput}
+            onPress={() => setMostrarPicker(true)}
+          >
+            <Text style={styles.dateText}>
+              {data ? data.toLocaleDateString('pt-BR') : 'Selecionar data'}
+            </Text>
+            <Ionicons name="calendar-outline" size={19} color="#1976D2" />
+          </TouchableOpacity>
+        </Campo>
+
+        {mostrarPicker && (
+          <DateTimePicker
+            value={data}
+            mode="date"
+            display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+            onChange={(event, selectedDate) => {
+              setMostrarPicker(false);
+              if (selectedDate) {
+                setData(selectedDate);
+              }
+            }}
+          />
+        )}
+
+        <View style={styles.actions}>
+          <TouchableOpacity
+            activeOpacity={0.8}
+            style={styles.cancelarBtn}
+            onPress={() => navigation.goBack()}
+          >
+            <Text style={styles.cancelarText}>Cancelar</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            activeOpacity={0.8}
+            style={styles.salvarBtn}
+            onPress={salvar}
+          >
+            <Ionicons name="checkmark" size={18} color="#FFFFFF" />
+            <Text style={styles.salvarText}>
+              {movimentacao ? 'Atualizar' : 'Salvar'}
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </ScrollView>
+    </View>
+  );
+}
+
+function Campo({ label, children }) {
+  return (
+    <View style={styles.field}>
+      <Text style={styles.label}>{label}</Text>
+      {children}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 20 },
+  container: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+  },
+
+  header: {
+    backgroundColor: '#093A6B',
+    paddingTop: 48,
+    paddingBottom: 16,
+    paddingHorizontal: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+
+  headerButton: {
+    width: 42,
+    height: 42,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  headerTitle: {
+    color: '#FFFFFF',
+    fontSize: 18,
+    fontWeight: '700',
+  },
+
+  content: {
+    padding: 20,
+    paddingBottom: 34,
+  },
+
+  infoCard: {
+    backgroundColor: '#F8FAFC',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#DCE5F0',
+    padding: 18,
+    marginBottom: 22,
+  },
+
+  infoTitle: {
+    fontSize: 15,
+    fontWeight: 'bold',
+    color: '#1D1D1D',
+    marginBottom: 4,
+  },
+
+  infoDescription: {
+    fontSize: 13,
+    color: '#64748B',
+    lineHeight: 20,
+  },
 
   label: {
     fontWeight: 'bold',
-    marginBottom: 5,
+    marginBottom: 8,
+    color: '#1E293B',
+    fontSize: 14,
   },
 
-  row: {
+  tipoGroup: {
     flexDirection: 'row',
-    marginBottom: 10,
+    gap: 10,
+    marginBottom: 18,
   },
 
   tipoBtn: {
     flex: 1,
-    padding: 10,
-    backgroundColor: '#ddd',
+    height: 50,
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: '#DCE5F0',
     alignItems: 'center',
-    marginRight: 5,
-    borderRadius: 8,
+    justifyContent: 'center',
+    borderRadius: 14,
+    flexDirection: 'row',
+    gap: 8,
   },
 
   selectedReceber: {
-    backgroundColor: '#a5d6a7',
+    backgroundColor: '#16A34A',
+    borderColor: '#16A34A',
   },
 
   selectedPagar: {
-    backgroundColor: '#ef9a9a',
+    backgroundColor: '#DC2626',
+    borderColor: '#DC2626',
+  },
+
+  tipoText: {
+    color: '#334155',
+    fontWeight: '700',
+  },
+
+  tipoTextSelected: {
+    color: '#FFFFFF',
+  },
+
+  field: {
+    marginBottom: 14,
   },
 
   input: {
-    backgroundColor: '#eee',
-    padding: 12,
-    borderRadius: 8,
-    marginBottom: 10,
+    height: 52,
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: '#DCE5F0',
+    paddingHorizontal: 14,
+    borderRadius: 14,
+    color: '#1E293B',
+  },
+
+  dateInput: {
+    height: 52,
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: '#DCE5F0',
+    paddingHorizontal: 14,
+    borderRadius: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+
+  dateText: {
+    color: '#1E293B',
+    fontWeight: '600',
+  },
+
+  actions: {
+    flexDirection: 'row',
+    gap: 10,
+    marginTop: 16,
+  },
+
+  cancelarBtn: {
+    flex: 1,
+    height: 52,
+    borderRadius: 14,
+    backgroundColor: '#F1F5F9',
+    alignItems: 'center',
     justifyContent: 'center',
   },
 
+  cancelarText: {
+    color: '#475569',
+    fontWeight: '700',
+  },
+
   salvarBtn: {
-    backgroundColor: '#093a6b',
-    padding: 15,
+    flex: 1,
+    height: 52,
+    backgroundColor: '#1976D2',
     alignItems: 'center',
-    borderRadius: 10,
+    justifyContent: 'center',
+    borderRadius: 14,
+    flexDirection: 'row',
+    gap: 8,
+  },
+
+  salvarText: {
+    color: '#FFFFFF',
+    fontWeight: '700',
   },
 });

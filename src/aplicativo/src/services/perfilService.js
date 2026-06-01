@@ -37,6 +37,16 @@ export const buscarPerfilCompleto = async (
   };
 };
 
+export const buscarNomeUsuario = async (usuarioId) => {
+  const response = await fetch(`${API_URL}/usuarios/${usuarioId}`);
+  if (!response.ok) {
+    throw new Error('Erro ao buscar usuário.');
+  }
+
+  const usuario = await response.json();
+  return usuario.nome || usuario.nome_fantasia || 'Prestador';
+};
+
 export const atualizarPerfil = async (
   usuarioId,
   dados
@@ -162,9 +172,7 @@ export const atualizarFotoPerfil = async (
   foto
 ) => {
   const rota =
-    tipo === 'cliente'
-      ? 'clientes'
-      : 'prestadores';
+    tipo === 'cliente' ? 'clientes' : 'prestadores';
 
   const response = await fetch(
     `${API_URL}/${rota}?id_usuario=${usuarioId}`
@@ -174,30 +182,28 @@ export const atualizarFotoPerfil = async (
 
   const registro = dados[0];
 
+  const payload = { foto };
+
   if (registro) {
     await fetch(
       `${API_URL}/${rota}/${registro.id}`,
       {
         method: 'PATCH',
         headers: {
-          'Content-Type':
-            'application/json',
+          'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          foto,
-        }),
+        body: JSON.stringify(payload),
       }
     );
   } else {
     await fetch(`${API_URL}/${rota}`, {
       method: 'POST',
       headers: {
-        'Content-Type':
-          'application/json',
+        'Content-Type': 'application/json',
       },
       body: JSON.stringify({
         id_usuario: usuarioId,
-        foto,
+        ...payload,
       }),
     });
   }

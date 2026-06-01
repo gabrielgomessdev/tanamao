@@ -449,7 +449,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#DCE5F0',
     padding: 18,
-    marginTop: 20,
+    marginTop: 5,
   },
 
   infoTitle: {
