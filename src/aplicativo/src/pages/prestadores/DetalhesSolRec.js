@@ -553,7 +553,7 @@ const handleConfirmarPagamento = async () => {
 
     setMeioPagamento(null);
     setValorTotalOrcamento('');
-    navigation.goBack();
+    //navigation.goBack();
   } else {
     Alert.alert("Erro!", "Não foi possível registrar o pagamento. Tente novamente.");
   }
