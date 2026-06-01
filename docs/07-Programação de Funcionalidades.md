@@ -5,6 +5,7 @@ Implementação do sistema descritas por meio dos requisitos funcionais e/ou nã
 ## Artefatos desenvolvidos na etapa 2 
 
 - Ana Gabriela <br>
+Nessa etapa, fiquei responsável por realizar a estruturação da aplicação para disponibilizar aos colegas. Em grupo, determinamos os menus que existiriam e entreguei a base já com a barra de navegação implementada. Juntamente do Gabriel Gomes, estudei a parte que tratava já da conexão com o BD para que, juntos, pudéssemos modelar nosso banco.
 
 - Gabriel Eduardo <br>
 
@@ -28,6 +29,7 @@ Na etapa 2, fiquei responsável pelo desenvolvimento de alguns elementos da tela
 ## Artefatos desenvolvidos na etapa 3
 
 - Ana Gabriela <br>
+Sob minha responsabilidade ficaram as telas de solicitações de serviço, tanto do prestador quanto do cliente e as funcionalidades que envolviam a exibição resumida e completa dos dados, o aceite, a recusa, a confirmação de pagamento e a avaliação do serviço prestado. Num primeiro momento, desenvolvi as telas conforme minha idealização no figma e concentrei meu foco em tornar funcionais o filtro e a barra de pesquisa. Também achei importante implementar a funcionalidade e exportar esses dados.
 
 - Gabriel Eduardo <br>
 
@@ -57,6 +59,7 @@ Na etapa 3, após definirmos o template visual da aplicação, fiquei responsáv
 ## Artefatos desenvolvidos na etapa 4
 
 - Ana Gabriela <br>
+Após a visualização geral da aplicação com o desenvolvimento dos colegas, senti a necessidade de modificar o design das minhas telas para garantir maior coesão da aplicação. Além disso, durante o desenvolvimento das funcionalidades, agora já conectadas ao banco de dados, percebi alguns pontos que não havíamos pensado durante a etapa de concepção da aplicação e tentei resolver essas demandas do modo mais eficiente possível. Minhas maiores dificuldades envolveram algumas situações de atualização automática das telas após a execução das funcionalidades, porém consegui entregar minha parte 100% funcional.
 
 - Gabriel Eduardo <br>
 
