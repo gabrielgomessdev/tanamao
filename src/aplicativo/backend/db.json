@@ -188,7 +188,13 @@
     {
       "id_usuario": "g9f9i4I4ynY",
       "foto": "file:///data/user/0/host.exp.exponent/cache/ImagePicker/0a462fbb-8c2b-44cf-8ac9-3a8056f03836.jpeg",
-      "id": "h59cClWVk44"
+      "id": "h59cClWVk44",
+      "cidade": "São Paulo",
+      "estado": "SP",
+      "cep": "02351-130",
+      "rua": "Rua José Cintas Gutierres",
+      "numero": "132",
+      "bairro": "Parque Casa de Pedra"
     }
   ],
   "prestadoresPF": [],
@@ -254,6 +260,28 @@
       "id_prestador": 2,
       "disponivel": true,
       "duracao_atendimento": "00:05:00"
+    },
+    {
+      "nome": "Encanador Domiciliar ",
+      "descricao": "Vazamento no encanamento? Entre em contato com a gente para agendar sua visita!",
+      "ramo": "Encanador",
+      "preco_base": null,
+      "orcamento": true,
+      "duracao_atendimento": 180,
+      "modalidade_presencial": true,
+      "modalidade_online": false,
+      "modalidade_domiciliar": true,
+      "dias_disponiveis": [
+        "Segunda-feira",
+        "Terça-feira",
+        "Quarta-feira",
+        "Quinta-feira",
+        "Sexta-feira"
+      ],
+      "disponivel_venda": true,
+      "imagem": "file:///data/user/0/host.exp.exponent/cache/ImagePicker/f50da01e-383c-4bf1-8fe9-1c106c07572b.jpeg",
+      "id_prestador": null,
+      "id": "lR8_Pp3Rra8"
     }
   ],
   "produtos": [
