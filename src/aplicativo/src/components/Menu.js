@@ -17,8 +17,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import HomeCliente from '../pages/clientes/Home';
+import BuscarCliente from '../pages/clientes/BuscarCliente';
 import Favoritos from '../pages/clientes/Favoritos';
 import SolicitacoesFeitas from '../pages/clientes/Solicitacoes';
+import TodosServicos from '../pages/clientes/TodosServicos';
 import HomePrestador from '../pages/prestadores/Home';
 import Gerenciar from '../pages/prestadores/Gerenciamento';
 import SolicitacoesRecebidas from '../pages/prestadores/Solicitacoes';
@@ -50,6 +52,15 @@ function HomePrestadorStack() {
       <Stack.Screen name="SelecionarTipoCadastro" component={SelecionarTipoCadastro} />
       <Stack.Screen name="CadastroServico" component={CadastroServico} />
       <Stack.Screen name="CadastroProduto" component={CadastroProduto} />
+    </Stack.Navigator>
+  );
+}
+
+function BuscarClienteStack() {
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="BuscarClienteHome" component={BuscarCliente} />
+      <Stack.Screen name="TodosServicos" component={TodosServicos} />
     </Stack.Navigator>
   );
 }
@@ -161,7 +172,18 @@ const MenuInferior = () => {
       {tipoUser === 'cliente' ? (
         <>
           <Tab.Screen name="HomeCliente" component={HomeCliente} />
-          <Tab.Screen name="BuscarCliente" component={HomeCliente} />
+          <Tab.Screen
+            name="BuscarCliente"
+            component={BuscarClienteStack}
+            options={{ unmountOnBlur: false }}
+            listeners={({ navigation }) => ({
+              tabPress: () => {
+                navigation.navigate('BuscarCliente', {
+                  screen: 'BuscarClienteHome',
+                });
+              },
+            })}
+          />
           <Tab.Screen
             name="SolicitacoesFeitas"
             component={SolicitacoesFeitas}
