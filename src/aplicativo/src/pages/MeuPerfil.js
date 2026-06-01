@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -8,166 +8,683 @@ import {
   Modal,
   TextInput,
   Alert,
+  KeyboardAvoidingView,
+  Platform,
 } from 'react-native';
 
-import { Avatar, Button } from 'react-native-paper';
-import { useNavigation } from '@react-navigation/native';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import axios from 'axios';
 
-import Titulo from '../components/Titulo';
-import Header from '../components/Header';
+import { Avatar } from 'react-native-paper';
+import { useNavigation } from '@react-navigation/native';
+import {
+  MaterialCommunityIcons,
+  Ionicons,
+} from '@expo/vector-icons';
+
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as ImagePicker from 'expo-image-picker';
+
+import HomeHeader from '../components/home/HomeHeader';
 import BotaoOpcoes from '../components/BotaoOpcoes';
+
+import {
+  atualizarPerfil,
+  atualizarFotoPerfil,
+} from '../services/perfilService';
+import { API_URL } from '../services/api';
+
+import { formatarTelefone } from '../services/utils';
 
 const MeuPerfil = () => {
   const navigation = useNavigation();
+
   const [modal, setModal] = useState(null);
-  const [tipoUser, setTipoUser] = useState('');
 
-  const [nome, setNome] = useState('Nome');
-  const [telefone, setTelefone] = useState('(31) 9 0000-0000');
-  const [email, setEmail] = useState('email@pucminas.br');
-
-  useEffect(() => {
-    const carregarDados = async () => {
-      const storage = await AsyncStorage.getItem('@usuario');
-      if (storage) {
-        const user = JSON.parse(storage);
-        setNome(user.nome || user.email.split('@')[0]);
-        setEmail(user.email);
-        setTipoUser(user.tipo);
-      }
-    };
-    carregarDados();
-  }, []);
-
-  const handleLogout = () => {
-    Alert.alert('Sair', 'Deseja realmente sair da conta?', [
-      { text: 'Cancelar', style: 'cancel' },
-      {
-        text: 'Sair',
-        style: 'destructive',
-        onPress: async () => {
-          await AsyncStorage.removeItem('@usuario');
-          navigation.replace('Login');
-        },
-      },
-    ]);
-  };
-
-  const dadosPerfil = {
-    avaliacao: 0.0,
-    dataCadastro: '2026-05-06',
-  };
-
-  const formatarData = (data) => new Date(data).toLocaleDateString('pt-BR');
-
-  const [cep, setCep] = useState('30535-901');
-  const [rua, setRua] = useState('R. Dom José Gaspar');
-  const [numero, setNumero] = useState('500');
-  const [bairro, setBairro] = useState('Coração Eucarístico');
-  const [cidade, setCidade] = useState('Belo Horizonte');
-  const [uf, setUf] = useState('Minas Gerais');
+  const [avaliacao, setAvaliacao] = useState(0);
 
   const [senhaAtual, setSenhaAtual] = useState('');
   const [novaSenha, setNovaSenha] = useState('');
+  const [confirmarNovaSenha, setConfirmarNovaSenha] =
+    useState('');
+
+  const [mostrarSenhaAtual, setMostrarSenhaAtual] =
+    useState(false);
+
+  const [mostrarNovaSenha, setMostrarNovaSenha] =
+    useState(false);
+
+  const [
+    mostrarConfirmarSenha,
+    setMostrarConfirmarSenha,
+  ] = useState(false);
+
+  const [
+    mostrarSenhaExclusao,
+    setMostrarSenhaExclusao,
+  ] = useState(false);
 
   const [assunto, setAssunto] = useState('');
   const [mensagem, setMensagem] = useState('');
 
-  const [senhaExclusao, setSenhaExclusao] = useState('');
+  const [senhaExclusao, setSenhaExclusao] =
+    useState('');
 
-  const validarEmail = (email) => /\S+@\S+\.\S+/.test(email);
+  const [usuario, setUsuario] = useState({
+    nome: '',
+    telefone: '',
+    email: '',
+    senha: '',
+    tipo: '',
+    data_cadastro: '',
+    foto: '',
+    cpf: '',
+    cnpj: '',
+    endereco: {
+      cep: '',
+      rua: '',
+      numero: '',
+      bairro: '',
+      cidade: '',
+      uf: '',
+    },
+  });
 
-  const salvar = () => {
-    if (modal === 'email') {
-      if (!validarEmail(email)) return Alert.alert('E-mail inválido');
-    }
+  useEffect(() => {
+    carregarDados();
+  }, []);
 
-    if (modal === 'senha') {
-      if (!senhaAtual || !novaSenha)
-        return Alert.alert('Preencha todos os campos');
-    }
+  const carregarDados = async () => {
+    try {
+      const storage =
+        await AsyncStorage.getItem('@usuario');
 
-    if (modal === 'suporte') {
-      if (!nome || !email || !assunto || !mensagem) {
-        return Alert.alert('Preencha todos os campos');
+      if (!storage) {
+        navigation.replace('Login');
+        return;
       }
 
-      if (!validarEmail(email)) {
-        return Alert.alert('E-mail inválido');
-      }
-    }
+      const userLogado = JSON.parse(storage);
 
-    if (modal === 'excluir') {
+      const responseUsuario = await axios.get(
+        `${API_URL}/usuarios/${userLogado.id}`
+      );
+
+      const usuarioBase = responseUsuario.data;
+
+      let dadosComplementares = {};
+
+      if (usuarioBase.tipo === 'cliente') {
+        const responseCliente = await axios.get(
+          `${API_URL}/clientes?id_usuario=${usuarioBase.id}`
+        );
+
+        dadosComplementares =
+          responseCliente.data[0] || {};
+      }
+
+      if (usuarioBase.tipo === 'prestador') {
+        const responsePrestador = await axios.get(
+          `${API_URL}/prestadores?id_usuario=${usuarioBase.id}`
+        );
+
+        dadosComplementares =
+          responsePrestador.data[0] || {};
+      }
+
+      setUsuario({
+        nome: usuarioBase.nome || '',
+        telefone: usuarioBase.telefone || '',
+        email: usuarioBase.email || '',
+        senha: usuarioBase.senha || '',
+        tipo: usuarioBase.tipo || '',
+        data_cadastro:
+          usuarioBase.data_cadastro || '',
+        foto: dadosComplementares.foto || '',
+        cpf: dadosComplementares.cpf || '',
+        cnpj: dadosComplementares.cnpj || '',
+
+        endereco: {
+          cep: dadosComplementares.cep || '',
+          rua: dadosComplementares.rua || '',
+          numero:
+            dadosComplementares.numero || '',
+          bairro:
+            dadosComplementares.bairro || '',
+          cidade:
+            dadosComplementares.cidade || '',
+          uf:
+            dadosComplementares.estado ||
+            dadosComplementares.uf ||
+            '',
+        },
+      });
+
+      setAvaliacao(
+        Number(dadosComplementares.avaliacao || 0)
+      );
+    } catch (error) {
+      console.log(error);
+
+      Alert.alert(
+        'Erro',
+        'Não foi possível carregar o perfil'
+      );
+    }
+  };
+
+  const formatarData = (data) => {
+    if (!data) return 'Não informado';
+
+    try {
+      return new Date(data).toLocaleDateString(
+        'pt-BR'
+      );
+    } catch {
+      return 'Não informado';
+    }
+  };
+
+  const validarEmail = (email) => {
+    return /\S+@\S+\.\S+/.test(email);
+  };
+
+  const handleLogout = () => {
+    Alert.alert(
+      'Sair',
+      'Deseja realmente sair da conta?',
+      [
+        {
+          text: 'Cancelar',
+          style: 'cancel',
+        },
+        {
+          text: 'Sair',
+          style: 'destructive',
+          onPress: async () => {
+            await AsyncStorage.removeItem(
+              '@usuario'
+            );
+
+            navigation.replace('Login');
+          },
+        },
+      ]
+    );
+  };
+
+  const selecionarImagem = async () => {
+    try {
+      const permissao =
+        await ImagePicker.requestMediaLibraryPermissionsAsync();
+
+      if (!permissao.granted) {
+        Alert.alert(
+          'Permissão necessária',
+          'Permita o acesso à galeria.'
+        );
+        return;
+      }
+
+      const resultado =
+        await ImagePicker.launchImageLibraryAsync({
+          mediaTypes: ImagePicker.MediaTypeOptions.Images,
+          allowsEditing: true,
+          aspect: [1, 1],
+          quality: 0.7,
+        });
+
+      if (resultado.canceled) return;
+
+      const asset = resultado.assets?.[0];
+
+      if (!asset?.uri) {
+        Alert.alert('Erro', 'Imagem inválida.');
+        return;
+      }
+
+      const imagemUri = asset.uri;
+
+      const storage = await AsyncStorage.getItem('@usuario');
+      if (!storage) return;
+
+      const userLogado = JSON.parse(storage);
+
+      await atualizarFotoPerfil(
+        userLogado.id,
+        userLogado.tipo,
+        imagemUri
+      );
+
+      const usuarioAtualizado = {
+        ...userLogado,
+        foto: imagemUri,
+      };
+
+      await AsyncStorage.setItem(
+        '@usuario',
+        JSON.stringify(usuarioAtualizado)
+      );
+
+      setUsuario(usuarioAtualizado);
+
+      Alert.alert('Sucesso', 'Foto atualizada com sucesso');
+    } catch (error) {
+      console.log(error);
+
+      Alert.alert(
+        'Erro',
+        'Não foi possível atualizar a foto'
+      );
+    }
+  };
+
+  const formatarCEP = (value) => {
+    return value
+      .replace(/\D/g, '')
+      .replace(/^(\d{5})(\d)/, '$1-$2')
+      .slice(0, 9);
+  };
+
+  const buscarCEP = async (cepDigitado) => {
+    try {
+      const cepLimpo = cepDigitado.replace(
+        /\D/g,
+        ''
+      );
+
+      if (cepLimpo.length !== 8) {
+        return;
+      }
+
+      const response = await axios.get(
+        `https://viacep.com.br/ws/${cepLimpo}/json/`
+      );
+
+      const data = response.data;
+
+      if (data.erro) {
+        Alert.alert('CEP não encontrado');
+        return;
+      }
+
+      setUsuario((prev) => ({
+        ...prev,
+        endereco: {
+          ...prev.endereco,
+          cep: formatarCEP(cepDigitado),
+          rua: data.logradouro || '',
+          bairro: data.bairro || '',
+          cidade: data.localidade || '',
+          uf: data.uf || '',
+        },
+      }));
+    } catch (error) {
+      console.log(error);
+
+      Alert.alert(
+        'Erro',
+        'Não foi possível buscar o CEP'
+      );
+    }
+  };
+
+  const alterarSenha = async () => {
+    try {
+      if (
+        !senhaAtual ||
+        !novaSenha ||
+        !confirmarNovaSenha
+      ) {
+        Alert.alert(
+          'Erro',
+          'Preencha todos os campos'
+        );
+
+        return;
+      }
+
+      if (senhaAtual !== usuario.senha) {
+        Alert.alert(
+          'Erro',
+          'Senha atual incorreta'
+        );
+
+        return;
+      }
+
+      if (novaSenha.length < 6) {
+        Alert.alert(
+          'Erro',
+          'A nova senha deve ter no mínimo 6 caracteres'
+        );
+
+        return;
+      }
+
+      if (novaSenha !== confirmarNovaSenha) {
+        Alert.alert(
+          'Erro',
+          'As senhas não coincidem'
+        );
+
+        return;
+      }
+
+      const storage =
+        await AsyncStorage.getItem('@usuario');
+
+      const userLogado = JSON.parse(storage);
+
+      await axios.patch(
+        `${API_URL}/usuarios/${userLogado.id}`,
+        {
+          senha: novaSenha,
+        }
+      );
+
+      const usuarioAtualizado = {
+        ...userLogado,
+        senha: novaSenha,
+      };
+
+      await AsyncStorage.setItem(
+        '@usuario',
+        JSON.stringify(usuarioAtualizado)
+      );
+
+      setUsuario((prev) => ({
+        ...prev,
+        senha: novaSenha,
+      }));
+
+      setSenhaAtual('');
+      setNovaSenha('');
+      setConfirmarNovaSenha('');
+
+      setModal(null);
+
+      Alert.alert(
+        'Sucesso',
+        'Senha alterada com sucesso'
+      );
+    } catch (error) {
+      console.log(error);
+
+      Alert.alert(
+        'Erro',
+        'Não foi possível alterar a senha'
+      );
+    }
+  };
+
+  const excluirConta = async () => {
+    try {
       if (!senhaExclusao) {
-        return Alert.alert('Digite sua senha para confirmar');
+        Alert.alert(
+          'Erro',
+          'Digite sua senha'
+        );
+
+        return;
+      }
+
+      if (senhaExclusao !== usuario.senha) {
+        Alert.alert(
+          'Erro',
+          'Senha incorreta'
+        );
+
+        return;
       }
 
       Alert.alert(
         'Excluir conta',
         'Tem certeza que deseja excluir sua conta?',
         [
-          { text: 'Cancelar', style: 'cancel' },
+          {
+            text: 'Cancelar',
+            style: 'cancel',
+          },
           {
             text: 'Excluir',
             style: 'destructive',
-            onPress: () => {
-              console.log('Conta excluída com senha:', senhaExclusao);
-              setSenhaExclusao('');
+            onPress: async () => {
+              const storage =
+                await AsyncStorage.getItem(
+                  '@usuario'
+                );
+
+              const userLogado =
+                JSON.parse(storage);
+
+              await axios.delete(
+                `${API_URL}/usuarios/${userLogado.id}`
+              );
+
+              await AsyncStorage.removeItem(
+                '@usuario'
+              );
+
               setModal(null);
-              Alert.alert('Conta excluída com sucesso');
+
+              Alert.alert(
+                'Conta excluída com sucesso'
+              );
+
+              navigation.replace('Login');
             },
           },
         ]
       );
+    } catch (error) {
+      console.log(error);
 
-      return;
+      Alert.alert(
+        'Erro',
+        'Não foi possível excluir a conta'
+      );
     }
+  };
 
-    setModal(null);
+  const salvar = async () => {
+    try {
+      if (modal === 'email') {
+        if (!validarEmail(usuario.email)) {
+          Alert.alert(
+            'Erro',
+            'Digite um e-mail válido'
+          );
+
+          return;
+        }
+      }
+
+      if (modal === 'senha') {
+        alterarSenha();
+        return;
+      }
+
+      if (modal === 'suporte') {
+        if (!assunto || !mensagem) {
+          Alert.alert(
+            'Erro',
+            'Preencha todos os campos'
+          );
+
+          return;
+        }
+
+        console.log({
+          nome: usuario.nome,
+          email: usuario.email,
+          assunto,
+          mensagem,
+        });
+
+        setAssunto('');
+        setMensagem('');
+        setModal(null);
+
+        Alert.alert(
+          'Suporte',
+          'Mensagem enviada com sucesso'
+        );
+
+        return;
+      }
+
+      if (modal === 'excluir') {
+        excluirConta();
+        return;
+      }
+
+      const storage =
+        await AsyncStorage.getItem('@usuario');
+
+      const userLogado = JSON.parse(storage);
+
+      await atualizarPerfil(
+        userLogado.id,
+        usuario
+      );
+
+      const usuarioAtualizado = {
+        ...userLogado,
+        ...usuario,
+      };
+
+      await AsyncStorage.setItem(
+        '@usuario',
+        JSON.stringify(usuarioAtualizado)
+      );
+
+      setModal(null);
+
+      Alert.alert(
+        'Sucesso',
+        'Perfil atualizado com sucesso'
+      );
+    } catch (error) {
+      console.log(error);
+
+      Alert.alert(
+        'Erro',
+        'Não foi possível atualizar o perfil'
+      );
+    }
   };
 
   const irParaSolicitacoes = () => {
-    if (tipoUser === 'prestador') {
+    if (usuario.tipo === 'prestador') {
       navigation.navigate('Solicitacoes');
     } else {
-      navigation.navigate('SolicitacoesFeitas');
+      navigation.navigate(
+        'SolicitacoesFeitas'
+      );
     }
   };
 
   return (
-    <View style={{ flex: 1 }}>
-      <Header mostrarVoltar />
-      <Titulo title="Meu perfil" />
+    <View style={styles.container}>
+      <View style={styles.fixedHeader}>
+        <View style={styles.headerContent}>
+          <HomeHeader mostrarVoltar />
+        </View>
 
-      <ScrollView contentContainerStyle={styles.container}>
+        <View style={styles.titleContainer}>
+          <Text style={styles.title}>
+            Meu Perfil
+          </Text>
+        </View>
+      </View>
+
+      <ScrollView
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+      >
         <View style={styles.perfilBox}>
           <View>
-            <Avatar.Image size={90} source={require('../images/shop.jpg')} />
-            <TouchableOpacity style={styles.editIcon}>
-              <Text style={{ color: '#fff', fontSize: 10 }}>✏️</Text>
+            <Avatar.Image
+              size={90}
+              source={
+                usuario.foto
+                  ? { uri: usuario.foto }
+                  : require('../images/shop.jpg')
+              }
+            />
+
+            <TouchableOpacity
+              style={styles.editIcon}
+              onPress={selecionarImagem}
+            >
+              <Text style={styles.editText}>
+                ✏️
+              </Text>
             </TouchableOpacity>
           </View>
 
-          <Text style={styles.nome}>{nome}</Text>
-          <Text style={styles.info}>{email}</Text>
-          <Text style={styles.infoSecundaria}>{tipoUser === 'prestador' ? 'Prestador' : 'Cliente'} - Cidade/UF</Text>
+          <Text style={styles.nome}>
+            {usuario.nome ||
+              'Dados não encontrados'}
+          </Text>
+
+          <Text style={styles.info}>
+            {usuario.email ||
+              'Dados não encontrados'}
+          </Text>
+
+          <Text style={styles.infoSecundaria}>
+            {usuario.tipo === 'prestador'
+              ? 'Prestador'
+              : 'Cliente'}
+            {' • '}
+            {usuario.endereco.cidade
+              ? `${usuario.endereco.cidade}/${usuario.endereco.uf}`
+              : 'Cidade/UF'}
+          </Text>
         </View>
 
         <View style={styles.avaliacaodata}>
-          <View style={styles.avaliacaodataItem}>
-            <Text style={styles.avaliacaodataValor}>
-              ⭐ {dadosPerfil.avaliacao.toFixed(1)}
+          <View
+            style={styles.avaliacaodataItem}
+          >
+            <Text
+              style={
+                styles.avaliacaodataValor
+              }
+            >
+              ⭐ {avaliacao.toFixed(1)}
             </Text>
-            <Text style={styles.avaliacaodataLabel}>Avaliação</Text>
+
+            <Text
+              style={
+                styles.avaliacaodataLabel
+              }
+            >
+              Avaliação
+            </Text>
           </View>
 
-          <View style={styles.avaliacaodataItem}>
-            <Text style={styles.avaliacaodataValor}>
-              {formatarData(dadosPerfil.dataCadastro)}
+          <View
+            style={styles.avaliacaodataItem}
+          >
+            <Text
+              style={
+                styles.avaliacaodataValor
+              }
+            >
+              {formatarData(
+                usuario.data_cadastro
+              )}
             </Text>
-            <Text style={styles.avaliacaodataLabel}>Membro desde</Text>
+
+            <Text
+              style={
+                styles.avaliacaodataLabel
+              }
+            >
+              Membro desde
+            </Text>
           </View>
         </View>
 
@@ -175,151 +692,372 @@ const MeuPerfil = () => {
           titulo="Dados cadastrais"
           opcoes={[
             {
-              label: 'Alterar dados pessoais',
-              onPress: () => setModal('dados'),
+              label:
+                'Alterar dados pessoais',
+              onPress: () =>
+                setModal('dados'),
             },
-            { label: 'Alterar e-mail', onPress: () => setModal('email') },
-            { label: 'Alterar senha', onPress: () => setModal('senha') },
+            {
+              label: 'Alterar e-mail',
+              onPress: () =>
+                setModal('email'),
+            },
+            {
+              label: 'Alterar senha',
+              onPress: () =>
+                setModal('senha'),
+            },
           ]}
         />
 
         <BotaoOpcoes
           titulo="Minhas solicitações"
-          opcoes={[{ label: 'Ver solicitações', onPress: irParaSolicitacoes }]}
+          opcoes={[
+            {
+              label: 'Ver solicitações',
+              onPress:
+                irParaSolicitacoes,
+            },
+          ]}
         />
 
         <BotaoOpcoes
           titulo="Suporte"
           opcoes={[
-            { label: 'Fale conosco', onPress: () => setModal('suporte') },
-            { label: 'Excluir conta', onPress: () => setModal('excluir') },
+            {
+              label: 'Fale conosco',
+              onPress: () =>
+                setModal('suporte'),
+            },
+            {
+              label: 'Excluir conta',
+              onPress: () =>
+                setModal('excluir'),
+            },
           ]}
         />
 
-        <View style={{ height: 100 }} />
+        <TouchableOpacity
+          style={styles.logout}
+          onPress={handleLogout}
+        >
+          <MaterialCommunityIcons
+            name="logout"
+            size={18}
+            color="#fff"
+          />
+
+          <Text style={styles.logoutText}>
+            Sair
+          </Text>
+        </TouchableOpacity>
       </ScrollView>
 
-      <TouchableOpacity style={styles.logout} onPress={handleLogout}>
-        <MaterialCommunityIcons name="logout" size={16} color="#fff" />
-        <Text style={styles.logoutText}>Sair</Text>
-      </TouchableOpacity>
-
-      <Modal visible={!!modal} transparent animationType="fade">
-        <View style={styles.overlay}>
+      <Modal
+        visible={!!modal}
+        transparent
+        animationType="fade"
+      >
+        <KeyboardAvoidingView
+          behavior={
+            Platform.OS === 'ios'
+              ? 'padding'
+              : undefined
+          }
+          style={styles.overlay}
+        >
           <ScrollView
-            contentContainerStyle={{
-              flexGrow: 1,
-              justifyContent: 'center',
-            }}
-            showsVerticalScrollIndicator={false}>
+            contentContainerStyle={
+              styles.modalScroll
+            }
+            showsVerticalScrollIndicator={
+              false
+            }
+          >
             <View style={styles.modal}>
               {modal === 'dados' && (
                 <>
-                  <Text style={styles.title}>
+                  <Text
+                    style={styles.modalTitle}
+                  >
                     Dados pessoais
                   </Text>
 
-                  <Text style={styles.subtitle}>
-                    Atualize suas informações
-                    cadastrais.
+                  <Text
+                    style={styles.subtitle}
+                  >
+                    Atualize suas
+                    informações.
                   </Text>
 
-                  <View style={styles.fieldFull}>
-                    <Text style={styles.label}>
+                  <View
+                    style={styles.fieldFull}
+                  >
+                    <Text
+                      style={styles.label}
+                    >
                       Nome
                     </Text>
 
                     <TextInput
                       style={styles.input}
-                      value={nome}
-                      onChangeText={setNome}
+                      value={usuario.nome}
+                      onChangeText={(
+                        text
+                      ) =>
+                        setUsuario({
+                          ...usuario,
+                          nome: text,
+                        })
+                      }
                     />
                   </View>
 
-                  <View style={styles.fieldFull}>
-                    <Text style={styles.label}>
+                  <View
+                    style={styles.fieldFull}
+                  >
+                    <Text
+                      style={styles.label}
+                    >
                       Telefone
                     </Text>
 
                     <TextInput
                       style={styles.input}
-                      value={telefone}
-                      onChangeText={setTelefone}
+                      value={
+                        usuario.telefone
+                      }
+                      keyboardType="phone-pad"
+                      onChangeText={(
+                        text
+                      ) =>
+                        setUsuario({
+                          ...usuario,
+                          telefone:
+                            formatarTelefone(
+                              text
+                            ),
+                        })
+                      }
                     />
                   </View>
 
-                  <View style={styles.fieldFull}>
-                    <Text style={styles.label}>
+                  <View
+                    style={styles.fieldFull}
+                  >
+                    <Text
+                      style={styles.label}
+                    >
                       CEP
                     </Text>
 
                     <TextInput
                       style={styles.input}
-                      value={cep}
-                      onChangeText={setCep}
+                      value={
+                        usuario.endereco
+                          .cep
+                      }
+                      keyboardType="numeric"
+                      maxLength={9}
+                      onChangeText={(
+                        text
+                      ) => {
+                        const cep =
+                          formatarCEP(
+                            text
+                          );
+
+                        setUsuario(
+                          (
+                            prev
+                          ) => ({
+                            ...prev,
+                            endereco: {
+                              ...prev.endereco,
+                              cep,
+                            },
+                          })
+                        );
+
+                        if (
+                          cep.replace(
+                            /\D/g,
+                            ''
+                          ).length === 8
+                        ) {
+                          buscarCEP(
+                            cep
+                          );
+                        }
+                      }}
                     />
                   </View>
 
-                  <View style={styles.fieldFull}>
-                    <Text style={styles.label}>
+                  <View
+                    style={styles.fieldFull}
+                  >
+                    <Text
+                      style={styles.label}
+                    >
                       Rua
                     </Text>
 
                     <TextInput
                       style={styles.input}
-                      value={rua}
-                      onChangeText={setRua}
+                      value={
+                        usuario.endereco
+                          .rua
+                      }
+                      onChangeText={(
+                        text
+                      ) =>
+                        setUsuario({
+                          ...usuario,
+                          endereco: {
+                            ...usuario.endereco,
+                            rua: text,
+                          },
+                        })
+                      }
                     />
                   </View>
 
                   <View style={styles.row}>
-                    <View style={styles.field}>
-                      <Text style={styles.label}>
+                    <View
+                      style={styles.field}
+                    >
+                      <Text
+                        style={
+                          styles.label
+                        }
+                      >
                         Número
                       </Text>
 
                       <TextInput
-                        style={styles.input}
-                        value={numero}
-                        onChangeText={setNumero}
+                        style={
+                          styles.input
+                        }
+                        value={
+                          usuario.endereco
+                            .numero
+                        }
+                        onChangeText={(
+                          text
+                        ) =>
+                          setUsuario({
+                            ...usuario,
+                            endereco: {
+                              ...usuario.endereco,
+                              numero:
+                                text,
+                            },
+                          })
+                        }
                       />
                     </View>
 
-                    <View style={styles.field}>
-                      <Text style={styles.label}>
+                    <View
+                      style={styles.field}
+                    >
+                      <Text
+                        style={
+                          styles.label
+                        }
+                      >
                         Bairro
                       </Text>
 
                       <TextInput
-                        style={styles.input}
-                        value={bairro}
-                        onChangeText={setBairro}
+                        style={
+                          styles.input
+                        }
+                        value={
+                          usuario.endereco
+                            .bairro
+                        }
+                        onChangeText={(
+                          text
+                        ) =>
+                          setUsuario({
+                            ...usuario,
+                            endereco: {
+                              ...usuario.endereco,
+                              bairro:
+                                text,
+                            },
+                          })
+                        }
                       />
                     </View>
                   </View>
 
                   <View style={styles.row}>
-                    <View style={styles.field}>
-                      <Text style={styles.label}>
+                    <View
+                      style={styles.field}
+                    >
+                      <Text
+                        style={
+                          styles.label
+                        }
+                      >
                         Cidade
                       </Text>
 
                       <TextInput
-                        style={styles.input}
-                        value={cidade}
-                        onChangeText={setCidade}
+                        style={
+                          styles.input
+                        }
+                        value={
+                          usuario.endereco
+                            .cidade
+                        }
+                        onChangeText={(
+                          text
+                        ) =>
+                          setUsuario({
+                            ...usuario,
+                            endereco: {
+                              ...usuario.endereco,
+                              cidade:
+                                text,
+                            },
+                          })
+                        }
                       />
                     </View>
 
-                    <View style={styles.field}>
-                      <Text style={styles.label}>
+                    <View
+                      style={styles.field}
+                    >
+                      <Text
+                        style={
+                          styles.label
+                        }
+                      >
                         UF
                       </Text>
 
                       <TextInput
-                        style={styles.input}
-                        value={uf}
-                        onChangeText={setUf}
+                        style={
+                          styles.input
+                        }
+                        value={
+                          usuario.endereco
+                            .uf
+                        }
+                        maxLength={2}
+                        onChangeText={(
+                          text
+                        ) =>
+                          setUsuario({
+                            ...usuario,
+                            endereco: {
+                              ...usuario.endereco,
+                              uf: text.toUpperCase(),
+                            },
+                          })
+                        }
                       />
                     </View>
                   </View>
@@ -328,132 +1066,291 @@ const MeuPerfil = () => {
 
               {modal === 'email' && (
                 <>
-                  <Text style={styles.title}>
+                  <Text
+                    style={styles.modalTitle}
+                  >
                     Alterar e-mail
                   </Text>
 
-                  <Text style={styles.subtitle}>
-                    Informe seu novo endereço de
+                  <Text
+                    style={styles.subtitle}
+                  >
+                    Informe seu novo
                     e-mail.
                   </Text>
 
-                  <View style={styles.fieldFull}>
-                    <Text style={styles.label}>
+                  <View
+                    style={styles.fieldFull}
+                  >
+                    <Text
+                      style={styles.label}
+                    >
                       Novo e-mail
                     </Text>
 
                     <TextInput
                       style={styles.input}
-                      value={email}
-                      onChangeText={setEmail}
+                      keyboardType="email-address"
+                      autoCapitalize="none"
+                      value={usuario.email}
+                      onChangeText={(
+                        text
+                      ) =>
+                        setUsuario({
+                          ...usuario,
+                          email: text,
+                        })
+                      }
                     />
-
-                    <Text style={styles.aviso}>
-                      Será necessário confirmar no
-                      novo e-mail.
-                    </Text>
                   </View>
                 </>
               )}
 
               {modal === 'senha' && (
                 <>
-                  <Text style={styles.title}>
+                  <Text
+                    style={styles.modalTitle}
+                  >
                     Alterar senha
                   </Text>
 
-                  <Text style={styles.subtitle}>
-                    Atualize sua senha de acesso.
+                  <Text
+                    style={styles.subtitle}
+                  >
+                    Atualize sua senha.
                   </Text>
 
-                  <View style={styles.fieldFull}>
-                    <Text style={styles.label}>
+                  <View
+                    style={styles.fieldFull}
+                  >
+                    <Text
+                      style={styles.label}
+                    >
                       Senha atual
                     </Text>
 
-                    <TextInput
-                      style={styles.input}
-                      secureTextEntry
-                      value={senhaAtual}
-                      onChangeText={setSenhaAtual}
-                    />
+                    <View
+                      style={
+                        styles.inputContainer
+                      }
+                    >
+                      <TextInput
+                        style={
+                          styles.inputSenha
+                        }
+                        secureTextEntry={
+                          !mostrarSenhaAtual
+                        }
+                        value={senhaAtual}
+                        onChangeText={
+                          setSenhaAtual
+                        }
+                      />
+
+                      <TouchableOpacity
+                        onPress={() =>
+                          setMostrarSenhaAtual(
+                            !mostrarSenhaAtual
+                          )
+                        }
+                      >
+                        <Ionicons
+                          name={
+                            mostrarSenhaAtual
+                              ? 'eye-off-outline'
+                              : 'eye-outline'
+                          }
+                          size={22}
+                          color="#64748B"
+                        />
+                      </TouchableOpacity>
+                    </View>
                   </View>
 
-                  <View style={styles.fieldFull}>
-                    <Text style={styles.label}>
+                  <View
+                    style={styles.fieldFull}
+                  >
+                    <Text
+                      style={styles.label}
+                    >
                       Nova senha
                     </Text>
 
-                    <TextInput
-                      style={styles.input}
-                      secureTextEntry
-                      value={novaSenha}
-                      onChangeText={setNovaSenha}
-                    />
+                    <View
+                      style={
+                        styles.inputContainer
+                      }
+                    >
+                      <TextInput
+                        style={
+                          styles.inputSenha
+                        }
+                        secureTextEntry={
+                          !mostrarNovaSenha
+                        }
+                        value={novaSenha}
+                        onChangeText={
+                          setNovaSenha
+                        }
+                      />
+
+                      <TouchableOpacity
+                        onPress={() =>
+                          setMostrarNovaSenha(
+                            !mostrarNovaSenha
+                          )
+                        }
+                      >
+                        <Ionicons
+                          name={
+                            mostrarNovaSenha
+                              ? 'eye-off-outline'
+                              : 'eye-outline'
+                          }
+                          size={22}
+                          color="#64748B"
+                        />
+                      </TouchableOpacity>
+                    </View>
+                  </View>
+
+                  <View
+                    style={styles.fieldFull}
+                  >
+                    <Text
+                      style={styles.label}
+                    >
+                      Confirmar nova
+                      senha
+                    </Text>
+
+                    <View
+                      style={
+                        styles.inputContainer
+                      }
+                    >
+                      <TextInput
+                        style={
+                          styles.inputSenha
+                        }
+                        secureTextEntry={
+                          !mostrarConfirmarSenha
+                        }
+                        value={
+                          confirmarNovaSenha
+                        }
+                        onChangeText={
+                          setConfirmarNovaSenha
+                        }
+                      />
+
+                      <TouchableOpacity
+                        onPress={() =>
+                          setMostrarConfirmarSenha(
+                            !mostrarConfirmarSenha
+                          )
+                        }
+                      >
+                        <Ionicons
+                          name={
+                            mostrarConfirmarSenha
+                              ? 'eye-off-outline'
+                              : 'eye-outline'
+                          }
+                          size={22}
+                          color="#64748B"
+                        />
+                      </TouchableOpacity>
+                    </View>
                   </View>
                 </>
               )}
 
               {modal === 'suporte' && (
                 <>
-                  <Text style={styles.title}>
+                  <Text
+                    style={styles.modalTitle}
+                  >
                     Fale conosco
                   </Text>
 
-                  <Text style={styles.subtitle}>
-                    Envie sua dúvida ou solicitação.
+                  <Text
+                    style={styles.subtitle}
+                  >
+                    Envie sua dúvida ou
+                    solicitação.
                   </Text>
 
-                  <View style={styles.fieldFull}>
-                    <Text style={styles.label}>
+                  <View
+                    style={styles.fieldFull}
+                  >
+                    <Text
+                      style={styles.label}
+                    >
                       Nome
                     </Text>
 
                     <TextInput
                       style={styles.input}
-                      value={nome}
-                      onChangeText={setNome}
+                      value={usuario.nome}
+                      editable={false}
                     />
                   </View>
 
-                  <View style={styles.fieldFull}>
-                    <Text style={styles.label}>
+                  <View
+                    style={styles.fieldFull}
+                  >
+                    <Text
+                      style={styles.label}
+                    >
                       E-mail
                     </Text>
 
                     <TextInput
                       style={styles.input}
-                      value={email}
-                      onChangeText={setEmail}
+                      value={usuario.email}
+                      editable={false}
                     />
                   </View>
 
-                  <View style={styles.fieldFull}>
-                    <Text style={styles.label}>
+                  <View
+                    style={styles.fieldFull}
+                  >
+                    <Text
+                      style={styles.label}
+                    >
                       Assunto
                     </Text>
 
                     <TextInput
                       style={styles.input}
                       value={assunto}
-                      onChangeText={setAssunto}
+                      onChangeText={
+                        setAssunto
+                      }
                     />
                   </View>
 
-                  <View style={styles.fieldFull}>
-                    <Text style={styles.label}>
+                  <View
+                    style={styles.fieldFull}
+                  >
+                    <Text
+                      style={styles.label}
+                    >
                       Mensagem
                     </Text>
 
                     <TextInput
                       style={[
                         styles.input,
-                        { height: 110 },
+                        styles.textarea,
                       ]}
                       multiline
                       textAlignVertical="top"
                       value={mensagem}
-                      onChangeText={setMensagem}
+                      onChangeText={
+                        setMensagem
+                      }
                     />
                   </View>
                 </>
@@ -463,58 +1360,106 @@ const MeuPerfil = () => {
                 <>
                   <Text
                     style={[
-                      styles.title,
-                      { color: '#DC2626' },
-                    ]}>
+                      styles.modalTitle,
+                      {
+                        color: '#DC2626',
+                      },
+                    ]}
+                  >
                     Excluir conta
                   </Text>
 
-                  <Text style={styles.subtitle}>
-                    Essa ação é permanente e não
-                    poderá ser desfeita.
+                  <Text
+                    style={styles.subtitle}
+                  >
+                    Essa ação não poderá
+                    ser desfeita.
                   </Text>
 
-                  <View style={styles.fieldFull}>
-                    <Text style={styles.label}>
+                  <View
+                    style={styles.fieldFull}
+                  >
+                    <Text
+                      style={styles.label}
+                    >
                       Confirme sua senha
                     </Text>
 
-                    <TextInput
-                      style={styles.input}
-                      secureTextEntry
-                      value={senhaExclusao}
-                      onChangeText={
-                        setSenhaExclusao
+                    <View
+                      style={
+                        styles.inputContainer
                       }
-                    />
+                    >
+                      <TextInput
+                        style={
+                          styles.inputSenha
+                        }
+                        secureTextEntry={
+                          !mostrarSenhaExclusao
+                        }
+                        value={
+                          senhaExclusao
+                        }
+                        onChangeText={
+                          setSenhaExclusao
+                        }
+                      />
+
+                      <TouchableOpacity
+                        onPress={() =>
+                          setMostrarSenhaExclusao(
+                            !mostrarSenhaExclusao
+                          )
+                        }
+                      >
+                        <Ionicons
+                          name={
+                            mostrarSenhaExclusao
+                              ? 'eye-off-outline'
+                              : 'eye-outline'
+                          }
+                          size={22}
+                          color="#64748B"
+                        />
+                      </TouchableOpacity>
+                    </View>
                   </View>
                 </>
               )}
 
               <View style={styles.modalBtns}>
                 <TouchableOpacity
-                  activeOpacity={0.8}
-                  style={styles.botaoCancelar}
-                  onPress={() => setModal(null)}>
-                  <Text style={styles.textoCancelar}>
+                  style={
+                    styles.botaoCancelar
+                  }
+                  onPress={() =>
+                    setModal(null)
+                  }
+                >
+                  <Text
+                    style={
+                      styles.textoCancelar
+                    }
+                  >
                     Cancelar
                   </Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity
-                  activeOpacity={0.8}
                   style={
                     modal === 'excluir'
                       ? styles.botaoExcluir
                       : styles.botaoSalvar
                   }
-                  onPress={salvar}>
+                  onPress={salvar}
+                >
                   <Text
                     style={
                       modal === 'excluir'
                         ? styles.textoExcluir
                         : styles.textoSalvar
-                    }>
+                    }
+                  >
                     {modal === 'excluir'
                       ? 'Excluir'
                       : 'Salvar'}
@@ -523,7 +1468,7 @@ const MeuPerfil = () => {
               </View>
             </View>
           </ScrollView>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
     </View>
   );
@@ -533,29 +1478,68 @@ export default MeuPerfil;
 
 const styles = StyleSheet.create({
   container: {
-    padding: 15,
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+  },
+
+  fixedHeader: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    zIndex: 999,
+    backgroundColor: '#FFFFFF',
+  },
+
+  headerContent: {
+    paddingHorizontal: 24,
+    paddingTop: 42,
+    paddingBottom: 12,
+    backgroundColor: '#FFFFFF',
+  },
+
+  titleContainer: {
+    width: '100%',
+    backgroundColor: '#00A2AD',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 10,
+  },
+
+  title: {
+    color: '#FFFFFF',
+    fontSize: 22,
+    fontWeight: 'bold',
+  },
+
+  content: {
+    paddingTop: 220,
+    paddingHorizontal: 24,
+    paddingBottom: 60,
   },
 
   perfilBox: {
     alignItems: 'center',
-    marginBottom: 20,
+    marginBottom: 24,
   },
 
   nome: {
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: 'bold',
-    marginTop: 10,
+    marginTop: 12,
     color: '#000',
   },
 
   info: {
-    fontSize: 13,
+    fontSize: 14,
     color: '#444',
+    marginTop: 2,
   },
 
   infoSecundaria: {
-    fontSize: 12,
+    fontSize: 13,
     color: '#777',
+    marginTop: 4,
   },
 
   editIcon: {
@@ -563,14 +1547,19 @@ const styles = StyleSheet.create({
     bottom: 0,
     right: 0,
     backgroundColor: '#093A6B',
-    borderRadius: 10,
-    padding: 4,
+    borderRadius: 12,
+    padding: 5,
+  },
+
+  editText: {
+    color: '#fff',
+    fontSize: 10,
   },
 
   avaliacaodata: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    marginBottom: 20,
+    marginBottom: 24,
   },
 
   avaliacaodataItem: {
@@ -585,15 +1574,15 @@ const styles = StyleSheet.create({
   avaliacaodataLabel: {
     fontSize: 12,
     color: '#777',
+    marginTop: 2,
   },
 
   logout: {
-    position: 'absolute',
-    bottom: 20,
+    marginTop: 30,
     alignSelf: 'center',
     backgroundColor: '#093A6B',
-    paddingVertical: 8,
-    paddingHorizontal: 14,
+    paddingVertical: 12,
+    paddingHorizontal: 18,
     borderRadius: 30,
     flexDirection: 'row',
     alignItems: 'center',
@@ -601,7 +1590,7 @@ const styles = StyleSheet.create({
 
   logoutText: {
     color: '#fff',
-    fontSize: 17,
+    fontSize: 15,
     fontWeight: 'bold',
     marginLeft: 6,
   },
@@ -609,23 +1598,26 @@ const styles = StyleSheet.create({
   overlay: {
     flex: 1,
     backgroundColor: 'rgba(15,23,42,0.45)',
+  },
+
+  modalScroll: {
+    flexGrow: 1,
     justifyContent: 'center',
-    paddingHorizontal: 18,
+    padding: 18,
   },
 
   modal: {
-    width: '100%',
     backgroundColor: '#fff',
     borderRadius: 24,
     padding: 22,
-    alignSelf: 'center',
   },
 
-  title: {
+  modalTitle: {
     fontSize: 22,
+    textAlign: 'center',
     fontWeight: 'bold',
-    color: '#1D1D1D',
-    marginBottom: 6,
+    color: '#00A2AD',
+    marginBottom: 8,
   },
 
   subtitle: {
@@ -633,6 +1625,7 @@ const styles = StyleSheet.create({
     color: '#64748B',
     lineHeight: 21,
     marginBottom: 20,
+    textAlign: 'center',
   },
 
   row: {
@@ -667,10 +1660,25 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
 
-  aviso: {
-    fontSize: 12,
-    color: '#64748B',
-    marginTop: 8,
+  inputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#F8FAFC',
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#DCE5F0',
+    paddingHorizontal: 14,
+  },
+
+  inputSenha: {
+    flex: 1,
+    minHeight: 52,
+    color: '#1E293B',
+    fontSize: 14,
+  },
+
+  textarea: {
+    height: 120,
   },
 
   modalBtns: {

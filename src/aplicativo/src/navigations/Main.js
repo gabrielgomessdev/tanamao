@@ -3,8 +3,16 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import MenuInferior from '../components/Menu';
 import Login from '../pages/Login';
+import RecuperarSenha from '../pages/RecuperarSenha';
 import CadastroCliente from '../pages/clientes/CadastroCliente';
 import CadastroServicoProduto from '../pages/prestadores/CadastroServicoProduto';
+import SelecionarTipoCadastro from '../pages/prestadores/SelecionarTipoCadastro';
+import CadastroServico from '../pages/prestadores/CadastroServico';
+import CadastroProduto from '../pages/prestadores/CadastroProduto';
+import EditarServico from '../pages/prestadores/EditarServico';
+import EditarProduto from '../pages/prestadores/EditarProduto';
+import SelecionarServico from '../pages/prestadores/SelecionarServico';
+import SelecionarProduto from '../pages/prestadores/SelecionarProduto';
 import FinanceiroHome from '../pages/prestadores/financeiro/FinanceiroHome';
 import NovaMovimentacao from '../pages/prestadores/financeiro/NovaMovimentacao';
 import Gerenciamento from '../pages/prestadores/Gerenciamento';
@@ -16,8 +24,14 @@ import MeuPerfil from '../pages/MeuPerfil';
 import Registro from '../pages/registro';
 import CadastroPrestador from '../pages/prestadores/CadastroPrestador';
 import ConfirmacaoCadastroPrestador from '../pages/prestadores/ConfirmacaoCadastroPrestador';
+import ConfirmacaoCadastroCliente from '../pages/clientes/ConfirmacaoCadastroCliente';
 import DashboardFinanceiro from '../pages/prestadores/financeiro/DashboardFinanceiro';
 import HomePrestador from '../pages/prestadores/Home';
+import SolicitacaoServico from '../pages/clientes/SolicitacaoServico';
+import SolicitacaoProduto from '../pages/clientes/SolicitacaoProduto';
+import VitrinePrestador from '../pages/clientes/VitrinePrestador';
+import TodosServicos from '../pages/clientes/TodosServicos';
+import TodosProdutos from '../pages/clientes/TodosProdutos';
 
 const Stack = createNativeStackNavigator();
 
@@ -27,12 +41,17 @@ const Main = () => {
       initialRouteName="Login"
       screenOptions={{ headerShown: false }}>
       <Stack.Screen name="Login" component={Login} />
+      <Stack.Screen name="RecuperarSenha" component={RecuperarSenha} />
 
       <Stack.Screen name="CadastroCliente" component={CadastroCliente} />
       <Stack.Screen name="CadastroPrestador" component={CadastroPrestador} />
       <Stack.Screen
         name="ConfirmacaoCadastroPrestador"
         component={ConfirmacaoCadastroPrestador}
+      />
+      <Stack.Screen
+        name="ConfirmacaoCadastroCliente"
+        component={ConfirmacaoCadastroCliente}
       />
       <Stack.Screen name="Registro" component={Registro} />
 
@@ -45,6 +64,34 @@ const Main = () => {
       <Stack.Screen
         name="CadastroServicoProduto"
         component={CadastroServicoProduto}
+      />
+      <Stack.Screen
+        name="SelecionarTipoCadastro"
+        component={SelecionarTipoCadastro}
+      />
+      <Stack.Screen
+        name="CadastroServico"
+        component={CadastroServico}
+      />
+      <Stack.Screen
+        name="CadastroProduto"
+        component={CadastroProduto}
+      />
+      <Stack.Screen
+        name="EditarServico"
+        component={EditarServico}
+      />
+      <Stack.Screen
+        name="EditarProduto"
+        component={EditarProduto}
+      />
+      <Stack.Screen
+        name="SelecionarServico"
+        component={SelecionarServico}
+      />
+      <Stack.Screen
+        name="SelecionarProduto"
+        component={SelecionarProduto}
       />
 
       <Stack.Screen name="FinanceiroHome" component={FinanceiroHome} />
@@ -75,6 +122,26 @@ const Main = () => {
         component={DashboardFinanceiro}
       />
 
+      <Stack.Screen
+        name="SolicitacaoServico"
+        component={SolicitacaoServico}
+      />
+      <Stack.Screen
+        name="SolicitacaoProduto"
+        component={SolicitacaoProduto}
+      />
+      <Stack.Screen
+        name="VitrinePrestador"
+        component={VitrinePrestador}
+      />
+      <Stack.Screen
+        name="TodosServicos"
+        component={TodosServicos}
+      />
+      <Stack.Screen
+        name="TodosProdutos"
+        component={TodosProdutos}
+      />
     </Stack.Navigator>
   );
 };

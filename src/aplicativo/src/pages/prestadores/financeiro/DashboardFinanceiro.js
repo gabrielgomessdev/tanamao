@@ -8,6 +8,7 @@ import {
   StyleSheet,
   Dimensions,
   TouchableOpacity,
+  Modal,
 } from "react-native";
 
 import { LineChart, BarChart } from "react-native-chart-kit";
@@ -23,8 +24,10 @@ import {
   formatarNumeroMoeda,
   MESES_COMPLETOS,
   MESES_CURTOS,
+  obterCategorias,
   obterAnosDisponiveis,
   ordenarPorData,
+  TIPOS,
 } from "./utilsFinanceiro";
 
 const screenWidth = Dimensions.get("window").width;
@@ -41,8 +44,15 @@ export default function DashboardFinanceiro({ route, navigation }) {
   const [anoSelecionado, setAnoSelecionado] = useState(
     params.anoSelecionado || new Date().getFullYear()
   );
-  const [mostrarMeses, setMostrarMeses] = useState(false);
-  const [mostrarAnos, setMostrarAnos] = useState(false);
+  const [periodoModo, setPeriodoModo] = useState(
+    params.mesSelecionado === null ? "ano" : "mes"
+  );
+  const [mesInicio, setMesInicio] = useState(0);
+  const [mesFim, setMesFim] = useState(11);
+  const [filtroTipo, setFiltroTipo] = useState("todos");
+  const [filtroStatus, setFiltroStatus] = useState("todos");
+  const [filtroCategoria, setFiltroCategoria] = useState("todas");
+  const [modalFiltros, setModalFiltros] = useState(false);
 
   async function carregarDados() {
     const dados = await buscarMovimentacoes();
@@ -71,13 +81,72 @@ export default function DashboardFinanceiro({ route, navigation }) {
     [movimentacoes]
   );
 
+  const categoriasDisponiveis = useMemo(
+    () => obterCategorias(movimentacoes),
+    [movimentacoes]
+  );
+
   const movimentacoesFiltradas = useMemo(
-    () =>
-      filtrarMovimentacoes(movimentacoes, {
+    () => {
+      const anoFiltro = periodoModo === "todos" ? null : anoSelecionado;
+      const mesFiltro = periodoModo === "mes" ? mesSelecionado : null;
+
+      const filtradas = filtrarMovimentacoes(movimentacoes, {
+        ano: anoFiltro,
+        mes: mesFiltro,
+        tipo: filtroTipo,
+        status: filtroStatus,
+        categoria: filtroCategoria,
+      });
+
+      return periodoModo === "intervalo"
+        ? filtrarPorIntervaloMeses(filtradas, mesInicio, mesFim)
+        : filtradas;
+    },
+    [
+      movimentacoes,
+      anoSelecionado,
+      mesSelecionado,
+      mesInicio,
+      mesFim,
+      periodoModo,
+      filtroTipo,
+      filtroStatus,
+      filtroCategoria,
+    ]
+  );
+
+  const movimentacoesDoAnoFiltradas = useMemo(
+    () => {
+      const filtradas = filtrarMovimentacoes(movimentacoes, {
         ano: anoSelecionado,
-        mes: mesSelecionado,
-      }),
-    [movimentacoes, anoSelecionado, mesSelecionado]
+        mes: null,
+        tipo: filtroTipo,
+        status: filtroStatus,
+        categoria: filtroCategoria,
+      });
+
+      if (periodoModo === "mes") {
+        return filtrarPorIntervaloMeses(filtradas, mesSelecionado, mesSelecionado);
+      }
+
+      if (periodoModo === "intervalo") {
+        return filtrarPorIntervaloMeses(filtradas, mesInicio, mesFim);
+      }
+
+      return filtradas;
+    },
+    [
+      movimentacoes,
+      anoSelecionado,
+      mesSelecionado,
+      mesInicio,
+      mesFim,
+      periodoModo,
+      filtroTipo,
+      filtroStatus,
+      filtroCategoria,
+    ]
   );
 
   const resumo = useMemo(
@@ -86,8 +155,13 @@ export default function DashboardFinanceiro({ route, navigation }) {
   );
 
   const fluxoMensal = useMemo(
-    () => calcularFluxoMensal(movimentacoes, anoSelecionado),
-    [movimentacoes, anoSelecionado]
+    () => calcularFluxoMensal(movimentacoesDoAnoFiltradas, anoSelecionado),
+    [movimentacoesDoAnoFiltradas, anoSelecionado]
+  );
+
+  const mesesGrafico = useMemo(
+    () => obterIndicesMesesDoPeriodo(periodoModo, mesSelecionado, mesInicio, mesFim),
+    [periodoModo, mesSelecionado, mesInicio, mesFim]
   );
 
   const categorias = useMemo(
@@ -104,15 +178,15 @@ export default function DashboardFinanceiro({ route, navigation }) {
     resumo.recebido > 0 ? (resumo.realizado / resumo.recebido) * 100 : 0;
 
   const dadosLinha = {
-    labels: MESES_CURTOS,
+    labels: mesesGrafico.map((mes) => MESES_CURTOS[mes]),
     datasets: [
       {
-        data: fluxoMensal.receitas,
+        data: mesesGrafico.map((mes) => fluxoMensal.receitas[mes]),
         color: (opacity = 1) => `rgba(22, 163, 74, ${opacity})`,
         strokeWidth: 3,
       },
       {
-        data: fluxoMensal.despesas,
+        data: mesesGrafico.map((mes) => fluxoMensal.despesas[mes]),
         color: (opacity = 1) => `rgba(220, 38, 38, ${opacity})`,
         strokeWidth: 3,
       },
@@ -158,10 +232,40 @@ export default function DashboardFinanceiro({ route, navigation }) {
     });
   }
 
+  const [mesInicialPeriodo, mesFinalPeriodo] = normalizarIntervaloMeses(
+    mesInicio,
+    mesFim
+  );
+
   const periodoLabel =
-    mesSelecionado === null
-      ? String(anoSelecionado)
+    periodoModo === "todos"
+      ? "Todos os periodos"
+      : periodoModo === "ano"
+      ? `Ano inteiro de ${anoSelecionado}`
+      : periodoModo === "intervalo"
+      ? `${MESES_COMPLETOS[mesInicialPeriodo]} a ${MESES_COMPLETOS[mesFinalPeriodo]} ${anoSelecionado}`
       : `${MESES_COMPLETOS[mesSelecionado]} ${anoSelecionado}`;
+
+  const filtrosAtivos = [
+    periodoModo !== "ano" ? periodoLabel : null,
+    filtroTipo !== "todos"
+      ? filtroTipo === TIPOS.RECEBER
+        ? "Receber"
+        : "Pagar"
+      : null,
+    filtroStatus !== "todos" ? statusLabel(filtroStatus) : null,
+    filtroCategoria !== "todas" ? filtroCategoria : null,
+  ].filter(Boolean);
+
+  function limparFiltrosDashboard() {
+    setPeriodoModo("ano");
+    setMesSelecionado(null);
+    setMesInicio(0);
+    setMesFim(11);
+    setFiltroTipo("todos");
+    setFiltroStatus("todos");
+    setFiltroCategoria("todas");
+  }
 
   return (
     <View style={styles.container}>
@@ -184,70 +288,271 @@ export default function DashboardFinanceiro({ route, navigation }) {
           <Text style={styles.welcomeSub}>Periodo: {periodoLabel}</Text>
         </View>
 
-        <View style={styles.filtrosContainer}>
-          <View style={styles.dropdownWrapper}>
-            <TouchableOpacity
-              style={styles.dropdownButton}
-              onPress={() => {
-                setMostrarMeses(!mostrarMeses);
-                setMostrarAnos(false);
-              }}
-            >
-              <Text style={styles.dropdownText}>
-                {meses.find((m) => m.value === mesSelecionado)?.label}
+        <View style={styles.filtrosCard}>
+          <View style={styles.filtrosHeader}>
+            <View>
+              <Text style={styles.filtrosTitulo}>Filtros</Text>
+              <Text style={styles.filtrosSubtitulo}>
+                {movimentacoesFiltradas.length} movimento
+                {movimentacoesFiltradas.length !== 1 ? "s" : ""} no recorte
               </Text>
+            </View>
 
-              <Ionicons name="chevron-down" size={18} color="#334155" />
-            </TouchableOpacity>
-
-            {mostrarMeses && (
-              <View style={styles.dropdownList}>
-                {meses.map((mes) => (
-                  <TouchableOpacity
-                    key={mes.label}
-                    style={styles.dropdownItem}
-                    onPress={() => {
-                      setMesSelecionado(mes.value);
-                      setMostrarMeses(false);
-                    }}
-                  >
-                    <Text>{mes.label}</Text>
-                  </TouchableOpacity>
-                ))}
-              </View>
-            )}
-          </View>
-
-          <View style={styles.dropdownWrapper}>
             <TouchableOpacity
-              style={styles.dropdownButton}
-              onPress={() => {
-                setMostrarAnos(!mostrarAnos);
-                setMostrarMeses(false);
-              }}
+              activeOpacity={0.8}
+              style={styles.abrirFiltrosBotao}
+              onPress={() => setModalFiltros(true)}
             >
-              <Text style={styles.dropdownText}>{anoSelecionado}</Text>
-              <Ionicons name="chevron-down" size={18} color="#334155" />
+              <Ionicons name="options-outline" size={17} color="#FFFFFF" />
+              <Text style={styles.abrirFiltrosTexto}>Avancados</Text>
+              {filtrosAtivos.length > 0 && (
+                <View style={styles.filtroBadge}>
+                  <Text style={styles.filtroBadgeTexto}>
+                    {filtrosAtivos.length}
+                  </Text>
+                </View>
+              )}
             </TouchableOpacity>
-
-            {mostrarAnos && (
-              <View style={styles.dropdownList}>
-                {anos.map((ano) => (
-                  <TouchableOpacity
-                    key={ano}
-                    style={styles.dropdownItem}
-                    onPress={() => {
-                      setAnoSelecionado(ano);
-                      setMostrarAnos(false);
-                    }}
-                  >
-                    <Text>{ano}</Text>
-                  </TouchableOpacity>
-                ))}
-              </View>
-            )}
           </View>
+
+          <View style={styles.periodoResumo}>
+            <Ionicons name="calendar-outline" size={17} color="#1976D2" />
+            <Text style={styles.periodoResumoTexto}>{periodoLabel}</Text>
+          </View>
+
+          {filtrosAtivos.length > 0 && (
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.filtrosAtivosLinha}
+            >
+              {filtrosAtivos.map((filtro) => (
+                <View key={filtro} style={styles.filtroAtivoResumo}>
+                  <Text style={styles.filtroAtivoResumoTexto}>{filtro}</Text>
+                </View>
+              ))}
+
+              <TouchableOpacity
+                activeOpacity={0.8}
+                style={styles.filtroResumoLimpar}
+                onPress={limparFiltrosDashboard}
+              >
+                <Ionicons name="close" size={14} color="#1976D2" />
+                <Text style={styles.filtroResumoLimparTexto}>Limpar</Text>
+              </TouchableOpacity>
+            </ScrollView>
+          )}
         </View>
+
+        <Modal visible={modalFiltros} transparent animationType="fade">
+          <View style={styles.modalOverlay}>
+            <View style={styles.filtrosModal}>
+              <View style={styles.modalHeader}>
+                <View>
+                  <Text style={styles.modalTitulo}>Filtros avancados</Text>
+                  <Text style={styles.modalSubtitulo}>{periodoLabel}</Text>
+                </View>
+
+                <TouchableOpacity
+                  style={styles.modalClose}
+                  onPress={() => setModalFiltros(false)}
+                >
+                  <Ionicons name="close" size={20} color="#64748B" />
+                </TouchableOpacity>
+              </View>
+
+              <ScrollView showsVerticalScrollIndicator={false}>
+                <FiltroSecao titulo="Periodo">
+                  <View style={styles.opcoesGrid}>
+                    <FiltroDashboard
+                      titulo="Mes"
+                      ativo={periodoModo === "mes"}
+                      onPress={() => {
+                        setPeriodoModo("mes");
+                        setMesSelecionado(mesSelecionado ?? new Date().getMonth());
+                      }}
+                    />
+                    <FiltroDashboard
+                      titulo="Intervalo"
+                      ativo={periodoModo === "intervalo"}
+                      onPress={() => setPeriodoModo("intervalo")}
+                    />
+                    <FiltroDashboard
+                      titulo="Ano inteiro"
+                      ativo={periodoModo === "ano"}
+                      onPress={() => {
+                        setPeriodoModo("ano");
+                        setMesSelecionado(null);
+                      }}
+                    />
+                  </View>
+                </FiltroSecao>
+
+                {periodoModo === "mes" && (
+                  <FiltroSecao titulo="Mes">
+                    <ScrollView
+                      horizontal
+                      showsHorizontalScrollIndicator={false}
+                      contentContainerStyle={styles.opcoesLinha}
+                    >
+                      {MESES_COMPLETOS.map((mes, index) => (
+                        <FiltroDashboard
+                          key={mes}
+                          titulo={mes}
+                          ativo={mesSelecionado === index}
+                          onPress={() => setMesSelecionado(index)}
+                        />
+                      ))}
+                    </ScrollView>
+                  </FiltroSecao>
+                )}
+
+                {periodoModo === "intervalo" && (
+                  <>
+                    <FiltroSecao titulo="De">
+                      <ScrollView
+                        horizontal
+                        showsHorizontalScrollIndicator={false}
+                        contentContainerStyle={styles.opcoesLinha}
+                      >
+                        {MESES_COMPLETOS.map((mes, index) => (
+                          <FiltroDashboard
+                            key={mes}
+                            titulo={mes}
+                            ativo={mesInicio === index}
+                            onPress={() => setMesInicio(index)}
+                          />
+                        ))}
+                      </ScrollView>
+                    </FiltroSecao>
+
+                    <FiltroSecao titulo="Ate">
+                      <ScrollView
+                        horizontal
+                        showsHorizontalScrollIndicator={false}
+                        contentContainerStyle={styles.opcoesLinha}
+                      >
+                        {MESES_COMPLETOS.map((mes, index) => (
+                          <FiltroDashboard
+                            key={mes}
+                            titulo={mes}
+                            ativo={mesFim === index}
+                            onPress={() => setMesFim(index)}
+                          />
+                        ))}
+                      </ScrollView>
+                    </FiltroSecao>
+                  </>
+                )}
+
+                <FiltroSecao titulo="Ano">
+                  <ScrollView
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    contentContainerStyle={styles.opcoesLinha}
+                  >
+                    {anos.map((ano) => (
+                      <FiltroDashboard
+                        key={ano}
+                        titulo={String(ano)}
+                        ativo={anoSelecionado === ano}
+                        onPress={() => setAnoSelecionado(ano)}
+                      />
+                    ))}
+                  </ScrollView>
+                </FiltroSecao>
+
+                <FiltroSecao titulo="Tipo">
+                  <View style={styles.opcoesGrid}>
+                    <FiltroDashboard
+                      titulo="Todos"
+                      ativo={filtroTipo === "todos"}
+                      onPress={() => setFiltroTipo("todos")}
+                    />
+                    <FiltroDashboard
+                      titulo="Receber"
+                      ativo={filtroTipo === TIPOS.RECEBER}
+                      onPress={() => setFiltroTipo(TIPOS.RECEBER)}
+                    />
+                    <FiltroDashboard
+                      titulo="Pagar"
+                      ativo={filtroTipo === TIPOS.PAGAR}
+                      onPress={() => setFiltroTipo(TIPOS.PAGAR)}
+                    />
+                  </View>
+                </FiltroSecao>
+
+                <FiltroSecao titulo="Status">
+                  <View style={styles.opcoesGrid}>
+                    <FiltroDashboard
+                      titulo="Todos"
+                      ativo={filtroStatus === "todos"}
+                      onPress={() => setFiltroStatus("todos")}
+                    />
+                    <FiltroDashboard
+                      titulo="Pendentes"
+                      ativo={filtroStatus === "pendente"}
+                      onPress={() => setFiltroStatus("pendente")}
+                    />
+                    <FiltroDashboard
+                      titulo="Concluidas"
+                      ativo={filtroStatus === "concluido"}
+                      onPress={() => setFiltroStatus("concluido")}
+                    />
+                    <FiltroDashboard
+                      titulo="Vencidas"
+                      ativo={filtroStatus === "vencido"}
+                      onPress={() => setFiltroStatus("vencido")}
+                    />
+                  </View>
+                </FiltroSecao>
+
+                {categoriasDisponiveis.length > 0 && (
+                  <FiltroSecao titulo="Categoria">
+                    <ScrollView
+                      horizontal
+                      showsHorizontalScrollIndicator={false}
+                      contentContainerStyle={styles.opcoesLinha}
+                    >
+                      <FiltroDashboard
+                        titulo="Todas"
+                        ativo={filtroCategoria === "todas"}
+                        onPress={() => setFiltroCategoria("todas")}
+                      />
+
+                      {categoriasDisponiveis.map((categoria) => (
+                        <FiltroDashboard
+                          key={categoria}
+                          titulo={categoria}
+                          ativo={filtroCategoria === categoria}
+                          onPress={() => setFiltroCategoria(categoria)}
+                        />
+                      ))}
+                    </ScrollView>
+                  </FiltroSecao>
+                )}
+              </ScrollView>
+
+              <View style={styles.modalActions}>
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  style={styles.modalLimpar}
+                  onPress={limparFiltrosDashboard}
+                >
+                  <Text style={styles.modalLimparTexto}>Limpar</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  style={styles.modalAplicar}
+                  onPress={() => setModalFiltros(false)}
+                >
+                  <Text style={styles.modalAplicarTexto}>Aplicar filtros</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+        </Modal>
 
         {movimentacoesFiltradas.length === 0 && (
           <View style={styles.emptyContainer}>
@@ -437,6 +742,75 @@ function Indicador({ titulo, valor, icon, cor, estilo }) {
   );
 }
 
+function statusLabel(status) {
+  const labels = {
+    pendente: "Pendentes",
+    concluido: "Concluidas",
+    vencido: "Vencidas",
+  };
+
+  return labels[status] || status;
+}
+
+function normalizarIntervaloMeses(mesInicio, mesFim) {
+  return [Math.min(mesInicio, mesFim), Math.max(mesInicio, mesFim)];
+}
+
+function filtrarPorIntervaloMeses(movimentacoes, mesInicio, mesFim) {
+  const [inicio, fim] = normalizarIntervaloMeses(mesInicio, mesFim);
+
+  return movimentacoes.filter((item) => {
+    const data = new Date(item.vencimento);
+    if (Number.isNaN(data.getTime())) return false;
+
+    const mes = data.getMonth();
+    return mes >= inicio && mes <= fim;
+  });
+}
+
+function obterIndicesMesesDoPeriodo(
+  periodoModo,
+  mesSelecionado,
+  mesInicio,
+  mesFim
+) {
+  if (periodoModo === "mes" && mesSelecionado !== null) {
+    return [mesSelecionado];
+  }
+
+  if (periodoModo === "intervalo") {
+    const [inicio, fim] = normalizarIntervaloMeses(mesInicio, mesFim);
+    return Array.from({ length: fim - inicio + 1 }, (_, index) => inicio + index);
+  }
+
+  return MESES_CURTOS.map((_, index) => index);
+}
+
+function FiltroSecao({ titulo, children }) {
+  return (
+    <View style={styles.filtroSecao}>
+      <Text style={styles.filtroSecaoTitulo}>{titulo}</Text>
+      {children}
+    </View>
+  );
+}
+
+function FiltroDashboard({ titulo, ativo, onPress }) {
+  return (
+    <TouchableOpacity
+      activeOpacity={0.8}
+      style={[styles.filtroChip, ativo && styles.filtroChipAtivo]}
+      onPress={onPress}
+    >
+      <Text
+        style={[styles.filtroChipTexto, ativo && styles.filtroChipTextoAtivo]}
+      >
+        {titulo}
+      </Text>
+    </TouchableOpacity>
+  );
+}
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -478,45 +852,302 @@ const styles = StyleSheet.create({
     color: "#64748B",
   },
 
-  filtrosContainer: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    paddingHorizontal: 16,
+  filtrosCard: {
+    backgroundColor: "#FFFFFF",
+    borderWidth: 1,
+    borderColor: "#DCE5F0",
+    borderRadius: 16,
+    marginHorizontal: 16,
     marginBottom: 20,
-    zIndex: 999,
+    paddingVertical: 16,
   },
 
-  dropdownWrapper: {
-    width: "48%",
-  },
-
-  dropdownButton: {
-    backgroundColor: "#FFFFFF",
-    borderRadius: 16,
+  filtrosHeader: {
     paddingHorizontal: 16,
-    paddingVertical: 14,
+    marginBottom: 14,
     flexDirection: "row",
-    justifyContent: "space-between",
     alignItems: "center",
-    elevation: 3,
+    justifyContent: "space-between",
+    gap: 12,
   },
 
-  dropdownText: {
-    color: "#334155",
-    fontWeight: "600",
+  filtrosTitulo: {
+    color: "#1D1D1D",
+    fontSize: 16,
+    fontWeight: "700",
   },
 
-  dropdownList: {
+  filtrosSubtitulo: {
+    color: "#64748B",
+    fontSize: 12,
+    marginTop: 2,
+  },
+
+  abrirFiltrosBotao: {
+    minHeight: 38,
+    paddingHorizontal: 12,
+    borderRadius: 12,
+    backgroundColor: "#1976D2",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
+  },
+
+  abrirFiltrosTexto: {
+    color: "#FFFFFF",
+    fontSize: 12,
+    fontWeight: "700",
+  },
+
+  filtroBadge: {
+    minWidth: 20,
+    height: 20,
+    borderRadius: 10,
     backgroundColor: "#FFFFFF",
-    borderRadius: 16,
-    marginTop: 8,
-    paddingVertical: 8,
-    elevation: 4,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 5,
   },
 
-  dropdownItem: {
-    paddingVertical: 12,
+  filtroBadgeTexto: {
+    color: "#1976D2",
+    fontSize: 11,
+    fontWeight: "800",
+  },
+
+  periodoResumo: {
+    marginHorizontal: 16,
+    minHeight: 38,
+    borderRadius: 12,
+    backgroundColor: "#F8FAFC",
+    borderWidth: 1,
+    borderColor: "#DCE5F0",
+    paddingHorizontal: 12,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+
+  periodoResumoTexto: {
+    color: "#1E293B",
+    fontSize: 13,
+    fontWeight: "700",
+  },
+
+  filtrosIcone: {
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    backgroundColor: "#EBF3FF",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  limparFiltros: {
+    height: 34,
+    paddingHorizontal: 12,
+    borderRadius: 10,
+    backgroundColor: "#EBF3FF",
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+  },
+
+  limparFiltrosTexto: {
+    color: "#1976D2",
+    fontSize: 12,
+    fontWeight: "700",
+  },
+
+  filtrosAtivosLinha: {
     paddingHorizontal: 16,
+    paddingTop: 12,
+    paddingBottom: 12,
+    gap: 8,
+  },
+
+  filtroAtivoResumo: {
+    height: 32,
+    borderRadius: 10,
+    backgroundColor: "#EAF2FF",
+    borderWidth: 1,
+    borderColor: "#CFE2FF",
+    paddingHorizontal: 10,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  filtroAtivoResumoTexto: {
+    color: "#1D4ED8",
+    fontSize: 12,
+    fontWeight: "700",
+  },
+
+  filtroResumoLimpar: {
+    height: 32,
+    borderRadius: 10,
+    backgroundColor: "#FFFFFF",
+    borderWidth: 1,
+    borderColor: "#DCE5F0",
+    paddingHorizontal: 10,
+    alignItems: "center",
+    justifyContent: "center",
+    flexDirection: "row",
+    gap: 4,
+  },
+
+  filtroResumoLimparTexto: {
+    color: "#1976D2",
+    fontSize: 12,
+    fontWeight: "700",
+  },
+
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: "rgba(15,23,42,0.45)",
+    justifyContent: "flex-end",
+  },
+
+  filtrosModal: {
+    maxHeight: "86%",
+    backgroundColor: "#FFFFFF",
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    paddingTop: 18,
+    paddingHorizontal: 18,
+    paddingBottom: 18,
+  },
+
+  modalHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 10,
+  },
+
+  modalTitulo: {
+    color: "#0F172A",
+    fontSize: 20,
+    fontWeight: "800",
+  },
+
+  modalSubtitulo: {
+    color: "#64748B",
+    fontSize: 12,
+    marginTop: 2,
+  },
+
+  modalClose: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    backgroundColor: "#F1F5F9",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  filtroSecao: {
+    borderTopWidth: 1,
+    borderTopColor: "#EEF2F7",
+    paddingTop: 14,
+    paddingBottom: 12,
+  },
+
+  filtroSecaoTitulo: {
+    color: "#1E293B",
+    fontSize: 14,
+    fontWeight: "800",
+    marginBottom: 10,
+  },
+
+  opcoesGrid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 8,
+  },
+
+  opcoesLinha: {
+    gap: 8,
+    paddingRight: 18,
+  },
+
+  modalActions: {
+    flexDirection: "row",
+    gap: 10,
+    paddingTop: 14,
+    borderTopWidth: 1,
+    borderTopColor: "#EEF2F7",
+  },
+
+  modalLimpar: {
+    flex: 1,
+    height: 50,
+    borderRadius: 14,
+    backgroundColor: "#F1F5F9",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  modalLimparTexto: {
+    color: "#475569",
+    fontSize: 14,
+    fontWeight: "800",
+  },
+
+  modalAplicar: {
+    flex: 1,
+    height: 50,
+    borderRadius: 14,
+    backgroundColor: "#1976D2",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  modalAplicarTexto: {
+    color: "#FFFFFF",
+    fontSize: 14,
+    fontWeight: "800",
+  },
+
+  filtroGrupoTitulo: {
+    color: "#475569",
+    fontSize: 12,
+    fontWeight: "700",
+    paddingHorizontal: 16,
+    marginBottom: 8,
+  },
+
+  filtrosLinha: {
+    paddingHorizontal: 16,
+    paddingBottom: 12,
+  },
+
+  filtroChip: {
+    height: 34,
+    paddingHorizontal: 14,
+    borderRadius: 10,
+    backgroundColor: "#ECEFF3",
+    borderWidth: 1,
+    borderColor: "#E2E8F0",
+    justifyContent: "center",
+    alignItems: "center",
+    marginRight: 8,
+  },
+
+  filtroChipAtivo: {
+    backgroundColor: "#0B1F3A",
+    borderColor: "#0B1F3A",
+  },
+
+  filtroChipTexto: {
+    color: "#475569",
+    fontSize: 12,
+    fontWeight: "700",
+  },
+
+  filtroChipTextoAtivo: {
+    color: "#FFFFFF",
   },
 
   emptyContainer: {

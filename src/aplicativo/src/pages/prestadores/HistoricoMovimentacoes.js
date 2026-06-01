@@ -19,9 +19,10 @@ import { Ionicons } from '@expo/vector-icons';
 
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
+import * as FileSystem from 'expo-file-system/legacy';
 
-import Header from '../../components/Header';
-import Titulo from '../../components/Titulo';
+
+import HomeHeader from '../../components/home/HomeHeader';
 import PesquisaFiltro from '../../components/PesquisaFiltro';
 
 const HistoricoMovimentacoes = () => {
@@ -54,7 +55,6 @@ const HistoricoMovimentacoes = () => {
   const aplicarFiltro = () => {
     let lista = [...movimentacoes];
 
-    // BUSCA
     if (filtro.busca) {
       lista = lista.filter((item) =>
         (
@@ -67,14 +67,13 @@ const HistoricoMovimentacoes = () => {
       );
     }
 
-    // TIPO
+
     if (filtro.tipo) {
       lista = lista.filter(
         (item) => item.tipo === filtro.tipo
       );
     }
 
-    // DATA
     if (filtro.data) {
       const dataFiltro =
         new Date(filtro.data)
@@ -85,7 +84,6 @@ const HistoricoMovimentacoes = () => {
       );
     }
 
-    // ORDENAÇÃO
     if (filtro.ordenacao === 'az') {
       lista.sort((a, b) =>
         (a.produto || '').localeCompare(
@@ -276,6 +274,45 @@ const HistoricoMovimentacoes = () => {
     }
   };
 
+  const exportarCSV = async () => {
+
+    const header =
+      'Tipo,Produto,Quantidade,Data,Local,Observacao\n';
+
+    const rows = listaFiltrada
+      .map(
+        (item) =>
+          `"${item.tipo}","${item.produto}",${item.quantidade},"${item.data}","${item.local}","${item.observacao || '-'}"`
+      )
+      .join('\n');
+
+    const csv = header + rows;
+
+    const fileUri =
+      FileSystem.documentDirectory +
+      'historico_movimentacoes.csv';
+
+    try {
+
+      await FileSystem.writeAsStringAsync(
+        fileUri,
+        csv
+      );
+
+      await Sharing.shareAsync(fileUri, {
+        mimeType: 'text/csv',
+        dialogTitle:
+          'Exportar histórico',
+        UTI:
+          'public.comma-separated-values-text',
+      });
+
+    } catch (error) {
+
+      console.log(error);
+    }
+  };
+
   const renderItem = ({ item }) => {
     const entrada =
       item.tipo?.toLowerCase() ===
@@ -365,10 +402,18 @@ const HistoricoMovimentacoes = () => {
   };
 
   return (
-    <View style={styles.screen}>
-      <Header mostrarVoltar />
+    <View style={styles.page}>
+      <View style={styles.fixedHeader}>
+        <View style={styles.headerContent}>
+          <HomeHeader />
+        </View>
 
-      <Titulo title="Histórico de movimentações" />
+        <View style={styles.titleContainer}>
+          <Text style={styles.title}>
+            Histórico de movimentações
+          </Text>
+        </View>
+      </View>
 
       <Text style={styles.subtitle}>
         Histórico de entradas e saídas
@@ -414,7 +459,11 @@ const HistoricoMovimentacoes = () => {
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={styles.menuItemContainer}>
+            style={styles.menuItemContainer}
+            onPress={() => {
+              setMenuAberto(false);
+              exportarCSV();
+            }}>
             <Ionicons
               name="grid-outline"
               size={18}
@@ -490,11 +539,52 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
   },
 
+  page: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+  },
+
+  fixedHeader: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    zIndex: 999,
+    backgroundColor: '#FFFFFF',
+  },
+
+  headerContent: {
+    paddingHorizontal: 24,
+    paddingTop: 42,
+    paddingBottom: 12,
+    backgroundColor: '#FFFFFF',
+  },
+
+  titleContainer: {
+    width: '100%',
+    backgroundColor: '#00A2AD',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 10,
+  },
+
+  title: {
+    color: '#FFFFFF',
+    fontSize: 22,
+    fontWeight: 'bold',
+  },
+
+  container: {
+    paddingTop: 200,
+    paddingHorizontal: 10,
+    paddingBottom: 30,
+  },
+
   subtitle: {
     fontSize: 15,
     textAlign: 'center',
     color: '#64748B',
-    paddingTop: 22,
+    paddingTop: 200,
     paddingBottom: 18,
     paddingHorizontal: 30,
     lineHeight: 22,

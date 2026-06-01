@@ -1,15 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, Modal, TouchableOpacity, TouchableWithoutFeedback, TextInput } from 'react-native';
-import { Button, Divider } from 'react-native-paper';
+import { Button, Divider, BottomNavigation} from 'react-native-paper';
 import { useRoute } from '@react-navigation/native';
 import { MaterialCommunityIcons, Ionicons } from '@expo/vector-icons';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 
 import Titulo from '../../components/Titulo';
+import HomeHeader from '../../components/home/HomeHeader';
 import Header from '../../components/Header';
 import Container from '../../components/Container';
 import Body from '../../components/Body';
+
+import BarraInteracao from '../../components/BarraInteracaoSolicitacoesPrest';
 
 import { AceitarSolicitacao, RecusarSolicitacao } from '../../services/solicitacoesRecebidas';
 
@@ -120,7 +123,7 @@ const DetalhesScreen = ({ navigation }) => {
           <div class="elemento"><span class="label">Tipo:</span> <span class="valor" style="text-transform: capitalize;">${item.tipo}</span></div>
         </div>
         <div class="col">
-          <div class="elemento"><span class="label">Recebimento:</span> <span class="valor">${item.data_solicitacao}</span></div>
+          <div class="elemento"><span class="label">Recebimento:</span> <span class="valor">${formatarDataSemHora(item.data_solicitacao)}</span></div>
           <div class="elemento"><span class="label">Status:</span> <span class="valor" style="text-transform: capitalize;">${item.status}</span></div>
         </div>
       </div>
@@ -147,7 +150,7 @@ const DetalhesScreen = ({ navigation }) => {
       <div class="row">
         <div class="col">
           <div class="elemento"><span class="label">Modalidade:</span> <span class="valor" style="text-transform: capitalize;">${item.modalidade}</span></div>
-          <div class="elemento"><span class="label">Prazo:</span> <span class="valor">${item.data_atendimento} às ${item.horario_saida}h</span></div>
+          <div class="elemento"><span class="label">Prazo:</span> <span class="valor">${formatarData(item.data_atendimento)}</span></div>
         </div>
         ${item.modalidade === 'entrega' || item.modalidade === 'visita' ? `
           <div class="col">
@@ -223,6 +226,20 @@ const DetalhesScreen = ({ navigation }) => {
   }
 };
 
+const formatarData = (dataIso) => {
+  if (!dataIso) return '';
+  const [data, hora] = dataIso.split('T');
+  const [ano, mes, dia] = data.split('-');
+  return `${dia}/${mes}/${ano} às ${hora.substring(0, 5)}h`;
+};
+
+const formatarDataSemHora = (dataIso) => {
+  if (!dataIso) return '';
+  const [data, hora] = dataIso.split('T');
+  const [ano, mes, dia] = data.split('-');
+  return `${dia}/${mes}/${ano}`;
+};
+
 function abrirModalRecusa(id) {
   setIdSelecionado(id);
   setMotivo('');
@@ -245,16 +262,20 @@ async function handleAceitar() {
 
   return (
     <Container>
-      <Header />
+
+      <View style={styles.headerContent}>
+        <HomeHeader />
+      </View>
+      
       <Titulo
         title={
           item.status === 'aceito' || item.status === 'finalizado'
             ? `Ordem de serviço #${item.id}`
             : `Solicitação de serviço #${item.id}`
         }
-        iconLeft="arrow-left-box"
+        iconLeft="chevron-left"
         onPressLeft={() => navigation.goBack()}
-        iconRight="export-variant"
+        iconRight="receipt-text-send"
         onPressRight={() => handleExport()}
       />
       <Body>
@@ -296,7 +317,7 @@ async function handleAceitar() {
           </View>
           )}
 
-          <Modal
+        <Modal
             visible={modalVisible}
             transparent={true}
             animationType="fade"
@@ -347,404 +368,17 @@ async function handleAceitar() {
                   </TouchableWithoutFeedback>
                 </View>
               </TouchableWithoutFeedback>
-            </Modal>
+        </Modal>
 
         <ScrollView style={{marginBottom: 50}}>
-          <View style={styles.sectionMarker}>
-            <Text style={styles.tituloSecao}>{item.status == 'em análise' || item.status == 'recusado' ? "DADOS DA SOLICITAÇÃO" : "DADOS DA ORDEM DE SERVIÇO"}</Text>
-          </View>
 
-          <View style={styles.espacoDados}>
-            <View style={[styles.coluna, { flex: 0.7 }]}>
-              <View style={styles.elemento}>
-                <View style={styles.label}>
-                  <MaterialCommunityIcons
-                    name="receipt-text"
-                    size={14}
-                    color="black"
-                    style={styles.iconDetail}
-                  />
-                  <Text style={styles.textLabel}>ID:</Text>
-                </View>
-
-                <Text style={{ paddingVertical: 5, fontSize: 15 }}>
-                  {item.id}
-                </Text>
-              </View>
-
-              <View style={styles.elemento}>
-                <View style={styles.label}>
-                  <MaterialCommunityIcons
-                    name={item.tipo == 'pedido' ? 'cart' : 'text-box-search'}
-                    size={14}
-                    color="black"
-                    style={styles.iconDetail}
-                  />
-                  <Text style={styles.textLabel}>Tipo:</Text>
-                </View>
-
-                <Text style={{ paddingVertical: 5, fontSize: 15, textTransform: 'capitalize' }}>
-                  {item.tipo}
-                </Text>
-              </View>
-            </View>
-
-            <View style={styles.coluna}>
-              <View style={styles.elemento}>
-                <View style={styles.label}>
-                  <MaterialCommunityIcons
-                    name="calendar-blank"
-                    size={14}
-                    color="black"
-                    style={styles.iconDetail}
-                  />
-                  <Text style={styles.textLabel}>Recebimento:</Text>
-                </View>
-                <Text style={{ paddingVertical: 5, fontSize: 14 }}>
-                  {item.data_solicitacao}
-                </Text>
-              </View>
-
-              <View style={styles.elemento}>
-                <View style={styles.label}>
-                  <MaterialCommunityIcons
-                    name="progress-helper"
-                    size={14}
-                    color="black"
-                    style={styles.iconDetail}
-                  />
-                  <Text style={styles.textLabel}>Status:</Text>
-                </View>
-                <Text
-                  style={{
-                    paddingVertical: 5,
-                    fontSize: 14,
-                    textTransform: 'capitalize',
-                  }}>
-                  {item.status}
-                </Text>
-              </View>
-            </View>
-          </View>
-
-          {item.observacao !== '' && (
-            <View style={[styles.elemento, { marginTop: 10 }]}>
-              <View style={styles.label}>
-                <MaterialCommunityIcons
-                  name="comment-processing"
-                  size={14}
-                  color="black"
-                  style={styles.iconDetail}
-                />
-                <Text style={styles.textLabel}>Observação:</Text>
-              </View>
-              <Text style={{ paddingVertical: 5, fontSize: 14 }}>
-                {item.observacao}
-              </Text>
-            </View>
-          )}
-
-          {(item.status == 'recusado' || item.status == 'cancelado') && (
-            <View>
-              <Divider style={styles.divisor}/>
-              <View style={styles.elemento}>
-                <View style={styles.label}>
-                  <MaterialCommunityIcons
-                    name="marker-cancel" size={14} color="black" style={styles.iconDetail}
-                  />
-                  <Text style={styles.textLabel}>Justificativa:</Text>
-                </View>
-                <Text
-                  style={{paddingVertical: 5, fontSize: 14, width: "70%"}}>
-                  {item.justificativa_recusa_cancelamento}
-                </Text>
-              </View>
-            </View>
-          )}
-
-          <View style={[styles.sectionMarker, { marginTop: 15 }]}>
-            <Text style={styles.tituloSecao}>DADOS DO CLIENTE</Text>
-          </View>
-
-          <View style={styles.espacoDados}>
-            <View style={styles.coluna}>
-
-              <View style={styles.elemento}>
-                <View style={styles.label}>
-                  <MaterialCommunityIcons
-                    name="account"
-                    size={14}
-                    color="black"
-                    style={styles.iconDetail}
-                  />
-                  <Text style={styles.textLabel}>Nome:</Text>
-                </View>
-                <Text style={{ paddingVertical: 5, fontSize: 14 }}>
-                  {item.id_cliente}
-                </Text>
-              </View>
-
-              <View style={styles.elemento}>
-                <View style={styles.label}>
-                  <MaterialCommunityIcons
-                    name="phone"
-                    size={14}
-                    color="black"
-                    style={styles.iconDetail}
-                  />
-                  <Text style={styles.textLabel}>Contato:</Text>
-                </View>
-                <Text style={{ paddingVertical: 5, fontSize: 14 }}>
-                  {item.contato}
-                </Text>
-              </View>
-
-            </View>
-          </View>
-
-
-          <View style={[styles.sectionMarker, { marginTop: 15 }]}>
-            <Text style={styles.tituloSecao}>DADOS DE ENTREGA OU RETIRADA</Text>
-          </View>
-
-          
-          <View style={styles.espacoDados}>
-
-            <View style={styles.coluna}>
-
-              <View style={styles.elemento}>
-                <View style={styles.label}>
-                  <MaterialCommunityIcons
-                    name={item.modalidade == 'entrega' ? "moped" : "hand-extended"}
-                    size={14}
-                    color="black"
-                    style={styles.iconDetail}
-                  />
-                  <Text style={styles.textLabel}>Modalidade:</Text>
-                </View>
-                <Text style={{ paddingVertical: 5, fontSize: 14, textTransform: 'capitalize' }}>
-                  {item.modalidade}
-                </Text>
-              </View>
-
-              <View style={styles.elemento}>
-                <View style={styles.label}>
-                  <MaterialCommunityIcons
-                    name="store-clock"
-                    size={14}
-                    color="black"
-                    style={styles.iconDetail}
-                  />
-                  <Text style={styles.textLabel}>Prazo:</Text>
-                </View>
-                <Text style={{ paddingVertical: 5, fontSize: 14 }}>
-                  {item.data_atendimento} às {item.horario_saida}h
-                </Text>
-              </View>        
-
-            </View>
-
-            {item.modalidade == 'entrega' && (
-              <View style={styles.coluna}>
-
-                <View style={styles.elemento}>
-                  <View style={styles.label}>
-                    <MaterialCommunityIcons
-                      name="currency-brl"
-                      size={14}
-                      color="black"
-                      style={styles.iconDetail}
-                    />
-                    <Text style={styles.textLabel}>Taxa:</Text>
-                  </View>
-                  <Text style={{ paddingVertical: 5, fontSize: 14 }}>
-                    R$ {item.taxa_entrega_visita.toFixed(2)}
-                  </Text>
-                </View>
-
-              </View>
-            )}           
-          </View>
-
-          {item.modalidade == 'entrega' && (
-            <View style={[styles.elemento, {marginTop: 5, width: '70%'}]}>
-              <View style={styles.label}>
-                <MaterialCommunityIcons
-                  name="map-marker"
-                  size={14}
-                  color="black"
-                  style={styles.iconDetail}
-                />
-                <Text style={styles.textLabel}>Endereço:</Text>
-              </View>
-              <Text style={{ paddingVertical: 5, fontSize: 14 }}>
-                {item.endereco_completo}
-              </Text>
-            </View>
-          )}
-
-
-          <View style={[styles.sectionMarker, { marginTop: 15 }]}>
-            <Text style={styles.tituloSecao}>DADOS DO SERVIÇO</Text>
-          </View>
-
-          <View style={[styles.linhaPrincipal, {marginBottom: 3}]}>
-          
-            <Text style={styles.textLabel}>Qtd</Text>
-            <Text style={styles.textLabel}>Item</Text>
-            <Text style={styles.textLabel}>Preço</Text>
-          
-          </View>
-          
-          {item.itens.map((produto, index) => (
-            <View key={produto.id_item} style={{marginHorizontal: 5}}>
-            
-              <View style={styles.linhaPrincipal}>
-              
-                <Text style={{alignItems: 'center', marginVertical: 5}}>{produto.quantidade.toString().padStart(2, '0')}</Text>
-                <Text style={{alignItems: 'center', marginVertical: 5}}>{produto.nome_item}</Text>
-                <Text style={{alignItems: 'center', marginVertical: 5}}>R$ {(produto.quantidade * produto.preco_un).toFixed(2)}</Text>
-
-              </View>
-            
-              {produto.observacao_item !== "" && (
-                <View style={styles.campoOBS}>
-                  <Text style={[styles.textLabel, {fontStyle: 'italic'}]}>Obs:</Text>
-                  <Text style={{fontStyle: 'italic', marginLeft: 2}}>{produto.observacao_item}</Text>
-                </View>
-              )}
-
-              <Divider style={styles.divisor} />
-
-            </View>
-
-          ))}
-
-          <View style={[styles.sectionMarker, {backgroundColor: '#c0e8ea', width: "60%", alignSelf: 'center', marginTop: 20}]}>
-            <Text>{`Total em itens: R$ ${(item.valor_total - item.taxa_entrega_visita).toFixed(2)}`}</Text>
-          </View>
-
-
-          {item.status == 'finalizado' && (
-            <View>
-              <View style={[styles.sectionMarker, { marginTop: 15 }]}>
-                <Text style={styles.tituloSecao}>AVALIAÇÃO</Text>
-              </View>
-
-              <View style={styles.espacoDados}>
-                <View style={styles.elemento}>
-                  <View style={styles.label}>
-                    <MaterialCommunityIcons
-                      name="star"
-                      size={14}
-                      color="black"
-                      style={styles.iconDetail}
-                    />
-                    <Text style={styles.textLabel}>Nota:</Text>
-                  </View>
-                  <Text style={{ paddingVertical: 5, fontSize: 14 }}>
-                    {item.avaliacao.toFixed(2)}
-                  </Text>
-                </View>
-
-                <View style={styles.elemento}>
-                  <View style={styles.label}>
-                    <MaterialCommunityIcons
-                      name="comment-processing"
-                      size={14}
-                      color="black"
-                      style={styles.iconDetail}
-                    />
-                    <Text style={styles.textLabel}>Comentário:</Text>
-                  </View>
-                  <Text style={{ paddingVertical: 5, fontSize: 14, width: '50%' }}>
-                    {item.comentario}
-                  </Text>
-                </View>
-
-              </View>
-            </View>
-          )}
-
-
-          <View style={[styles.sectionMarker, { marginTop: 15 }]}>
-            <Text style={styles.tituloSecao}>DADOS DE PAGAMENTO</Text>
-          </View>
-
-            <View style={styles.espacoDados}>
-              <View style={styles.coluna}>
-                <View style={styles.elemento}>
-                  <View style={styles.label}>
-                    <MaterialCommunityIcons
-                      name="store-clock"
-                      size={14}
-                      color="black"
-                      style={styles.iconDetail}
-                    />
-                    <Text style={styles.textLabel}>Status:</Text>
-                  </View>
-                  <Text style={{ paddingVertical: 5, fontSize: 14, textTransform: 'capitalize' }}>
-                    {item.status_pagamento}
-                  </Text>
-                </View>
-
-                <View style={styles.elemento}>
-                  <View style={styles.label}>
-                    <MaterialCommunityIcons
-                      name="cash"
-                      size={14}
-                      color="black"
-                      style={styles.iconDetail}
-                    />
-                    <Text style={styles.textLabel}>Valor:</Text>
-                  </View>
-                  <Text style={{ paddingVertical: 5, fontSize: 14}}>
-                    {item.valor_total.toFixed(2)}
-                  </Text>
-                </View>
-
-              </View>
-
-              <View style={styles.coluna}>
-                <View style={styles.elemento}>
-                  <View style={styles.label}>
-                    <MaterialCommunityIcons
-                      name="cash-register"
-                      size={14}
-                      color="black"
-                      style={styles.iconDetail}
-                    />
-                    <Text style={styles.textLabel}>Pagamento:</Text>
-                  </View>
-                  <Text style={{ paddingVertical: 5, fontSize: 14 }}>
-                    {item.forma_pagamento}
-                  </Text>
-                </View>
-              </View>
-            </View>
-          
-          {item.status == 'aceito' && (
-            <View style={styles.options}>
-              <Button
-                style={styles.btnNegociar}
-                mode="contained"
-                uppercase={false}
-                onPress={() => console.log('Pressed')
-              }>
-                <MaterialCommunityIcons
-                  name="cash-sync"
-                  size={15}
-                  color="#0F60A5"
-                  style={styles.icon}
-                />
-                <Text style={styles.textoBotaoNegociar}>Informar pagamento</Text>
-              </Button>
-            </View>
-          )}
 
       </ScrollView>
 
       </Body>
+      <BarraInteracao
+        status={item.status}
+      />
     </Container>
   );
 };
@@ -866,6 +500,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     marginVertical: 3
   },
+  
     overlay: {
     flex: 1,
     backgroundColor:
@@ -916,7 +551,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: 24,
   },
-
   saveButtonText: {
     color: '#fff',
     fontSize: 15,
@@ -932,9 +566,15 @@ const styles = StyleSheet.create({
     borderColor: '#CBD5E1',
     borderRadius: 8,
     padding: 10,
-    textAlignVertical: 'top', // Garante que o texto comece no topo no Android
+    textAlignVertical: 'top',
     height: 100,
-  }
+  },
+
+  headerContent: {
+    paddingHorizontal: 24,
+    paddingTop: 30,
+    backgroundColor: '#FFFFFF',
+  },
 });
 
 export default DetalhesScreen;

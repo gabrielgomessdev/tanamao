@@ -30,8 +30,7 @@ import { Text } from 'react-native-paper';
 
 import { Ionicons } from '@expo/vector-icons';
 
-import Header from '../../components/Header';
-import Titulo from '../../components/Titulo';
+import HomeHeader from '../../components/home/HomeHeader';
 import FormInput from '../../components/ui/FormInput';
 
 import LocalEstoque from '../../components/LocalEstoque';
@@ -199,10 +198,18 @@ const LocaisEstoque = () => {
   };
 
   return (
-    <View style={styles.screen}>
-      <Header mostrarVoltar />
+    <View style={styles.page}>
+      <View style={styles.fixedHeader}>
+        <View style={styles.headerContent}>
+          <HomeHeader />
+        </View>
 
-      <Titulo title="Locais de estoque" />
+        <View style={styles.titleContainer}>
+          <Text style={styles.title}>
+            Locais de estoque
+          </Text>
+        </View>
+      </View>
 
       <View style={styles.container}>
         <View style={styles.infoCard}>
@@ -395,9 +402,45 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
   },
 
-  container: {
+  page: {
     flex: 1,
+    backgroundColor: '#FFFFFF',
+  },
+
+  fixedHeader: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    zIndex: 999,
+    backgroundColor: '#FFFFFF',
+  },
+
+  headerContent: {
+    paddingHorizontal: 24,
+    paddingTop: 42,
+    paddingBottom: 12,
+    backgroundColor: '#FFFFFF',
+  },
+
+  titleContainer: {
+    width: '100%',
+    backgroundColor: '#00A2AD',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 10,
+  },
+
+  title: {
+    color: '#FFFFFF',
+    fontSize: 22,
+    fontWeight: 'bold',
+  },
+
+  container: {
+    paddingTop: 220,
     paddingHorizontal: 10,
+    paddingBottom: 190,
   },
 
   infoCard: {
@@ -406,7 +449,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#DCE5F0',
     padding: 18,
-    marginTop: 20,
+    marginTop: 5,
   },
 
   infoTitle: {

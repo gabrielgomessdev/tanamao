@@ -6,6 +6,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import {
   useFonts,
   Poppins_400Regular,
+  Poppins_500Medium,
   Poppins_300Light,
   Poppins_700Bold,
   Poppins_800ExtraBold,
@@ -16,10 +17,17 @@ import { Provider } from 'react-native-paper';
 
 import Main from './src/navigations/Main';
 
+const originalWarn = console.warn;
+console.warn = (message, ...args) => {
+  if (message.includes('VirtualizedLists should never be nested')) return;
+  originalWarn(message, ...args);
+};
+
 const App = () => {
   const [fontsLoaded] = useFonts({
     Poppins_300Light,
     Poppins_400Regular,
+    Poppins_500Medium,
     Poppins_600SemiBold,
     Poppins_700Bold,
     Poppins_800ExtraBold,

@@ -1,12 +1,15 @@
 import { View, Text, StyleSheet, ScrollView, KeyboardAvoidingView, Platform, TouchableOpacity, Alert } from 'react-native';
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import ReturnScreen from '../../components/ui/ReturnScreen';
 import { Stepper } from '../../components/ui/Stepper';
 import FormInput from '../../components/ui/FormInput';
+import { cadastrarPrestador } from '../../services/prestadorService';
+import { listarCategorias } from '../../services/categoriasService';
 
-const TIPOS_SERVICO = [
+const TIPOS_SERVICO_FALLBACK = [
   'Eletricista',
   'Encanador',
   'Pintor',
@@ -15,8 +18,22 @@ const TIPOS_SERVICO = [
   'Cabeleireiro',
   'Designer',
   'Pedreiro',
+  'Jardineiro',
+  'Marceneiro',
+  'Chaveiro',
+  'Montador de moveis',
+  'Assistencia tecnica',
   'Outros',
 ] as const;
+
+type TipoServico = (typeof TIPOS_SERVICO_FALLBACK)[number] | string;
+
+type CategoriaServico = {
+  id: string | number;
+  nome: string;
+  ativa?: boolean;
+  ordem?: number;
+};
 
 function formatarCpfOuCnpj(valor: string) {
   const digits = valor.replace(/\D/g, '').slice(0, 14);
@@ -57,6 +74,8 @@ export default function CadastroPrestador() {
   const descricaoServicoRef = useRef<any>(null);
 
   const [currentStep, setCurrentStep] = useState(1);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [tiposServico, setTiposServico] = useState<string[]>([...TIPOS_SERVICO_FALLBACK]);
   const [formData, setFormData] = useState({
     nome: '',
     email: '',
@@ -72,6 +91,32 @@ export default function CadastroPrestador() {
     atendimentoOnline: false,
     atendimentoDomiciliar: false,
   });
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const carregarCategorias = async () => {
+      try {
+        const categorias = (await listarCategorias()) as CategoriaServico[];
+        const categoriasAtivas = categorias
+          .filter((categoria) => categoria?.ativa !== false && categoria?.nome)
+          .map((categoria) => categoria.nome.trim())
+          .filter(Boolean);
+
+        if (isMounted && categoriasAtivas.length > 0) {
+          setTiposServico(categoriasAtivas);
+        }
+      } catch (error) {
+        console.warn('Nao foi possivel carregar categorias de servico no cadastro de prestador.', error);
+      }
+    };
+
+    carregarCategorias();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const senhasDiferentes =
     formData.confirmarSenha.length > 0 && formData.senha !== formData.confirmarSenha;
@@ -161,7 +206,7 @@ export default function CadastroPrestador() {
     return true;
   };
 
-  const handleNextStep = () => {
+  const handleNextStep = async () => {
     if (currentStep === 1 && !validateStepOne()) {
       return;
     }
@@ -171,9 +216,27 @@ export default function CadastroPrestador() {
     }
 
     if (currentStep === totalSteps) {
+      if (isSubmitting) {
+        return;
+      }
+
+      setIsSubmitting(true);
+
+      const resultado = await cadastrarPrestador(formData);
+
+      if (!resultado.sucesso) {
+        setIsSubmitting(false);
+        Alert.alert('Erro', resultado.erro || 'Não foi possivel concluir o cadastro.');
+        return;
+      }
+
+      await AsyncStorage.setItem('@usuario', JSON.stringify(resultado.usuario));
+
       navigation.navigate('ConfirmacaoCadastroPrestador', {
         email: formData.email,
       });
+
+      setIsSubmitting(false);
       return;
     }
 
@@ -192,7 +255,7 @@ export default function CadastroPrestador() {
     updateField(field, !formData[field]);
   };
 
-  const handleTipoServicoSelect = (tipo: typeof TIPOS_SERVICO[number]) => {
+  const handleTipoServicoSelect = (tipo: TipoServico) => {
     updateField('tipoServico', tipo);
 
     if (tipo !== 'Outros') {
@@ -210,6 +273,12 @@ export default function CadastroPrestador() {
     formData.atendimentoOnline && 'Online',
     formData.atendimentoDomiciliar && 'Domiciliar',
   ].filter(Boolean).join(', ');
+
+  const nextButtonLabel = currentStep === totalSteps
+    ? isSubmitting
+      ? 'Criando conta...'
+      : 'Confirmar e criar conta'
+    : 'Próximo';
 
   return (
     <ReturnScreen backRoute="Registro">
@@ -326,7 +395,7 @@ export default function CadastroPrestador() {
                 <View style={styles.serviceTypeSection}>
                   <Text style={styles.inputLikeLabel}>Tipo de serviço</Text>
                   <View style={styles.serviceTypeOptions}>
-                    {TIPOS_SERVICO.map((tipo) => {
+                    {tiposServico.map((tipo) => {
                       const isSelected = formData.tipoServico === tipo;
 
                       return (
@@ -472,10 +541,9 @@ export default function CadastroPrestador() {
           <TouchableOpacity
             style={styles.nextButton}
             onPress={handleNextStep}
+            disabled={isSubmitting}
           >
-            <Text style={styles.nextButtonText}>
-              {currentStep === totalSteps ? 'Confirmar e criar conta' : 'Próximo'}
-            </Text>
+            <Text style={styles.nextButtonText}>{nextButtonLabel}</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -506,7 +574,6 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 34,
-    fontWeight: 'bold',
     color: '#1D1D1D',
     marginBottom: 8,
     fontFamily: 'Poppins_700Bold',
@@ -524,7 +591,6 @@ const styles = StyleSheet.create({
   },
   formTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
     color: '#1D1D1D',
     marginBottom: 12,
     fontFamily: 'Poppins_700Bold',

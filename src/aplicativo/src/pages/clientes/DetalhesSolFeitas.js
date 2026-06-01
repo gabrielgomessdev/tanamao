@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, Modal, TouchableOpacity, TouchableWithoutFeedback, TextInput } from 'react-native';
 import { Button, Divider } from 'react-native-paper';
 import { useRoute } from '@react-navigation/native';
@@ -11,7 +11,13 @@ import Header from '../../components/Header';
 import Container from '../../components/Container';
 import Body from '../../components/Body';
 
+import { CancelarSolicitacaoFeita } from '../../services/solicitacoesFeitas';
+
 const DetalhesScreen = ({ navigation }) => {
+  const [modalVisible, setModalVisible] = useState(false);
+  const [motivo, setMotivo] = useState('');
+  const [idSelecionado, setIdSelecionado] = useState(null);
+
   const route = useRoute();
 
   const { item } = route.params || {};
@@ -215,16 +221,16 @@ const DetalhesScreen = ({ navigation }) => {
   }
 };
 
-function abrirModalRecusa(id) {
+function abrirModalCancelamento(id) {
   setIdSelecionado(id);
   setMotivo('');
   setModalVisible(true);
 }
 
 async function handleSalvar() {
-  if (!motivo.trim()) return alert("Dê uma justificativa ao cliente!");
+  if (!motivo.trim()) return alert("Dê uma justificativa ao prestador!");
     
-  await recusarSolicitacao(item.id, motivo);
+  await CancelarSolicitacaoFeita(item.id, motivo);
   setModalVisible(false);
   navigation.goBack();
 }
@@ -252,7 +258,10 @@ async function handleSalvar() {
                 style={styles.btnRecusar}
                 mode="contained"
                 uppercase={false}
-                onPress={() => console.log('Pressed')}>
+                onPress={() => {
+                  setMotivo('');
+                  setModalVisible(true);
+                }}>
                 <MaterialCommunityIcons
                   name="close-circle-outline"
                   size={15}
@@ -267,57 +276,57 @@ async function handleSalvar() {
           )}
 
           <Modal
-                      visible={modalVisible}
-                      transparent={true}
-                      animationType="fade"
-                      onRequestClose={() => setModalVisible(false)}
-                    >
-          
-                      <TouchableWithoutFeedback onPress={() => setModalVisible(false)}>
-                        <View style={styles.overlay}>
-                          <TouchableWithoutFeedback>
-                            <View style={styles.modalContainer}>
-                        
-                              <TouchableOpacity style={styles.closeButton} onPress={() => setModalVisible(false)}>
-                                <Ionicons
-                                  name="close"
-                                  size={22}
-                                  color="#64748B"
-                                />
-                                </TouchableOpacity>
-          
-                                <Text style={styles.modalTitle}>
-                                  Cancelar Solicitação de Serviço
-                                </Text>
-          
-                                <Text style={styles.modalSubtitle}>
-                                  Para cancelar uma solicitação é necessário apresentar uma justificativa ao prestador.
-                                </Text>
-          
-                                <View style={styles.form}>
-                                  <Text style={styles.textLabelInput}>Justifique o cancelamento</Text>
-                                  <TextInput
-                                    style={styles.inputArea}
-                                    placeholder="Descreva a situação que justifica o cancelamento do pedido. Ex: Mudança de tema, cancelamento do evento indisponibilidade da data, demora no aceite do pedido."
-                                    value={motivo}
-                                    onChangeText={setMotivo}
-                                    multiline
-                                    numberOfLines={5}
-                                  />
-                                </View>
-          
-                                <TouchableOpacity
-                                  style={styles.saveButton}
-                                  onPress={handleSalvar}>
-                                  <Text style={styles.saveButtonText}>
-                                    Confirmar cancelamento
-                                  </Text>
-                                </TouchableOpacity>
-                              </View>
-                            </TouchableWithoutFeedback>
-                          </View>
-                        </TouchableWithoutFeedback>
-                      </Modal>
+            visible={modalVisible}
+            transparent={true}
+            animationType="fade"
+            onRequestClose={() => setModalVisible(false)}
+          >
+
+            <TouchableWithoutFeedback onPress={() => setModalVisible(false)}>
+              <View style={styles.overlay}>
+                <TouchableWithoutFeedback>
+                  <View style={styles.modalContainer}>
+              
+                    <TouchableOpacity style={styles.closeButton} onPress={() => setModalVisible(false)}>
+                      <Ionicons
+                        name="close"
+                        size={22}
+                        color="#64748B"
+                      />
+                      </TouchableOpacity>
+
+                      <Text style={styles.modalTitle}>
+                        Cancelar Solicitação de Serviço
+                      </Text>
+
+                      <Text style={styles.modalSubtitle}>
+                        Para cancelarr uma solicitação é necessário apresentar uma justificativa ao prestador.
+                      </Text>
+
+                      <View style={styles.form}>
+                        <Text style={styles.textLabelInput}>Justifique o cancelamento</Text>
+                        <TextInput
+                          style={styles.inputArea}
+                          placeholder="Descreva a situação que levou ao cancelamento. Ex: Mudança de tema, cancelamento do evento, indisponibilidade da data, demora no aceite do pedido."
+                          value={motivo}
+                          onChangeText={setMotivo}
+                          multiline
+                          numberOfLines={5}
+                        />
+                      </View>
+
+                      <TouchableOpacity
+                        style={styles.saveButton}
+                        onPress={handleSalvar}>
+                        <Text style={styles.saveButtonText}>
+                          Confirmar cancelamento
+                        </Text>
+                      </TouchableOpacity>
+                    </View>
+                  </TouchableWithoutFeedback>
+                </View>
+              </TouchableWithoutFeedback>
+        </Modal>
 
         <ScrollView style={{marginBottom: 50}}>
           <View style={styles.sectionMarker}>
@@ -835,6 +844,78 @@ const styles = StyleSheet.create({
     marginTop: 1,
     flexDirection: 'row',
     marginVertical: 3
+  },
+  
+    overlay: {
+    flex: 1,
+    backgroundColor:
+      'rgba(15,23,42,0.45)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 18,
+  },
+
+  modalContainer: {
+    width: '100%',
+    backgroundColor: '#fff',
+    borderRadius: 28,
+    padding: 22,
+  },
+
+  closeButton: {
+    position: 'absolute',
+    top: 14,
+    right: 14,
+    zIndex: 10,
+  },
+
+  modalTitle: {
+    fontSize: 22,
+    fontWeight: '700',
+    color: '#0F172A',
+    marginBottom: 6,
+  },
+
+  modalSubtitle: {
+    fontSize: 14,
+    color: '#64748B',
+    lineHeight: 21,
+    marginBottom: 22,
+  },
+
+  form: {
+    gap: 14,
+  },
+
+  saveButton: {
+    width: '100%',
+    height: 52,
+    borderRadius: 16,
+    backgroundColor: '#1976D2',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 24,
+  },
+
+  saveButtonText: {
+    color: '#fff',
+    fontSize: 15,
+    fontWeight: '700',
+  },
+
+  textLabelInput: {
+    fontWeight: 'bold',
+    color: '#00A2AD',
+    marginBottom: 5,
+  },
+  
+  inputArea: {
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
+    borderRadius: 8,
+    padding: 10,
+    textAlignVertical: 'top',
+    height: 100,
   }
 });
 

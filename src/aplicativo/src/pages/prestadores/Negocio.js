@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 
-import Titulo from '../../components/Titulo';
-import Header from '../../components/Header';
+import HomeHeader from '../../components/home/HomeHeader';
 import BotaoOpcoes from '../../components/BotaoOpcoes';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -12,9 +11,18 @@ const Negocio = () => {
   const navigation = useNavigation();
 
   return (
-    <View style={{ flex: 1 }}>
-      <Header />
-      <Titulo title="Meu negócio" />
+    <View style={styles.page}>
+      <View style={styles.fixedHeader}>
+        <View style={styles.headerContent}>
+          <HomeHeader />
+        </View>
+
+        <View style={styles.titleContainer}>
+          <Text style={styles.title}>
+            Meu negócio
+          </Text>
+        </View>
+      </View>
 
       <ScrollView
         style={{ flex: 1 }}
@@ -36,6 +44,20 @@ const Negocio = () => {
         </View>
 
         <BotaoOpcoes
+          titulo="Produto"
+          opcoes={[
+            {
+              label: 'Cadastrar produtos',
+              onPress: () => navigation.navigate('CadastroProduto'),
+            },
+            {
+              label: 'Gerenciar produtos',
+              onPress: () => navigation.navigate('SelecionarProduto'),
+            },
+          ]}
+        />
+
+        <BotaoOpcoes
           titulo="Estoque"
           opcoes={[
             {
@@ -54,36 +76,15 @@ const Negocio = () => {
         />
 
         <BotaoOpcoes
-          titulo="Produto"
-          opcoes={[
-            {
-              label: 'Gerenciar produtos',
-              onPress: () => navigation.navigate('CadastroServicoProduto'),
-            },
-          ]}
-        />
-
-        <BotaoOpcoes
           titulo="Serviço"
           opcoes={[
             {
-              label: 'Gerenciar serviços',
-              onPress: () => navigation.navigate('CadastroServicoProduto'),
+              label: 'Cadastrar serviços',
+              onPress: () => navigation.navigate('CadastroServico'),
             },
-          ]}
-        />
-
-        <BotaoOpcoes
-          titulo="Relatórios"
-          opcoes={[{ label: '', onPress: () => navigation.navigate('') }]}
-        />
-
-        <BotaoOpcoes
-          titulo="Gerenciamento"
-          opcoes={[
             {
-              label: 'Financeiro',
-              onPress: () => navigation.navigate('Gerenciamento'),
+              label: 'Gerenciar serviços',
+              onPress: () => navigation.navigate('SelecionarServico'),
             },
           ]}
         />
@@ -91,9 +92,14 @@ const Negocio = () => {
         <BotaoOpcoes
           titulo="Pessoas"
           opcoes={[
-            { label: 'Clientes', onPress: () => navigation.navigate('') },
-            { label: 'Fornecedores', onPress: () => navigation.navigate('') },
+            { label: 'Clientes', onPress: () => navigation.navigate('Clientes') },
+            { label: 'Fornecedores', onPress: () => navigation.navigate('Fornecedores') },
           ]}
+        />
+
+        <BotaoOpcoes
+          titulo="Relatórios"
+          opcoes={[{ label: 'Financeiro', onPress: () => navigation.navigate('DashboardFinanceiro') }]}
         />
       </ScrollView>
     </View>
@@ -117,6 +123,47 @@ const styles = StyleSheet.create({
     padding: 18,
     marginTop: 18,
     marginBottom: 14,
+  },
+
+  page: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+  },
+
+  fixedHeader: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    zIndex: 999,
+    backgroundColor: '#FFFFFF',
+  },
+
+  headerContent: {
+    paddingHorizontal: 24,
+    paddingTop: 42,
+    paddingBottom: 12,
+    backgroundColor: '#FFFFFF',
+  },
+
+  titleContainer: {
+    width: '100%',
+    backgroundColor: '#00A2AD',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 10,
+  },
+
+  title: {
+    color: '#FFFFFF',
+    fontSize: 22,
+    fontWeight: 'bold',
+  },
+
+  container: {
+    paddingTop: 190,
+    paddingHorizontal: 10,
+    paddingBottom: 30,
   },
 
   introIcon: {
