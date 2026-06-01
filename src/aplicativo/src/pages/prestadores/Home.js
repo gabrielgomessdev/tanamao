@@ -3,6 +3,7 @@ import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from 'react-nati
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { API_URL } from '../../services/api';
 
 
 import HomeHeader from '../../components/home/HomeHeader';
@@ -28,7 +29,7 @@ const Home = () => {
     const userLogado = JSON.parse(storage);
 
     const response = await fetch(
-      `http://pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4.onrender.com/usuarios/${userLogado.id}`
+      `${API_URL}/usuarios/${userLogado.id}`
     );
 
     const usuarioAPI = await response.json();

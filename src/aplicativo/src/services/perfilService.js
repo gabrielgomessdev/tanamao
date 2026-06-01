@@ -37,6 +37,16 @@ export const buscarPerfilCompleto = async (
   };
 };
 
+export const buscarNomeUsuario = async (usuarioId) => {
+  const response = await fetch(`${API_URL}/usuarios/${usuarioId}`);
+  if (!response.ok) {
+    throw new Error('Erro ao buscar usuário.');
+  }
+
+  const usuario = await response.json();
+  return usuario.nome || usuario.nome_fantasia || 'Prestador';
+};
+
 export const atualizarPerfil = async (
   usuarioId,
   dados

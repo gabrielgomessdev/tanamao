@@ -9,9 +9,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import axios from 'axios';
-
-const API =
-  'http://pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4.onrender.com';
+import { API_URL } from '../../services/api';
 
 export default function HomeHeader() {
   const navigation = useNavigation<any>();
@@ -31,7 +29,7 @@ export default function HomeHeader() {
       const userLogado = JSON.parse(storage);
 
       const responseUsuario = await axios.get(
-        `${API}/usuarios/${userLogado.id}`
+        `${API_URL}/usuarios/${userLogado.id}`
       );
 
       const usuarioBase = responseUsuario.data;
@@ -40,7 +38,7 @@ export default function HomeHeader() {
 
       if (usuarioBase.tipo === 'cliente') {
         const res = await axios.get(
-          `${API}/clientes?id_usuario=${usuarioBase.id}`
+          `${API_URL}/clientes?id_usuario=${usuarioBase.id}`
         );
 
         fotoFinal = res.data[0]?.foto || null;
@@ -48,7 +46,7 @@ export default function HomeHeader() {
 
       if (usuarioBase.tipo === 'prestador') {
         const res = await axios.get(
-          `${API}/prestadores?id_usuario=${usuarioBase.id}`
+          `${API_URL}/prestadores?id_usuario=${usuarioBase.id}`
         );
 
         fotoFinal = res.data[0]?.foto || null;
