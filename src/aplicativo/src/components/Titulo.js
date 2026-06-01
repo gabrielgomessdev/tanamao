@@ -8,7 +8,7 @@ const Titulo = ({ title, iconLeft, onPressLeft, iconRight, onPressRight }) => {
 
     <Appbar.Header style={styles.barra} >
       {iconLeft && <Appbar.Action icon={iconLeft} onPress={onPressLeft} color="white" size={24} />}
-      <Appbar.Content titleStyle={{textAlign: 'center', fontSize: 21}} title={title} />
+      <Appbar.Content titleStyle={{textAlign: 'left', fontSize: 21}} title={title} />
       {iconRight && <Appbar.Action icon={iconRight} onPress={onPressRight} color="white" size={24} />}
     </Appbar.Header>
 

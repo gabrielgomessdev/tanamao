@@ -371,7 +371,27 @@ const formatarNomeCurto = (nomeCompleto) => {
 
   const renderItem = ({ item }) => (
     <Card style={styles.card}>
-      <TouchableOpacity onPress={() => navigation.navigate('DetalhesSolRec', { item: item })}>
+      <TouchableOpacity 
+        onPress={() => navigation.navigate('DetalhesSolRec', { 
+          item: item,
+          onStatusAtualizado: (idSolicitacao, novoStatus, justificativa = null) => {
+            const atualizarLista = (listaAntiga) => 
+              listaAntiga.map((solicitacao) => {
+                if (solicitacao.id === idSolicitacao) {
+                  return { 
+                    ...solicitacao, 
+                    status: novoStatus,
+                    justificativa_recusa_cancelamento: justificativa,
+                  };
+                }
+                return solicitacao;
+              });
+
+            setSolicitacoesOriginais(prev => atualizarLista(prev));
+            setDadosFiltrados(prev => atualizarLista(prev));
+          }
+        })}
+      >
 
         <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 10, justifyContent: 'space-between'}}>
 
@@ -408,8 +428,8 @@ const formatarNomeCurto = (nomeCompleto) => {
               <View style={styles.content}>
                     
                 {item.itens?.slice(0, 2).map((subItem, index) => (
-                  <View style={styles.info}>
-                    <Text key={subItem.id_item || index} style={styles.textoItem}>
+                  <View key={subItem.id_item || index} style={styles.info}>
+                    <Text style={styles.textoItem}>
                       {subItem.quantidade}× {subItem.nome_item}
                     </Text>
                   </View>
