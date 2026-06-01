@@ -7,7 +7,7 @@
       "senha": "123",
       "tipo": "cliente",
       "data_cadastro": "2026-05-19T10:00:00",
-      "ativo": true 
+      "ativo": true
     },
     {
       "id": "2",
@@ -28,6 +28,16 @@
       "data_cadastro": "2026-05-01T09:00:00",
       "ativo": true,
       "tipo": "prestador"
+    },
+    {
+      "nome": "Mario Bros",
+      "email": "mariobros@email.com",
+      "senha": "Senha@123",
+      "telefone": "(11) 94257-0865",
+      "tipo": "prestador",
+      "ativo": true,
+      "data_cadastro": "2026-06-01T00:41:28.318Z",
+      "id": "g9f9i4I4ynY"
     }
   ],
   "categorias": [
@@ -151,6 +161,34 @@
       "ramo": 9,
       "descricao": "A hospitalidade mineira em forma de doce. Desfrute do verdadeiro aconchego de Minas Gerais através de nossas receitas.",
       "id": "UjCQuM5-LgE"
+    },
+    {
+      "id": "LrDDgX4lMjc",
+      "id_prestador": null,
+      "id_usuario": null,
+      "nome_negocio": "Mario Bros INC",
+      "nome_fantasia": "Mario Bros INC",
+      "ramo": "Encanador",
+      "tipo_servico": "Encanador",
+      "descricao": "Problemas com seu encanamento? Ligue para a gente!",
+      "descricao_servico": "Problemas com seu encanamento? Ligue para a gente!",
+      "atendimento_presencial": true,
+      "atendimento_online": false,
+      "atendimento_domiciliar": true,
+      "cpf": "",
+      "cnpj": "64329587059643",
+      "foto": "",
+      "cidade": "",
+      "estado": "",
+      "avaliacao_media": 0,
+      "total_avaliacoes": 0,
+      "ativo": true,
+      "data_cadastro": "2026-06-01T00:41:28.342Z"
+    },
+    {
+      "id_usuario": "g9f9i4I4ynY",
+      "foto": "file:///data/user/0/host.exp.exponent/cache/ImagePicker/0a462fbb-8c2b-44cf-8ac9-3a8056f03836.jpeg",
+      "id": "h59cClWVk44"
     }
   ],
   "prestadoresPF": [],
@@ -161,6 +199,13 @@
       "nome_fantasia": "Doce Beagá",
       "nome_responsavel": "Dono Doce Beagá",
       "id": "vpgBZs14Y9A"
+    },
+    {
+      "id_empresario": null,
+      "cnpj": "64329587059643",
+      "nome_fantasia": "Mario Bros INC",
+      "nome_responsavel": "Mario Bros",
+      "id": "k-flpVGQe4A"
     }
   ],
   "relacaoUsuarios": [],
@@ -170,6 +215,8 @@
       "id": "1",
       "nome": "Troca de tomada",
       "descricao": null,
+      "ramo": "Eletricista",
+      "categoria": "Eletricista",
       "preco_base": 35,
       "id_prestador": 2,
       "disponivel": true,
@@ -179,6 +226,8 @@
       "id": "2",
       "nome": "Revisão elétrica",
       "descricao": "Diagnóstico completo do sistema elétrico domiciliar e comercial, com inspeção de fiações, quadros de distribuição, tomadas, disjuntores e aterramento, identificando pontos de aquecimento, fugas de corrente ou desgastes",
+      "ramo": "Eletricista",
+      "categoria": "Eletricista",
       "preco_base": 120,
       "id_prestador": 2,
       "disponivel": true,
@@ -188,6 +237,8 @@
       "id": "3",
       "nome": "Poda de jardim",
       "descricao": null,
+      "ramo": "Jardineiro",
+      "categoria": "Jardineiro",
       "preco_base": 180,
       "id_prestador": 2,
       "disponivel": true,
@@ -197,6 +248,8 @@
       "id": "4",
       "nome": "Plantio de mudas",
       "descricao": "Plantio de mudas em solo ou vaso fornecido pelo cliente. Adubação inclusa.",
+      "ramo": "Jardineiro",
+      "categoria": "Jardineiro",
       "preco_base": 15,
       "id_prestador": 2,
       "disponivel": true,
@@ -656,5 +709,6 @@
   "contasPagar": [],
   "diasTrabalho": [],
   "horariosTrabalho": [],
-  "solicitacoesAlteracaoEscopo": []
+  "solicitacoesAlteracaoEscopo": [],
+  "$schema": "./node_modules/json-server/schema.json"
 }

@@ -10,6 +10,7 @@ import {
 import {
   registrarMovimentacao,
 } from '../../services/movimentacoesService';
+import { API_URL } from '../../services/api';
 
 import {
   View,
@@ -327,7 +328,7 @@ const MovimentarEstoque = ({
         };
 
         const response = await fetch(
-          `http://pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4.onrender.com/produtos/${produto.originalId || produto.id}`,
+          `${API_URL}/produtos/${produto.originalId || produto.id}`,
           {
             method: 'PATCH',
 
