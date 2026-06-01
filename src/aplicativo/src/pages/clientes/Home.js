@@ -32,6 +32,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { TinyCategory } from '../../components/home/Category';
 import HomeHeader from '../../components/home/HomeHeader';
 import ServiceCard from '../../components/home/ServiceCard';
+import { listarCategorias } from '../../services/categoriasService';
 import { buscarDadosCliente, listarServicos } from '../../services/servicosService';
 import { listarProdutos } from '../../services/servicoProdutoService';
 
@@ -105,7 +106,14 @@ const renderCategoryIcon = (nomeCategoria) => {
 };
 
 const filtrarMarketplace = (items) =>
-  Array.isArray(items) ? items.filter((item) => item?.disponivel_venda === true) : [];
+  Array.isArray(items)
+    ? items.filter(
+        (item) =>
+          item?.disponivel_venda === true ||
+          item?.disponivel === true ||
+          item?.['disponível'] === true,
+      )
+    : [];
 
 const getCategoriaServico = (servico) =>
   servico?.ramo ||
@@ -172,6 +180,7 @@ const gerarServicosRecomendados = (servicos, preferencias) => {
 export default function Home({ navigation }) {
   const [usuario, setUsuario] = useState(null);
   const [dadosCliente, setDadosCliente] = useState(null);
+  const [categoriasDisponiveis, setCategoriasDisponiveis] = useState([]);
   const [servicosRecomendados, setServicosRecomendados] = useState([]);
   const [todosServicos, setTodosServicos] = useState([]);
   const [todosProdutos, setTodosProdutos] = useState([]);
@@ -214,17 +223,24 @@ export default function Home({ navigation }) {
         const cliente = await buscarDadosCliente(usuarioLogado.id);
         setDadosCliente(cliente);
 
-        const [todos, produtos] = await Promise.all([
+        const [todos, produtos, categorias] = await Promise.all([
           listarServicos(),
           listarProdutos(),
+          listarCategorias(),
         ]);
 
+        const categoriasAtivas = Array.isArray(categorias)
+          ? categorias.filter((categoria) => categoria?.ativa !== false)
+          : [];
         const servicosDisponiveis = filtrarMarketplace(todos);
+        const produtosDisponiveis = filtrarMarketplace(produtos);
+
+        setCategoriasDisponiveis(categoriasAtivas);
         setServicosRecomendados(
           gerarServicosRecomendados(servicosDisponiveis, cliente?.servicos_interesse ?? []),
         );
         setTodosServicos(servicosDisponiveis);
-        setTodosProdutos(filtrarMarketplace(produtos));
+        setTodosProdutos(produtosDisponiveis);
       } catch (error) {
         console.error('Erro ao carregar home:', error);
       } finally {
@@ -297,14 +313,38 @@ export default function Home({ navigation }) {
         <View style={styles.searchBox}>
           <Search size={20} color="#1F232E" />
           <TextInput
-            placeholder="O que voce precisa?"
+            placeholder="O que você precisa?"
             placeholderTextColor="#707070"
             style={styles.searchInput}
             value={textoBusca}
             onChangeText={setTextoBusca}
           />
         </View>
+        {categoriasDisponiveis.length > 0 && (
+          <View style={[styles.section, { marginTop: 0, marginBottom: 16 }]}>
+            <Text style={styles.sectionTitle}>
+              {interesses.length > 0 ? 'Seus interesses' : 'Categorias'}
+            </Text>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.categoriesRow}
+            >
+              {(interesses.length > 0
+                ? interesses
+                : categoriasDisponiveis.map((categoria) => categoria.nome)
+              ).map((interesse, index) => (
+                <TinyCategory
+                  key={`${interesse}-${index}`}
+                  icon={renderCategoryIcon(interesse)}
+                  title={interesse}
+                />
+              ))}
+            </ScrollView>
+          </View>
+        )}
 
+        
         <TouchableOpacity
           activeOpacity={0.92}
           style={styles.accessCard}
@@ -319,29 +359,11 @@ export default function Home({ navigation }) {
           </View>
         </TouchableOpacity>
 
-        {interesses.length > 0 && (
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Seus interesses</Text>
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={styles.categoriesRow}
-            >
-              {interesses.map((interesse, index) => (
-                <TinyCategory
-                  key={`${interesse}-${index}`}
-                  icon={renderCategoryIcon(interesse)}
-                  title={interesse}
-                />
-              ))}
-            </ScrollView>
-          </View>
-        )}
 
         {servicosRecomendadosFiltrados.length > 0 && (
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
-              <Text style={styles.sectionTitle}>Recomendacoes</Text>
+              <Text style={styles.sectionTitle}>Recomendações</Text>
             </View>
             {cidade ? (
               <Text style={styles.cidade}>Veja o que esta sendo ofertado em {cidade}</Text>
@@ -355,7 +377,7 @@ export default function Home({ navigation }) {
                 <ServiceCard
                   key={servico.id}
                   nome={servico.nome}
-                  ramo={servico.ramo || servico.nome_prestador || 'Servico'}
+                  ramo={servico.ramo || servico.nome_prestador || servico.categoria || 'Servico'}
                   preco_base={servico.preco_base}
                   orcamento={servico.orcamento}
                   imagem={servico.imagem}
@@ -388,7 +410,7 @@ export default function Home({ navigation }) {
                 <ServiceCard
                   key={servico.id}
                   nome={servico.nome}
-                  ramo={servico.ramo}
+                  ramo={servico.ramo || servico.nome_prestador || servico.categoria || 'Servico'}
                   preco_base={servico.preco_base}
                   orcamento={servico.orcamento}
                   imagem={servico.imagem}
@@ -489,7 +511,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#EAEAEA',
     borderRadius: 8,
     marginTop: 8,
-    marginBottom: 24,
+    marginBottom: 22,
   },
   searchInput: {
     flex: 1,
