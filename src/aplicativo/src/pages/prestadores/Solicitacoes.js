@@ -374,7 +374,7 @@ const formatarNomeCurto = (nomeCompleto) => {
       <TouchableOpacity 
         onPress={() => navigation.navigate('DetalhesSolRec', { 
           item: item,
-          onStatusAtualizado: (idSolicitacao, novoStatus, justificativa = null) => {
+          onStatusAtualizado: (idSolicitacao, novoStatus, justificativa = null, dadosExtras = {}) => {
             const atualizarLista = (listaAntiga) => 
               listaAntiga.map((solicitacao) => {
                 if (solicitacao.id === idSolicitacao) {
@@ -382,6 +382,7 @@ const formatarNomeCurto = (nomeCompleto) => {
                     ...solicitacao, 
                     status: novoStatus,
                     justificativa_recusa_cancelamento: justificativa,
+                    ...dadosExtras
                   };
                 }
                 return solicitacao;
