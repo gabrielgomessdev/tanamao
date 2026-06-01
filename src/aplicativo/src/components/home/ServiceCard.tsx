@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
 import React from 'react';
 import { Ionicons } from '@expo/vector-icons';
+import { Heart } from 'lucide-react-native';
 
 interface ServiceCardProps {
   nome?: string;
@@ -64,10 +65,11 @@ export default function ServiceCard({
           onPress={onFavorite}
           activeOpacity={0.7}
         >
-          <Ionicons
-            name={isFavorite ? 'heart' : 'heart-outline'}
+          <Heart
             size={22}
-            color={isFavorite ? '#e53935' : '#1F232E'}
+            color={isFavorite ? "#e53935" : "#1F232E"}
+            fill={isFavorite ? "#e53935" : "none"}
+            strokeWidth={2}
           />
         </TouchableOpacity>
       ) : null}

@@ -13,6 +13,7 @@ import {
   FlatList,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { Heart } from 'lucide-react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { CriarSolicitacaoServico } from '../../services/solicitacoesFeitas';
@@ -278,10 +279,11 @@ const SolicitacaoServico = ({ navigation, route }) => {
                   <Text style={styles.servicoNome}>{servico.nome}</Text>
                 </View>
                 <TouchableOpacity onPress={toggleFavorite} activeOpacity={0.7} style={{ flexShrink: 0 }}>
-                  <Ionicons 
-                    name={isFavorite ? "heart" : "heart-outline"} 
-                    size={28} 
+                  <Heart 
+                    size={24} 
                     color={isFavorite ? "#e53935" : "#1F232E"} 
+                    fill={isFavorite ? "#e53935" : "none"}
+                    strokeWidth={2}
                   />
                 </TouchableOpacity>
               </View>
