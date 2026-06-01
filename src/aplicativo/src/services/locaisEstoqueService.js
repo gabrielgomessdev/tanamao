@@ -1,18 +1,31 @@
 import { API_URL } from "./api";
 
-// mostrar os locais de estoque
-export async function listarLocaisEstoque() {
+export async function listarLocaisEstoque(
+  prestadorId
+) {
   try {
+
     const response = await fetch(
       `${API_URL}/locaisEstoque`
     );
 
     if (!response.ok) {
-      throw new Error("Erro ao buscar locais");
+      throw new Error(
+        "Erro ao buscar locais"
+      );
     }
 
-    return await response.json();
+    const locais =
+      await response.json();
+
+    return locais.filter(
+      (local) =>
+        String(local.prestadorId) ===
+        String(prestadorId)
+    );
+
   } catch (error) {
+
     console.log(
       "Erro ao carregar locais:",
       error
@@ -22,11 +35,11 @@ export async function listarLocaisEstoque() {
   }
 }
 
-// cadastrar um local
 export async function cadastrarLocalEstoque(
   dados
 ) {
   try {
+
     const response = await fetch(
       `${API_URL}/locaisEstoque`,
       {
@@ -47,7 +60,9 @@ export async function cadastrarLocalEstoque(
     );
 
     return await response.json();
+
   } catch (error) {
+
     console.log(
       "Erro ao cadastrar local:",
       error
@@ -55,7 +70,7 @@ export async function cadastrarLocalEstoque(
   }
 }
 
-// editar
+
 export async function editarLocalEstoque(
   id,
   dados
@@ -84,7 +99,6 @@ export async function editarLocalEstoque(
   }
 }
 
-// excluir um local
 export async function excluirLocalEstoque(
   id
 ) {
