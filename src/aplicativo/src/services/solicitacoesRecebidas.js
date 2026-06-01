@@ -92,7 +92,7 @@ export async function AceitarSolicitacao(id) {
 export async function RecusarSolicitacao(id, motivo) {
     try {
         const response = await fetch(
-            `${API_URL}/solicitacoesServico/{id}`,
+            `${API_URL}/solicitacoesServico/${id}`,
             {
                 method: 'PATCH',
                 headers: {
@@ -105,6 +105,8 @@ export async function RecusarSolicitacao(id, motivo) {
             }
         );
 
+        return response.ok;
+
     } catch(error) {
         console.log(
             "Erro ao recusar a solicitação: ", error
@@ -113,5 +115,37 @@ export async function RecusarSolicitacao(id, motivo) {
 }
 
 // UPDATE: Confirmar o pagamento
+export async function RegistrarPagamento(id, meioPagamento, novoValorTotal = null) {
+    try {
+        const resSolicitacao = await fetch(`${API_URL}/solicitacoesServico/${id}`);
+        if (!resSolicitacao.ok) throw new Error("Erro ao buscar a solicitação.");
+        const solicitacao = await resSolicitacao.json();
 
- 
+        const tipoSolicitacao = solicitacao.tipo;
+
+        const dadosAtualizacao = {
+            status_pagamento: "pago",
+            forma_pagamento: meioPagamento,
+            status: "finalizado"
+        };
+
+        if (tipoSolicitacao === 'orçamento' && novoValorTotal !== null && novoValorTotal !== '') {
+            
+            dadosAtualizacao.valor_total = Number(novoValorTotal.toString().replace(',', '.'));
+        }
+
+        console.log("DADOS QUE ESTÃO INDO NO PATCH:", JSON.stringify(dadosAtualizacao));
+
+        const response = await fetch(`${API_URL}/solicitacoesServico/${id}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(dadosAtualizacao)
+        });
+
+        return response.ok;
+
+    } catch (error) {
+        console.log("Erro ao registrar o pagamento: ", error);
+        return false;
+    }
+}
