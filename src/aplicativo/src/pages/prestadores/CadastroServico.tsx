@@ -47,7 +47,7 @@ export default function CadastroServico() {
   const totalSteps = 3;
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [prestadorId, setPrestadorId] = useState<number | null>(null);
+  const [prestadorId, setPrestadorId] = useState<string | number | null>(null);
 
   const [formData, setFormData] = useState({
     nome: '',
@@ -77,7 +77,7 @@ export default function CadastroServico() {
       const usuarioStorage = await AsyncStorage.getItem('@usuario');
       if (!usuarioStorage) return;
       const usuario = JSON.parse(usuarioStorage);
-      const id = usuario?.id ? parseInt(usuario.id, 10) : null;
+      const id = usuario?.id ?? null;
       setPrestadorId(id);
     };
 

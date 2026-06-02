@@ -38,6 +38,26 @@
       "ativo": true,
       "data_cadastro": "2026-06-01T00:41:28.318Z",
       "id": "g9f9i4I4ynY"
+    },
+    {
+      "nome": "A B C",
+      "email": "testec@email.com",
+      "senha": "Teste123.",
+      "telefone": "(46) 76464-6646",
+      "tipo": "cliente",
+      "ativo": true,
+      "data_cadastro": "2026-06-02T01:21:32.760Z",
+      "id": "I5K52yvftrk"
+    },
+    {
+      "nome": "X Y Z",
+      "email": "testep@email.com",
+      "senha": "Teste123.",
+      "telefone": "(64) 64646-4389",
+      "tipo": "prestador",
+      "ativo": true,
+      "data_cadastro": "2026-06-02T01:24:19.334Z",
+      "id": "Dsizn7yM-Dk"
     }
   ],
   "categorias": [
@@ -154,7 +174,23 @@
       "ativa": true
     }
   ],
-  "clientes": [],
+  "clientes": [
+    {
+      "id_usuario": "I5K52yvftrk",
+      "id_cliente": "I5K52yvftrk",
+      "cpf": "646.464.646-46",
+      "cidade": "Abaeté",
+      "estado": "MG",
+      "servicos_interesse": [
+        "Outros"
+      ],
+      "modalidade_presencial": true,
+      "modalidade_online": false,
+      "modalidade_domiciliar": false,
+      "observacoes": "A",
+      "id": "h9UE1BWmPdo"
+    }
+  ],
   "prestadores": [
     {
       "id_prestador": 3,
@@ -195,6 +231,29 @@
       "rua": "Rua José Cintas Gutierres",
       "numero": "132",
       "bairro": "Parque Casa de Pedra"
+    },
+    {
+      "id": "WlmiIK1dPXQ",
+      "id_prestador": "Dsizn7yM-Dk",
+      "id_usuario": "Dsizn7yM-Dk",
+      "nome_negocio": "X Y Z z",
+      "nome_fantasia": "X Y Z z",
+      "ramo": "Assistencia tecnica",
+      "tipo_servico": "Assistencia tecnica",
+      "descricao": "hahssh",
+      "descricao_servico": "hahssh",
+      "atendimento_presencial": true,
+      "atendimento_online": false,
+      "atendimento_domiciliar": false,
+      "cpf": "",
+      "cnpj": "46464975576494",
+      "foto": "",
+      "cidade": "",
+      "estado": "",
+      "avaliacao_media": 0,
+      "total_avaliacoes": 0,
+      "ativo": true,
+      "data_cadastro": "2026-06-02T01:24:19.367Z"
     }
   ],
   "prestadoresPF": [],
@@ -212,6 +271,13 @@
       "nome_fantasia": "Mario Bros INC",
       "nome_responsavel": "Mario Bros",
       "id": "k-flpVGQe4A"
+    },
+    {
+      "id_empresario": "Dsizn7yM-Dk",
+      "cnpj": "46464975576494",
+      "nome_fantasia": "X Y Z z",
+      "nome_responsavel": "X Y Z",
+      "id": "EVhRJIgS6C0"
     }
   ],
   "relacaoUsuarios": [],
@@ -282,6 +348,29 @@
       "imagem": "file:///data/user/0/host.exp.exponent/cache/ImagePicker/f50da01e-383c-4bf1-8fe9-1c106c07572b.jpeg",
       "id_prestador": null,
       "id": "lR8_Pp3Rra8"
+    },
+    {
+      "nome": "uwbwnsndbd",
+      "descricao": "usuwnnddh",
+      "ramo": "Edição de vídeo",
+      "preco_base": 100000,
+      "orcamento": false,
+      "duracao_atendimento": 540,
+      "modalidade_presencial": true,
+      "modalidade_online": false,
+      "modalidade_domiciliar": false,
+      "dias_disponiveis": [
+        "Sábado",
+        "Quinta-feira",
+        "Sexta-feira",
+        "Quarta-feira"
+      ],
+      "disponivel_venda": true,
+      "imagem": null,
+      "id_prestador": "Dsizn7yM-Dk",
+      "disponivel": true,
+      "data_cadastro": "2026-06-02T01:31:47.030Z",
+      "id": "ckySarKDEEM"
     }
   ],
   "produtos": [
