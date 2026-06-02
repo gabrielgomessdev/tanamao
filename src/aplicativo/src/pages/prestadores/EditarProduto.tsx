@@ -50,7 +50,7 @@ export default function EditarProduto() {
     estado: '',
     disponivelVenda: false,
     imagem: null as string | null,
-    id_prestador: null as number | null,
+    id_prestador: null as string | number | null,
   });
 
   const [isAllowedToEdit, setIsAllowedToEdit] = useState<boolean | null>(null);
@@ -70,7 +70,7 @@ export default function EditarProduto() {
         estado: produto.estado || '',
         disponivelVenda: produto.disponivel_venda || false,
         imagem: produto.imagem || null,
-        id_prestador: produto.id_prestador ? Number(produto.id_prestador) : null,
+        id_prestador: produto.id_prestador ?? null,
       });
     }
   }, [produto]);
@@ -84,10 +84,10 @@ export default function EditarProduto() {
       }
 
       const usuario = JSON.parse(usuarioStorage);
-      const prestadorId = usuario?.id ? parseInt(usuario.id, 10) : null;
-      const produtoPrestadorId = produto.id_prestador ? Number(produto.id_prestador) : null;
+      const prestadorId = usuario?.id ?? null;
+      const produtoPrestadorId = produto.id_prestador ?? null;
 
-      if (!prestadorId || !produtoPrestadorId || prestadorId !== produtoPrestadorId) {
+      if (!prestadorId || !produtoPrestadorId || String(prestadorId) !== String(produtoPrestadorId)) {
         Alert.alert('Acesso negado', 'Você não pode editar este produto.');
         setIsAllowedToEdit(false);
         navigation.goBack();

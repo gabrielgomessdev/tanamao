@@ -25,7 +25,7 @@ export default function SelecionarServico() {
   const navigation = useNavigation<any>();
   const [servicos, setServicos] = useState<Servico[]>([]);
   const [carregando, setCarregando] = useState(true);
-  const [prestadorId, setPrestadorId] = useState<number | null>(null);
+  const [prestadorId, setPrestadorId] = useState<string | null>(null);
 
   useEffect(() => {
     const loadUsuario = async () => {
@@ -36,7 +36,7 @@ export default function SelecionarServico() {
       }
 
       const usuario = JSON.parse(usuarioStorage);
-      const id = usuario?.id ? parseInt(usuario.id, 10) : null;
+      const id = usuario?.id ? String(usuario.id) : null;
       setPrestadorId(id);
       await carregarServicos(id);
     };
@@ -52,7 +52,7 @@ export default function SelecionarServico() {
     }, [prestadorId])
   );
 
-  const carregarServicos = async (idPrestador: number | null = null) => {
+  const carregarServicos = async (idPrestador: string | null = null) => {
     try {
       setCarregando(true);
       if (!idPrestador) {

@@ -21,7 +21,7 @@ export default function SelecionarProduto() {
   const navigation = useNavigation<any>();
   const [produtos, setProdutos] = useState<Produto[]>([]);
   const [carregando, setCarregando] = useState(true);
-  const [prestadorId, setPrestadorId] = useState<number | null>(null);
+  const [prestadorId, setPrestadorId] = useState<string | null>(null);
 
   useEffect(() => {
     const loadUsuario = async () => {
@@ -32,7 +32,7 @@ export default function SelecionarProduto() {
       }
 
       const usuario = JSON.parse(usuarioStorage);
-      const id = usuario?.id ? parseInt(usuario.id, 10) : null;
+      const id = usuario?.id ? String(usuario.id) : null;
       setPrestadorId(id);
       await carregarProdutos(id);
     };
@@ -48,7 +48,7 @@ export default function SelecionarProduto() {
     }, [prestadorId])
   );
 
-  const carregarProdutos = async (idPrestador: number | null = null) => {
+  const carregarProdutos = async (idPrestador: string | null = null) => {
     try {
       setCarregando(true);
       if (!idPrestador) {
