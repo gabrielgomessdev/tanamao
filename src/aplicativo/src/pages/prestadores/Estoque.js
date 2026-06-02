@@ -66,9 +66,7 @@ const Estoque = () => {
     try {
 
       const userStorage =
-        await AsyncStorage.getItem(
-          '@usuario'
-        );
+        await AsyncStorage.getItem('@usuario');
 
       const userLogado =
         userStorage
@@ -80,36 +78,77 @@ const Estoque = () => {
       }
 
       const response = await fetch(
-        `${API_URL}/prestadores/${userLogado.id}`
+        `${API_URL}/prestadores`
       );
 
-      if (!response.ok) {
-        throw new Error(
-          'Erro ao buscar prestador'
-        );
-      }
-
-      const prestador =
+      const prestadores =
         await response.json();
 
+      const prestador =
+        prestadores.find(
+          (p) => p.id_usuario === userLogado.id
+        );
+
       setNomeNegocio(
-        prestador.nomeNegocio || ''
+        prestador?.nome_negocio || ''
       );
 
     } catch (error) {
-
       console.log(error);
     }
   };
+
 
   const carregarEstoque = async () => {
     try {
       setLoading(true);
 
+      const userStorage =
+        await AsyncStorage.getItem('@usuario');
+
+      const userLogado =
+        userStorage
+          ? JSON.parse(userStorage)
+          : null;
+
+      if (!userLogado) {
+        setProdutos([]);
+        return;
+      }
+
+      const prestadoresResponse = await fetch(
+        `${API_URL}/prestadores`
+      );
+
+      const prestadores =
+        await prestadoresResponse.json();
+
+      const prestador =
+        prestadores.find(
+          (p) => p.id_usuario === userLogado.id
+        );
+
+      if (!prestador) {
+        console.log(
+          'Prestador não encontrado'
+        );
+
+        setProdutos([]);
+        return;
+      }
+
       const dados =
         await listarEstoque();
 
-      setProdutos(dados);
+      const produtosDoPrestador =
+        dados.filter(
+          (produto) =>
+            produto.id_prestador ===
+            prestador.id_prestador
+        );
+
+      setProdutos(produtosDoPrestador);
+
     } catch (error) {
       console.log(error);
     } finally {
@@ -441,7 +480,7 @@ const Estoque = () => {
       </View>
 
       <Text style={styles.subtitle}>
-        {nomeNegocio || 'Nome do negócio não encontrado'}
+        {'Gerencie o estoque de ' + (nomeNegocio || '_seu negócio_')}
       </Text>
 
       <View style={styles.grupo}>
