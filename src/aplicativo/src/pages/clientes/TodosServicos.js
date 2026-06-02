@@ -11,14 +11,16 @@ const normalizarTexto = (texto = '') =>
     .toLowerCase()
     .trim();
 
+const estaDisponivel = (item) =>
+  item && (
+    item?.disponivel_venda === true ||
+    item?.disponivel === true ||
+    item?.['disponível'] === true
+  );
+
 const filtrarMarketplace = (items) =>
   Array.isArray(items)
-    ? items.filter(
-        (item) =>
-          item?.disponivel_venda === true ||
-          item?.disponivel === true ||
-          item?.['disponível'] === true,
-      )
+    ? items.filter(estaDisponivel)
     : [];
 
 const getCategoriaServico = (servico) =>

@@ -3,6 +3,13 @@ import { View, Text, StyleSheet, ActivityIndicator, FlatList } from 'react-nativ
 import ServiceCard from '../../components/home/ServiceCard';
 import { listarProdutos } from '../../services/servicoProdutoService';
 
+const estaDisponivel = (item) =>
+  item && (
+    item?.disponivel_venda === true ||
+    item?.disponivel === true ||
+    item?.['disponível'] === true
+  );
+
 export default function TodosProdutos({ navigation }) {
   const [produtos, setProdutos] = useState([]);
   const [carregando, setCarregando] = useState(true);
@@ -11,7 +18,7 @@ export default function TodosProdutos({ navigation }) {
     const carregarProdutos = async () => {
       try {
         const lista = await listarProdutos();
-        setProdutos((lista || []).filter(item => item?.disponivel_venda === true));
+        setProdutos((lista || []).filter(estaDisponivel));
       } catch (error) {
         console.error('Erro ao carregar todos os produtos:', error);
       } finally {
