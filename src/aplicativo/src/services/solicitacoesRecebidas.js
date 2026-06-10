@@ -54,6 +54,7 @@ export async function ExibirSolicitacoesRecebidas(idPrestador) {
             return {
                 ...solicitacao,
                 id_cliente: infoCliente ? infoCliente.nome : `Cliente #{solicitacao.id_cliente}`,
+                avaliacao_media_cliente: infoCliente?.avaliacao_media ?? null,
                 itens: itensDaSolicitacao,
                 valor_total: solicitacao.valor_total
             };

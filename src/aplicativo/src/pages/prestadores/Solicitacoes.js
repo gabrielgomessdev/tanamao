@@ -413,10 +413,32 @@ const formatarNomeCurto = (nomeCompleto) => {
           </View>
         </View>
 
-        <View style={[styles.info, {marginLeft: 19, alignItems: 'center', marginBottom: 5}]}>
-          <MaterialCommunityIcons name="account" size={13} color="#4488cb" style={[styles.icon, {marginBottom: 2}]} />
-          <Text style={{fontSize: 11}}>{formatarNomeCurto(item.id_cliente)}</Text>
-        </View>
+        {item.avaliacao_media_cliente && (
+          <View style={styles.info}>
+            <View style={[styles.info, {marginLeft: 19, alignItems: 'center', marginBottom: 5}]}>
+              <MaterialCommunityIcons name="account" size={13} color="#4488cb" style={[styles.icon, {marginBottom: 2}]} />
+              <Text style={{fontSize: 11}}>{formatarNomeCurto(item.id_cliente)} </Text>
+            </View>
+
+            <View style={[styles.info, {marginLeft: 5, alignItems: 'center', marginBottom: 5, backgroundColor: '#4487cb43', paddingLeft: 2, paddingRight: 5, borderRadius: 10, paddingVertical: 0}]}>
+              <Text style={{fontSize: 10}}> {<MaterialCommunityIcons name='star' size={11} color="#4488cb"></MaterialCommunityIcons >} {item.avaliacao_media_cliente.toFixed(1)}/5.0</Text>
+            </View>
+          </View>
+          
+        )}
+
+        {!item.avaliacao_media_cliente && (
+          <View style={styles.info}>
+            <View style={[styles.info, {marginLeft: 19, alignItems: 'center', marginBottom: 5}]}>
+              <MaterialCommunityIcons name="account" size={13} color="#4488cb" style={[styles.icon, {marginBottom: 2}]} />
+              <Text style={{fontSize: 11}}>{formatarNomeCurto(item.id_cliente)} </Text>
+            </View>
+
+            <View style={[styles.info, {marginLeft: 5, alignItems: 'center', marginBottom: 5, backgroundColor: '#4487cb43', paddingLeft: 2, paddingRight: 5, borderRadius: 10, paddingVertical: 0}]}>
+              <Text style={{fontSize: 10}}> 1ª Avaliação!</Text>
+            </View>
+          </View>
+        )}
 
         <View style={[styles.info, {marginBottom: 5, paddingLeft: 10, alignItems: 'center'}]}>
           <MaterialCommunityIcons name={item.tipo == 'pedido' ? 'cart' : 'file-find'} size={13} color="#4488cb" style={[styles.icon, {marginBottom: 2}]} />

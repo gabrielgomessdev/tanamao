@@ -465,7 +465,7 @@ const handleSalvarRecusa = async () => {
   if (!motivo.trim()) {
     Alert.alert(
       "Atenção!",
-      "Por favor, insira uma justificativa.",
+      "Por favor, insira uma justificativa ao cliente.",
       [{ text: "Entendi" }]
     );
     return;
@@ -490,7 +490,11 @@ const handleSalvarRecusa = async () => {
     //navigation.goBack();
     
   } else {
-    alert("Não foi possível recusar a solicitação. Tente novamente.");
+    Alert.alert(
+      "Erro!",
+      "Não foi possível recusar a solicitação. Tente novamente.",
+      [{text: 'Entendi'}]
+    );
   }
 };
 
@@ -670,7 +674,7 @@ const coresSeloTipo = {
                     Ao aceitar a solicitação, você se compromete a atender o pedido de {item.id_cliente}, com saída estipulada para {formatarData(item.data_atendimento)}:
                   </Text>
 
-                  {item.itens.map((produto, index) => (
+                  {item.itens?.map((produto, index) => (
                     <View key={produto.id_item} style={{marginHorizontal: 5}}>
                     
                       <View style={{flexDirection: 'row', justifyContent: 'space-evenly'}}>
@@ -838,7 +842,7 @@ const coresSeloTipo = {
           
           </View>
           
-          {item.itens.map((produto, index) => (
+          {item.itens?.map((produto, index) => (
             <View key={produto.id_item} style={{marginHorizontal: 5}}>
             
               <View style={styles.linhaPrincipal}>
