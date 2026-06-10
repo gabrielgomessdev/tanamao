@@ -45,7 +45,9 @@ export default function NovaMovimentacao({ navigation, route }) {
     }
 
     const novaMov = {
-      id: movimentacao ? movimentacao.id : Date.now().toString(),
+      ...(movimentacao ? { id: movimentacao.id } : {}),
+      id_prestador: movimentacao?.id_prestador,
+      id_usuario: movimentacao?.id_usuario,
       titulo: tituloTratado,
       valor: valorNumerico,
       tipo,

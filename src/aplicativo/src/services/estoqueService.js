@@ -51,6 +51,8 @@ export async function listarEstoque() {
 
                     originalId: item.id,
 
+                    id_prestador: item.id_prestador,
+
                     tipo: 'produto',
 
                     nome: item.nome,

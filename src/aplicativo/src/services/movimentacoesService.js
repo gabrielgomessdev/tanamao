@@ -1,6 +1,5 @@
 import { API_URL } from "./api";
 
-// mostrar as movimentações
 export async function listarMovimentacoes() {
   try {
     const response = await fetch(
@@ -24,7 +23,6 @@ export async function listarMovimentacoes() {
   }
 }
 
-// registar movimentação
 export async function registrarMovimentacao(
   dados
 ) {

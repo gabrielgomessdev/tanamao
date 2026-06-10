@@ -48,9 +48,9 @@ export async function cadastrarPrestador(formData) {
     const usuario = await usuarioResponse.json();
 
     const prestadorPayload = {
-      id: Number(usuario.id),
-      id_prestador: Number(usuario.id),
-      id_usuario: Number(usuario.id),
+      id: usuario.id,
+      id_prestador: usuario.id,
+      id_usuario: usuario.id,
       nome_negocio: formData.nomeNegocio?.trim(),
       nome_fantasia: formData.nomeNegocio?.trim(),
       ramo: tipoServico,
@@ -86,13 +86,13 @@ export async function cadastrarPrestador(formData) {
     const rotaComplementar = isPessoaJuridica ? 'prestadoresPJ' : 'prestadoresPF';
     const payloadComplementar = isPessoaJuridica
       ? {
-          id_empresario: Number(usuario.id),
+          id_empresario: usuario.id,
           cnpj: documento,
           nome_fantasia: formData.nomeNegocio?.trim(),
           nome_responsavel: formData.nome?.trim(),
         }
       : {
-          id_empresario: Number(usuario.id),
+          id_empresario: usuario.id,
           cpf: documento,
           nome_completo: formData.nome?.trim(),
           nome_negocio: formData.nomeNegocio?.trim(),
