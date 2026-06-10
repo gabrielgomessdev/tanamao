@@ -64,7 +64,7 @@ export default function EditarServico() {
     diasDisponiveis: [] as string[],
     disponivelVenda: false,
     imagem: null as string | null,
-    id_prestador: null as number | null,
+    id_prestador: null as string | number | null,
   });
 
   const [isAllowedToEdit, setIsAllowedToEdit] = useState<boolean | null>(null);
@@ -88,7 +88,7 @@ export default function EditarServico() {
         diasDisponiveis: servico.dias_disponiveis || servico.diasDisponiveis || [],
         disponivelVenda: servico.disponivel_venda || false,
         imagem: servico.imagem || null,
-        id_prestador: servico.id_prestador ? Number(servico.id_prestador) : null,
+        id_prestador: servico.id_prestador ?? null,
       });
     }
   }, [servico]);
@@ -102,10 +102,10 @@ export default function EditarServico() {
       }
 
       const usuario = JSON.parse(usuarioStorage);
-      const prestadorId = usuario?.id ? parseInt(usuario.id, 10) : null;
-      const servicoPrestadorId = servico.id_prestador ? Number(servico.id_prestador) : null;
+      const prestadorId = usuario?.id ?? null;
+      const servicoPrestadorId = servico.id_prestador ?? null;
 
-      if (!prestadorId || !servicoPrestadorId || prestadorId !== servicoPrestadorId) {
+      if (!prestadorId || !servicoPrestadorId || String(prestadorId) !== String(servicoPrestadorId)) {
         Alert.alert('Acesso negado', 'Você não pode editar este serviço.');
         setIsAllowedToEdit(false);
         navigation.goBack();

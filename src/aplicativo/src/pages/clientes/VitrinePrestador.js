@@ -13,10 +13,18 @@ import { Ionicons } from '@expo/vector-icons';
 import ReturnScreen from '../../components/ui/ReturnScreen';
 import { API_URL } from '../../services/api';
 
+const estaDisponivel = (item) =>
+  item && (
+    item?.disponivel_venda === true ||
+    item?.disponivel === true ||
+    item?.['disponível'] === true
+  );
+
 export default function VitrinePrestador() {
   const navigation = useNavigation();
   const route = useRoute();
   const { prestadorId, prestadorNome: prestadorNomeParam } = route.params || {};
+  const prestadorIdStr = prestadorId != null ? String(prestadorId) : null;
 
   const [prestadorNome, setPrestadorNome] = useState(prestadorNomeParam || 'Prestador');
   const [usuario, setUsuario] = useState(null);
@@ -35,11 +43,11 @@ export default function VitrinePrestador() {
 
       try {
         const [usuarioRes, prestadorRes, servicosRes, produtosRes, avaliacoesRes] = await Promise.all([
-          fetch(`${API_URL}/usuarios/${prestadorId}`),
-          fetch(`${API_URL}/prestadores?id_prestador=${prestadorId}`),
-          fetch(`${API_URL}/servicos?id_prestador=${prestadorId}`),
-          fetch(`${API_URL}/produtos?id_prestador=${prestadorId}`),
-          fetch(`${API_URL}/solicitacoesServico?id_prestador=${prestadorId}`),
+          fetch(`${API_URL}/usuarios/${prestadorIdStr}`),
+          fetch(`${API_URL}/prestadores?id_prestador=${encodeURIComponent(prestadorIdStr)}`),
+          fetch(`${API_URL}/servicos?id_prestador=${encodeURIComponent(prestadorIdStr)}`),
+          fetch(`${API_URL}/produtos?id_prestador=${encodeURIComponent(prestadorIdStr)}`),
+          fetch(`${API_URL}/solicitacoesServico?id_prestador=${encodeURIComponent(prestadorIdStr)}`),
         ]);
 
         if (usuarioRes.ok) {
@@ -55,12 +63,12 @@ export default function VitrinePrestador() {
 
         if (servicosRes.ok) {
           const servicosDados = await servicosRes.json();
-          setServicos((servicosDados || []).filter(item => item?.disponivel_venda === true));
+          setServicos((servicosDados || []).filter(estaDisponivel));
         }
 
         if (produtosRes.ok) {
           const produtosDados = await produtosRes.json();
-          setProdutos((produtosDados || []).filter(item => item?.disponivel_venda === true));
+          setProdutos((produtosDados || []).filter(estaDisponivel));
         }
 
         if (avaliacoesRes.ok) {
