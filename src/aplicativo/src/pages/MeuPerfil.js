@@ -265,8 +265,11 @@ const MeuPerfil = () => {
         JSON.stringify(usuarioAtualizado)
       );
 
-      setUsuario(usuarioAtualizado);
-
+      setUsuario((prev) => ({
+        ...prev,
+        foto: imagemUri,
+      }));
+      
       Alert.alert('Sucesso', 'Foto atualizada com sucesso');
     } catch (error) {
       console.log(error);
