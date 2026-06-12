@@ -133,6 +133,16 @@ export default function VitrinePrestador() {
     return duracao;
   };
 
+  const possuiPresencial = servicos.some(
+    (item) => item.atendimento_presencial === true || item.modalidade_presencial === true
+  );
+  const possuiOnline = servicos.some(
+    (item) => item.atendimento_online === true || item.modalidade_online === true
+  );
+  const possuiDomiciliar = servicos.some(
+    (item) => item.atendimento_domiciliar === true || item.modalidade_domiciliar === true
+  );
+
   const fotoPerfil =
     prestador?.foto ||
     prestador?.imagem ||
@@ -193,15 +203,21 @@ export default function VitrinePrestador() {
           </View>
 
           <View style={styles.modalitiesRow}>
-            <View style={styles.modalityChip}>
-              <Text style={styles.modalityText}>Presencial</Text>
-            </View>
-            <View style={styles.modalityChip}>
-              <Text style={styles.modalityText}>Online</Text>
-            </View>
-            <View style={styles.modalityChip}>
-              <Text style={styles.modalityText}>Domiciliar</Text>
-            </View>
+            {possuiPresencial && (
+              <View style={styles.modalityChip}>
+                <Text style={styles.modalityText}>Presencial</Text>
+              </View>
+            )}
+            {possuiOnline && (
+              <View style={styles.modalityChip}>
+                <Text style={styles.modalityText}>Online</Text>
+              </View>
+            )}
+            {possuiDomiciliar && (
+              <View style={styles.modalityChip}>
+                <Text style={styles.modalityText}>Domiciliar</Text>
+              </View>
+            )}
           </View>
 
           {prestador?.descricao ? (
