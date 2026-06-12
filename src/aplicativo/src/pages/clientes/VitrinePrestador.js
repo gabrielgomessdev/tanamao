@@ -42,9 +42,10 @@ export default function VitrinePrestador() {
       }
 
       try {
-        const [usuarioRes, prestadorRes, servicosRes, produtosRes, avaliacoesRes] = await Promise.all([
+        const [usuarioRes, prestadorResByIdPrestador, prestadorResByIdUsuario, servicosRes, produtosRes, avaliacoesRes] = await Promise.all([
           fetch(`${API_URL}/usuarios/${prestadorIdStr}`),
           fetch(`${API_URL}/prestadores?id_prestador=${encodeURIComponent(prestadorIdStr)}`),
+          fetch(`${API_URL}/prestadores?id_usuario=${encodeURIComponent(prestadorIdStr)}`),
           fetch(`${API_URL}/servicos?id_prestador=${encodeURIComponent(prestadorIdStr)}`),
           fetch(`${API_URL}/produtos?id_prestador=${encodeURIComponent(prestadorIdStr)}`),
           fetch(`${API_URL}/solicitacoesServico?id_prestador=${encodeURIComponent(prestadorIdStr)}`),
@@ -56,9 +57,26 @@ export default function VitrinePrestador() {
           setPrestadorNome(usuario.nome || prestadorNomeParam || 'Prestador');
         }
 
-        if (prestadorRes.ok) {
-          const prestadores = await prestadorRes.json();
-          if (prestadores.length > 0) setPrestador(prestadores[0]);
+        let prestadorDados = [];
+
+        if (prestadorResByIdPrestador.ok) {
+          prestadorDados = await prestadorResByIdPrestador.json();
+        }
+
+        if ((!prestadorDados || prestadorDados.length === 0) && prestadorResByIdUsuario.ok) {
+          prestadorDados = await prestadorResByIdUsuario.json();
+        }
+
+        if (prestadorDados && prestadorDados.length > 0) {
+          const prestadorEncontrado = prestadorDados[0];
+          setPrestador(prestadorEncontrado);
+          setPrestadorNome(
+            prestadorEncontrado.nome_fantasia ||
+            prestadorEncontrado.nome_negocio ||
+            prestadorEncontrado.nome ||
+            prestadorNomeParam ||
+            prestadorNome
+          );
         }
 
         if (servicosRes.ok) {
@@ -115,7 +133,13 @@ export default function VitrinePrestador() {
     return duracao;
   };
 
-  const fotoPerfil = prestador?.foto || prestador?.imagem || usuario?.foto || null;
+  const fotoPerfil =
+    prestador?.foto ||
+    prestador?.imagem ||
+    usuario?.foto ||
+    prestador?.foto_perfil ||
+    null;
+
   const localizacao = prestador?.cidade && prestador?.estado
     ? `${prestador.cidade}, ${prestador.estado}`
     : 'Belo Horizonte, MG';
