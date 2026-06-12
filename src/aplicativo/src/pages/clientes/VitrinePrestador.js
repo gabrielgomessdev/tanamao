@@ -278,6 +278,10 @@ export default function VitrinePrestador() {
                 key={String(item.id)}
                 style={styles.itemCard}
                 activeOpacity={0.8}
+                onPress={() => navigation.navigate('SolicitacaoProduto', {
+                  produto: item,
+                  prestadorNome,
+                })}
               >
                 <View style={styles.itemIconContainer}>
                   <Ionicons name="cube-outline" size={18} color="#5B6470" />
@@ -286,9 +290,9 @@ export default function VitrinePrestador() {
                   <Text style={styles.itemNome}>{item.nome}</Text>
                   <Text style={styles.itemPreco}>{formatarPreco(item.preco)}</Text>
                 </View>
-                <TouchableOpacity style={styles.botaoComprar}>
+                <View style={styles.botaoComprar}>
                   <Text style={styles.botaoComprarTexto}>Comprar</Text>
-                </TouchableOpacity>
+                </View>
               </TouchableOpacity>
             ))}
           </View>
