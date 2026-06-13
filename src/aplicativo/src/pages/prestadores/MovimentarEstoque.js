@@ -470,6 +470,7 @@ const MovimentarEstoque = ({
         );
       }
     };
+    
 
   return (
     <View style={styles.page}>
@@ -636,10 +637,8 @@ const MovimentarEstoque = ({
               <TextInput
                 style={[
                   styles.input,
-                  styles.inputDisabled,
                 ]}
                 value={marca}
-                editable={false}
                 onChangeText={setMarca}
                 placeholder="Marca"
                 placeholderTextColor="#94A3B8"
