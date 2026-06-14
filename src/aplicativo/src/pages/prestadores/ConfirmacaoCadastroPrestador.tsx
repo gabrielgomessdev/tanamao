@@ -8,19 +8,27 @@ import {
   KeyboardAvoidingView,
   Platform,
   Alert,
+  ActivityIndicator,
 } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import ReturnScreen from '../../components/ui/ReturnScreen';
+import {
+  reenviarCodigoPrestador,
+  validarRegistro,
+} from '../../services/prestadorService';
 
 export default function ConfirmacaoCadastroPrestador() {
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
   const hiddenInputRef = useRef<TextInput | null>(null);
+
   const [codigo, setCodigo] = useState('');
   const [resendCooldown, setResendCooldown] = useState(30);
   const [nextResendCooldown, setNextResendCooldown] = useState(60);
+  const [carregando, setCarregando] = useState(false);
 
-  const email = route.params?.email ?? 'email@teste.com';
+  const email = route.params?.email;
 
   useEffect(() => {
     if (resendCooldown <= 0) {
@@ -38,23 +46,83 @@ export default function ConfirmacaoCadastroPrestador() {
     setCodigo(text.replace(/\D/g, '').slice(0, 6));
   };
 
-  const handleConfirmar = () => {
-    if (!codigo.trim()) {
-      Alert.alert('Código obrigatório', 'Digite o código de confirmação.');
+  const handleConfirmar = async () => {
+    if (!email) {
+      Alert.alert(
+        'Erro',
+        'E-mail nao encontrado. Volte para o cadastro e tente novamente.'
+      );
       return;
     }
 
-    navigation.replace('Tabs');
+    if (!codigo.trim()) {
+      Alert.alert('Codigo obrigatorio', 'Digite o codigo de confirmacao.');
+      return;
+    }
+
+    if (codigo.length !== 6) {
+      Alert.alert('Codigo invalido', 'Digite os 6 digitos do codigo.');
+      return;
+    }
+
+    try {
+      setCarregando(true);
+
+      const resultado = await validarRegistro(email, codigo);
+
+      if (!resultado.sucesso) {
+        Alert.alert('Codigo invalido', resultado.erro);
+        return;
+      }
+
+      await AsyncStorage.setItem('@usuario', JSON.stringify(resultado.usuario));
+
+      Alert.alert('Sucesso', 'E-mail confirmado com sucesso!');
+
+      navigation.replace('Tabs');
+    } catch (error) {
+      Alert.alert('Erro', 'Nao foi possivel validar o codigo.');
+    } finally {
+      setCarregando(false);
+    }
   };
 
-  const handleReenviar = () => {
-    if (resendCooldown > 0) {
+  const handleReenviar = async () => {
+    if (resendCooldown > 0 || carregando) {
       return;
     }
 
-    setCodigo('');
-    setResendCooldown(nextResendCooldown);
-    setNextResendCooldown(60);
+    if (!email) {
+      Alert.alert(
+        'Erro',
+        'E-mail nao encontrado. Volte para o cadastro e tente novamente.'
+      );
+      return;
+    }
+
+    try {
+      setCarregando(true);
+
+      const resultado = await reenviarCodigoPrestador(email);
+
+      if (!resultado.sucesso) {
+        Alert.alert('Erro', resultado.erro);
+        return;
+      }
+
+      setCodigo('');
+      setResendCooldown(nextResendCooldown);
+      setNextResendCooldown(60);
+
+      Alert.alert(
+        'Codigo reenviado',
+        'Enviamos um novo codigo de confirmacao. Ele expira em 10 minutos.'
+      );
+    } catch (error) {
+      Alert.alert('Erro', 'Nao foi possivel reenviar o codigo.');
+    } finally {
+      setCarregando(false);
+    }
   };
 
   const openKeyboard = () => {
@@ -69,10 +137,15 @@ export default function ConfirmacaoCadastroPrestador() {
       >
         <View style={styles.wrapper}>
           <View>
-            <Text style={styles.title}>Código de{'\n'}verificação</Text>
+            <Text style={styles.title}>Codigo de{'\n'}verificacao</Text>
+
             <Text style={styles.subtitle}>
-              Digite o código de 6 dígitos enviado para o seu e-mail:{' '}
+              Digite o codigo de 6 digitos enviado para o seu e-mail:{' '}
               <Text style={styles.email}>{email}</Text>
+            </Text>
+
+            <Text style={styles.expirationHint}>
+              O codigo expira em 10 minutos.
             </Text>
 
             <TouchableOpacity
@@ -99,16 +172,32 @@ export default function ConfirmacaoCadastroPrestador() {
           </View>
 
           <View>
-            <TouchableOpacity style={styles.button} onPress={handleConfirmar}>
-              <Text style={styles.buttonText}>Verificar</Text>
+            <TouchableOpacity
+              style={[styles.button, carregando && styles.buttonDisabled]}
+              onPress={handleConfirmar}
+              disabled={carregando}
+            >
+              {carregando ? (
+                <ActivityIndicator color="#FFFFFF" />
+              ) : (
+                <Text style={styles.buttonText}>Verificar</Text>
+              )}
             </TouchableOpacity>
 
             <Text style={styles.resendText}>
-              Não recebeu o código?{' '}
+              Nao recebeu o codigo?{' '}
               {resendCooldown > 0 ? (
-                <Text style={styles.resendCountdown}>Reenviar em {resendCooldown}s</Text>
+                <Text style={styles.resendCountdown}>
+                  Reenviar em {resendCooldown}s
+                </Text>
               ) : (
-                <Text style={styles.resendLink} onPress={handleReenviar}>
+                <Text
+                  style={[
+                    styles.resendLink,
+                    carregando && styles.resendLinkDisabled,
+                  ]}
+                  onPress={carregando ? undefined : handleReenviar}
+                >
                   Reenviar
                 </Text>
               )}
@@ -141,6 +230,13 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 24,
     color: 'rgba(29,29,29,0.8)',
+    marginBottom: 8,
+    fontFamily: 'Poppins_400Regular',
+  },
+  expirationHint: {
+    fontSize: 13,
+    lineHeight: 20,
+    color: '#5B6470',
     marginBottom: 28,
     fontFamily: 'Poppins_400Regular',
   },
@@ -188,6 +284,9 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     elevation: 3,
   },
+  buttonDisabled: {
+    opacity: 0.7,
+  },
   buttonText: {
     color: '#FFFFFF',
     fontSize: 16,
@@ -206,5 +305,8 @@ const styles = StyleSheet.create({
   resendLink: {
     color: '#006FCB',
     fontFamily: 'Poppins_600SemiBold',
+  },
+  resendLinkDisabled: {
+    opacity: 0.5,
   },
 });
