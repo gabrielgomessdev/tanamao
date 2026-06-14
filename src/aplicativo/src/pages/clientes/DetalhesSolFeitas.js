@@ -3,26 +3,55 @@ import { View, Text, StyleSheet, ScrollView, Modal, TouchableOpacity, TouchableW
 import { Card, Divider } from 'react-native-paper';
 import { useRoute } from '@react-navigation/native';
 import { MaterialCommunityIcons, Ionicons } from '@expo/vector-icons';
-import { ReceiptText, Star, User, Wallet, Van, Package} from 'lucide-react-native';
+import { ReceiptText, Star, User, Wallet, Van, Package, StarHalf} from 'lucide-react-native';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
-import RNPickerSelect from 'react-native-picker-select';
 
 import Titulo from '../../components/Titulo';
 import HomeHeader from '../../components/home/HomeHeader';
 import Container from '../../components/Container';
 import Body from '../../components/Body';
 
-import BarraInteracao from '../../components/BarraInteracaoSolicitacoesPrest';
+import BarraInteracao from '../../components/BarraInteracaoSolicitacoesCliente';
 
-import { CancelarSolicitacaoFeita } from '../../services/solicitacoesFeitas';
+import { CancelarSolicitacaoFeita, AvaliarPrestador } from '../../services/solicitacoesFeitas';
+import { RelatarProblema } from '../../services/relatarProblemaService';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const DetalhesScreen = ({ navigation }) => {
   const [modalCancelamentoVisible, setModalCancelamentoVisible] = useState(false);
   const [motivo, setMotivo] = useState('');
   const [modalAvaliacaoVisible, setModalAvaliacaoVisible] = useState(false);
-  const [idSelecionado, setIdSelecionado] = useState(null);
+  const [avaliacao, setAvaliacao] = useState('');
+  const [comentario, setComentario] = useState('');
+  const [modalProblemaVisible, setModalProblemaVisible] = useState(false);
+  const [relato, setRelato] = useState('');
 
+  const [idClienteLogado, setIdClienteLogado] = useState(null);
+  async function RecuperarUsuarioLogado() {
+    try {
+      const UsuarioString = await AsyncStorage.getItem('@usuario');
+
+      if (UsuarioString !== null) {
+        const usuarioLogado = JSON.parse(UsuarioString);
+
+        if (usuarioLogado.tipo == 'cliente') {
+          setIdClienteLogado(usuarioLogado.id);
+        } else {
+          console.log("Usuário logado não é do tipo cliente.")
+        }
+      } else {
+        console.log("Usuário logado não encontrado.")
+      }
+    } catch (error) {
+      console.error("Erro ao buscar dados no AsyncStorage: ", error);
+    }
+  }
+
+  useEffect(() => {
+    RecuperarUsuarioLogado();
+  }, []);
+  
   const route = useRoute();
 
   const { item: itemInicial, onStatusAtualizado } = route.params || {};
@@ -262,7 +291,7 @@ const DetalhesScreen = ({ navigation }) => {
   <div class="perfil-bloco">
     <img src="${logoEstabelecimento}" 
          style="width: 40px; height: 40px; margin-right: 10px; border-radius: 50%;" alt="Perfil">
-    <h1 class="perfil-nome">${item.id_prestador}</h1>
+    <h1 class="perfil-nome">${item.nome_prestador}</h1>
   </div>
 </div>
 
@@ -460,6 +489,63 @@ const formatarDataSemHora = (dataIso) => {
   return `${dia}/${mes}/${ano}`;
 };
 
+const handleAvaliarPrestador = async () =>{
+  if(avaliacao < 0.5) {
+    Alert.alert(
+      "Atenção!",
+      "Por favor, atribua uma nota à sua avaliação. A pontuação mínima é de 0.5 pontos."
+    );
+    return;
+
+  } else if (item.avaliacao_cliente) {
+    Alert.alert(
+      "Atenção!",
+      "O prestador já foi avaliado nessa solicitação. Confira a nota atribuída no detalhamento da solicitação, na seção de avaliações."
+    );
+    return;
+  }
+
+  const sucesso = await AvaliarPrestador(item.id, avaliacao,comentario);
+
+  if (sucesso) {
+    Alert.alert(
+      "Sucesso!",
+      "Sua avaliação foi enviada!",
+      [{text: 'Voltar'}]
+    );
+    if(onStatusAtualizado) {
+      onStatusAtualizado(item.id, 'finalizado')
+    }
+
+    setItem(prev => ({...prev, avaliacao_cliente: avaliacao, comentario_cliente: comentario}));
+    setModalAvaliacaoVisible(false);
+  }
+}
+
+const handleRelatarProblema = async () => {
+  if (!relato.trim()) {
+    Alert.alert(
+      "Atenção!",
+      "Por favor, descreva a situação vivenciada.",
+      [{ text: "Entendi" }]
+    );
+    return;
+  }
+  const sucesso = await RelatarProblema(item.id, idClienteLogado, item.id_prestador, item.id_cliente, relato);
+
+  if (sucesso) {
+      Alert.alert(
+        'Sucesso!',
+        "Seu problema foi enviado ao suporte!",
+        [{text: 'Voltar'}]
+      );
+      setRelato('');
+      setModalProblemaVisible(false);
+  } else {
+    Alert.alert('Erro', 'Não foi possível enviar o problema. Tente novamente.');
+  }
+}
+
 async function handleSalvarCancelamento() {
   if (!motivo.trim()) {
     Alert.alert(
@@ -495,8 +581,6 @@ async function handleSalvarCancelamento() {
     );
   }
 };
-
-// const handleEnviarAvaliacao = async () => {}
 
 const coresIconSeloTipo = {
   'orçamento': '#6D28D9',
@@ -580,6 +664,163 @@ const coresSeloTipo = {
             </View>
           </TouchableWithoutFeedback>
         </Modal>
+
+        {/*Modal para relato de problema*/}
+        <Modal
+          visible={modalProblemaVisible}
+          transparent={true}
+          animationType="fade"
+          onRequestClose={() => setModalProblemaVisible(false)}>
+        
+            <TouchableWithoutFeedback onPress={() => setModalProblemaVisible(false)}>
+              <View style={styles.overlay}>
+                <TouchableWithoutFeedback>
+                  <View style={styles.modalContainer}>
+                      
+                    <TouchableOpacity style={styles.closeButton} onPress={() => setModalProblemaVisible(false)}>
+                      <Ionicons
+                        name="close"
+                        size={22}
+                        color="#64748B"
+                      />
+                    </TouchableOpacity>
+        
+                    <Text style={styles.modalTitle}>
+                      Relatar um problema com a solicitação
+                    </Text>
+        
+                    <Text style={styles.modalSubtitle}>
+                      Para relatar um problema e solicitar a ajuda do suporte, é necessário descrever a situação vivenciada do modo mais claro e detalhado possível.
+                    </Text>
+        
+                    <View style={styles.form}>
+                      <Text style={styles.textLabelInput}>Relate a situação vivenciada</Text>
+                      <TextInput
+                        style={styles.inputArea}
+                        placeholder="Descreva o problema enfrentado com o máximo de detalhes possíveis para que possamos te ajudar."
+                        value={relato}
+                        onChangeText={setRelato}
+                        multiline
+                        numberOfLines={5}
+                      />
+                    </View>
+        
+                    <TouchableOpacity
+                      style={styles.saveButton}
+                      onPress={handleRelatarProblema}>
+                      <Text style={styles.saveButtonText}>
+                        Relatar problema
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                </TouchableWithoutFeedback>
+              </View>
+            </TouchableWithoutFeedback>
+          </Modal>
+
+          {/*Modal para avaliação do cliente*/}
+          <Modal
+            visible={modalAvaliacaoVisible}
+            transparent={true}
+            animationType="fade"
+            onRequestClose={() => setModalAvaliacaoVisible(false)}>
+          
+            <TouchableWithoutFeedback onPress={() => setModalAvaliacaoVisible(false)}>
+              <View style={styles.overlay}>
+                <TouchableWithoutFeedback>
+                  <View style={styles.modalContainer}>
+                        
+                    <TouchableOpacity style={styles.closeButton} onPress={() => setModalAvaliacaoVisible(false)}>
+                      <Ionicons
+                        name="close"
+                        size={22}
+                        color="#64748B"
+                      />
+                    </TouchableOpacity>
+          
+                    <Text style={styles.modalTitle}>
+                      Avaliar experiência com o prestador
+                    </Text>
+          
+                    <Text style={styles.modalSubtitle}>
+                      Dê uma nota para a sua experiência de negócio com {item.nome_prestador}.
+                    </Text>
+          
+                    <View style={styles.form}>
+                      <Text style={styles.textLabelInput}>Selecione uma nota entre 0.5 e 5.0 pontos</Text>
+                                
+                      <View style={styles.starsRow}>
+                        {[1, 2, 3, 4, 5].map((index) => {
+                        // Exibição da estrela vazia
+                        let starComponent = (
+                          <Star size={32} color="#CBD5E1" fill="transparent" />
+                        );
+          
+                        if (avaliacao >= index) {
+                          // Exibição da estrela preenchida por completo
+                          starComponent = (
+                            <Star size={32} color="#EAB308" fill="#EAB308" />
+                          );
+                        } else if (avaliacao === index - 0.5) {
+                          // Exibição da meia estrela
+                          starComponent = (
+                            <StarHalf size={32} color="#EAB308" fill="#EAB308" />
+                          );
+                        }
+          
+                        return (
+                          <View key={index} style={styles.starWrapper}>
+                            {starComponent}
+          
+                            {/* Espaço de toque */}
+                            <View style={styles.touchOverlay}>
+                              {/* Lado Esquerdo (Meio Ponto) */}
+                              <TouchableOpacity
+                                style={styles.halfTouchTarget}
+                                onPress={() => setAvaliacao(index - 0.5)}
+                                activeOpacity={1}
+                              />
+                              {/* Lado Direito (Ponto Inteiro) */}
+                              <TouchableOpacity
+                                style={styles.halfTouchTarget}
+                                onPress={() => setAvaliacao(index)}
+                                activeOpacity={1}
+                              />
+                            </View>
+                          </View>
+                        );
+                      })}
+                    </View>
+          
+                    <Text style={styles.ratingValueText}>
+                      {avaliacao > 0 ? `${avaliacao.toFixed(1)} / 5.0` : 'Nenhuma nota selecionada'}
+                    </Text>
+          
+                    <Text style={styles.textLabelInput}>Acrescente um comentário</Text>
+                      <TextInput
+                        style={styles.inputArea}
+                        placeholder="Explique a nota, indicando o que houve de destaque positivo ou negativo na experiência de vocês."
+                        value={comentario}
+                        onChangeText={setComentario}
+                        multiline
+                        numberOfLines={5}
+                      />
+          
+                  </View>
+          
+                  <TouchableOpacity
+                    style={styles.saveButton}
+                    onPress={handleAvaliarPrestador}>
+                      <Text style={styles.saveButtonText}>
+                        Avaliar cliente
+                      </Text>
+                  </TouchableOpacity>
+                </View>
+              </TouchableWithoutFeedback>
+            </View>
+          </TouchableWithoutFeedback>
+        </Modal>
+
 
         {/* Dados exibidos na tela */}
         <ScrollView>
@@ -696,12 +937,12 @@ const coresSeloTipo = {
           <Card style={styles.containerDados}>
             <View style={styles.espacoTituloSecao}>
               <User size={20} color="black" strokeWidth={2.3}></User>
-              <Text style={styles.tituloSecao}>Dados do cliente</Text>
+              <Text style={styles.tituloSecao}>Dados do prestador</Text>
             </View>
             <View>
               <View style={styles.listagemDados}>
                 <Text style={styles.labelDado}>Nome</Text>
-                <Text style={styles.informacao}>{item.id_cliente}</Text>        
+                <Text style={styles.informacao}>{item.nome_prestador}</Text>        
               </View>
               <Divider style={{marginVertical: 5}}/>
               <View style={styles.listagemDados}>
@@ -709,6 +950,19 @@ const coresSeloTipo = {
                 <Text style={styles.informacao}>{item.contato}</Text>        
               </View>
             </View>
+
+            {
+              (item.avaliacao_media_prestador) && (
+                <>
+                  <Divider style={{marginVertical: 5}}/>
+                  <View style={styles.listagemDados}>
+                    <Text style={styles.labelDado}>Avaliação</Text>
+                    <Text style={styles.informacao}>{item.avaliacao_media_prestador.toFixed(1)}</Text>        
+                  </View>
+                </>
+              )
+            }
+            
           </Card>
         
           <Card style={styles.containerDados}>
@@ -734,23 +988,43 @@ const coresSeloTipo = {
             </View>
           </Card>
         
-          {(item.status === 'finalizado' && item.avaliacao) && (
+          {(item.status === 'finalizado' && ((item.avaliacao_cliente || item.avaliacao_prestador))) && (
             <Card style={styles.containerDados}>
               <View style={styles.espacoTituloSecao}>
                 <Star size={20} color="black" strokeWidth={2.3}></Star>
                 <Text style={styles.tituloSecao}>Avaliação</Text>
               </View>
-              <View>
-                <View style={styles.listagemDados}>
-                  <Text style={styles.labelDado}>Nota do cliente</Text>
-                  <Text style={styles.informacao}>{item.avaliacao} / 5.0</Text>        
+              {item.avaliacao_prestador && (
+                <View>
+                  <View style={styles.listagemDados}>
+                    <Text style={styles.labelDado}>Nota do prestador</Text>
+                    <Text style={styles.informacao}>{item.avaliacao_prestador.toFixed(1)} / 5.0</Text>        
+                  </View>
+                  <Divider style={{marginVertical: 5}}/>
+                  <View style={styles.listagemDados}>
+                    <Text style={styles.labelDado}>Comentário</Text>
+                    <Text style={[styles.informacao, {marginRight: 75, textAlign: 'right'}]}>{item.comentario_prestador}</Text>   
+                  </View>
                 </View>
+              )} 
+
+              {item.avaliacao_cliente && item.avaliacao_prestador && (
                 <Divider style={{marginVertical: 5}}/>
-                <View style={styles.listagemDados}>
-                  <Text style={styles.labelDado}>Comentário</Text>
-                  <Text style={styles.informacao}>{item.comentario}</Text>   
+              )}
+
+              {item.avaliacao_cliente && (
+                <View>
+                  <View style={styles.listagemDados}>
+                    <Text style={styles.labelDado}>Sua nota</Text>
+                    <Text style={styles.informacao}>{item.avaliacao_cliente.toFixed(1)} / 5.0</Text>        
+                  </View>
+                  <Divider style={{marginVertical: 5}}/>
+                    <View style={styles.listagemDados}>
+                      <Text style={styles.labelDado}>Comentário</Text>
+                      <Text style={styles.informacao}>{item.comentario_cliente}</Text>   
+                    </View>
                 </View>
-              </View>
+              )}         
             </Card>
           )}
         
@@ -758,11 +1032,14 @@ const coresSeloTipo = {
       </Body>
 
       <BarraInteracao
-        status={item.status}
-        status_pagamento={item.status_pagamento}
-        avaliacao={item.avaliacao}
-        onEnviar={handleExport}
-        //onRecusar={() => setModalRecusaVisible(true)}
+        status = {item.status}
+        status_pagamento = {item.status_pagamento}
+        onCancelar = {() => setModalCancelamentoVisible(true)}
+        onEnviar = {handleExport}
+        avaliacaoPrestador = {item.avaliacao_prestador}
+        avaliacaoCliente = {item.avaliacao_cliente}
+        onAvaliar = {() => setModalAvaliacaoVisible(true)}
+        onRelatarProblema = {() => setModalProblemaVisible(true)}
       />
 
     </Container>
@@ -944,39 +1221,44 @@ const styles = StyleSheet.create({
 
   informacao:{
     fontSize: 13
-  }
-});
-
-const pickerSelectStyles = StyleSheet.create({
-
-  inputIOS: {
-    fontSize: 15,
-    paddingVertical: 12,
-    paddingHorizontal: 12,
-    borderWidth: 1,
-    borderColor: '#CBD5E1',
-    borderRadius: 6,
-    color: '#1E293B',
-    paddingRight: 30, 
-    backgroundColor: '#F8FAFC',
-    marginBottom: 14,
   },
-
-  inputAndroid: {
-    fontSize: 15,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderWidth: 1,
-    borderColor: '#CBD5E1',
-    borderRadius: 6,
-    color: '#1E293B',
-    paddingRight: 30,
-    backgroundColor: '#F8FAFC',
-    marginBottom: 14,
+    starsRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 16,
+    marginBottom: 8,
   },
-
-  placeholder: {
-    color: '#94A3B8',
+  starWrapper: {
+    position: 'relative',
+    width: 40, 
+    height: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginHorizontal: 4,
+  },
+  touchOverlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    flexDirection: 'row', 
+  },
+  halfTouchTarget: {
+    flex: 1, 
+    height: '100%',
+  },
+  ratingValueText: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#EAB308',
+    textAlign: 'center',
+    marginBottom: 8,
+  },
+  saveButtonDisabled: {
+    backgroundColor: '#94A3B8',
+    opacity: 0.7,
   }
 });
 

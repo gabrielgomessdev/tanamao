@@ -4,7 +4,7 @@ import { API_URL } from "./api";
 export async function ExibirSolicitacoesRecebidas(idPrestador) {
     try {
         const [resSolicitacoes, resItens, resServicos, resProdutos, resClientes] = await Promise.all([
-            fetch( `${API_URL}/solicitacoesServico?id_prestador=${idPrestador}`),
+            fetch(`${API_URL}/solicitacoesServico?id_prestador=${idPrestador}`),
             fetch(`${API_URL}/itensSolicitacao`),
             fetch(`${API_URL}/servicos`),
             fetch(`${API_URL}/produtos`),
@@ -53,7 +53,8 @@ export async function ExibirSolicitacoesRecebidas(idPrestador) {
 
             return {
                 ...solicitacao,
-                id_cliente: infoCliente ? infoCliente.nome : `Cliente #{solicitacao.id_cliente}`,
+                id_cliente: infoCliente.id,
+                nome_cliente: infoCliente ? infoCliente.nome : `Cliente #{solicitacao.id_cliente}`,
                 avaliacao_media_cliente: infoCliente?.avaliacao_media ?? null,
                 itens: itensDaSolicitacao,
                 valor_total: solicitacao.valor_total
@@ -148,5 +149,31 @@ export async function RegistrarPagamento(id, meioPagamento, novoValorTotal = nul
     } catch (error) {
         console.log("Erro ao registrar o pagamento: ", error);
         return false;
+    }
+}
+
+// UPDATE: Avaliar cliente
+export async function AvaliarCliente (idSolicitacao, notaAtribuida, comentarioNota) {
+    try {
+        const response = await fetch(
+            `${API_URL}/solicitacoesServico/${idSolicitacao}`,
+            {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    avaliacao_prestador: notaAtribuida,
+                    comentario_prestador: comentarioNota
+                })
+            }
+        );
+
+        return response.ok;
+
+    } catch (error) {
+        console.log(
+            "Erro ao avaliar o cliente: ", error
+        )
     }
 }

@@ -55,7 +55,8 @@ export async function ExibirSolicitacoesFeitas(idCliente) {
             
                 return {
                     ...solicitacao,
-                    id_prestador: infoPrestador ? infoPrestador.nome : `Prestador #${solicitacao.id_prestador},`,
+                    id_prestador: solicitacao.id_prestador,
+                    nome_prestador: infoPrestador ? infoPrestador.nome : `Prestador #${solicitacao.id_prestador},`,
                     avaliacao_media_prestador: infoPrestador?.avaliacao_media ?? null,
                     itens: itensDaSolicitacao,
                     valor_total: solicitacao.valor_total
@@ -143,5 +144,31 @@ export async function CancelarSolicitacaoFeita(id, motivo) {
         console.log(
             "Erro ao cancelar a solicitação: ", error
         );
+    }
+}
+
+// UPDATE: Avaliar prestador
+export async function AvaliarPrestador (idSolicitacao, notaAtribuida, comentarioNota) {
+    try {
+        const response = await fetch(
+            `${API_URL}/solicitacoesServico/${idSolicitacao}`,
+            {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    avaliacao_cliente: notaAtribuida,
+                    comentario_cliente: comentarioNota
+                })
+            }
+        );
+
+        return response.ok;
+
+    } catch (error) {
+        console.log(
+            "Erro ao avaliar o prestador: ", error
+        )
     }
 }

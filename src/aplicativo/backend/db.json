@@ -415,12 +415,16 @@
       "status_pagamento": "pago",
       "forma_pagamento": "PIX",
       "observacao": "Tomadas da cozinha sem funcionar.",
-      "valor_total": 280
+      "valor_total": 280,
+      "avaliacao_prestador": 3.5,
+      "comentario_prestador": "Demora um pouco a responder, mas é educado e finalizamos bem o processo",
+      "avaliacao_cliente": 5,
+      "comentario_cliente": "Atencioso e paciente"
     },
     {
       "id": "2",
-      "tipo": "orÃ§amento",
-      "status": "aceito",
+      "tipo": "orçamento",
+      "status": "finalizado",
       "id_prestador": 2,
       "avaliacao": null,
       "comentario": null,
@@ -432,15 +436,15 @@
       "modalidade": "visita",
       "endereco_completo": "Rua Sergipe, 550, FuncionÃ¡rios - Belo Horizonte/MG",
       "taxa_entrega_visita": 15,
-      "status_pagamento": "pendente",
-      "forma_pagamento": "dinheiro",
+      "status_pagamento": "pago",
+      "forma_pagamento": "pix",
       "observacao": "Preciso podar cerca viva e plantar flores.",
-      "valor_total": 375
+      "valor_total": 350
     },
     {
       "id": "3",
       "tipo": "pedido",
-      "status": "em anÃ¡lise",
+      "status": "em análise",
       "id_prestador": 3,
       "avaliacao": null,
       "comentario": null,
@@ -459,7 +463,7 @@
     },
     {
       "id": "4",
-      "tipo": "orÃ§amento",
+      "tipo": "orçamento",
       "status": "recusado",
       "id_prestador": 2,
       "avaliacao": null,
@@ -480,7 +484,7 @@
     {
       "id": "5",
       "tipo": "pedido",
-      "status": "em anÃ¡lise",
+      "status": "em análise",
       "id_prestador": 2,
       "avaliacao": 4.8,
       "comentario": "Resolveu a queda de energia rapidamente.",
@@ -585,6 +589,62 @@
       "id_servico": null,
       "id_ordem_servico": 3,
       "avaliacao_item": null
+    }
+  ],
+  "problemasRelatados": [
+    {
+      "id_solicitacao": "1",
+      "id_autor_relato": "2",
+      "id_prestador": 2,
+      "id_cliente": "1",
+      "descricao": "Problema ",
+      "data_relato": "2026-06-13T20:04:47.537Z",
+      "id": "1"
+    },
+    {
+      "id_solicitacao": "1",
+      "id_autor_relato": "2",
+      "id_prestador": 2,
+      "id_cliente": "1",
+      "descricao": "Teste novamente",
+      "data_relato": "2026-06-13T20:09:26.266Z",
+      "id": "2"
+    },
+    {
+      "id_solicitacao": "1",
+      "id_autor_relato": "2",
+      "id_prestador": 2,
+      "id_cliente": "1",
+      "descricao": "Prob hora ",
+      "data_relato": "2026-06-13 17:11:30",
+      "id": "3"
+    },
+    {
+      "id_solicitacao": "1",
+      "id_autor_relato": "2",
+      "id_prestador": 2,
+      "id_cliente": "1",
+      "descricao": "Relato de problema",
+      "data_relato": "2026-06-13 17:13:33",
+      "id": "4"
+    },
+    {
+      "id_solicitacao": "2",
+      "id_autor_relato": "2",
+      "id_prestador": 2,
+      "id_cliente": "1",
+      "descricao": "Tenho um problema",
+      "data_relato": "2026-06-13 17:14:46",
+      "id": "ub13jp4U2hU"
+    },
+    {
+      "id_solicitacao": "2",
+      "id_autor_relato": "2",
+      "id_prestador": 2,
+      "id_cliente": "1",
+      "descricao": "No dia combinado para o atendimento da demanda, o cliente estava indisponível. Portanto, é necessário cancelar o serviço.",
+      "data_relato": "2026-06-13 18:20:34",
+      "id": "ChaPvIs7TLg"
     }
   ],
   "avaliacoesServico": [],
