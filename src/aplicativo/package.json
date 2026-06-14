@@ -1,6 +1,7 @@
 {
   "license": "0BSD",
   "main": "index.js",
+  "type": "module",
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
@@ -10,6 +11,7 @@
     "start-backend": "npx json-server --watch backend/db.json --port 3000"
   },
   "dependencies": {
+    "@emailjs/react-native": "^5.1.0",
     "@expo-google-fonts/poppins": "*",
     "@expo/vector-icons": "^15.0.3",
     "@react-native-async-storage/async-storage": "2.2.0",
