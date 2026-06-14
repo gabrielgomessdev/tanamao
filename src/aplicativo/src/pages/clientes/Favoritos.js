@@ -1,11 +1,12 @@
 import React, { useState, useCallback } from 'react';
-import { View, Text, StyleSheet, FlatList, TouchableOpacity, Alert, Image } from 'react-native';
+import { View, Text, StyleSheet, FlatList, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Heart, HeartOff } from 'lucide-react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from '@react-navigation/native';
 
 import HomeHeader from '../../components/home/HomeHeader';
+import ServiceCard from '../../components/home/ServiceCard';
 
 const Favoritos = ({ navigation }) => {
   const [favoritos, setFavoritos] = useState([]);
@@ -57,44 +58,20 @@ const Favoritos = ({ navigation }) => {
   };
 
   const renderItem = ({ item }) => {
-    const valor = item.preco_base ?? item.preco;
-    const precoExibicao = item.orcamento 
-      ? 'Sob orçamento' 
-      : valor != null 
-        ? `R$ ${parseFloat(valor).toFixed(2).replace('.', ',')}` 
-        : '-';
-
+    const isServico = item.preco_base !== undefined;
+    
     return (
-      <TouchableOpacity 
-        style={styles.card} 
+      <ServiceCard
+        nome={item.nome}
+        ramo={item.ramo || item.categoria || (item.descricao ? `${item.descricao.slice(0, 20)}...` : 'Item')}
+        preco_base={isServico ? item.preco_base : item.preco}
+        orcamento={item.orcamento}
+        imagem={item.imagem}
+        isFavorite={true}
+        onFavorite={() => removerFavorito(item)}
         onPress={() => handlePress(item)}
-        activeOpacity={0.7}
-      >
-        <View style={styles.imageContainer}>
-          {item.imagem ? (
-            <Image source={{ uri: item.imagem }} style={styles.cardImage} />
-          ) : (
-            <View style={styles.imagePlaceholder}>
-              <Ionicons name="construct-outline" size={24} color="#9CA3AF" />
-            </View>
-          )}
-        </View>
-        <View style={styles.cardInfo}>
-          <Text style={styles.cardTitle}>{item.nome}</Text>
-          <Text style={styles.cardSubtitle}>{item.ramo || item.descricao || 'Serviço/Produto'}</Text>
-          <Text style={styles.cardPrice}>{precoExibicao}</Text>
-          <View style={styles.ratingRow}>
-            <Ionicons name="star" size={14} color="#FFD700" />
-            <Text style={styles.ratingText}>{item.avaliacao_media || '5.0'}</Text>
-          </View>
-        </View>
-        <TouchableOpacity 
-          style={styles.favButton} 
-          onPress={() => removerFavorito(item)}
-        >
-          <Heart size={24} color="#e53935" fill="#e53935" />
-        </TouchableOpacity>
-      </TouchableOpacity>
+        isProduto={!isServico}
+      />
     );
   };
 
@@ -105,6 +82,8 @@ const Favoritos = ({ navigation }) => {
       <FlatList
         data={favoritos}
         keyExtractor={(item) => String(item.id)}
+        numColumns={2}
+        columnWrapperStyle={styles.columnWrapper}
         renderItem={renderItem}
         contentContainerStyle={styles.listContent}
         ListEmptyComponent={
@@ -134,68 +113,9 @@ const styles = StyleSheet.create({
     color: '#1D1D1D',
     marginTop: 8,
   },
-  card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
-    flexDirection: 'row',
-    padding: 16,
-    marginBottom: 16,
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#E5E5E5',
-  },
-  imageContainer: {
-    width: 60,
-    height: 60,
-    borderRadius: 8,
-    marginRight: 12,
-    overflow: 'hidden',
-  },
-  cardImage: {
-    width: '100%',
-    height: '100%',
-    resizeMode: 'cover',
-  },
-  imagePlaceholder: {
-    width: '100%',
-    height: '100%',
-    backgroundColor: '#F4F6F8',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  cardInfo: {
-    flex: 1,
-    gap: 2,
-  },
-  cardTitle: {
-    fontSize: 16,
-    fontFamily: 'Poppins_600SemiBold',
-    color: '#1D1D1D',
-  },
-  cardSubtitle: {
-    fontSize: 14,
-    color: '#5B6470',
-    fontFamily: 'Poppins_400Regular',
-  },
-  cardPrice: {
-    fontSize: 14,
-    fontFamily: 'Poppins_600SemiBold',
-    color: '#1976D2',
-    marginTop: 2,
-  },
-  ratingRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 4,
-  },
-  ratingText: {
-    fontSize: 13,
-    marginLeft: 4,
-    color: '#1D1D1D',
-    fontFamily: 'Poppins_400Regular',
-  },
-  favButton: {
-    padding: 4,
+  columnWrapper: {
+    justifyContent: 'space-between',
+    marginBottom: 12,
   },
   emptyContainer: {
     marginTop: 100,
