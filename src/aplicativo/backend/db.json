@@ -20,7 +20,7 @@
     },
     {
       "id": "3",
-      "nome": "Doce BeagÃ¡",
+      "nome": "Doce Beagá",
       "email": "docebh@email.com",
       "senha": "123",
       "telefone": "(31) 9 3623-2242",
@@ -179,7 +179,7 @@
       "id_usuario": "I5K52yvftrk",
       "id_cliente": "I5K52yvftrk",
       "cpf": "646.464.646-46",
-      "cidade": "AbaetÃ©",
+      "cidade": "Abaeté",
       "estado": "MG",
       "servicos_interesse": [
         "Outros"
@@ -195,7 +195,7 @@
     {
       "id_prestador": 3,
       "ramo": 9,
-      "descricao": "A hospitalidade mineira em forma de doce. Desfrute do verdadeiro aconchego de Minas Gerais atravÃ©s de nossas receitas.",
+      "descricao": "A hospitalidade mineira em forma de doce. Desfrute do verdadeiro aconchego de Minas Gerais através de nossas receitas.",
       "id": "UjCQuM5-LgE"
     },
     {
@@ -225,10 +225,10 @@
       "id_usuario": "g9f9i4I4ynY",
       "foto": "file:///data/user/0/host.exp.exponent/cache/ImagePicker/0a462fbb-8c2b-44cf-8ac9-3a8056f03836.jpeg",
       "id": "h59cClWVk44",
-      "cidade": "SÃ£o Paulo",
+      "cidade": "São Paulo",
       "estado": "SP",
       "cep": "02351-130",
-      "rua": "Rua JosÃ© Cintas Gutierres",
+      "rua": "Rua José Cintas Gutierres",
       "numero": "132",
       "bairro": "Parque Casa de Pedra"
     },
@@ -261,8 +261,8 @@
     {
       "id_empresario": 3,
       "cnpj": "045982103000176",
-      "nome_fantasia": "Doce BeagÃ¡",
-      "nome_responsavel": "Dono Doce BeagÃ¡",
+      "nome_fantasia": "Doce Beagá",
+      "nome_responsavel": "Dono Doce Beagá",
       "id": "vpgBZs14Y9A"
     },
     {
@@ -300,8 +300,8 @@
       "id": "1"
     },
     {
-      "nome": "RevisÃ£o elÃ©trica",
-      "descricao": "DiagnÃ³stico completo do sistema elÃ©trico domiciliar e comercial, com inspeÃ§Ã£o de fiaÃ§Ãµes, quadros de distribuiÃ§Ã£o, tomadas, disjuntores e aterramento, identificando pontos de aquecimento, fugas de corrente ou desgastes",
+      "nome": "Revisão elétrica",
+      "descricao": "Diagnóstico completo do sistema elétrico domiciliar e comercial, com inspeção de fiações, quadros de distribuição, tomadas, disjuntores e aterramento, identificando pontos de aquecimento, fugas de corrente ou desgastes",
       "ramo": "Eletricista",
       "preco_base": 120,
       "orcamento": false,
@@ -333,7 +333,7 @@
     },
     {
       "nome": "Plantio de mudas",
-      "descricao": "Plantio de mudas em solo ou vaso fornecido pelo cliente. AdubaÃ§Ã£o inclusa.",
+      "descricao": "Plantio de mudas em solo ou vaso fornecido pelo cliente. Adubação inclusa.",
       "ramo": "Jardineiro",
       "preco_base": 15,
       "orcamento": false,
@@ -350,7 +350,7 @@
     {
       "nome": "uwbwnsndbd",
       "descricao": "usuwnnddh",
-      "ramo": "EdiÃ§Ã£o de vÃ­deo",
+      "ramo": "Edição de vídeo",
       "preco_base": 100000,
       "orcamento": false,
       "duracao_atendimento": 540,
@@ -358,7 +358,7 @@
       "modalidade_online": false,
       "modalidade_domiciliar": false,
       "dias_disponiveis": [
-        "SÃ¡bado",
+        "Sábado",
         "Quinta-feira",
         "Sexta-feira",
         "Quarta-feira"
@@ -372,25 +372,25 @@
   "produtos": [
     {
       "id": "1",
-      "nome": "Bolo de aniversÃ¡rio personalizado 2KG",
-      "descricao": "Bolo de aniversÃ¡rio personalizÃ¡vel, que serve atÃ© 15 pessoas. Sabores disponÃ­veis: 1) recheio de doce de leite com cobertura de chantilly de doce de leite com ameixa ou raspas de chocolate; 2) recheio de creme de queijo com geleia de goiaba e cobertura de goiabada cremosa e lascas de queijo canastra; 3) recheio duplo de brigadeiro tradicional e brigadeiro de ninho com cobertura de chocolate belga.",
+      "nome": "Bolo de aniversário personalizado 2KG",
+      "descricao": "Bolo de aniversário personalizável, que serve até 15 pessoas. Sabores disponíveis: 1) recheio de doce de leite com cobertura de chantilly de doce de leite com ameixa ou raspas de chocolate; 2) recheio de creme de queijo com geleia de goiaba e cobertura de goiabada cremosa e lascas de queijo canastra; 3) recheio duplo de brigadeiro tradicional e brigadeiro de ninho com cobertura de chocolate belga.",
       "quantidade": 1,
       "preco": 95,
       "estoque": null,
       "id_prestador": 3,
       "imagem": null,
-      "disponÃ­vel": true
+      "disponivel": true
     },
     {
       "id": "2",
       "nome": "Docinhos gourmet para festa",
-      "descricao": "50 unidades de deliciosos docinhos entregues com embalagem individual. Sabores disponÃ­veis: 1) Ninho com Nutella; 2) Brigadeiro; 3) Brigadeiro misto; 4) Bananada com canela; 5) Camafeu de nozes ao doce de leite",
+      "descricao": "50 unidades de deliciosos docinhos entregues com embalagem individual. Sabores disponíveis: 1) Ninho com Nutella; 2) Brigadeiro; 3) Brigadeiro misto; 4) Bananada com canela; 5) Camafeu de nozes ao doce de leite",
       "quantidade": 50,
       "preco": 120,
       "estoque": null,
       "id_prestador": 3,
       "imagem": null,
-      "disponÃ­vel": true
+      "disponivel": true
     }
   ],
   "fornecedores": [],
@@ -410,7 +410,7 @@
       "id_cliente": 1,
       "contato": "(31) 98888-1111",
       "modalidade": "visita",
-      "endereco_completo": "Rua Sergipe, 550, FuncionÃ¡rios - Belo Horizonte/MG",
+      "endereco_completo": "Rua Sergipe, 550, Funcionários - Belo Horizonte/MG",
       "taxa_entrega_visita": 20,
       "status_pagamento": "pago",
       "forma_pagamento": "PIX",
@@ -434,7 +434,7 @@
       "id_cliente": 1,
       "contato": "(31) 98888-1111",
       "modalidade": "visita",
-      "endereco_completo": "Rua Sergipe, 550, FuncionÃ¡rios - Belo Horizonte/MG",
+      "endereco_completo": "Rua Sergipe, 550, Funcionários - Belo Horizonte/MG",
       "taxa_entrega_visita": 15,
       "status_pagamento": "pago",
       "forma_pagamento": "pix",
@@ -454,11 +454,11 @@
       "id_cliente": 1,
       "contato": "(31) 98888-1111",
       "modalidade": "retirada",
-      "endereco_completo": "Rua Sergipe, 550, FuncionÃ¡rios - Belo Horizonte/MG",
+      "endereco_completo": "Rua Sergipe, 550, Funcionários - Belo Horizonte/MG",
       "taxa_entrega_visita": null,
       "status_pagamento": "pendente",
       "forma_pagamento": "dinheiro",
-      "observacao": "Retirada acontecerÃ¡ por meio de terceiro autorizado, em posse da solicitaÃ§Ã£o de serviÃ§o.",
+      "observacao": "Retirada acontecerá por meio de terceiro autorizado, em posse da solicitação de serviço.",
       "valor_total": 375
     },
     {
@@ -474,7 +474,7 @@
       "id_cliente": 1,
       "contato": "(31) 98888-1111",
       "modalidade": "visita",
-      "endereco_completo": "Rua Sergipe, 550, FuncionÃ¡rios - Belo Horizonte/MG",
+      "endereco_completo": "Rua Sergipe, 550, Funcionários - Belo Horizonte/MG",
       "taxa_entrega_visita": 15,
       "status_pagamento": "pendente",
       "forma_pagamento": "dinheiro",
@@ -494,7 +494,7 @@
       "id_cliente": 1,
       "contato": "(31) 98888-1111",
       "modalidade": "visita",
-      "endereco_completo": "Rua Sergipe, 550, FuncionÃ¡rios - Belo Horizonte/MG",
+      "endereco_completo": "Rua Sergipe, 550, Funcionários - Belo Horizonte/MG",
       "taxa_entrega_visita": 20,
       "status_pagamento": "pago",
       "forma_pagamento": "PIX",
@@ -514,7 +514,7 @@
       "id_cliente": 1,
       "contato": "(31) 98888-1111",
       "modalidade": "visita",
-      "endereco_completo": "Rua Sergipe, 550, FuncionÃ¡rios - Belo Horizonte/MG",
+      "endereco_completo": "Rua Sergipe, 550, Funcionários - Belo Horizonte/MG",
       "taxa_entrega_visita": 20,
       "status_pagamento": "pago",
       "forma_pagamento": "PIX",
@@ -560,7 +560,7 @@
     {
       "id": "4",
       "quantidade": 12,
-      "observacao": "Flores de variadas espÃ©cies, algumas em canteiro e outras em vasos jÃ¡ disponÃ­veis.",
+      "observacao": "Flores de variadas espécies, algumas em canteiro e outras em vasos já disponíveis.",
       "preco_unitario": 15,
       "id_solicitacao": 2,
       "id_produto": null,
@@ -571,7 +571,7 @@
     {
       "id": "5",
       "quantidade": 1,
-      "observacao": "tema floral lilÃ¡s",
+      "observacao": "tema floral lilás",
       "preco_unitario": 95,
       "id_solicitacao": 3,
       "id_produto": 1,
@@ -582,7 +582,7 @@
     {
       "id": "6",
       "quantidade": 1,
-      "observacao": "se possÃ­vel, embalagens nas cores branca e/ou lilÃ¡s.",
+      "observacao": "se possível, embalagens nas cores branca e/ou lilás.",
       "preco_unitario": 120,
       "id_solicitacao": 3,
       "id_produto": 2,
