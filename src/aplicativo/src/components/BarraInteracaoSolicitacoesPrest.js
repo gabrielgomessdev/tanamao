@@ -1,11 +1,11 @@
 import React from 'react';
 import { Text, View, StyleSheet } from 'react-native';
-import { CircleCheck, CircleX, BanknoteArrowDown, Share2, Star } from 'lucide-react-native';
+import { CircleCheck, CircleX, BanknoteArrowDown, Share2, Star, TriangleAlert } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TouchableRipple } from 'react-native-paper';
 
 // Propriedades que impactam o funcionamento/exibição do meu componente
-const BarraInteracao = ({ status, status_pagamento, onAceitar, onRecusar, onPagar, onEnviar, avaliacao }) => {
+const BarraInteracao = ({ status, status_pagamento, onAceitar, onRecusar, onPagar, onEnviar, avaliacaoPrestador, avaliacaoCliente, onAvaliar, onRelatarProblema }) => {
   const insets = useSafeAreaInsets();
 
   return (
@@ -62,7 +62,7 @@ const BarraInteracao = ({ status, status_pagamento, onAceitar, onRecusar, onPaga
           </View>       
       )}
 
-      {(status === 'finalizado' && status_pagamento === 'pago' && !avaliacao) && (
+      {(status === 'finalizado' && status_pagamento === 'pago' && avaliacaoPrestador && !avaliacaoCliente) && (
         <View style={styles.containerBotao}>
           <TouchableRipple 
             style={[styles.botaoCaixa, { backgroundColor: '#FEF9E6' }]} 
@@ -71,13 +71,28 @@ const BarraInteracao = ({ status, status_pagamento, onAceitar, onRecusar, onPaga
           >
             <View style={styles.conteudoBotao}>
               <Star size={22} color="#D97706" strokeWidth={2.3} />
-              <Text style={[styles.labelBotao, { color: '#D97706' }]} numberOfLines={1}>Aguardando avaliação</Text>
+              <Text style={[styles.labelBotao, { color: '#D97706' }]} numberOfLines={1}>Aguardando cliente</Text>
             </View>
           </TouchableRipple>
         </View>
       )}
 
-      {(status === 'recusado' || status === 'cancelado' && !avaliacao) && (
+      {(status === 'finalizado' && status_pagamento === 'pago' && !avaliacaoPrestador) && (
+        <View style={styles.containerBotao}>
+          <TouchableRipple 
+            style={[styles.botaoCaixa, { backgroundColor: '#FEF9E6' }]} 
+            onPress={onAvaliar}
+            borderRadius={12}
+          >
+            <View style={styles.conteudoBotao}>
+              <Star size={22} color="#D97706" strokeWidth={2.3} />
+              <Text style={[styles.labelBotao, { color: '#D97706' }]} numberOfLines={1}>Avaliar cliente</Text>
+            </View>
+          </TouchableRipple>
+        </View>
+      )}
+
+      {(status === 'recusado' || status === 'cancelado') && (
         <View style={styles.containerStatusFinal}>
           <Text style={styles.textoStatusFinal}>
             Essa solicitação foi recusada ou cancelada.
@@ -85,7 +100,7 @@ const BarraInteracao = ({ status, status_pagamento, onAceitar, onRecusar, onPaga
         </View>
       )}
 
-      {(status === 'finalizado' && avaliacao) && (
+      {(status === 'finalizado' && avaliacaoCliente) && (
           <View style={styles.containerBotao}>
             <TouchableRipple 
               style={[styles.botaoCaixa, { backgroundColor: '#FEF9E6' }]}
@@ -93,11 +108,24 @@ const BarraInteracao = ({ status, status_pagamento, onAceitar, onRecusar, onPaga
             >
               <View style={styles.conteudoBotao}>
                 <Star size={22} color="#D97706" strokeWidth={2.3} />
-                <Text style={[styles.labelBotao, { color: '#D97706' }]} numberOfLines={1}>Avaliação recebida: {avaliacao}</Text>
+                <Text style={[styles.labelBotao, { color: '#D97706' }]} numberOfLines={1}>Avaliação: {avaliacaoCliente.toFixed(1)}</Text>
               </View>
             </TouchableRipple>
           </View>
       )}
+
+      <View style={styles.containerBotao}>
+        <TouchableRipple 
+          style={[styles.botaoCaixa, { backgroundColor: '#E0E7FF' }]} 
+          onPress={onRelatarProblema}
+          borderRadius={12}
+        >
+          <View style={styles.conteudoBotao}>
+            <TriangleAlert size={22} color="#3730A3" strokeWidth={2.3} />
+            <Text style={[styles.labelBotao, { color: '#3730A3', flexShrink: 1}]}>Relatar problema</Text>
+          </View>
+        </TouchableRipple>
+      </View>
 
       {(status !== "recusado" && status !== "cancelado") && (
         <View style={styles.containerBotao}>

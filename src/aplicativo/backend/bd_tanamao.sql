@@ -144,10 +144,27 @@ CREATE TABLE SolicitacaoServico (
     forma_pagamento VARCHAR(50),
     id_prestador INT,
     id_servico INT,
+    avaliacao_cliente FLOAT,
+    comentario_cliente TEXT,
+    avaliacao_prestador FLOAT,
+    comentario_prestador TEXT,
     FOREIGN KEY (id_cliente) REFERENCES Cliente(id_cliente),
     FOREIGN KEY (id_prestador) REFERENCES Prestador(id_prestador),
     FOREIGN KEY (id_servico) REFERENCES Servico(id)
 );
+
+CREATE TABLE ProblemasRelatados (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    data_relato TIMESTAMP,
+    id_autor_relato INT,
+    id_solicitacao INT,
+    id_prestador INT,
+    id_cliente INT,
+    descricao TEXT,
+    FOREIGN KEY (id_solicitacao) REFERENCES SolicitacaoServico(id),
+    FOREIGN KEY (id_prestador) REFERENCES Prestador(id_prestador),
+    FOREIGN KEY (id_cliente) REFERENCES Cliente(id_cliente)
+)
 
 CREATE TABLE OrdemServico (
     id INT AUTO_INCREMENT PRIMARY KEY,

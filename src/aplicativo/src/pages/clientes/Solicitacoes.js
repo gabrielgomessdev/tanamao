@@ -300,7 +300,7 @@ const SolicitacoesFeitas = ({navigation}) => {
         
         const matchBusca = !busca || 
           item.id_cliente.toLowerCase().includes(busca.toLowerCase()) || 
-          item.id_prestador.toLowerCase().includes(busca.toLowerCase()) ||
+          item.nome_prestador.toLowerCase().includes(busca.toLowerCase()) ||
           item.id.toString().includes(busca) ||
           item.itens?.some(produto => 
             produto.nome_item?.toLowerCase().includes(busca.toLowerCase())
@@ -393,10 +393,10 @@ const SolicitacoesFeitas = ({navigation}) => {
               <Text style={styles.textoSelo}>{item.status}</Text>
             </View>
 
-            {item.status === 'finalizado' && item.avaliacao && (
+            {item.status === 'finalizado' && item.avaliacao_prestador && (
               <View style={[styles.seloCard, {backgroundColor: '#f9e476'}]}>
                 <MaterialCommunityIcons name='star' size={11} color='#c0a200' style={{marginRight: 4}} />
-                <Text style={styles.textoSelo}>{item.avaliacao}</Text>
+                <Text style={styles.textoSelo}>{item.avaliacao_prestador}</Text>
               </View>
             )}
           </View>
@@ -406,7 +406,7 @@ const SolicitacoesFeitas = ({navigation}) => {
           <View style={styles.info}>
             <View style={[styles.info, {marginLeft: 19, alignItems: 'center', marginBottom: 5}]}>
               <MaterialCommunityIcons name="account" size={13} color="#4488cb" style={[styles.icon, {marginBottom: 2}]} />
-              <Text style={{fontSize: 11}}>{item.id_prestador} </Text>
+              <Text style={{fontSize: 11}}>{item.nome_prestador} </Text>
             </View>
 
             <View style={[styles.info, {marginLeft: 5, alignItems: 'center', marginBottom: 5, backgroundColor: '#4487cb43', paddingLeft: 2, paddingRight: 5, borderRadius: 10, paddingVertical: 0}]}>
@@ -420,7 +420,7 @@ const SolicitacoesFeitas = ({navigation}) => {
           <View style={styles.info}>
             <View style={[styles.info, {marginLeft: 19, alignItems: 'center', marginBottom: 5}]}>
               <MaterialCommunityIcons name="account" size={13} color="#4488cb" style={[styles.icon, {marginBottom: 2}]} />
-              <Text style={{fontSize: 11}}>{item.id_prestador} </Text>
+              <Text style={{fontSize: 11}}>{item.nome_prestador} </Text>
             </View>
 
             <View style={[styles.info, {marginLeft: 5, alignItems: 'center', marginBottom: 5, backgroundColor: '#4487cb43', paddingLeft: 2, paddingRight: 5, borderRadius: 10, paddingVertical: 0}]}>
