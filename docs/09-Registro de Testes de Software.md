@@ -13,6 +13,20 @@ Registro dos casos de teste de Software da aplicação Ta na Mão!
 |	Requisito Associado 	| **RF-003** - Permitir que o prestador de serviço cadastre um produto ou serviço prestado, indicando detalhes. |
 |Registro de evidência | Cadastro de Serviço como Prestador: https://github.com/user-attachments/assets/e605b19d-2683-4c64-87d8-9a9f20ed2503|
 
+| **Caso de Teste** 	| **CT03 – Visualização de Serviços/Produtos**	|
+|:---:	|:---:	|
+|	Requisito Associado 	| **RF-004** - Permitir que os clientes visualizem os prestadores de serviço, assim como os produtos e serviços ofertados. <br> **RF-005** - Permitir que os clientes filtrem serviços e prestadores de serviço de acordo com suas preferências.|
+|Registro de evidência | Visualização de Serviços e Produtos: https://github.com/user-attachments/assets/073ed392-c315-41b9-9021-bc97214043de|
+
+| **Caso de Teste** 	| **CT04 – Solicitação de Orçamentos e Respostas**	|
+|:---:	|:---:	|
+|	Requisito Associado 	| **RF-006** - Permitir que o cliente faça uma solicitação de orçamento ou de compra para o prestador de serviços/vendedor. <br> **RF-007** - Permitir que o prestador de serviço consiga visualizar e responder à solicitação de orçamento e compra.|
+|Registro de evidência | Solicitação de Orçamento: https://github.com/user-attachments/assets/c9b52173-9188-4b5d-8759-0ac3fafbaefb|
+
 ## Relatório de testes de software
 
 Em construção...
+
+
+
+
