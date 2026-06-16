@@ -299,7 +299,7 @@ const SolicitacoesFeitas = ({navigation}) => {
     let resultado = solicitacoesOriginais.filter((item) => {
         
         const matchBusca = !busca || 
-          item.id_cliente.toLowerCase().includes(busca.toLowerCase()) || 
+          item.id_cliente?.toString.toLowerCase().includes(busca.toLowerCase()) || 
           item.nome_prestador.toLowerCase().includes(busca.toLowerCase()) ||
           item.id.toString().includes(busca) ||
           item.itens?.some(produto => 

@@ -4,7 +4,7 @@ import { API_URL } from "./api";
 export async function ExibirSolicitacoesFeitas(idCliente) {
     try {
         const [resSolicitacoes, resItens, resServicos, resProdutos, resPrestadores] = await Promise.all([
-            fetch(`${API_URL}/solicitacoesServico?id_cliente=${idCliente}`),
+            fetch(`${API_URL}/solicitacoesServico`),
             fetch(`${API_URL}/itensSolicitacao`),
             fetch(`${API_URL}/servicos`),
             fetch(`${API_URL}/produtos`),
@@ -21,8 +21,14 @@ export async function ExibirSolicitacoesFeitas(idCliente) {
         const todosOsProdutos = await resProdutos.json();
         const todosOsPrestadores = await resPrestadores.json();
 
-        const dadosFormatados = solicitacoes.map((solicitacao) => {
-            const infoPrestador = todosOsPrestadores.find(p => p.id?.toString() === solicitacao.id_prestador.toString());
+        const solicitacoesDoCliente = solicitacoes.filter(
+            solicitacao => solicitacao.id_cliente?.toString() ===idCliente?.toString()
+        );
+
+        const dadosFormatados = solicitacoesDoCliente.map((solicitacao) => {
+            const infoPrestador = solicitacao.id_prestador 
+                ? todosOsPrestadores.find(p => p.id?.toString() === solicitacao.id_prestador.toString())
+                : null;
 
             const itensDaSolicitacao = todosOsItens
                 .filter(item => item.id_solicitacao?.toString() ===
