@@ -131,6 +131,51 @@ const MeuPerfil = () => {
           responsePrestador.data[0] || {};
       }
 
+      const responseSolicitacoes = await axios.get(
+        `${API_URL}/solicitacoesServico`
+      );
+
+      const solicitacoes = responseSolicitacoes.data;
+
+      let soma = 0;
+      let quantidade = 0;
+
+      if (usuarioBase.tipo === 'prestador') {
+        solicitacoes.forEach((solicitacao) => {
+          if (
+            solicitacao.status === 'finalizado' &&
+            solicitacao.id_prestador === usuarioBase.id &&
+            solicitacao.avaliacao_cliente != null
+          ) {
+            soma += Number(
+              solicitacao.avaliacao_cliente
+            );
+
+            quantidade++;
+          }
+        });
+      } else {
+        solicitacoes.forEach((solicitacao) => {
+          if (
+            solicitacao.status === 'finalizado' &&
+            solicitacao.id_cliente === usuarioBase.id &&
+            solicitacao.avaliacao_prestador != null
+          ) {
+            soma += Number(
+              solicitacao.avaliacao_prestador
+            );
+
+            quantidade++;
+          }
+        });
+      }
+
+      setAvaliacao(
+        quantidade > 0
+          ? soma / quantidade
+          : 0
+      );
+
       setUsuario({
         nome: usuarioBase.nome || '',
         telefone: usuarioBase.telefone || '',
@@ -159,11 +204,7 @@ const MeuPerfil = () => {
         },
       });
 
-      setAvaliacao(
-        Number(dadosComplementares.avaliacao || 0)
-      );
     } catch (error) {
-      console.log(error);
 
       Alert.alert(
         'Erro',
@@ -269,7 +310,7 @@ const MeuPerfil = () => {
         ...prev,
         foto: imagemUri,
       }));
-      
+
       Alert.alert('Sucesso', 'Foto atualizada com sucesso');
     } catch (error) {
       console.log(error);
