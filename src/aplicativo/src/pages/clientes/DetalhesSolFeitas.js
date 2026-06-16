@@ -17,6 +17,7 @@ import BarraInteracao from '../../components/BarraInteracaoSolicitacoesCliente';
 import { CancelarSolicitacaoFeita, AvaliarPrestador } from '../../services/solicitacoesFeitas';
 import { RelatarProblema } from '../../services/relatarProblemaService';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { formatarDataDispositivo, formatarDataHoraDispositivo } from '../../utils/dateTime';
 
 const DetalhesScreen = ({ navigation }) => {
   const [modalCancelamentoVisible, setModalCancelamentoVisible] = useState(false);
@@ -476,16 +477,32 @@ const DetalhesScreen = ({ navigation }) => {
 };
 
 const formatarData = (dataIso) => {
+  return formatarDataHoraDispositivo(dataIso);
   if (!dataIso) return '';
-  const [data, hora] = dataIso.split('T');
-  const [ano, mes, dia] = data.split('-');
-  return `${dia}/${mes}/${ano} às ${hora.substring(0, 5)}h`;
+  const [dataParte, horaParte] = String(dataIso).split('T');
+  const partesData = dataParte?.split('-') || [];
+
+  if (partesData.length !== 3) {
+    return dataIso;
+  }
+
+  const [ano, mes, dia] = partesData;
+  const horaFormatada = horaParte ? ` às ${horaParte.slice(0, 5)}h` : '';
+
+  return `${dia}/${mes}/${ano}${horaFormatada}`;
 };
 
 const formatarDataSemHora = (dataIso) => {
+  return formatarDataDispositivo(dataIso);
   if (!dataIso) return '';
-  const [data, hora] = dataIso.split('T');
-  const [ano, mes, dia] = data.split('-');
+  const [dataParte] = String(dataIso).split('T');
+  const partesData = dataParte?.split('-') || [];
+
+  if (partesData.length !== 3) {
+    return dataIso;
+  }
+
+  const [ano, mes, dia] = partesData;
   return `${dia}/${mes}/${ano}`;
 };
 
@@ -947,7 +964,7 @@ const coresSeloTipo = {
               <Divider style={{marginVertical: 5}}/>
               <View style={styles.listagemDados}>
                 <Text style={styles.labelDado}>Contato</Text>
-                <Text style={styles.informacao}>{item.contato}</Text>        
+                <Text style={styles.informacao}>{item.telefone_prestador || '-'}</Text>        
               </View>
             </View>
 

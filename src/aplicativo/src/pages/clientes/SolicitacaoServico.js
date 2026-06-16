@@ -19,6 +19,7 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import { CriarSolicitacaoServico } from '../../services/solicitacoesFeitas';
 import { buscarNomeUsuario } from '../../services/perfilService';
 import Header from '../../components/Header';
+import { toDeviceISOString } from '../../utils/dateTime';
 
 const FORMAS_PAGAMENTO = [
   'PIX',
@@ -135,12 +136,7 @@ const SolicitacaoServico = ({ navigation, route }) => {
     }
   };
 
-  const formatarData = (date) => {
-    const dia = String(date.getDate()).padStart(2, '0');
-    const mes = String(date.getMonth() + 1).padStart(2, '0');
-    const ano = date.getFullYear();
-    return `${dia}/${mes}/${ano}`;
-  };
+  const formatarData = (date) => date.toLocaleDateString('pt-BR');
 
   const formatarDuracao = (minutos) => {
     if (minutos === undefined || minutos === null) return 'Não informada';
@@ -205,15 +201,51 @@ const SolicitacaoServico = ({ navigation, route }) => {
 
     setCarregando(true);
     try {
+      const dataSolicitacao = toDeviceISOString(new Date());
+      const dataAtendimento = toDeviceISOString(dataPrazo);
+      const precoBase = Number(servico.preco_base);
+      const valorTotalInicial = Number.isFinite(precoBase) && precoBase > 0
+        ? precoBase
+        : servico.orcamento && orcamentoProposto
+          ? Number(String(orcamentoProposto).replace(',', '.'))
+          : 0;
+
       const dadosSolicitacao = {
-        id_cliente: usuario.id,
-        id_servico: servico.id,
-        descricao_solicitacao: descricao,
-        endereco_completo: endereco,
-        forma_pagamento: formaPagamento,
-        data_atendimento: formatarData(dataPrazo),
-        orcamento_proposto: servico.orcamento ? parseFloat(orcamentoProposto) : null,
-        status: 'pendente',
+        solicitacao: {
+          tipo: servico.orcamento ? 'orçamento' : 'pedido',
+          data_solicitacao: dataSolicitacao,
+          data_atendimento: dataAtendimento,
+          horario_saida: dataAtendimento,
+          status: 'em análise',
+          justificativa_recusa_cancelamento: null,
+          observacao: descricao.trim(),
+          preco_final: null,
+          id_cliente: usuario.id,
+          contato: usuario.telefone || '',
+          modalidade: 'visita',
+          endereco_completo: endereco.trim(),
+          taxa_entrega_visita: null,
+          status_pagamento: 'pendente',
+          forma_pagamento: formaPagamento,
+          id_prestador: servico.id_prestador,
+          id_servico: servico.id,
+          valor_total: valorTotalInicial,
+          avaliacao_cliente: null,
+          comentario_cliente: null,
+          avaliacao_prestador: null,
+          comentario_prestador: null,
+        },
+        itens: [
+          {
+            quantidade: 1,
+            observacao: servico.orcamento && orcamentoProposto.trim()
+              ? `Proposta informada pelo cliente: R$ ${orcamentoProposto.trim()}`
+              : '',
+            preco_unitario: valorTotalInicial,
+            id_servico: servico.id,
+            id_produto: null,
+          },
+        ],
       };
 
       const resultado = await CriarSolicitacaoServico(dadosSolicitacao);

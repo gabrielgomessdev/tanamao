@@ -1,5 +1,12 @@
 import { API_URL } from './api';
 
+const normalizarTexto = (valor = '') =>
+  String(valor)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+
 export async function listarServicos() {
   const response = await fetch(`${API_URL}/servicos`);
   if (!response.ok) throw new Error('Não foi possível carregar os serviços.');
@@ -13,11 +20,20 @@ export async function listarServicosRecomendados(servicosInteresse) {
 
   if (!servicosInteresse || servicosInteresse.length === 0) return todos;
 
-  return todos.filter(s =>
-    servicosInteresse.some(interesse =>
-      s.ramo?.toLowerCase().includes(interesse.toLowerCase()) ||
-      interesse.toLowerCase().includes(s.ramo?.toLowerCase())
-    )
+  return todos.filter((s) =>
+    servicosInteresse.some((interesse) => {
+      const ramoNormalizado = normalizarTexto(s?.ramo);
+      const interesseNormalizado = normalizarTexto(interesse);
+
+      if (!ramoNormalizado || !interesseNormalizado) {
+        return false;
+      }
+
+      return (
+        ramoNormalizado.includes(interesseNormalizado) ||
+        interesseNormalizado.includes(ramoNormalizado)
+      );
+    })
   );
 }
 

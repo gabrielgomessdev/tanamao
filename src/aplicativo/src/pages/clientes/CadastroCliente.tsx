@@ -435,6 +435,7 @@ export default function CadastroCliente() {
   }
   navigation.navigate('ConfirmacaoCadastroCliente', {
     email: formData.email,
+    usuario: resultado.usuario,
   });
   return;
 }

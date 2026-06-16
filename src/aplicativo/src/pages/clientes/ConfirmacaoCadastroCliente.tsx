@@ -22,6 +22,7 @@ export default function ConfirmacaoCadastroCliente() {
   const [nextResendCooldown, setNextResendCooldown] = useState(60);
 
   const email = route.params?.email ?? 'email@teste.com';
+  const usuario = route.params?.usuario ?? { tipo: 'cliente' };
 
   useEffect(() => {
     if (resendCooldown <= 0) {
@@ -45,7 +46,7 @@ export default function ConfirmacaoCadastroCliente() {
       return;
     }
 
-    await AsyncStorage.setItem('@usuario', JSON.stringify({ tipo: 'cliente' }));
+    await AsyncStorage.setItem('@usuario', JSON.stringify(usuario));
     navigation.replace('Tabs');
   };
   const handleReenviar = () => {

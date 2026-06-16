@@ -18,6 +18,7 @@ import BarraInteracao from '../../components/BarraInteracaoSolicitacoesPrest';
 import { AceitarSolicitacao, RecusarSolicitacao,  RegistrarPagamento, AvaliarCliente} from '../../services/solicitacoesRecebidas';
 import { RelatarProblema } from '../../services/relatarProblemaService';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { formatarDataDispositivo, formatarDataHoraDispositivo } from '../../utils/dateTime';
 
 const DetalhesScreen = ({ navigation }) => {
   const [modalRecusaVisible, setModalRecusaVisible] = useState(false);
@@ -478,16 +479,32 @@ const DetalhesScreen = ({ navigation }) => {
 };
 
 const formatarData = (dataIso) => {
+  return formatarDataHoraDispositivo(dataIso);
   if (!dataIso) return '';
-  const [data, hora] = dataIso.split('T');
-  const [ano, mes, dia] = data.split('-');
-  return `${dia}/${mes}/${ano} às ${hora.substring(0, 5)}h`;
+  const [dataParte, horaParte] = String(dataIso).split('T');
+  const partesData = dataParte?.split('-') || [];
+
+  if (partesData.length !== 3) {
+    return dataIso;
+  }
+
+  const [ano, mes, dia] = partesData;
+  const horaFormatada = horaParte ? ` às ${horaParte.slice(0, 5)}h` : '';
+
+  return `${dia}/${mes}/${ano}${horaFormatada}`;
 };
 
 const formatarDataSemHora = (dataIso) => {
+  return formatarDataDispositivo(dataIso);
   if (!dataIso) return '';
-  const [data, hora] = dataIso.split('T');
-  const [ano, mes, dia] = data.split('-');
+  const [dataParte] = String(dataIso).split('T');
+  const partesData = dataParte?.split('-') || [];
+
+  if (partesData.length !== 3) {
+    return dataIso;
+  }
+
+  const [ano, mes, dia] = partesData;
   return `${dia}/${mes}/${ano}`;
 };
 
@@ -1128,7 +1145,7 @@ const coresSeloTipo = {
             <Divider style={{marginVertical: 5}}/>
             <View style={styles.listagemDados}>
               <Text style={styles.labelDado}>Taxa</Text>
-              <Text style={styles.informacao}>R$ {item.taxa_entrega_visita.toFixed(2)}</Text>        
+              <Text style={styles.informacao}>R$ {Number(item.taxa_entrega_visita || 0).toFixed(2)}</Text>        
             </View>
             <Divider style={{marginVertical: 5}}/>
             <View style={styles.listagemDados}>

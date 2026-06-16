@@ -19,6 +19,7 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import { CriarSolicitacaoProduto } from '../../services/solicitacoesFeitas';
 import { buscarNomeUsuario } from '../../services/perfilService';
 import Header from '../../components/Header';
+import { toDeviceISOString } from '../../utils/dateTime';
 
 const FORMAS_PAGAMENTO = [
   'PIX',
@@ -135,12 +136,7 @@ const SolicitacaoProduto = ({ navigation, route }) => {
     }
   };
 
-  const formatarData = (date) => {
-    const dia = String(date.getDate()).padStart(2, '0');
-    const mes = String(date.getMonth() + 1).padStart(2, '0');
-    const ano = date.getFullYear();
-    return `${dia}/${mes}/${ano}`;
-  };
+  const formatarData = (date) => date.toLocaleDateString('pt-BR');
 
   const obterDisponibilidade = (produto) => {
     if (!produto) return 'Não informada';
@@ -191,16 +187,44 @@ const SolicitacaoProduto = ({ navigation, route }) => {
           ? parseFloat(produto.preco_base)
           : 0;
 
+      const dataSolicitacao = toDeviceISOString(new Date());
+      const dataAtendimento = toDeviceISOString(dataPrazo);
+      const valorTotal = valorUnitario * quantidadeNum;
+
       const dadosSolicitacao = {
-        id_cliente: usuario.id,
-        id_produto: produto.id,
-        descricao_solicitacao: descricao,
-        endereco_completo: endereco,
-        forma_pagamento: formaPagamento,
-        data_entrega: formatarData(dataPrazo),
-        quantidade: quantidadeNum,
-        valor_unitario: valorUnitario,
-        status: 'pendente',
+        solicitacao: {
+          tipo: produto.orcamento ? 'orçamento' : 'pedido',
+          data_solicitacao: dataSolicitacao,
+          data_atendimento: dataAtendimento,
+          horario_saida: dataAtendimento,
+          status: 'em análise',
+          justificativa_recusa_cancelamento: null,
+          observacao: descricao.trim(),
+          preco_final: null,
+          id_cliente: usuario.id,
+          contato: usuario.telefone || '',
+          modalidade: 'entrega',
+          endereco_completo: endereco.trim(),
+          taxa_entrega_visita: null,
+          status_pagamento: 'pendente',
+          forma_pagamento: formaPagamento,
+          id_prestador: produto.id_prestador,
+          id_servico: null,
+          valor_total: valorTotal,
+          avaliacao_cliente: null,
+          comentario_cliente: null,
+          avaliacao_prestador: null,
+          comentario_prestador: null,
+        },
+        itens: [
+          {
+            quantidade: quantidadeNum,
+            observacao: '',
+            preco_unitario: valorUnitario,
+            id_servico: null,
+            id_produto: produto.id,
+          },
+        ],
       };
 
       await CriarSolicitacaoProduto(dadosSolicitacao);

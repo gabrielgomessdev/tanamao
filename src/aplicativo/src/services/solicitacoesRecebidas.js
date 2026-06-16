@@ -1,6 +1,31 @@
 import { API_URL } from "./api";
 
-//READ: Exibição das solicitações recebidas pelo prestador
+function normalizarNumero(valor, fallback = 0) {
+    const numero = Number(valor);
+    return Number.isFinite(numero) ? numero : fallback;
+}
+
+function normalizarStatus(status) {
+    const statusNormalizado = String(status || "").trim().toLowerCase();
+
+    if (statusNormalizado === "pendente" || statusNormalizado === "em analise") {
+        return "em análise";
+    }
+
+    return status || "em análise";
+}
+
+function normalizarTipo(tipo) {
+    const tipoNormalizado = String(tipo || "").trim().toLowerCase();
+
+    if (tipoNormalizado === "orcamento") {
+        return "orçamento";
+    }
+
+    return tipo || "pedido";
+}
+
+// READ: Exibição das solicitações recebidas pelo prestador
 export async function ExibirSolicitacoesRecebidas(idPrestador) {
     try {
         const [resSolicitacoes, resItens, resServicos, resProdutos, resClientes] = await Promise.all([
@@ -21,54 +46,52 @@ export async function ExibirSolicitacoesRecebidas(idPrestador) {
         const todosOsProdutos = await resProdutos.json();
         const todosOsClientes = await resClientes.json();
 
-        const solicitacoesDoPrestador = solicitacoes.filter(solicitacao => solicitacao.is_prestador?.tostring() === idPrestador?.toString());
+        const solicitacoesDoPrestador = solicitacoes.filter(
+            (solicitacao) => solicitacao.id_prestador?.toString() === idPrestador?.toString()
+        );
 
-        const dadosFormatados = solicitacoesDoPrestador.map((solicitacao) => {
+        return solicitacoesDoPrestador.map((solicitacao) => {
             const infoCliente = solicitacao.id_cliente
-                ? todosOsClientes.find(c => c.id?.toString() === solicitacao.id_cliente.toString())
+                ? todosOsClientes.find((cliente) => cliente.id?.toString() === solicitacao.id_cliente?.toString())
                 : null;
 
             const itensDaSolicitacao = todosOsItens
-                .filter(item => item.id_solicitacao?.toString() === solicitacao.id?.toString())
-                .map(item => {
-                    let nomeItemIdentificado = 'Item desconhecido';
+                .filter((item) => item.id_solicitacao?.toString() === solicitacao.id?.toString())
+                .map((item) => {
+                    let nomeItemIdentificado = "Item desconhecido";
 
                     if (item.id_servico) {
-                        const infoServico = todosOsServicos.find(s => s.id?.toString() === item.id_servico?.toString());
+                        const infoServico = todosOsServicos.find((servico) => servico.id?.toString() === item.id_servico?.toString());
                         if (infoServico) {
                             nomeItemIdentificado = infoServico.nome;
                         }
                     } else if (item.id_produto) {
-                        const infoProduto = todosOsProdutos.find(p => p.id?.toString() === item.id_produto?.toString());
+                        const infoProduto = todosOsProdutos.find((produto) => produto.id?.toString() === item.id_produto?.toString());
                         if (infoProduto) {
                             nomeItemIdentificado = infoProduto.nome;
                         }
                     }
 
-                return {
-                    id_item: item.id,
-                    nome_item: nomeItemIdentificado,
-                    quantidade: item.quantidade,
-                    preco_un: item.preco_unitario,
-                    observacao_item: item.observacao || ""
-                };
-                    
-            });
+                    return {
+                        id_item: item.id,
+                        nome_item: nomeItemIdentificado,
+                        quantidade: normalizarNumero(item.quantidade, 1),
+                        preco_un: normalizarNumero(item.preco_unitario),
+                        observacao_item: item.observacao || ""
+                    };
+                });
 
             return {
                 ...solicitacao,
-                id_cliente: infoCliente.id,
-                nome_cliente: infoCliente ? infoCliente.nome : `Cliente #{solicitacao.id_cliente}`,
+                tipo: normalizarTipo(solicitacao.tipo),
+                status: normalizarStatus(solicitacao.status),
+                nome_cliente: infoCliente ? infoCliente.nome : `Cliente #${solicitacao.id_cliente}`,
                 avaliacao_media_cliente: infoCliente?.avaliacao_media ?? null,
                 itens: itensDaSolicitacao,
-                valor_total: solicitacao.valor_total
+                valor_total: normalizarNumero(solicitacao.valor_total)
             };
         });
-
-
-        return dadosFormatados;
-
-    } catch(error) {
+    } catch (error) {
         console.log("Erro ao carregar solicitações recebidas: ", error);
         return [];
     }
@@ -82,15 +105,15 @@ export async function AceitarSolicitacao(id) {
             {
                 method: "PATCH",
                 headers: {
-                    "Content-Type": "application/json",
+                    "Content-Type": "application/json"
                 },
-                body: JSON.stringify({status: 'aceito'}),
+                body: JSON.stringify({ status: "aceito" })
             }
         );
-    } catch(error) {
-        console.log(
-            "Erro ao aceitar a solicitação: ", error
-        )
+
+        return response.ok;
+    } catch (error) {
+        console.log("Erro ao aceitar a solicitação: ", error);
     }
 }
 
@@ -100,23 +123,20 @@ export async function RecusarSolicitacao(id, motivo) {
         const response = await fetch(
             `${API_URL}/solicitacoesServico/${id}`,
             {
-                method: 'PATCH',
+                method: "PATCH",
                 headers: {
-                    'Content-Type': 'application/json'
+                    "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    status: 'recusado',
+                    status: "recusado",
                     justificativa_recusa_cancelamento: motivo
                 })
             }
         );
 
         return response.ok;
-
-    } catch(error) {
-        console.log(
-            "Erro ao recusar a solicitação: ", error
-        )
+    } catch (error) {
+        console.log("Erro ao recusar a solicitação: ", error);
     }
 }
 
@@ -124,23 +144,20 @@ export async function RecusarSolicitacao(id, motivo) {
 export async function RegistrarPagamento(id, meioPagamento, novoValorTotal = null) {
     try {
         const resSolicitacao = await fetch(`${API_URL}/solicitacoesServico/${id}`);
-        if (!resSolicitacao.ok) throw new Error("Erro ao buscar a solicitação.");
+        if (!resSolicitacao.ok) {
+            throw new Error("Erro ao buscar a solicitação.");
+        }
+
         const solicitacao = await resSolicitacao.json();
-
-        const tipoSolicitacao = solicitacao.tipo;
-
         const dadosAtualizacao = {
             status_pagamento: "pago",
             forma_pagamento: meioPagamento,
             status: "finalizado"
         };
 
-        if (tipoSolicitacao === 'orçamento' && novoValorTotal !== null && novoValorTotal !== '') {
-            
-            dadosAtualizacao.valor_total = Number(novoValorTotal.toString().replace(',', '.'));
+        if (normalizarTipo(solicitacao.tipo) === "orçamento" && novoValorTotal !== null && novoValorTotal !== "") {
+            dadosAtualizacao.valor_total = Number(String(novoValorTotal).replace(",", "."));
         }
-
-        console.log("DADOS QUE ESTÃO INDO NO PATCH:", JSON.stringify(dadosAtualizacao));
 
         const response = await fetch(`${API_URL}/solicitacoesServico/${id}`, {
             method: "PATCH",
@@ -149,7 +166,6 @@ export async function RegistrarPagamento(id, meioPagamento, novoValorTotal = nul
         });
 
         return response.ok;
-
     } catch (error) {
         console.log("Erro ao registrar o pagamento: ", error);
         return false;
@@ -157,14 +173,14 @@ export async function RegistrarPagamento(id, meioPagamento, novoValorTotal = nul
 }
 
 // UPDATE: Avaliar cliente
-export async function AvaliarCliente (idSolicitacao, notaAtribuida, comentarioNota) {
+export async function AvaliarCliente(idSolicitacao, notaAtribuida, comentarioNota) {
     try {
         const response = await fetch(
             `${API_URL}/solicitacoesServico/${idSolicitacao}`,
             {
-                method: 'PATCH',
+                method: "PATCH",
                 headers: {
-                    'Content-Type': 'application/json'
+                    "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
                     avaliacao_prestador: notaAtribuida,
@@ -174,10 +190,7 @@ export async function AvaliarCliente (idSolicitacao, notaAtribuida, comentarioNo
         );
 
         return response.ok;
-
     } catch (error) {
-        console.log(
-            "Erro ao avaliar o cliente: ", error
-        )
+        console.log("Erro ao avaliar o cliente: ", error);
     }
 }

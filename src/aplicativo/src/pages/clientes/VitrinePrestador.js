@@ -1,15 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import {
-  View,
-  Text,
-  StyleSheet,
   ActivityIndicator,
-  ScrollView,
-  TouchableOpacity,
   Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
+
 import ReturnScreen from '../../components/ui/ReturnScreen';
 import { API_URL } from '../../services/api';
 
@@ -20,11 +21,15 @@ const estaDisponivel = (item) =>
     item?.['disponível'] === true
   );
 
+const normalizarId = (valor) => (valor == null ? null : String(valor));
+
+const possuiMesmoId = (valor, ids) => ids.has(normalizarId(valor));
+
 export default function VitrinePrestador() {
   const navigation = useNavigation();
   const route = useRoute();
   const { prestadorId, prestadorNome: prestadorNomeParam } = route.params || {};
-  const prestadorIdStr = prestadorId != null ? String(prestadorId) : null;
+  const prestadorIdStr = normalizarId(prestadorId);
 
   const [prestadorNome, setPrestadorNome] = useState(prestadorNomeParam || 'Prestador');
   const [usuario, setUsuario] = useState(null);
@@ -36,63 +41,81 @@ export default function VitrinePrestador() {
 
   useEffect(() => {
     const carregarDados = async () => {
-      if (!prestadorId) {
+      if (!prestadorIdStr) {
         setCarregando(false);
         return;
       }
 
       try {
-        const [usuarioRes, prestadorResByIdPrestador, prestadorResByIdUsuario, servicosRes, produtosRes, avaliacoesRes] = await Promise.all([
-          fetch(`${API_URL}/usuarios/${prestadorIdStr}`),
-          fetch(`${API_URL}/prestadores?id_prestador=${encodeURIComponent(prestadorIdStr)}`),
-          fetch(`${API_URL}/prestadores?id_usuario=${encodeURIComponent(prestadorIdStr)}`),
-          fetch(`${API_URL}/servicos?id_prestador=${encodeURIComponent(prestadorIdStr)}`),
-          fetch(`${API_URL}/produtos?id_prestador=${encodeURIComponent(prestadorIdStr)}`),
-          fetch(`${API_URL}/solicitacoesServico?id_prestador=${encodeURIComponent(prestadorIdStr)}`),
+        const [usuariosRes, prestadoresRes, servicosRes, produtosRes, solicitacoesRes] = await Promise.all([
+          fetch(`${API_URL}/usuarios`),
+          fetch(`${API_URL}/prestadores`),
+          fetch(`${API_URL}/servicos`),
+          fetch(`${API_URL}/produtos`),
+          fetch(`${API_URL}/solicitacoesServico`),
         ]);
 
-        if (usuarioRes.ok) {
-          const usuario = await usuarioRes.json();
-          setUsuario(usuario);
-          setPrestadorNome(usuario.nome || prestadorNomeParam || 'Prestador');
+        if (!usuariosRes.ok || !prestadoresRes.ok || !servicosRes.ok || !produtosRes.ok || !solicitacoesRes.ok) {
+          throw new Error('Erro ao carregar a vitrine do prestador.');
         }
 
-        let prestadorDados = [];
+        const [usuariosDados, prestadoresDados, servicosDados, produtosDados, solicitacoesDados] = await Promise.all([
+          usuariosRes.json(),
+          prestadoresRes.json(),
+          servicosRes.json(),
+          produtosRes.json(),
+          solicitacoesRes.json(),
+        ]);
 
-        if (prestadorResByIdPrestador.ok) {
-          prestadorDados = await prestadorResByIdPrestador.json();
-        }
+        const prestadorEncontrado = (prestadoresDados || []).find((item) =>
+          normalizarId(item.id) === prestadorIdStr ||
+          normalizarId(item.id_prestador) === prestadorIdStr ||
+          normalizarId(item.id_usuario) === prestadorIdStr
+        ) || null;
 
-        if ((!prestadorDados || prestadorDados.length === 0) && prestadorResByIdUsuario.ok) {
-          prestadorDados = await prestadorResByIdUsuario.json();
-        }
+        const idsRelacionados = new Set(
+          [
+            prestadorIdStr,
+            prestadorEncontrado?.id,
+            prestadorEncontrado?.id_prestador,
+            prestadorEncontrado?.id_usuario,
+          ]
+            .map(normalizarId)
+            .filter(Boolean)
+        );
 
-        if (prestadorDados && prestadorDados.length > 0) {
-          const prestadorEncontrado = prestadorDados[0];
-          setPrestador(prestadorEncontrado);
-          setPrestadorNome(
-            prestadorEncontrado.nome_fantasia ||
-            prestadorEncontrado.nome_negocio ||
-            prestadorEncontrado.nome ||
-            prestadorNomeParam ||
-            prestadorNome
-          );
-        }
+        const usuarioEncontrado = (usuariosDados || []).find((item) =>
+          possuiMesmoId(item.id, idsRelacionados)
+        ) || null;
 
-        if (servicosRes.ok) {
-          const servicosDados = await servicosRes.json();
-          setServicos((servicosDados || []).filter(estaDisponivel));
-        }
+        setPrestador(prestadorEncontrado);
+        setUsuario(usuarioEncontrado);
 
-        if (produtosRes.ok) {
-          const produtosDados = await produtosRes.json();
-          setProdutos((produtosDados || []).filter(estaDisponivel));
-        }
+        setPrestadorNome(
+          prestadorEncontrado?.nome_fantasia ||
+          prestadorEncontrado?.nome_negocio ||
+          usuarioEncontrado?.nome ||
+          prestadorNomeParam ||
+          'Prestador'
+        );
 
-        if (avaliacoesRes.ok) {
-          const avaliacoesDados = await avaliacoesRes.json();
-          setAvaliacoes((avaliacoesDados || []).filter((item) => item.avaliacao != null));
-        }
+        setServicos(
+          (servicosDados || [])
+            .filter((item) => possuiMesmoId(item.id_prestador, idsRelacionados))
+            .filter(estaDisponivel)
+        );
+
+        setProdutos(
+          (produtosDados || [])
+            .filter((item) => possuiMesmoId(item.id_prestador, idsRelacionados))
+            .filter(estaDisponivel)
+        );
+
+        setAvaliacoes(
+          (solicitacoesDados || []).filter(
+            (item) => possuiMesmoId(item.id_prestador, idsRelacionados) && item.avaliacao != null
+          )
+        );
       } catch (error) {
         console.error('Erro ao carregar vitrine:', error);
       } finally {
@@ -101,12 +124,12 @@ export default function VitrinePrestador() {
     };
 
     carregarDados();
-  }, [prestadorId]);
+  }, [prestadorIdStr, prestadorNomeParam]);
 
   const iniciais = prestadorNome
     .split(' ')
     .slice(0, 2)
-    .map(n => n[0])
+    .map((n) => n[0])
     .join('')
     .toUpperCase();
 
@@ -175,7 +198,6 @@ export default function VitrinePrestador() {
   return (
     <ReturnScreen onBack={() => navigation.goBack()}>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
-
         <View style={styles.profileCard}>
           <View style={styles.profileHeader}>
             <View style={styles.avatarWrapper}>
@@ -304,7 +326,7 @@ export default function VitrinePrestador() {
             avaliacoes.map((item) => (
               <View key={String(item.id)} style={styles.reviewCard}>
                 <View style={styles.reviewHeader}>
-                  <Text style={styles.reviewRating}>⭐ {Number(item.avaliacao).toFixed(1).replace('.', ',')}</Text>
+                  <Text style={styles.reviewRating}>★ {Number(item.avaliacao).toFixed(1).replace('.', ',')}</Text>
                   <Text style={styles.reviewAuthor}>Cliente {item.id_cliente ?? 'Anônimo'}</Text>
                 </View>
                 {item.comentario ? (
@@ -349,15 +371,6 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: 16,
     paddingBottom: 32,
-  },
-  bannerContainer: {
-    position: 'relative',
-    marginBottom: 36,
-  },
-  banner: {
-    height: 100,
-    backgroundColor: '#1976D2',
-    borderRadius: 0,
   },
   avatarWrapper: {
     marginRight: 16,

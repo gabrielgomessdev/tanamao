@@ -13,8 +13,6 @@ import {
   Poppins_600SemiBold,
 } from '@expo-google-fonts/poppins';
 
-import { Provider } from 'react-native-paper';
-
 import Main from './src/navigations/Main';
 
 const originalWarn = console.warn;
@@ -66,11 +64,9 @@ const App = () => {
   }
 
   return (
-    <Provider>
-      <NavigationContainer>
-        <Main />
-      </NavigationContainer>
-    </Provider>
+    <NavigationContainer>
+      <Main />
+    </NavigationContainer>
   );
 };
 

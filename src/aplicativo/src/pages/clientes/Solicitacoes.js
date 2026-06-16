@@ -9,6 +9,7 @@ import Body from '../../components/Body';
 import PesquisaEFiltroSOL from '../../components/FiltroePesquisaSolicitacoes';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ExibirSolicitacoesFeitas } from '../../services/solicitacoesFeitas';
+import { formatarDataHoraDispositivo } from '../../utils/dateTime';
 
 const DATA = [
   {
@@ -299,15 +300,15 @@ const SolicitacoesFeitas = ({navigation}) => {
     let resultado = solicitacoesOriginais.filter((item) => {
         
         const matchBusca = !busca || 
-          item.id_cliente?.toString.toLowerCase().includes(busca.toLowerCase()) || 
-          item.nome_prestador.toLowerCase().includes(busca.toLowerCase()) ||
-          item.id.toString().includes(busca) ||
+          item.id_cliente?.toString()?.toLowerCase()?.includes(busca.toLowerCase()) || 
+          item.nome_prestador?.toLowerCase()?.includes(busca.toLowerCase()) ||
+          item.id?.toString().includes(busca) ||
           item.itens?.some(produto => 
-            produto.nome_item?.toLowerCase().includes(busca.toLowerCase())
+            produto.nome_item?.toLowerCase()?.includes(busca.toLowerCase())
           ) ||
-          item.observacao.toLowerCase().includes(busca.toLowerCase()) ||
+          item.observacao?.toLowerCase()?.includes(busca.toLowerCase()) ||
           item.itens?.some(produto =>
-            produto.observacao_item.toLocaleLowerCase().includes(busca.toLowerCase())
+            produto.observacao_item?.toLowerCase()?.includes(busca.toLowerCase())
           );
         
         const matchTipo = !tipo || item.tipo.toLowerCase() === tipo.toLowerCase();
@@ -353,10 +354,19 @@ const SolicitacoesFeitas = ({navigation}) => {
   };
 
   const formatarData = (dataIso) => {
+    return formatarDataHoraDispositivo(dataIso);
     if (!dataIso) return '';
-    const [data, hora] = dataIso.split('T');
-    const [ano, mes, dia] = data.split('-');
-    return `${dia}/${mes}/${ano} às ${hora.substring(0, 5)}h`
+    const [dataParte, horaParte] = String(dataIso).split('T');
+    const partesData = dataParte?.split('-') || [];
+
+    if (partesData.length !== 3) {
+      return dataIso;
+    }
+
+    const [ano, mes, dia] = partesData;
+    const horaFormatada = horaParte ? ` às ${horaParte.slice(0, 5)}h` : '';
+
+    return `${dia}/${mes}/${ano}${horaFormatada}`;
   };
 
   const renderItem = ({ item }) => (

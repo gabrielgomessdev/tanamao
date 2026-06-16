@@ -10,6 +10,7 @@ import PesquisaEFiltroSOL from '../../components/FiltroePesquisaSolicitacoes';
 
 import { ExibirSolicitacoesRecebidas } from '../../services/solicitacoesRecebidas';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { formatarDataHoraDispositivo } from '../../utils/dateTime';
 
 const DATA = [
   {
@@ -297,12 +298,12 @@ const SolicitacoesRecebidas = ({navigation}) => {
     let resultado = solicitacoesOriginais.filter((item) => {
 
         const matchBusca = !busca || 
-          (item.nome_cliente?.toLowerCase().includes(busca.toLowerCase())) || 
+          (item.nome_cliente?.toLowerCase()?.includes(busca.toLowerCase())) || 
           item.id?.toString().includes(busca) ||
-          item.observacao?.toLowerCase().includes(busca.toLowerCase()) ||
+          item.observacao?.toLowerCase()?.includes(busca.toLowerCase()) ||
           item.itens?.some(subItem => 
-            subItem.nome_item?.toLowerCase().includes(busca.toLowerCase()) ||
-            subItem.observacao_item?.toLowerCase().includes(busca.toLowerCase())
+            subItem.nome_item?.toLowerCase()?.includes(busca.toLowerCase()) ||
+            subItem.observacao_item?.toLowerCase()?.includes(busca.toLowerCase())
           );
         
         const matchTipo = !tipo || item.tipo?.toLowerCase() === tipo.toLowerCase();
@@ -349,10 +350,19 @@ const SolicitacoesRecebidas = ({navigation}) => {
   };
 
   const formatarData = (dataIso) => {
+    return formatarDataHoraDispositivo(dataIso);
     if (!dataIso) return '';
-    const [data, hora] = dataIso.split('T');
-    const [ano, mes, dia] = data.split('-');
-    return `${dia}/${mes}/${ano} às ${hora.substring(0, 5)}h`;
+    const [dataParte, horaParte] = String(dataIso).split('T');
+    const partesData = dataParte?.split('-') || [];
+
+    if (partesData.length !== 3) {
+      return dataIso;
+    }
+
+    const [ano, mes, dia] = partesData;
+    const horaFormatada = horaParte ? ` às ${horaParte.slice(0, 5)}h` : '';
+
+    return `${dia}/${mes}/${ano}${horaFormatada}`;
   };
 
 
