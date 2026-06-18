@@ -1,12 +1,68 @@
 # Template Padrão da Aplicação
 
-<span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Especificação do Projeto</a></span>, <a href="3-Projeto de Interface.md"> Projeto de Interface</a>, <a href="4-Metodologia.md"> Metodologia</a>
+A aplicação **Tá na Mão!** utiliza um layout padronizado em todas as telas, garantindo consistência visual, facilidade de uso e uma experiência intuitiva para os usuários.
 
-Layout padrão da aplicação que será utilizado em todas as páginas com a definição de identidade visual, aspectos de responsividade e iconografia.
+## Identidade Visual
 
-> **Links Úteis**:
->
-> - [CSS Website Layout (W3Schools)](https://www.w3schools.com/css/css_website_layout.asp)
-> - [Website Page Layouts](http://www.cellbiol.com/bioinformatics_web_development/chapter-3-your-first-web-page-learning-html-and-css/website-page-layouts/)
-> - [Perfect Liquid Layout](https://matthewjamestaylor.com/perfect-liquid-layouts)
-> - [How and Why Icons Improve Your Web Design](https://usabilla.com/blog/how-and-why-icons-improve-you-web-design/)
+A identidade visual do aplicativo é baseada em tons de azul, branco e cinza claro, transmitindo confiança, organização e modernidade. O logotipo da plataforma é exibido no cabeçalho das telas, reforçando a identidade da marca e facilitando o reconhecimento da aplicação.
+
+<img src="img/Paleta.png" width="250"><br>
+
+A tipografia utilizada prioriza a legibilidade, com títulos destacados em negrito e textos secundários em tons mais suaves para melhor hierarquia visual das informações.
+
+## Estrutura do Layout
+
+As telas seguem um padrão composto por:
+
+- Cabeçalho contendo a logomarca e atalhos para funcionalidades específicas;
+- Área principal destinada à exibição do conteúdo da tela;
+- Cards interativos para acesso rápido às funcionalidades;
+- Barra de navegação inferior fixa para acesso às principais áreas do sistema.
+
+## Responsividade
+
+O aplicativo foi desenvolvido utilizando React Native, permitindo adaptação a diferentes tamanhos de tela e resoluções de dispositivos móveis. Os componentes são redimensionados automaticamente, mantendo a usabilidade em smartphones Android e iOS.
+
+## Iconografia
+
+Foram utilizados ícones padronizados para representar ações e funcionalidades do sistema, como cadastro, edição, gerenciamento, pedidos e menu. Os ícones seguem um estilo visual uniforme, contribuindo para uma navegação intuitiva e de fácil compreensão.
+
+## Navegação
+
+A navegação principal é realizada por meio de uma barra inferior composta pelas seções:
+
+Prestador
+- Início;
+- Gerenciar;
+- Pedidos;
+- Negócio;
+- Menu.
+
+Cliente:
+- Início;
+- Buscar;
+- Serviços;
+- Favoritos;
+- Menu.
+
+Esse padrão permite que o usuário acesse rapidamente as funcionalidades mais utilizadas da aplicação em qualquer momento da navegação.
+
+## Interface
+
+<table align="center">
+<tr>
+<td align="center">
+
+<img src="img/template-padrao-p.jpeg" width="400"><br>
+<b>Interface inicial (MEI / Autônomo)</b>
+
+</td>
+
+<td align="center">
+
+<img src="img/template-padrao-c.jpeg" width="400"><br>
+<b>Interface inicial do Cliente</b>
+
+</td>
+</tr>
+</table>
