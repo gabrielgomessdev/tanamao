@@ -371,6 +371,8 @@ const MovimentarEstoque = ({
 
           peso: peso,
 
+          local,
+
           quantidade: novoEstoque,
 
           estoque: novoEstoque,

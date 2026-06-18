@@ -80,6 +80,7 @@ export async function listarEstoque() {
                     local:
                         ultimaMovimentacao
                             ?.local ||
+                            item.local ||
                         'Não informado',
 
                     disponivel_venda:
