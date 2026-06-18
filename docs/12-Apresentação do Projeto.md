@@ -1,31 +1,44 @@
 # Apresentação
+Clique nas imagens abaixo para acessar os conteúdos
+### Pitch
+[![Pitch - "Tá na Mão!"](https://img.youtube.com/vi/_7LotcXXYVA/0.jpg)](https://youtu.be/_7LotcXXYVA)
 
-<span style="color:red">Pré-requisitos: Todos os demais artefatos</span>
+### Slides de apresentação
+[![PDF - Apresentação "Tá na Mão!"](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4/blob/main/docs/img/Capa%20Slide.png)]([https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4/blob/main/docs/img/Capa%20Slide.png](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4/blob/main/docs/img/Apresenta%C3%A7%C3%A3o%20-%20T%C3%A1%20na%20M%C3%A3o!.pdf))
 
-Conjunto de slides em um arquivo PowerPoint ou PDF com a apresentação do projeto contemplando todos os itens trabalhados nos demais artefatos.
+### Vídeo de apresentação
+[Vídeo da Apresentação - "Tá na Mão!"]()
+
 
 ## Título do Projeto
+![Título](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4/blob/main/docs/img/Tipografia.png)
 
-Nome e marca do projeto
+O nome "Tá na Mão!" também surge da busca pela simplificação e eficiência que motivou toda a nossa aplicação.
+
+Para os clientes, o nome representa segurança e alívio, uma resposta rápida e acolhedora com a certeza de que seu pedido de ajuda será atendido com agilidade por meio da intervenção de um profissional qualificado da plataforma.
+
+Já para os prestadores de serviço, "Tá na Mão!" é sinônimo de apoio e de consideração. Demonstramos nossa gratidão a esses profissionais através da confiança que nossa aplicação proporciona aos seus negócios, concentrando todas as ferramentas de gestão, finanças e vendas num só lugar. 
+
+É o controle do negócio e a solução de problemas ao alcance dos dedos. Porque sabemos que todo mundo, em algum momento, precisa de uma mãozinha!
+
 
 ## Identidade Visual (Marca, Design)
+### Logotipo
+![Logotipo](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4/blob/main/docs/img/Logo.png)
 
-O grupo deve ter o cuidado em utilizar figuras, imagens, e cores dentro do contexto da solução proposta, de forma a manter a temática do problema.
+A logo do "Tá na Mão!" materializa a ideia da centralização, da praticidade e da resolutividade do nosso App.
 
-> **Links Úteis**:
-> - [10 dicas de design para slides](https://rockcontent.com/blog/design-para-slides/)
-> - [7 dicas de design para criar apresentações de PowerPoint incríveis e eficientes](https://www.shutterstock.com/pt/blog/7-dicas-de-design-para-criar-apresentacoes-de-powerpoint-incriveis-e-eficientes)
-> - [Especialista do TED dá 10 dicas para criar slides eficazes e bonitos](https://soap.com.br/blog/especialista-do-ted-da-10-dicas-para-criar-slides-eficazes-e-bonitos)
+Ao centro, a mão que segura o dispositivo mobile traz a essência da nossa ferramenta e o check exibido na tela reforça a ideia de que com o "Tá na Mão!" é possível resolver qualquer problema. Acima, os ícones que categorizam o ecossistema de soluções oferecidas pela nossa plataforma: a chave de fenda representando os serviços de manutenção e assistência, a residência representando os atendimentos à domicílio e que ajudam a manter seu conforto e seguranã no cotidiano e a maleta como a representação da gestão, dos negócios e da prestação de serviços profissionais.
 
-## Conjunto de Slides (Estrutura)
+### Paleta de cores
+![Paleta de cores](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4/blob/main/docs/img/Paleta.png)
 
-Vídeo de Apresentação
+Nossa paleta de cores também foi constituída pensando nos significados.
 
-https://github.com/user-attachments/assets/b185af4d-7694-4b29-ae4c-8b06dedb2a0b
+O Azul Real (#093A6B) evoca a segurança, o profissionalismo, a seriedade e a estabilidade que nossa aplicação fornece aos seus usuários e, por isso, é uma cor base.
 
-O grupo deve distribuir de forma coerente o conteúdo a ser apresentado, dentro do tempo determinado. Importante ressaltar a importância da descrição clara de todo o andamento do projeto, insumos gerados e requisitos atendidos.
- 
-> **Links Úteis**:
-> - [A regra 10-20-30 para apresentações de sucesso](https://revistapegn.globo.com/Noticias/noticia/2014/07/regra-10-20-30-para-apresentacoes-de-sucesso.html)
-> - [Top Tips for Effective Presentations](https://www.skillsyouneed.com/present/presentation-tips.html)
-> - [How to make a great presentation](https://www.ted.com/playlists/574/how_to_make_a_great_presentation)
+O Azul Vivo (#006FCC) relembra a origem de inovação tecnológica da ferramenta.
+
+O Verde-Água (#00A2AD) o equilíbrio entre a inovação, a clareza e a renovação. A representação do novo jeito de se fazer coisas já cotidianas. Ela traz a sensação de modernidade ao nosso ambiente digital, sendo usada na maior parte dos nossos destaques.
+
+O Amarelo Dourado (#EF9E31) usado no logo representa a energia que move o negócio, trazendo a sensação de otimismo e dinamismo para o nosso símbolo.
