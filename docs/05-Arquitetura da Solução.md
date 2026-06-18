@@ -21,7 +21,7 @@ O Diagrama de Classes referente ao Software "Tá na mão!" pode ser visualizado 
 
 [Banco de Dados](../src/aplicativo/backend/bd_tanamao.sql)
 
-Arquivo .sql contendo os scripts de criação das tabelas do banco de dados da aplicação "Tá na Mão!". O arquivo pode ser localizado dentro da pasta src/bd.
+Arquivo .sql contendo os scripts de criação das tabelas do banco de dados da aplicação "Tá na Mão!". O arquivo pode ser localizado dentro da pasta src/aplicativo/backend.
 
 ## Tecnologias Utilizadas
 
@@ -80,16 +80,45 @@ Para a construção da interface serão utilizadas bibliotecas do ecossistema Re
 
 ```
 
-## Hospedagem
+# Hospedagem
 
-Explique como a hospedagem e o lançamento da plataforma foi feita.
+O projeto **Tá na Mão!** possui seu código-fonte armazenado e versionado em um repositório privado do GitHub, permitindo o desenvolvimento colaborativo, controle de versões e gerenciamento das alterações realizadas durante o projeto.
 
-> **Links Úteis**:
->
-> - [Website com GitHub Pages](https://pages.github.com/)
-> - [Programação colaborativa com Repl.it](https://repl.it/)
-> - [Getting Started with Heroku](https://devcenter.heroku.com/start)
-> - [Publicando Seu Site No Heroku](http://pythonclub.com.br/publicando-seu-hello-world-no-heroku.html)
+Por se tratar de uma aplicação móvel desenvolvida com React Native, não há hospedagem tradicional em servidor web. Durante o desenvolvimento e testes, a aplicação foi executada localmente utilizando o ambiente Expo, possibilitando a execução em dispositivos físicos e emuladores.
+
+A infraestrutura de dados da aplicação utiliza serviços externos para armazenamento e comunicação com a API.
+
+## Backend
+
+A API da aplicação foi publicada na plataforma Render, responsável por disponibilizar os serviços utilizados pelo aplicativo móvel.
+
+**API Render:** [Acessar API](https://pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4.onrender.com/)
+
+## Repositório
+
+O código-fonte do projeto encontra-se armazenado no GitHub, permitindo:
+
+- Controle de versão do software;
+- Trabalho colaborativo entre os integrantes da equipe;
+- Registro do histórico de alterações;
+- Gerenciamento de issues e funcionalidades.
+
+**Repositório GitHub:** [Acessar repositório](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4)
+
+## Execução da Aplicação
+
+Para executar o projeto localmente, é necessário:
+
+1. Clonar o repositório;
+2. Instalar as dependências do projeto;
+3. Executar o comando:
+
+```bash
+cd src/aplicativo
+npx expo start
+```
+
+4. Abrir a aplicação utilizando o Expo Go ou um emulador Android/iOS.
 
 # Qualidade de Software
 
