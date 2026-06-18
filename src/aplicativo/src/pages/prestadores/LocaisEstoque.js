@@ -10,9 +10,7 @@ import {
   excluirLocalEstoque,
 } from '../../services/locaisEstoqueService';
 
-import {
-  listarMovimentacoes,
-} from '../../services/movimentacoesService';
+import { listarEstoque } from '../../services/estoqueService';
 
 import { useFocusEffect } from '@react-navigation/native';
 
@@ -77,28 +75,24 @@ const LocaisEstoque = () => {
           usuario.id
         );
 
-      const movimentacoes =
-        await listarMovimentacoes();
+      const produtos =
+        await listarEstoque();
 
       const locaisComEstoque =
         locaisData.map((local) => {
-          let estoque = 0;
-
-          movimentacoes.forEach((mov) => {
-            if (mov.local === local.nome) {
-              if (mov.tipo === 'Entrada') {
-                estoque += Number(
-                  mov.quantidade
-                );
-              }
-
-              if (mov.tipo === 'Saída') {
-                estoque -= Number(
-                  mov.quantidade
-                );
-              }
-            }
-          });
+          const estoque = produtos
+            .filter(
+              (produto) =>
+                produto.local === local.nome
+            )
+            .reduce(
+              (total, produto) =>
+                total +
+                Number(
+                  produto.estoque || 0
+                ),
+              0
+            );
 
           return {
             ...local,
