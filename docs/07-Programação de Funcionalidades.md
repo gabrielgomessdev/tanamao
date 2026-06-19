@@ -21,7 +21,7 @@ Na etapa 2, fiquei responsável pelo desenvolvimento de alguns elementos da tela
 Na Etapa 2, fui responsável pelo desenvolvimento das telas de cadastro de produto e serviço para o fluxo do prestador. As telas contemplam elementos como nome do produto/serviço, preço ou orçamento, imagem, classe de serviço ou condição do produto, entre outros campos necessários ao cadastro completo.
 
 - Karolainy Ribeiro <br>
-
+Na Etapa 2, fui responsável pelo desenvolvimento das telas de cadastro de usuário do tipo cliente. Realizei as divisões dos tipos de informações necessárias e separei-os em 3 telas que formam o formulário de cadastro. 
 - Suellen Azevedo <br>
 
 - Wesley Fernando <br>
@@ -53,6 +53,7 @@ Na etapa 3, após definirmos o template visual da aplicação, fiquei responsáv
 Na Etapa 3, dei continuidade ao desenvolvimento das telas de cadastro de produto e serviço, padronizando-as com o template visual da aplicação. Além disso, foram realizadas melhorias de responsividade, navegação e interação, estes que eram itens que apresentavam problemas. Também foi iniciado o protótipo das telas de edição dos produtos e serviços já cadastrados.
 
 - Karolainy Ribeiro <br>
+Na Etapa 3, padronizei o front-end das telas de cadastro de cliente com as telas de cadastro de prestador; implementei uma API para os campos de endereço do usuário e contribuí com as implementações da homepage do cliente e prestador.
 
 - Suellen Azevedo <br>
 
