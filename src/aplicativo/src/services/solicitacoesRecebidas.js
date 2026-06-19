@@ -98,22 +98,28 @@ export async function ExibirSolicitacoesRecebidas(idPrestador) {
 }
 
 // UPDATE: Aceitar uma solicitação recebida
-export async function AceitarSolicitacao(id) {
+export async function AceitarSolicitacao(id, modalidade, valorTaxa) {
     try {
         const response = await fetch(
             `${API_URL}/solicitacoesServico/${id}`,
             {
                 method: "PATCH",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
                 },
-                body: JSON.stringify({ status: "aceito" })
+                body: JSON.stringify({
+                    status: 'aceito',
+                    taxa_entrega_visita: modalidade != "retirada" ? parseFloat(valorTaxa) : null
+                }),
             }
         );
 
         return response.ok;
-    } catch (error) {
-        console.log("Erro ao aceitar a solicitação: ", error);
+        
+    } catch(error) {
+        console.log(
+            "Erro ao aceitar a solicitação: ", error
+        )
     }
 }
 

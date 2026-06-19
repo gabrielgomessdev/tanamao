@@ -578,10 +578,21 @@ const handleSalvarRecusa = async () => {
   }
 };
 
-const handleSalvarAceite = async () => {
-  const sucesso = await AceitarSolicitacao(item.id);
+const [taxaDeslocamento, setTaxaDeslocamento] = useState(null);
 
-  
+const handleSalvarAceite = async () => {
+  if (!taxaDeslocamento) {
+    Alert.alert(
+      "Atenção!",
+      "Por favor, insira uma taxa a ser paga pela entrega ou visita. Caso não queira cobrar, insira o valor 0.",
+      [{ text: "Entendi" }]
+    );
+    return;
+  }
+
+  const sucesso = await AceitarSolicitacao(item.id, item.modalidade, taxaDeslocamento);
+
+  if (sucesso) {
     Alert.alert(
       "Sucesso!",
       "A solicitação foi aceita!",
@@ -592,9 +603,17 @@ const handleSalvarAceite = async () => {
       onStatusAtualizado(item.id, 'aceito');
     }
 
-    setItem(prev => ({...prev, status: 'aceito'}));
+    setItem(prev => ({
+      ...prev,
+      status: 'aceito',
+      taxa_entrega_visita: taxaDeslocamento
+    }));
     setModalAceiteVisible(false);
- 
+  } else {
+    Alert.alert(
+      "Erro!",
+      'Não foi possível aceitar a solicitação. Tente novamente.');
+  }
 }
 
 const handleRelatarProblema = async () => {
@@ -800,6 +819,25 @@ const coresSeloTipo = {
                     </View>
 
                   ))}
+
+                  {item.modalidade !== 'retirada' &&(
+                    <View style={{marginTop: 20}}>
+                      <Text style={styles.modalSubtitle}>
+                        Essa solicitação será concluída por meio de uma {item.modalidade}.
+                      </Text>
+
+                      <View style={styles.form}>
+                        <Text style={styles.textLabelInput}>Valor cobrado pelo deslocamento</Text>
+                          <TextInput
+                            style={[styles.inputArea, {height: '10px'}]}
+                            placeholder="Ex.: 15.00"
+                            value={taxaDeslocamento}
+                            onChangeText={setTaxaDeslocamento}
+                            keyboardType="numeric"
+                          />
+                      </View>
+                    </View>
+                  )}
 
                   <TouchableOpacity
                     style={styles.saveButton}
@@ -1145,7 +1183,9 @@ const coresSeloTipo = {
             <Divider style={{marginVertical: 5}}/>
             <View style={styles.listagemDados}>
               <Text style={styles.labelDado}>Taxa</Text>
-              <Text style={styles.informacao}>R$ {Number(item.taxa_entrega_visita || 0).toFixed(2)}</Text>        
+              <Text style={styles.informacao}> {!item.taxa_entrega_visita
+                ? 'A determinar'
+                : `R$ ${Number(item.taxa_entrega_visita || 0).toFixed(2)}`}</Text>        
             </View>
             <Divider style={{marginVertical: 5}}/>
             <View style={styles.listagemDados}>
