@@ -18,6 +18,7 @@ Na etapa 2, fiquei responsável pelo desenvolvimento de alguns elementos da tela
 </p>
 
 - Henrique Santos <br>
+Na Etapa 2, fui responsável pelo desenvolvimento das telas de cadastro de produto e serviço para o fluxo do prestador. As telas contemplam elementos como nome do produto/serviço, preço ou orçamento, imagem, classe de serviço ou condição do produto, entre outros campos necessários ao cadastro completo.
 
 - Karolainy Ribeiro <br>
 
@@ -49,6 +50,7 @@ Na etapa 3, após definirmos o template visual da aplicação, fiquei responsáv
 </p>
 
 - Henrique Santos <br>
+Na Etapa 3, dei continuidade ao desenvolvimento das telas de cadastro de produto e serviço, padronizando-as com o template visual da aplicação. Além disso, foram realizadas melhorias de responsividade, navegação e interação, estes que eram itens que apresentavam problemas. Também foi iniciado o protótipo das telas de edição dos produtos e serviços já cadastrados.
 
 - Karolainy Ribeiro <br>
 
