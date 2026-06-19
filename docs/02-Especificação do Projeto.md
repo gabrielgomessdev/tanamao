@@ -223,29 +223,29 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 
 ### Requisitos Funcionais
 
-|ID    | Descrição do Requisito  | Prioridade |
-|------|-----------------------------------------|----|
-|RF-001| Permitir que o usuário se cadastre como cliente na plataforma | ALTA | 
-|RF-002| Permitir que o usuário cadastre seu negócio como MEI/Autônomo | ALTA |
-|RF-003| Permitir que o prestador de serviço cadastre um produto ou serviço prestado, indicando detalhes | ALTA |
-|RF-004| Permitir que os clientes visualizem os prestadores de serviço, assim como os produtos e serviços ofertados | ALTA |
-|RF-005| Permitir que os clientes filtrem serviços e prestadores de serviço de acordo com suas preferências | BAIXA |
-|RF-006| Permitir que o cliente faça uma solicitação de orçamento ou de compra para o prestador de serviços/vendedor | ALTA |
-|RF-007| Permitir que o prestador de serviço consiga visualizar e responder à solicitação de orçamento e compra | ALTA |
-|RF-008| Permitir que tanto os clientes quanto os prestadores de serviço visualizem um histórico de vendas/serviços prestados | MÉDIA |
-|RF-009| Permitir que os cliente anexem os recibos de pagamento ao histórico da venda/contrato | BAIXA |
-|RF-010| Permitir que o prestador registre a forma de pagamento usada pelo cliente e emita um recibo por PDF para a finalização do serviço/venda | ALTA |
-|RF-011| Permitir que tanto os clientes quanto os prestadores de serviço se avaliem após serviços e/ou vendas realizadas | BAIXA |
-|RF-012| Permitir que o prestador de serviço classifique seus clientes com etiquetas que auxiliem na gerência do negócio | BAIXA |
-|RF-013| Permitir que o prestador de serviço cadastre o estoque de seu negócio | ALTA |
-|RF-014| Permitir que o prestador de serviço parametrize os alertas de estoque | MÉDIA |
-|RF-015| Emitir ao prestador de serviço alertas sobre o estoque | MÉDIA |
+|ID    | Descrição do Requisito  | Prioridade | Implementação |
+|------|-----------------------------------------|----|-------|
+|RF-001| Permitir que o usuário se cadastre como cliente na plataforma | ALTA | Implementado |
+|RF-002| Permitir que o usuário cadastre seu negócio como MEI/Autônomo | ALTA | Implementado |
+|RF-003| Permitir que o prestador de serviço cadastre um produto ou serviço prestado, indicando detalhes | ALTA | Implementado |
+|RF-004| Permitir que os clientes visualizem os prestadores de serviço, assim como os produtos e serviços ofertados | ALTA | Implementado |
+|RF-005| Permitir que os clientes filtrem serviços e prestadores de serviço de acordo com suas preferências | BAIXA | Implementado |
+|RF-006| Permitir que o cliente faça uma solicitação de orçamento ou de compra para o prestador de serviços/vendedor | ALTA | Implementado |
+|RF-007| Permitir que o prestador de serviço consiga visualizar e responder à solicitação de orçamento e compra | ALTA | Implementado |
+|RF-008| Permitir que tanto os clientes quanto os prestadores de serviço visualizem um histórico de vendas/serviços prestados | MÉDIA | Implementado |
+|RF-009| Permitir que os cliente anexem os recibos de pagamento ao histórico da venda/contrato | BAIXA | Versão futura |
+|RF-010| Permitir que o prestador registre a forma de pagamento usada pelo cliente e emita um recibo por PDF para a finalização do serviço/venda | ALTA | Implementado |
+|RF-011| Permitir que tanto os clientes quanto os prestadores de serviço se avaliem após serviços e/ou vendas realizadas | BAIXA | Implementado |
+|RF-012| Permitir que o prestador de serviço classifique seus clientes com etiquetas que auxiliem na gerência do negócio | BAIXA | Implementado |
+|RF-013| Permitir que o prestador de serviço cadastre o estoque de seu negócio | ALTA | Implementado |
+|RF-014| Permitir que o prestador de serviço parametrize os alertas de estoque | MÉDIA | Versão futura |
+|RF-015| Emitir ao prestador de serviço alertas sobre o estoque | MÉDIA | Versão futura |
 |RF-016| Atualizar automaticamente o estoque do negócio a partir das vendas e serviços realizados | MÉDIA |
-|RF-017| Permitir que o prestador gerencie os pagamentos efetuados e recebidos | MÉDIA |
-|RF-018| Permitir que o prestador insira os dados de investimento e despesas do negócio | MÉDIA |
-|RF-019| Permitir que o prestador de serviços visualize gráficos de finanças e relatórios do negócio | MÉDIA |
-|RF-020| Permitir que o prestador de serviços emita os contratos de serviço via PDF | MÉDIA |
-|RF-021| Permitir que o prestador de serviços a domicílio visualize um mapa dos clientes com serviços agendados para um sugestão de rota a seguir no atendimento | BAIXA |
+|RF-017| Permitir que o prestador gerencie os pagamentos efetuados e recebidos | MÉDIA | Implementado |
+|RF-018| Permitir que o prestador insira os dados de investimento e despesas do negócio | MÉDIA | Implementado |
+|RF-019| Permitir que o prestador de serviços visualize gráficos de finanças e relatórios do negócio | MÉDIA | Implementado |
+|RF-020| Permitir que o prestador de serviços emita os contratos de serviço via PDF | MÉDIA | Versão futura |
+|RF-021| Permitir que o prestador de serviços a domicílio visualize um mapa dos clientes com serviços agendados para um sugestão de rota a seguir no atendimento | BAIXA | Versão futura |
 
 #### Priorização de Requisitos
 A definição da priorização de requisitos foi realizada com toda a equipe através da abordagem da escala de três niveis. Com a montagem do diagrama abaixo, foi possível perceber os requisitos que caracterizam o sistema, classificados com alta prioridade, as funcionalidades complementares que são desejáveis e as funcionalidades de último grau de urgência na implementação.
