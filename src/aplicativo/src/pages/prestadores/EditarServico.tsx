@@ -247,10 +247,11 @@ export default function EditarServico() {
         keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 80}
       >
         <ScrollView
-          style={{ flex: 1 }}
+          style={styles.scrollView}
           contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
+          nestedScrollEnabled
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.header}>
@@ -567,6 +568,7 @@ export default function EditarServico() {
 
 const styles = StyleSheet.create({
   content: { flex: 1 },
+  scrollView: { flex: 1 },
   scrollContent: { flexGrow: 1, paddingTop: 28, paddingBottom: 32 },
   header: { marginBottom: 14 },
   title: {

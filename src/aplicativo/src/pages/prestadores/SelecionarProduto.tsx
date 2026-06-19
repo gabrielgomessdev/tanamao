@@ -134,7 +134,6 @@ export default function SelecionarProduto() {
                 <Ionicons name="chevron-forward-outline" size={20} color="#9CA3AF" />
               </TouchableOpacity>
             )}
-            scrollEnabled={false}
             contentContainerStyle={styles.listContent}
           />
         )}
