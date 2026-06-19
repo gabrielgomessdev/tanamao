@@ -2,11 +2,30 @@
 
 A aplicação **Tá na Mão!** utiliza um layout padronizado em todas as telas, garantindo consistência visual, facilidade de uso e uma experiência intuitiva para os usuários.
 
+<img src="img/Template Padrão/Layout padrão.png" width="250"><br>
+<b>Layout padrão das telas</b>
+
+
 ## Identidade Visual
+### Logotipo
+![Logotipo](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4/blob/main/docs/img/Logo.png)
 
-A identidade visual do aplicativo é baseada em tons de azul, branco e cinza claro, transmitindo confiança, organização e modernidade. O logotipo da plataforma é exibido no cabeçalho das telas, reforçando a identidade da marca e facilitando o reconhecimento da aplicação.
+A logo do "Tá na Mão!" materializa a ideia da centralização, da praticidade e da resolutividade do nosso App.
 
-<img src="img/Paleta.png" width="250"><br>
+Ao centro, a mão que segura o dispositivo mobile traz a essência da nossa ferramenta e o check exibido na tela reforça a ideia de que com o "Tá na Mão!" é possível resolver qualquer problema. Acima, os ícones que categorizam o ecossistema de soluções oferecidas pela nossa plataforma: a chave de fenda representando os serviços de manutenção e assistência, a residência representando os atendimentos à domicílio e que ajudam a manter seu conforto e seguranã no cotidiano e a maleta como a representação da gestão, dos negócios e da prestação de serviços profissionais.
+
+### Paleta de cores
+![Paleta de cores](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4/blob/main/docs/img/Paleta.png)
+
+Nossa paleta de cores também foi constituída pensando nos significados.
+
+O Azul Real (#093A6B) evoca a segurança, o profissionalismo, a seriedade e a estabilidade que nossa aplicação fornece aos seus usuários e, por isso, é uma cor base.
+
+O Azul Vivo (#006FCC) relembra a origem de inovação tecnológica da ferramenta.
+
+O Verde-Água (#00A2AD) o equilíbrio entre a inovação, a clareza e a renovação. A representação do novo jeito de se fazer coisas já cotidianas. Ela traz a sensação 
+
+
 
 A tipografia utilizada prioriza a legibilidade, com títulos destacados em negrito e textos secundários em tons mais suaves para melhor hierarquia visual das informações.
 
@@ -25,7 +44,7 @@ O aplicativo foi desenvolvido utilizando React Native, permitindo adaptação a 
 
 ## Iconografia
 
-Foram utilizados ícones padronizados para representar ações e funcionalidades do sistema, como cadastro, edição, gerenciamento, pedidos e menu. Os ícones seguem um estilo visual uniforme, contribuindo para uma navegação intuitiva e de fácil compreensão.
+Foram utilizados ícones padronizados para representar ações e funcionalidades do sistema, como cadastro, edição, gerenciamento, pedidos e menu. Os ícones seguem um estilo visual uniforme, contribuindo para uma navegação intuitiva e de fácil compreensão. Foram escolhidos itens mais arredondados para fortalecer a sensação de fluidez e elegância.
 
 ## Navegação
 
