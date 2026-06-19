@@ -49,20 +49,176 @@ Esse padrão permite que o usuário acesse rapidamente as funcionalidades mais u
 
 ## Interface
 
+### Telas iniciais
 <table align="center">
 <tr>
 <td align="center">
 
-<img src="img/template-padrao-p.jpeg" width="400"><br>
-<b>Interface inicial (MEI / Autônomo)</b>
+<img src="img/Template Padrão/Template - Tela de carregamento.png" width="300"><br>
+<b>Tela de carregamento</b>
 
 </td>
 
 <td align="center">
 
-<img src="img/template-padrao-c.jpeg" width="400"><br>
-<b>Interface inicial do Cliente</b>
+<img src="img/Template Padrão/Template - Tela de login.png" width="300"><br>
+<b>Tela de login</b>
 
 </td>
+</tr>
+</table>
+
+### Telas de cadastro
+<table align="center">
+<tr>
+<td align="center">
+
+<img src="img/Template Padrão/Template - Tela de cadastro de conta.png" width="300"><br>
+<b>Tela de cadastro</b>
+
+</td>
+
+<td align="center">
+
+<img src="img/Template Padrão/Template - Formulário de cadastro de conta.png" width="300"><br>
+<b>Formulário de cadastro</b>
+
+</td>
+</tr>
+</table>
+
+### Homepages
+<table align="center">
+<tr>
+<td align="center">
+
+<img src="img/Template Padrão/Template - Tela inicial prestador.png" width="300"><br>
+<b>Tela de início - Prestador</b>
+
+</td>
+
+<td align="center">
+
+<img src="img/Template Padrão/Template - Tela inicial cliente.png" width="300"><br>
+<b>Tela de Início - Cliente</b>
+
+</td>
+</tr>
+</table>
+
+### Menus de gerenciamento
+<table align="center">
+<tr>
+<td align="center">
+
+<img src="img/Template Padrão/Template - Menu gerenciamento de conta.png" width="300"><br>
+<b>Menu de gerenciamento de conta</b>
+
+</td>
+
+<td align="center">
+
+<img src="img/Template Padrão/Template - Menu de gerenciamento de negócio.png" width="300"><br>
+<b>Menu de gerenciamento de negócio</b>
+
+</td>
+</tr>
+</table>
+
+### Telas de itens
+<table align="center">
+<tr>
+<td align="center">
+
+<img src="img/Template Padrão/Template - Listas de itens.png" width="300"><br>
+<b>Listas de itens</b>
+
+</td>
+
+<td align="center">
+
+<img src="img/Template Padrão/Template - Detalhamento de itens.png" width="300"><br>
+<b>Detalhamento de itens</b>
+
+</td>
+</tr>
+</table>
+
+### Telas de solicitação
+<table align="center">
+<tr>
+<td align="center">
+
+<img src="img/Template Padrão/Template - Tela de solicitação.png" width="300"><br>
+<b>Lista de solicitações</b>
+
+</td>
+
+<td align="center">
+
+<img src="img/Template Padrão/Template - Detalhamento de solicitações.png" width="300"><br>
+<b>Detalhamento de solicitações</b>
+
+</td>
+</tr>
+</table>
+
+### Telas Financeiras
+<table align="center">
+<tr>
+<td align="center">
+
+<img src="img/Template Padrão/Template - Finanças visão geral.png" width="300"><br>
+<b>Finanças - Geral</b>
+
+</td>
+
+<td align="center">
+
+<img src="img/Template Padrão/Template - Detalhamento financeiro.png" width="300"><br>
+<b>Detalhamento financeiro</b>
+
+</td>
+
+<td align="center">
+
+<img src="img/Template Padrão/Template - Movimentações financeiras.png" width="300"><br>
+<b>Movimentações financeiras</b>
+
+</td>
+
+<td align="center">
+
+<img src="img/Template Padrão/Template - Gráficos financeiros.png" width="300"><br>
+<b>Gráficos Financeiros</b>
+
+</td>
+</tr>
+</table>
+
+### Telas de pessoas
+<table align="center">
+<tr>
+<td align="center">
+
+<img src="img/Template Padrão/Template - Exibição de perfil.png" width="300"><br>
+<b>Exibição de perfil</b>
+
+</td>
+
+<td align="center">
+
+<img src="img/Template Padrão/Template -Pessoas (clientes).png" width="300"><br>
+<b>Lista de clientes</b>
+
+</td>
+
+<td align="center">
+
+<img src="img/Template Padrão/Template - pessoas (Fornecedores).png" width="300"><br>
+<b>Lista de fornecedores</b>
+
+</td>
+
 </tr>
 </table>
