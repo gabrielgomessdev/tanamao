@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { API_URL } from '../services/api';
+import { comparePassword, hashPassword, isLegacyPlainPassword } from '../services/passwordService';
 
 const Login = ({ navigation }) => {
   const [email, setEmail] = useState('');
@@ -31,8 +32,17 @@ const Login = ({ navigation }) => {
       }
 
       const usuarioLogado = checkUser.data[0];
+      const senhaValida = await comparePassword(senha, usuarioLogado.senha);
 
-      if (usuarioLogado.senha === senha) {
+      if (senhaValida) {
+        if (isLegacyPlainPassword(usuarioLogado.senha)) {
+          const senhaHash = await hashPassword(senha);
+          await axios.patch(`${API_URL}/usuarios/${usuarioLogado.id}`, {
+            senha: senhaHash,
+          });
+          usuarioLogado.senha = senhaHash;
+        }
+
         await AsyncStorage.setItem('@usuario', JSON.stringify(usuarioLogado));
         navigation.replace('Tabs');
       } else {

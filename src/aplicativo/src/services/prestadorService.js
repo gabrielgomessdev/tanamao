@@ -1,5 +1,6 @@
 import { API_URL } from './api';
 import { enviarCodigoEmail, enviarEmailContaConfirmada } from './emailService';
+import { hashPassword } from './passwordService';
 
 const TEMPO_EXPIRACAO_CODIGO_MS = 10 * 60 * 1000;
 
@@ -46,13 +47,15 @@ export async function cadastrarPrestador(formData) {
     const codigoConfirmacao = await enviarCodigoEmail(email, formData.nome);
     const codigoExpiraEm = gerarExpiracaoCodigo();
 
+    const senhaHash = await hashPassword(formData.senha);
+
     const usuarioResponse = await fetch(`${API_URL}/usuarios`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         nome: formData.nome,
         email,
-        senha: formData.senha,
+        senha: senhaHash,
         telefone: formData.telefone,
         tipo: 'prestador',
         ativo: false,

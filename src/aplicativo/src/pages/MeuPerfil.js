@@ -30,8 +30,10 @@ import BotaoOpcoes from '../components/BotaoOpcoes';
 import {
   atualizarPerfil,
   atualizarFotoPerfil,
+  alterarSenha as alterarSenhaService,
 } from '../services/perfilService';
 import { API_URL } from '../services/api';
+import { comparePassword } from '../services/passwordService';
 
 import { formatarTelefone } from '../services/utils';
 
@@ -387,15 +389,6 @@ const MeuPerfil = () => {
         return;
       }
 
-      if (senhaAtual !== usuario.senha) {
-        Alert.alert(
-          'Erro',
-          'Senha atual incorreta'
-        );
-
-        return;
-      }
-
       if (novaSenha.length < 6) {
         Alert.alert(
           'Erro',
@@ -419,27 +412,20 @@ const MeuPerfil = () => {
 
       const userLogado = JSON.parse(storage);
 
-      await axios.patch(
-        `${API_URL}/usuarios/${userLogado.id}`,
-        {
-          senha: novaSenha,
-        }
+      await alterarSenhaService(
+        userLogado.id,
+        senhaAtual,
+        novaSenha
       );
 
       const usuarioAtualizado = {
         ...userLogado,
-        senha: novaSenha,
       };
 
       await AsyncStorage.setItem(
         '@usuario',
         JSON.stringify(usuarioAtualizado)
       );
-
-      setUsuario((prev) => ({
-        ...prev,
-        senha: novaSenha,
-      }));
 
       setSenhaAtual('');
       setNovaSenha('');
@@ -472,7 +458,12 @@ const MeuPerfil = () => {
         return;
       }
 
-      if (senhaExclusao !== usuario.senha) {
+      const senhaValida = await comparePassword(
+        senhaExclusao,
+        usuario.senha
+      );
+
+      if (!senhaValida) {
         Alert.alert(
           'Erro',
           'Senha incorreta'

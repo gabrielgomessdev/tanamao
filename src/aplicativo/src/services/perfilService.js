@@ -1,4 +1,5 @@
 import { API_URL } from './api';
+import { comparePassword, hashPassword } from './passwordService';
 
 export const buscarPerfilCompleto = async (
   usuarioId
@@ -220,9 +221,12 @@ export const alterarSenha = async (
 
   const usuario = await response.json();
 
-  if (usuario.senha !== senhaAtual) {
+  const senhaValida = await comparePassword(senhaAtual, usuario.senha);
+  if (!senhaValida) {
     throw new Error('Senha atual incorreta');
   }
+
+  const novaSenhaHash = await hashPassword(novaSenha);
 
   await fetch(
     `${API_URL}/usuarios/${usuarioId}`,
@@ -232,7 +236,7 @@ export const alterarSenha = async (
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        senha: novaSenha,
+        senha: novaSenhaHash,
       }),
     }
   );
