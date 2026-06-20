@@ -240,7 +240,7 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 |RF-013| Permitir que o prestador de serviço cadastre o estoque de seu negócio | ALTA | Implementado |
 |RF-014| Permitir que o prestador de serviço parametrize os alertas de estoque | MÉDIA | Versão futura |
 |RF-015| Emitir ao prestador de serviço alertas sobre o estoque | MÉDIA | Versão futura |
-|RF-016| Atualizar automaticamente o estoque do negócio a partir das vendas e serviços realizados | MÉDIA |
+|RF-016| Atualizar automaticamente o estoque do negócio a partir das vendas e serviços realizados | MÉDIA | Implementado |
 |RF-017| Permitir que o prestador gerencie os pagamentos efetuados e recebidos | MÉDIA | Implementado |
 |RF-018| Permitir que o prestador insira os dados de investimento e despesas do negócio | MÉDIA | Implementado |
 |RF-019| Permitir que o prestador de serviços visualize gráficos de finanças e relatórios do negócio | MÉDIA | Implementado |
