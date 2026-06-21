@@ -1,34 +1,40 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, TextInput, TouchableOpacity, Alert, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, Text, StyleSheet, TextInput, TouchableOpacity, Alert, KeyboardAvoidingView, Platform, ActivityIndicator } from 'react-native';
+import { enviarCodigoRecuperacaoSenha } from '../services/recuperarSenhaService';
 import Header from '../components/Header';
 
 const RecuperarSenha = ({ navigation }) => {
   const [email, setEmail] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  const handleRecuperar = () => {
+  const handleEnviarCodigo = async () => {
     if (!email.trim()) {
       Alert.alert('Atenção', 'Por favor, informe seu e-mail.');
       return;
     }
 
-    Alert.alert(
-      'Instruções Enviadas',
-      'Se este e-mail estiver cadastrado em nossa base, você receberá um link para redefinir sua senha em instantes.',
-      [
-        { text: 'OK', onPress: () => navigation.goBack() }
-      ]
-    );
+    try {
+      setLoading(true);
+      const resultado = await enviarCodigoRecuperacaoSenha(email);
+      if (!resultado.sucesso) {
+        Alert.alert('Erro', resultado.erro);
+        return;
+      }
+      navigation.navigate('ConfirmacaoRecuperacaoSenha', { email });
+    } catch (error) {
+      console.error('Erro enviar codigo:', error);
+      Alert.alert('Erro', 'Não foi possível enviar o código.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <View style={styles.screen}>
-      <KeyboardAvoidingView
-        style={styles.content}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      >
+      <KeyboardAvoidingView style={styles.content} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
         <View style={styles.card}>
           <Text style={styles.title}>Esqueceu a senha?</Text>
-          <Text style={styles.subtitle}>Digite seu e-mail cadastrado e enviaremos um link para você definir uma nova senha.</Text>
+          <Text style={styles.subtitle}>Digite seu e-mail cadastrado e enviaremos um código de recuperação por e-mail.</Text>
 
           <TextInput
             style={styles.input}
@@ -40,17 +46,11 @@ const RecuperarSenha = ({ navigation }) => {
             placeholderTextColor="#7a7a7a"
           />
 
-          <TouchableOpacity
-            style={styles.button}
-            onPress={handleRecuperar}
-          >
-            <Text style={styles.buttonText}>Enviar Link</Text>
+          <TouchableOpacity style={[styles.button, loading && styles.buttonDisabled]} onPress={handleEnviarCodigo} disabled={loading}>
+            {loading ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.buttonText}>Enviar código</Text>}
           </TouchableOpacity>
 
-          <TouchableOpacity
-            style={styles.backButton}
-            onPress={() => navigation.goBack()}
-          >
+          <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
             <Text style={styles.backText}>Voltar para o Login</Text>
           </TouchableOpacity>
         </View>

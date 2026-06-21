@@ -54,6 +54,8 @@ const Main = () => {
         component={ConfirmacaoCadastroCliente}
       />
       <Stack.Screen name="Registro" component={Registro} />
+        <Stack.Screen name="ConfirmacaoRecuperacaoSenha" component={require('../pages/ConfirmacaoRecuperacaoSenha').default} />
+        <Stack.Screen name="RedefinirSenha" component={require('../pages/RedefinirSenha').default} />
 
       <Stack.Screen name="MeuPerfil" component={MeuPerfil} />
 
