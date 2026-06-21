@@ -86,7 +86,7 @@ const SolicitacaoProduto = ({ navigation, route }) => {
         const stored = await AsyncStorage.getItem('@favoritos');
         if (stored) {
           const lista = JSON.parse(stored);
-          setIsFavorite(lista.some(f => 
+          setIsFavorite(lista.some(f =>
             String(f.id) === String(produto.id) && f.preco_base === undefined
           ));
         }
@@ -101,12 +101,12 @@ const SolicitacaoProduto = ({ navigation, route }) => {
     try {
       const stored = await AsyncStorage.getItem('@favoritos');
       let lista = stored ? JSON.parse(stored) : [];
-      const isFav = lista.some(f => 
+      const isFav = lista.some(f =>
         String(f.id) === String(produto.id) && f.preco_base === undefined
       );
 
       if (isFav) {
-        lista = lista.filter(f => 
+        lista = lista.filter(f =>
           !(String(f.id) === String(produto.id) && f.preco_base === undefined)
         );
       } else {
@@ -173,11 +173,36 @@ const SolicitacaoProduto = ({ navigation, route }) => {
       return;
     }
 
+    const estoqueDisponivel =
+      Number(
+        produto.quantidade_estoque ??
+        produto.estoque ??
+        produto.quantidade ??
+        0
+      );
+
+    if (estoqueDisponivel <= 0) {
+      Alert.alert(
+        "Produto indisponível",
+        "Este produto está sem estoque no momento."
+      );
+      return;
+    }
+
     const quantidadeNum = parseInt(quantidade, 10);
     if (!quantidade.trim() || Number.isNaN(quantidadeNum) || quantidadeNum <= 0) {
       Alert.alert('Validação', 'Informe uma quantidade válida.');
       return;
     }
+
+    if (quantidadeNum > estoqueDisponivel) {
+      Alert.alert(
+        "Estoque insuficiente",
+        `Há apenas ${estoqueDisponivel} unidade(s) disponível(is).`
+      );
+      return;
+    }
+
 
     setCarregando(true);
     try {
@@ -298,9 +323,9 @@ const SolicitacaoProduto = ({ navigation, route }) => {
                   <Text style={styles.servicoNome}>{produto.nome}</Text>
                 </View>
                 <TouchableOpacity onPress={toggleFavorite} activeOpacity={0.7} style={{ flexShrink: 0 }}>
-                  <Heart 
-                    size={24} 
-                    color={isFavorite ? "#e53935" : "#1F232E"} 
+                  <Heart
+                    size={24}
+                    color={isFavorite ? "#e53935" : "#1F232E"}
                     fill={isFavorite ? "#e53935" : "none"}
                     strokeWidth={2}
                   />

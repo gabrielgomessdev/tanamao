@@ -1,5 +1,12 @@
 import { API_URL } from "./api";
 
+import {
+    buscarProdutoPorId,
+    atualizarProduto
+} from './estoqueService';
+
+import { registrarMovimentacao } from './movimentacoesService';
+
 function normalizarNumero(valor, fallback = 0) {
     const numero = Number(valor);
     return Number.isFinite(numero) ? numero : fallback;
@@ -98,28 +105,101 @@ export async function ExibirSolicitacoesRecebidas(idPrestador) {
 }
 
 // UPDATE: Aceitar uma solicitação recebida
-export async function AceitarSolicitacao(id, modalidade, valorTaxa) {
+export async function AceitarSolicitacao(idSolicitacao) {
     try {
+        const itensResponse = await fetch(
+            `${API_URL}/itensSolicitacao`
+        );
+
+        const itens = await itensResponse.json();
+
+        const itensDaSolicitacao = itens.filter(
+            item =>
+                item.id_solicitacao?.toString() ===
+                idSolicitacao?.toString()
+        );
+
+        // baixa estoque
+        for (const item of itensDaSolicitacao) {
+
+            if (!item.id_produto) continue;
+
+            const produto =
+                await buscarProdutoPorId(
+                    item.id_produto
+                );
+
+            const estoqueAtual =
+                Number(produto.estoque || 0);
+
+            const quantidadeVendida =
+                Number(item.quantidade || 0);
+
+            const novoEstoque =
+                Math.max(
+                    estoqueAtual -
+                    quantidadeVendida,
+                    0
+                );
+
+            await atualizarProduto(
+                produto.id,
+                {
+                    estoque: novoEstoque,
+                    quantidade: novoEstoque,
+                }
+            );
+
+            await registrarMovimentacao({
+                tipo: "Saída",
+                produto: produto.nome,
+                produto_id: produto.originalId || produto.id,
+                codigo: produto.codigo || produto.id,
+                id_prestador: produto.id_prestador,
+
+                preco: produto.preco || 0,
+                marca: produto.marca || "",
+                embalagem: produto.embalagem || "",
+                peso: produto.peso || "",
+
+                classificacao: "Produto",
+                disponivel: true,
+
+                quantidade: quantidadeVendida,
+
+                estoque_anterior: estoqueAtual,
+                estoque_atual: novoEstoque,
+
+                local: produto.local || "Não informado",
+
+                observacao: `Pedido #${idSolicitacao}`,
+
+                data: new Date().toLocaleDateString("pt-BR")
+            });
+        }
+
         const response = await fetch(
-            `${API_URL}/solicitacoesServico/${id}`,
+            `${API_URL}/solicitacoesServico/${idSolicitacao}`,
             {
                 method: "PATCH",
                 headers: {
-                    "Content-Type": "application/json",
+                    "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    status: 'aceito',
-                    taxa_entrega_visita: modalidade != "retirada" ? parseFloat(valorTaxa) : null
-                }),
+                    status: "aceito"
+                })
             }
         );
 
         return response.ok;
-        
-    } catch(error) {
+
+    } catch (error) {
         console.log(
-            "Erro ao aceitar a solicitação: ", error
-        )
+            "Erro ao aceitar a solicitação:",
+            error
+        );
+
+        return false;
     }
 }
 

@@ -120,3 +120,29 @@ export async function listarEstoque() {
         return [];
     }
 }
+
+export async function buscarProdutoPorId(id) {
+    const response = await fetch(`${API_URL}/produtos/${id}`);
+
+    if (!response.ok) {
+        throw new Error('Produto não encontrado');
+    }
+
+    return await response.json();
+}
+
+export async function atualizarProduto(id, dados) {
+    const response = await fetch(`${API_URL}/produtos/${id}`, {
+        method: 'PATCH',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(dados),
+    });
+
+    if (!response.ok) {
+        throw new Error('Erro ao atualizar produto');
+    }
+
+    return await response.json();
+}
