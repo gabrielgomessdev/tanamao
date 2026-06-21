@@ -105,7 +105,7 @@ export async function ExibirSolicitacoesRecebidas(idPrestador) {
 }
 
 // UPDATE: Aceitar uma solicitação recebida
-export async function AceitarSolicitacao(idSolicitacao) {
+export async function AceitarSolicitacao(id, modalidade, valorTaxa) {
     try {
         const itensResponse = await fetch(
             `${API_URL}/itensSolicitacao`
@@ -172,21 +172,22 @@ export async function AceitarSolicitacao(idSolicitacao) {
 
                 local: produto.local || "Não informado",
 
-                observacao: `Pedido #${idSolicitacao}`,
+                observacao: `Pedido #${id}`,
 
                 data: new Date().toLocaleDateString("pt-BR")
             });
         }
 
         const response = await fetch(
-            `${API_URL}/solicitacoesServico/${idSolicitacao}`,
+            `${API_URL}/solicitacoesServico/${id}`,
             {
                 method: "PATCH",
                 headers: {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    status: "aceito"
+                    status: 'aceito',
+                    taxa_entrega_visita: modalidade != "retirada" ? parseFloat(valorTaxa) : null
                 })
             }
         );
