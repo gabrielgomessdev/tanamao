@@ -13,10 +13,18 @@ import { Ionicons } from '@expo/vector-icons';
 import ReturnScreen from '../../components/ui/ReturnScreen';
 import { API_URL } from '../../services/api';
 
+const estaDisponivel = (item) =>
+  item && (
+    item?.disponivel_venda === true ||
+    item?.disponivel === true ||
+    item?.['disponível'] === true
+  );
+
 export default function VitrinePrestador() {
   const navigation = useNavigation();
   const route = useRoute();
   const { prestadorId, prestadorNome: prestadorNomeParam } = route.params || {};
+  const prestadorIdStr = prestadorId != null ? String(prestadorId) : null;
 
   const [prestadorNome, setPrestadorNome] = useState(prestadorNomeParam || 'Prestador');
   const [usuario, setUsuario] = useState(null);
@@ -34,12 +42,13 @@ export default function VitrinePrestador() {
       }
 
       try {
-        const [usuarioRes, prestadorRes, servicosRes, produtosRes, avaliacoesRes] = await Promise.all([
-          fetch(`${API_URL}/usuarios/${prestadorId}`),
-          fetch(`${API_URL}/prestadores?id_prestador=${prestadorId}`),
-          fetch(`${API_URL}/servicos?id_prestador=${prestadorId}`),
-          fetch(`${API_URL}/produtos?id_prestador=${prestadorId}`),
-          fetch(`${API_URL}/solicitacoesServico?id_prestador=${prestadorId}`),
+        const [usuarioRes, prestadorResByIdPrestador, prestadorResByIdUsuario, servicosRes, produtosRes, avaliacoesRes] = await Promise.all([
+          fetch(`${API_URL}/usuarios/${prestadorIdStr}`),
+          fetch(`${API_URL}/prestadores?id_prestador=${encodeURIComponent(prestadorIdStr)}`),
+          fetch(`${API_URL}/prestadores?id_usuario=${encodeURIComponent(prestadorIdStr)}`),
+          fetch(`${API_URL}/servicos?id_prestador=${encodeURIComponent(prestadorIdStr)}`),
+          fetch(`${API_URL}/produtos?id_prestador=${encodeURIComponent(prestadorIdStr)}`),
+          fetch(`${API_URL}/solicitacoesServico?id_prestador=${encodeURIComponent(prestadorIdStr)}`),
         ]);
 
         if (usuarioRes.ok) {
@@ -48,19 +57,36 @@ export default function VitrinePrestador() {
           setPrestadorNome(usuario.nome || prestadorNomeParam || 'Prestador');
         }
 
-        if (prestadorRes.ok) {
-          const prestadores = await prestadorRes.json();
-          if (prestadores.length > 0) setPrestador(prestadores[0]);
+        let prestadorDados = [];
+
+        if (prestadorResByIdPrestador.ok) {
+          prestadorDados = await prestadorResByIdPrestador.json();
+        }
+
+        if ((!prestadorDados || prestadorDados.length === 0) && prestadorResByIdUsuario.ok) {
+          prestadorDados = await prestadorResByIdUsuario.json();
+        }
+
+        if (prestadorDados && prestadorDados.length > 0) {
+          const prestadorEncontrado = prestadorDados[0];
+          setPrestador(prestadorEncontrado);
+          setPrestadorNome(
+            prestadorEncontrado.nome_fantasia ||
+            prestadorEncontrado.nome_negocio ||
+            prestadorEncontrado.nome ||
+            prestadorNomeParam ||
+            prestadorNome
+          );
         }
 
         if (servicosRes.ok) {
           const servicosDados = await servicosRes.json();
-          setServicos((servicosDados || []).filter(item => item?.disponivel_venda === true));
+          setServicos((servicosDados || []).filter(estaDisponivel));
         }
 
         if (produtosRes.ok) {
           const produtosDados = await produtosRes.json();
-          setProdutos((produtosDados || []).filter(item => item?.disponivel_venda === true));
+          setProdutos((produtosDados || []).filter(estaDisponivel));
         }
 
         if (avaliacoesRes.ok) {
@@ -107,7 +133,23 @@ export default function VitrinePrestador() {
     return duracao;
   };
 
-  const fotoPerfil = prestador?.foto || prestador?.imagem || usuario?.foto || null;
+  const possuiPresencial = servicos.some(
+    (item) => item.atendimento_presencial === true || item.modalidade_presencial === true
+  );
+  const possuiOnline = servicos.some(
+    (item) => item.atendimento_online === true || item.modalidade_online === true
+  );
+  const possuiDomiciliar = servicos.some(
+    (item) => item.atendimento_domiciliar === true || item.modalidade_domiciliar === true
+  );
+
+  const fotoPerfil =
+    prestador?.foto ||
+    prestador?.imagem ||
+    usuario?.foto ||
+    prestador?.foto_perfil ||
+    null;
+
   const localizacao = prestador?.cidade && prestador?.estado
     ? `${prestador.cidade}, ${prestador.estado}`
     : 'Belo Horizonte, MG';
@@ -161,15 +203,21 @@ export default function VitrinePrestador() {
           </View>
 
           <View style={styles.modalitiesRow}>
-            <View style={styles.modalityChip}>
-              <Text style={styles.modalityText}>Presencial</Text>
-            </View>
-            <View style={styles.modalityChip}>
-              <Text style={styles.modalityText}>Online</Text>
-            </View>
-            <View style={styles.modalityChip}>
-              <Text style={styles.modalityText}>Domiciliar</Text>
-            </View>
+            {possuiPresencial && (
+              <View style={styles.modalityChip}>
+                <Text style={styles.modalityText}>Presencial</Text>
+              </View>
+            )}
+            {possuiOnline && (
+              <View style={styles.modalityChip}>
+                <Text style={styles.modalityText}>Online</Text>
+              </View>
+            )}
+            {possuiDomiciliar && (
+              <View style={styles.modalityChip}>
+                <Text style={styles.modalityText}>Domiciliar</Text>
+              </View>
+            )}
           </View>
 
           {prestador?.descricao ? (
@@ -230,6 +278,10 @@ export default function VitrinePrestador() {
                 key={String(item.id)}
                 style={styles.itemCard}
                 activeOpacity={0.8}
+                onPress={() => navigation.navigate('SolicitacaoProduto', {
+                  produto: item,
+                  prestadorNome,
+                })}
               >
                 <View style={styles.itemIconContainer}>
                   <Ionicons name="cube-outline" size={18} color="#5B6470" />
@@ -238,9 +290,9 @@ export default function VitrinePrestador() {
                   <Text style={styles.itemNome}>{item.nome}</Text>
                   <Text style={styles.itemPreco}>{formatarPreco(item.preco)}</Text>
                 </View>
-                <TouchableOpacity style={styles.botaoComprar}>
+                <View style={styles.botaoComprar}>
                   <Text style={styles.botaoComprarTexto}>Comprar</Text>
-                </TouchableOpacity>
+                </View>
               </TouchableOpacity>
             ))}
           </View>

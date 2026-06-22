@@ -24,6 +24,7 @@ import * as FileSystem from 'expo-file-system/legacy';
 
 import HomeHeader from '../../components/home/HomeHeader';
 import PesquisaFiltro from '../../components/PesquisaFiltro';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const HistoricoMovimentacoes = () => {
   const [filtro, setFiltro] = useState({
@@ -40,17 +41,30 @@ const HistoricoMovimentacoes = () => {
     carregarMovimentacoes();
   }, []);
 
-  const carregarMovimentacoes =
-    async () => {
-      try {
-        const dados =
-          await listarMovimentacoes();
+  const carregarMovimentacoes = async () => {
+    try {
 
-        setMovimentacoes(dados);
-      } catch (error) {
-        console.log(error);
-      }
-    };
+      const usuario = JSON.parse(
+        await AsyncStorage.getItem('@usuario')
+      );
+
+      const dados =
+        await listarMovimentacoes();
+
+      const movimentacoesPrestador =
+        dados.filter(
+          (mov) =>
+            mov.id_prestador === usuario.id
+        );
+
+      setMovimentacoes(
+        movimentacoesPrestador
+      );
+
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   const aplicarFiltro = () => {
     let lista = [...movimentacoes];

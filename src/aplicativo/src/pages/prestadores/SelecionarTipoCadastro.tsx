@@ -13,7 +13,7 @@ export default function SelecionarTipoCadastro() {
         <View style={styles.header}>
           <Text style={styles.title}>O que deseja{'\n'}fazer?</Text>
           <Text style={styles.subtitle}>
-            Escolha se deseja cadastrar ou editar um serviço/produto.
+            Escolha o tipo de serviço ou produto que deseja cadastrar.
           </Text>
         </View>
 
@@ -49,45 +49,6 @@ export default function SelecionarTipoCadastro() {
                 <Text style={styles.cardTitle}>Produto</Text>
                 <Text style={styles.cardDescription}>
                   Cadastre um novo produto para venda.
-                </Text>
-              </View>
-              <Ionicons name="chevron-forward-outline" size={20} color="#9CA3AF" />
-            </TouchableOpacity>
-          </View>
-        </View>
-
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Editar</Text>
-          <View style={styles.options}>
-            <TouchableOpacity
-              style={styles.card}
-              onPress={() => navigation.navigate('SelecionarServico')}
-              activeOpacity={0.8}
-            >
-              <View style={styles.cardIcon}>
-                <Ionicons name="create-outline" size={32} color="#10B981" />
-              </View>
-              <View style={styles.cardText}>
-                <Text style={styles.cardTitle}>Editar Serviço</Text>
-                <Text style={styles.cardDescription}>
-                  Atualize informações de seus serviços.
-                </Text>
-              </View>
-              <Ionicons name="chevron-forward-outline" size={20} color="#9CA3AF" />
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={styles.card}
-              onPress={() => navigation.navigate('SelecionarProduto')}
-              activeOpacity={0.8}
-            >
-              <View style={styles.cardIcon}>
-                <Ionicons name="create-outline" size={32} color="#10B981" />
-              </View>
-              <View style={styles.cardText}>
-                <Text style={styles.cardTitle}>Editar Produto</Text>
-                <Text style={styles.cardDescription}>
-                  Atualize informações de seus produtos.
                 </Text>
               </View>
               <Ionicons name="chevron-forward-outline" size={20} color="#9CA3AF" />

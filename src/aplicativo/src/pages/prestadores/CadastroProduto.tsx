@@ -37,7 +37,7 @@ export default function CadastroProduto() {
   const totalSteps = 3;
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [prestadorId, setPrestadorId] = useState<number | null>(null);
+  const [prestadorId, setPrestadorId] = useState<string | number | null>(null);
 
   const [formData, setFormData] = useState({
     nome: '',
@@ -63,7 +63,7 @@ export default function CadastroProduto() {
       const usuarioStorage = await AsyncStorage.getItem('@usuario');
       if (!usuarioStorage) return;
       const usuario = JSON.parse(usuarioStorage);
-      const id = usuario?.id ? parseInt(usuario.id, 10) : null;
+      const id = usuario?.id ?? null;
       setPrestadorId(id);
     };
     loadUsuario();
@@ -122,6 +122,10 @@ export default function CadastroProduto() {
 
     if (currentStep === totalSteps) {
       if (isSubmitting) return;
+      if (!prestadorId) {
+        Alert.alert('Erro', 'Não foi possível identificar seu usuário. Faça login novamente.');
+        return;
+      }
       setIsSubmitting(true);
       try {
         await cadastrarProduto({
@@ -163,8 +167,10 @@ export default function CadastroProduto() {
       <KeyboardAvoidingView
         style={styles.content}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 80}
       >
         <ScrollView
+          style={{ flex: 1 }}
           contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"

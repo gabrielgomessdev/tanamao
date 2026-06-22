@@ -60,7 +60,7 @@ const SolicitacaoServico = ({ navigation, route }) => {
 
   useEffect(() => {
     const carregarPrestador = async () => {
-      const prestadorId = servico?.id_prestador ? Number(servico.id_prestador) : null;
+      const prestadorId = servico?.id_prestador ? String(servico.id_prestador) : null;
       if (!prestadorId) return;
 
       if (prestadorNomeParam) {
@@ -120,7 +120,7 @@ const SolicitacaoServico = ({ navigation, route }) => {
   };
 
   const handleVerVitrinePrestador = () => {
-    const prestadorId = servico?.id_prestador ? Number(servico.id_prestador) : null;
+    const prestadorId = servico?.id_prestador ? String(servico.id_prestador) : null;
     if (!prestadorId) return;
     navigation.navigate('VitrinePrestador', {
       prestadorId,

@@ -27,6 +27,7 @@ export async function cadastrarCliente(formData) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 id_usuario: usuario.id,
+                id_cliente: usuario.id,
                 cpf: formData.cpfOuCnpj,
                 cidade: formData.cidade,
                 estado: formData.estado,

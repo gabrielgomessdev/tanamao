@@ -10,7 +10,8 @@ export async function cadastrarServico(dados) {
       body: JSON.stringify({
         ...dados,
         disponivel: dados.disponivel ?? true,
-        id_prestador: dados.id_prestador,
+        id_prestador:
+          dados.id_prestador != null ? String(dados.id_prestador) : dados.id_prestador,
         data_cadastro: new Date().toISOString(),
       }),
     });
@@ -36,7 +37,8 @@ export async function cadastrarProduto(dados) {
       body: JSON.stringify({
         ...dados,
         disponivel: dados.disponivel ?? true,
-        id_prestador: dados.id_prestador,
+        id_prestador:
+          dados.id_prestador != null ? String(dados.id_prestador) : dados.id_prestador,
         data_cadastro: new Date().toISOString(),
       }),
     });
@@ -96,8 +98,9 @@ export async function atualizarProduto(id, dados) {
 
 export async function listarServicos(prestadorId) {
   try {
-    const url = prestadorId
-      ? `${API_URL}/servicos?id_prestador=${prestadorId}`
+    const id = prestadorId != null ? String(prestadorId) : null;
+    const url = id
+      ? `${API_URL}/servicos?id_prestador=${encodeURIComponent(id)}`
       : `${API_URL}/servicos`;
 
     const response = await fetch(url, {
@@ -120,8 +123,9 @@ export async function listarServicos(prestadorId) {
 
 export async function listarProdutos(prestadorId) {
   try {
-    const url = prestadorId
-      ? `${API_URL}/produtos?id_prestador=${prestadorId}`
+    const id = prestadorId != null ? String(prestadorId) : null;
+    const url = id
+      ? `${API_URL}/produtos?id_prestador=${encodeURIComponent(id)}`
       : `${API_URL}/produtos`;
 
     const response = await fetch(url, {

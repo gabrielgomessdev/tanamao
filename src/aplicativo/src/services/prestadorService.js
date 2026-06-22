@@ -1,4 +1,7 @@
 import { API_URL } from './api';
+import { enviarCodigoEmail, enviarEmailContaConfirmada } from './emailService';
+
+const TEMPO_EXPIRACAO_CODIGO_MS = 10 * 60 * 1000;
 
 function somenteDigitos(valor = '') {
   return String(valor).replace(/\D/g, '');
@@ -10,6 +13,23 @@ function montarTipoServico(formData) {
     : formData.tipoServico;
 }
 
+function gerarExpiracaoCodigo() {
+  return new Date(Date.now() + TEMPO_EXPIRACAO_CODIGO_MS).toISOString();
+}
+
+async function buscarUsuarioPorEmail(email) {
+  const response = await fetch(
+    `${API_URL}/usuarios?email=${encodeURIComponent(email)}`
+  );
+
+  if (!response.ok) {
+    throw new Error('Erro ao buscar usuario.');
+  }
+
+  const usuarios = await response.json();
+  return usuarios[0];
+}
+
 export async function cadastrarPrestador(formData) {
   try {
     const email = formData.email?.trim();
@@ -17,15 +37,14 @@ export async function cadastrarPrestador(formData) {
     const tipoServico = montarTipoServico(formData);
     const isPessoaJuridica = documento.length > 11;
 
-    const usuarioExistenteResponse = await fetch(`${API_URL}/usuarios?email=${encodeURIComponent(email)}`);
-    if (!usuarioExistenteResponse.ok) {
-      throw new Error('Nao foi possivel validar o e-mail informado.');
-    }
+    const usuarioExistente = await buscarUsuarioPorEmail(email);
 
-    const usuariosExistentes = await usuarioExistenteResponse.json();
-    if (Array.isArray(usuariosExistentes) && usuariosExistentes.length > 0) {
+    if (usuarioExistente) {
       throw new Error('Ja existe uma conta cadastrada com este e-mail.');
     }
+
+    const codigoConfirmacao = await enviarCodigoEmail(email, formData.nome);
+    const codigoExpiraEm = gerarExpiracaoCodigo();
 
     const usuarioResponse = await fetch(`${API_URL}/usuarios`, {
       method: 'POST',
@@ -36,7 +55,10 @@ export async function cadastrarPrestador(formData) {
         senha: formData.senha,
         telefone: formData.telefone,
         tipo: 'prestador',
-        ativo: true,
+        ativo: false,
+        email_confirmado: false,
+        codigo_confirmacao: codigoConfirmacao,
+        codigo_confirmacao_expira_em: codigoExpiraEm,
         data_cadastro: new Date().toISOString(),
       }),
     });
@@ -48,9 +70,9 @@ export async function cadastrarPrestador(formData) {
     const usuario = await usuarioResponse.json();
 
     const prestadorPayload = {
-      id: Number(usuario.id),
-      id_prestador: Number(usuario.id),
-      id_usuario: Number(usuario.id),
+      id: usuario.id,
+      id_prestador: usuario.id,
+      id_usuario: usuario.id,
       nome_negocio: formData.nomeNegocio?.trim(),
       nome_fantasia: formData.nomeNegocio?.trim(),
       ramo: tipoServico,
@@ -67,7 +89,7 @@ export async function cadastrarPrestador(formData) {
       estado: '',
       avaliacao_media: 0,
       total_avaliacoes: 0,
-      ativo: true,
+      ativo: false,
       data_cadastro: new Date().toISOString(),
     };
 
@@ -83,16 +105,19 @@ export async function cadastrarPrestador(formData) {
 
     const prestador = await prestadorResponse.json();
 
-    const rotaComplementar = isPessoaJuridica ? 'prestadoresPJ' : 'prestadoresPF';
+    const rotaComplementar = isPessoaJuridica
+      ? 'prestadoresPJ'
+      : 'prestadoresPF';
+
     const payloadComplementar = isPessoaJuridica
       ? {
-          id_empresario: Number(usuario.id),
+          id_empresario: usuario.id,
           cnpj: documento,
           nome_fantasia: formData.nomeNegocio?.trim(),
           nome_responsavel: formData.nome?.trim(),
         }
       : {
-          id_empresario: Number(usuario.id),
+          id_empresario: usuario.id,
           cpf: documento,
           nome_completo: formData.nome?.trim(),
           nome_negocio: formData.nomeNegocio?.trim(),
@@ -110,9 +135,134 @@ export async function cadastrarPrestador(formData) {
 
     const dadosComplementares = await complementarResponse.json();
 
-    return { sucesso: true, usuario, prestador, dadosComplementares };
+    return {
+      sucesso: true,
+      usuario,
+      prestador,
+      dadosComplementares,
+      codigoConfirmacao,
+      codigoExpiraEm,
+    };
   } catch (error) {
     console.error('Erro no cadastro de prestador:', error.message);
     return { sucesso: false, erro: error.message };
+  }
+}
+
+export async function validarRegistro(email, codigoDigitado) {
+  try {
+    if (!email || !codigoDigitado) {
+      throw new Error('E-mail ou codigo nao informado.');
+    }
+
+    const usuario = await buscarUsuarioPorEmail(email);
+
+    if (!usuario) {
+      throw new Error('Usuario nao encontrado.');
+    }
+
+    if (usuario.email_confirmado) {
+      throw new Error('Esta conta ja foi confirmada.');
+    }
+
+    const codigoExpiraEm = usuario.codigo_confirmacao_expira_em
+      ? new Date(usuario.codigo_confirmacao_expira_em).getTime()
+      : null;
+
+    if (codigoExpiraEm && codigoExpiraEm < Date.now()) {
+      throw new Error('Codigo expirado. Solicite um novo codigo.');
+    }
+
+    if (String(usuario.codigo_confirmacao) !== String(codigoDigitado).trim()) {
+      throw new Error('Codigo invalido.');
+    }
+
+    const updateResponse = await fetch(`${API_URL}/usuarios/${usuario.id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        ativo: true,
+        email_confirmado: true,
+        codigo_confirmacao: null,
+        codigo_confirmacao_expira_em: null,
+      }),
+    });
+
+    if (!updateResponse.ok) {
+      throw new Error('Erro ao confirmar usuario.');
+    }
+
+    const usuarioAtualizado = await updateResponse.json();
+
+    try {
+      await enviarEmailContaConfirmada(
+        usuarioAtualizado.email,
+        usuarioAtualizado.nome
+      );
+    } catch (error) {
+      console.warn(
+        'Nao foi possivel enviar o e-mail final de confirmacao da conta:',
+        error?.message || error
+      );
+    }
+
+    return {
+      sucesso: true,
+      usuario: usuarioAtualizado,
+    };
+  } catch (error) {
+    console.error('Erro ao validar o usuario:', error.message);
+    return {
+      sucesso: false,
+      erro: error.message,
+    };
+  }
+}
+
+export async function reenviarCodigoPrestador(email) {
+  try {
+    if (!email) {
+      throw new Error('E-mail nao informado.');
+    }
+
+    const usuario = await buscarUsuarioPorEmail(email);
+
+    if (!usuario) {
+      throw new Error('Usuario nao encontrado.');
+    }
+
+    if (usuario.email_confirmado) {
+      throw new Error('Esta conta ja foi confirmada.');
+    }
+
+    const codigoConfirmacao = await enviarCodigoEmail(email, usuario.nome);
+    const codigoExpiraEm = gerarExpiracaoCodigo();
+
+    const updateResponse = await fetch(`${API_URL}/usuarios/${usuario.id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        codigo_confirmacao: codigoConfirmacao,
+        codigo_confirmacao_expira_em: codigoExpiraEm,
+      }),
+    });
+
+    if (!updateResponse.ok) {
+      throw new Error('Erro ao atualizar o codigo de confirmacao.');
+    }
+
+    const usuarioAtualizado = await updateResponse.json();
+
+    return {
+      sucesso: true,
+      usuario: usuarioAtualizado,
+      codigoExpiraEm,
+    };
+  } catch (error) {
+    console.error('Erro ao reenviar o codigo:', error.message);
+    return {
+      sucesso: false,
+      erro: error.message,
+    };
   }
 }

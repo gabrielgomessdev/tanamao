@@ -51,6 +51,8 @@ export async function listarEstoque() {
 
                     originalId: item.id,
 
+                    id_prestador: item.id_prestador,
+
                     tipo: 'produto',
 
                     nome: item.nome,
@@ -95,13 +97,13 @@ export async function listarEstoque() {
                         item.descricao,
 
                     marca:
-                        ultimaMovimentacao?.marca || '',
+                        item.marca || '',
 
                     embalagem:
-                        ultimaMovimentacao?.embalagem || '',
+                        item.embalagem || '',
 
                     peso:
-                        ultimaMovimentacao?.peso || '',
+                        item.peso || '',
                 };
             });
 

@@ -7,7 +7,7 @@
       "senha": "123",
       "tipo": "cliente",
       "data_cadastro": "2026-05-19T10:00:00",
-      "ativo": true 
+      "ativo": true
     },
     {
       "id": "2",
@@ -28,6 +28,36 @@
       "data_cadastro": "2026-05-01T09:00:00",
       "ativo": true,
       "tipo": "prestador"
+    },
+    {
+      "nome": "Mario Bros",
+      "email": "mariobros@email.com",
+      "senha": "Senha@123",
+      "telefone": "(11) 94257-0865",
+      "tipo": "prestador",
+      "ativo": true,
+      "data_cadastro": "2026-06-01T00:41:28.318Z",
+      "id": "g9f9i4I4ynY"
+    },
+    {
+      "nome": "A B C",
+      "email": "testec@email.com",
+      "senha": "Teste123.",
+      "telefone": "(46) 76464-6646",
+      "tipo": "cliente",
+      "ativo": true,
+      "data_cadastro": "2026-06-02T01:21:32.760Z",
+      "id": "I5K52yvftrk"
+    },
+    {
+      "nome": "X Y Z",
+      "email": "testep@email.com",
+      "senha": "Teste123.",
+      "telefone": "(64) 64646-4389",
+      "tipo": "prestador",
+      "ativo": true,
+      "data_cadastro": "2026-06-02T01:24:19.334Z",
+      "id": "Dsizn7yM-Dk"
     }
   ],
   "categorias": [
@@ -144,13 +174,86 @@
       "ativa": true
     }
   ],
-  "clientes": [],
+  "clientes": [
+    {
+      "id_usuario": "I5K52yvftrk",
+      "id_cliente": "I5K52yvftrk",
+      "cpf": "646.464.646-46",
+      "cidade": "Abaeté",
+      "estado": "MG",
+      "servicos_interesse": [
+        "Outros"
+      ],
+      "modalidade_presencial": true,
+      "modalidade_online": false,
+      "modalidade_domiciliar": false,
+      "observacoes": "A",
+      "id": "h9UE1BWmPdo"
+    }
+  ],
   "prestadores": [
     {
       "id_prestador": 3,
       "ramo": 9,
       "descricao": "A hospitalidade mineira em forma de doce. Desfrute do verdadeiro aconchego de Minas Gerais através de nossas receitas.",
       "id": "UjCQuM5-LgE"
+    },
+    {
+      "id": "LrDDgX4lMjc",
+      "id_prestador": null,
+      "id_usuario": null,
+      "nome_negocio": "Mario Bros INC",
+      "nome_fantasia": "Mario Bros INC",
+      "ramo": "Encanador",
+      "tipo_servico": "Encanador",
+      "descricao": "Problemas com seu encanamento? Ligue para a gente!",
+      "descricao_servico": "Problemas com seu encanamento? Ligue para a gente!",
+      "atendimento_presencial": true,
+      "atendimento_online": false,
+      "atendimento_domiciliar": true,
+      "cpf": "",
+      "cnpj": "64329587059643",
+      "foto": "",
+      "cidade": "",
+      "estado": "",
+      "avaliacao_media": 0,
+      "total_avaliacoes": 0,
+      "ativo": true,
+      "data_cadastro": "2026-06-01T00:41:28.342Z"
+    },
+    {
+      "id_usuario": "g9f9i4I4ynY",
+      "foto": "file:///data/user/0/host.exp.exponent/cache/ImagePicker/0a462fbb-8c2b-44cf-8ac9-3a8056f03836.jpeg",
+      "id": "h59cClWVk44",
+      "cidade": "São Paulo",
+      "estado": "SP",
+      "cep": "02351-130",
+      "rua": "Rua José Cintas Gutierres",
+      "numero": "132",
+      "bairro": "Parque Casa de Pedra"
+    },
+    {
+      "id": "WlmiIK1dPXQ",
+      "id_prestador": "Dsizn7yM-Dk",
+      "id_usuario": "Dsizn7yM-Dk",
+      "nome_negocio": "X Y Z z",
+      "nome_fantasia": "X Y Z z",
+      "ramo": "Assistencia tecnica",
+      "tipo_servico": "Assistencia tecnica",
+      "descricao": "hahssh",
+      "descricao_servico": "hahssh",
+      "atendimento_presencial": true,
+      "atendimento_online": false,
+      "atendimento_domiciliar": false,
+      "cpf": "",
+      "cnpj": "46464975576494",
+      "foto": "",
+      "cidade": "",
+      "estado": "",
+      "avaliacao_media": 0,
+      "total_avaliacoes": 0,
+      "ativo": true,
+      "data_cadastro": "2026-06-02T01:24:19.367Z"
     }
   ],
   "prestadoresPF": [],
@@ -161,54 +264,109 @@
       "nome_fantasia": "Doce Beagá",
       "nome_responsavel": "Dono Doce Beagá",
       "id": "vpgBZs14Y9A"
+    },
+    {
+      "id_empresario": null,
+      "cnpj": "64329587059643",
+      "nome_fantasia": "Mario Bros INC",
+      "nome_responsavel": "Mario Bros",
+      "id": "k-flpVGQe4A"
+    },
+    {
+      "id_empresario": "Dsizn7yM-Dk",
+      "cnpj": "46464975576494",
+      "nome_fantasia": "X Y Z z",
+      "nome_responsavel": "X Y Z",
+      "id": "EVhRJIgS6C0"
     }
   ],
   "relacaoUsuarios": [],
   "notificacoes": [],
   "servicos": [
     {
-      "id": "1",
       "nome": "Troca de tomada",
-      "descricao": null,
+      "descricao": "",
       "ramo": "Eletricista",
-      "categoria": "Eletricista",
       "preco_base": 35,
+      "orcamento": false,
+      "duracao_atendimento": 0,
+      "modalidade_presencial": true,
+      "modalidade_online": false,
+      "modalidade_domiciliar": false,
+      "dias_disponiveis": [],
+      "disponivel_venda": false,
+      "imagem": "file:///data/user/0/host.exp.exponent/cache/ImagePicker/8ab5682d-ebe5-4db1-882c-83ec415230a6.jpeg",
       "id_prestador": 2,
-      "disponivel": true,
-      "duracao_atendimento": "00:10:00"
+      "id": "1"
     },
     {
-      "id": "2",
       "nome": "Revisão elétrica",
       "descricao": "Diagnóstico completo do sistema elétrico domiciliar e comercial, com inspeção de fiações, quadros de distribuição, tomadas, disjuntores e aterramento, identificando pontos de aquecimento, fugas de corrente ou desgastes",
       "ramo": "Eletricista",
-      "categoria": "Eletricista",
       "preco_base": 120,
+      "orcamento": false,
+      "duracao_atendimento": 302,
+      "modalidade_presencial": true,
+      "modalidade_online": false,
+      "modalidade_domiciliar": false,
+      "dias_disponiveis": [],
+      "disponivel_venda": true,
+      "imagem": null,
       "id_prestador": 2,
-      "disponivel": true,
-      "duracao_atendimento": "01:00:00"
+      "id": "2"
     },
     {
-      "id": "3",
       "nome": "Poda de jardim",
-      "descricao": null,
+      "descricao": "",
       "ramo": "Jardineiro",
-      "categoria": "Jardineiro",
       "preco_base": 180,
+      "orcamento": false,
+      "duracao_atendimento": 122,
+      "modalidade_presencial": true,
+      "modalidade_online": false,
+      "modalidade_domiciliar": false,
+      "dias_disponiveis": [],
+      "disponivel_venda": true,
+      "imagem": null,
       "id_prestador": 2,
-      "disponivel": true,
-      "duracao_atendimento": "01:30:00"
+      "id": "3"
     },
     {
-      "id": "4",
       "nome": "Plantio de mudas",
       "descricao": "Plantio de mudas em solo ou vaso fornecido pelo cliente. Adubação inclusa.",
       "ramo": "Jardineiro",
-      "categoria": "Jardineiro",
       "preco_base": 15,
+      "orcamento": false,
+      "duracao_atendimento": null,
+      "modalidade_presencial": true,
+      "modalidade_online": false,
+      "modalidade_domiciliar": false,
+      "dias_disponiveis": [],
+      "disponivel_venda": true,
+      "imagem": null,
       "id_prestador": 2,
-      "disponivel": true,
-      "duracao_atendimento": "00:05:00"
+      "id": "4"
+    },
+    {
+      "nome": "uwbwnsndbd",
+      "descricao": "usuwnnddh",
+      "ramo": "Edição de vídeo",
+      "preco_base": 100000,
+      "orcamento": false,
+      "duracao_atendimento": 540,
+      "modalidade_presencial": true,
+      "modalidade_online": false,
+      "modalidade_domiciliar": false,
+      "dias_disponiveis": [
+        "Sábado",
+        "Quinta-feira",
+        "Sexta-feira",
+        "Quarta-feira"
+      ],
+      "disponivel_venda": false,
+      "imagem": null,
+      "id_prestador": "Dsizn7yM-Dk",
+      "id": "ckySarKDEEM"
     }
   ],
   "produtos": [
@@ -221,7 +379,7 @@
       "estoque": null,
       "id_prestador": 3,
       "imagem": null,
-      "disponível": true
+      "disponivel": true
     },
     {
       "id": "2",
@@ -232,7 +390,7 @@
       "estoque": null,
       "id_prestador": 3,
       "imagem": null,
-      "disponível": true
+      "disponivel": true
     }
   ],
   "fornecedores": [],
@@ -257,12 +415,16 @@
       "status_pagamento": "pago",
       "forma_pagamento": "PIX",
       "observacao": "Tomadas da cozinha sem funcionar.",
-      "valor_total": 280
+      "valor_total": 280,
+      "avaliacao_prestador": 3.5,
+      "comentario_prestador": "Demora um pouco a responder, mas é educado e finalizamos bem o processo",
+      "avaliacao_cliente": 5,
+      "comentario_cliente": "Atencioso e paciente"
     },
     {
       "id": "2",
       "tipo": "orçamento",
-      "status": "aceito",
+      "status": "finalizado",
       "id_prestador": 2,
       "avaliacao": null,
       "comentario": null,
@@ -274,10 +436,10 @@
       "modalidade": "visita",
       "endereco_completo": "Rua Sergipe, 550, Funcionários - Belo Horizonte/MG",
       "taxa_entrega_visita": 15,
-      "status_pagamento": "pendente",
-      "forma_pagamento": "dinheiro",
+      "status_pagamento": "pago",
+      "forma_pagamento": "pix",
       "observacao": "Preciso podar cerca viva e plantar flores.",
-      "valor_total": 375
+      "valor_total": 350
     },
     {
       "id": "3",
@@ -429,240 +591,71 @@
       "avaliacao_item": null
     }
   ],
+  "problemasRelatados": [
+    {
+      "id_solicitacao": "1",
+      "id_autor_relato": "2",
+      "id_prestador": 2,
+      "id_cliente": "1",
+      "descricao": "Problema ",
+      "data_relato": "2026-06-13T20:04:47.537Z",
+      "id": "1"
+    },
+    {
+      "id_solicitacao": "1",
+      "id_autor_relato": "2",
+      "id_prestador": 2,
+      "id_cliente": "1",
+      "descricao": "Teste novamente",
+      "data_relato": "2026-06-13T20:09:26.266Z",
+      "id": "2"
+    },
+    {
+      "id_solicitacao": "1",
+      "id_autor_relato": "2",
+      "id_prestador": 2,
+      "id_cliente": "1",
+      "descricao": "Prob hora ",
+      "data_relato": "2026-06-13 17:11:30",
+      "id": "3"
+    },
+    {
+      "id_solicitacao": "1",
+      "id_autor_relato": "2",
+      "id_prestador": 2,
+      "id_cliente": "1",
+      "descricao": "Relato de problema",
+      "data_relato": "2026-06-13 17:13:33",
+      "id": "4"
+    },
+    {
+      "id_solicitacao": "2",
+      "id_autor_relato": "2",
+      "id_prestador": 2,
+      "id_cliente": "1",
+      "descricao": "Tenho um problema",
+      "data_relato": "2026-06-13 17:14:46",
+      "id": "ub13jp4U2hU"
+    },
+    {
+      "id_solicitacao": "2",
+      "id_autor_relato": "2",
+      "id_prestador": 2,
+      "id_cliente": "1",
+      "descricao": "No dia combinado para o atendimento da demanda, o cliente estava indisponível. Portanto, é necessário cancelar o serviço.",
+      "data_relato": "2026-06-13 18:20:34",
+      "id": "ChaPvIs7TLg"
+    }
+  ],
   "avaliacoesServico": [],
   "locaisEstoque": [],
   "estoque": [],
   "movimentacoesEstoque": [],
-  "contas": [
-    {
-      "id": "LkKqjJxuwBg",
-      "titulo": "Reposição de estoque - Chocolate",
-      "valor": 150.8,
-      "tipo": "pagar",
-      "categoria": "Fornecedor",
-      "vencimento": "2026-05-28T01:13:19.456Z",
-      "status": "Pendente"
-    },
-    {
-      "id": "seed-fin-2026-01-01",
-      "titulo": "Venda de servico eletrico",
-      "valor": 820,
-      "tipo": "receber",
-      "categoria": "Servicos",
-      "vencimento": "2026-01-12T12:00:00.000Z",
-      "status": "Recebido"
-    },
-    {
-      "id": "seed-fin-2026-01-02",
-      "titulo": "Compra de ferramentas",
-      "valor": 310.5,
-      "tipo": "pagar",
-      "categoria": "Equipamentos",
-      "vencimento": "2026-01-18T12:00:00.000Z",
-      "status": "Pago"
-    },
-    {
-      "id": "seed-fin-2026-02-01",
-      "titulo": "Pedido de manutencao residencial",
-      "valor": 460,
-      "tipo": "receber",
-      "categoria": "Servicos",
-      "vencimento": "2026-02-07T12:00:00.000Z",
-      "status": "Recebido"
-    },
-    {
-      "id": "seed-fin-2026-02-02",
-      "titulo": "Assinatura de software",
-      "valor": 89.9,
-      "tipo": "pagar",
-      "categoria": "Assinaturas",
-      "vencimento": "2026-02-20T12:00:00.000Z",
-      "status": "Pago"
-    },
-    {
-      "id": "seed-fin-2026-03-01",
-      "titulo": "Venda de produto personalizado",
-      "valor": 735,
-      "tipo": "receber",
-      "categoria": "Vendas",
-      "vencimento": "2026-03-11T12:00:00.000Z",
-      "status": "Recebido"
-    },
-    {
-      "id": "seed-fin-2026-03-02",
-      "titulo": "Anuncio em rede social",
-      "valor": 180,
-      "tipo": "pagar",
-      "categoria": "Marketing",
-      "vencimento": "2026-03-23T12:00:00.000Z",
-      "status": "Pago"
-    },
-    {
-      "id": "seed-fin-2026-04-01",
-      "titulo": "Orcamento aprovado - pintura",
-      "valor": 1250,
-      "tipo": "receber",
-      "categoria": "Servicos",
-      "vencimento": "2026-04-15T12:00:00.000Z",
-      "status": "Recebido"
-    },
-    {
-      "id": "seed-fin-2026-04-02",
-      "titulo": "Materia-prima para producao",
-      "valor": 520,
-      "tipo": "pagar",
-      "categoria": "Fornecedor",
-      "vencimento": "2026-04-25T12:00:00.000Z",
-      "status": "Pago"
-    },
-    {
-      "id": "seed-fin-2026-05-01",
-      "titulo": "Reposicao de estoque - Chocolate",
-      "valor": 150.8,
-      "tipo": "pagar",
-      "categoria": "Fornecedor",
-      "vencimento": "2026-05-28T12:00:00.000Z",
-      "status": "Pendente"
-    },
-    {
-      "id": "seed-fin-2026-05-02",
-      "titulo": "Pedido em aberto - festa corporativa",
-      "valor": 980,
-      "tipo": "receber",
-      "categoria": "Vendas",
-      "vencimento": "2026-05-31T12:00:00.000Z",
-      "status": "Pendente"
-    },
-    {
-      "id": "seed-fin-2026-06-01",
-      "titulo": "Contrato mensal de manutencao",
-      "valor": 1400,
-      "tipo": "receber",
-      "categoria": "Servicos",
-      "vencimento": "2026-06-10T12:00:00.000Z",
-      "status": "Pendente"
-    },
-    {
-      "id": "seed-fin-2026-06-02",
-      "titulo": "Imposto mensal DAS",
-      "valor": 75.6,
-      "tipo": "pagar",
-      "categoria": "Impostos",
-      "vencimento": "2026-06-20T12:00:00.000Z",
-      "status": "Pendente"
-    },
-    {
-      "id": "seed-fin-2026-07-01",
-      "titulo": "Venda de kit promocional",
-      "valor": 640,
-      "tipo": "receber",
-      "categoria": "Vendas",
-      "vencimento": "2026-07-08T12:00:00.000Z",
-      "status": "Pendente"
-    },
-    {
-      "id": "seed-fin-2026-07-02",
-      "titulo": "Frete de entregas",
-      "valor": 230,
-      "tipo": "pagar",
-      "categoria": "Entregas",
-      "vencimento": "2026-07-19T12:00:00.000Z",
-      "status": "Pendente"
-    },
-    {
-      "id": "seed-fin-2026-08-01",
-      "titulo": "Servico de consultoria",
-      "valor": 2100,
-      "tipo": "receber",
-      "categoria": "Servicos",
-      "vencimento": "2026-08-14T12:00:00.000Z",
-      "status": "Pendente"
-    },
-    {
-      "id": "seed-fin-2026-08-02",
-      "titulo": "Manutencao de equipamentos",
-      "valor": 390,
-      "tipo": "pagar",
-      "categoria": "Equipamentos",
-      "vencimento": "2026-08-22T12:00:00.000Z",
-      "status": "Pendente"
-    },
-    {
-      "id": "seed-fin-2026-09-01",
-      "titulo": "Venda para cliente recorrente",
-      "valor": 1180,
-      "tipo": "receber",
-      "categoria": "Vendas",
-      "vencimento": "2026-09-09T12:00:00.000Z",
-      "status": "Pendente"
-    },
-    {
-      "id": "seed-fin-2026-09-02",
-      "titulo": "Campanha de divulgacao",
-      "valor": 450,
-      "tipo": "pagar",
-      "categoria": "Marketing",
-      "vencimento": "2026-09-27T12:00:00.000Z",
-      "status": "Pendente"
-    },
-    {
-      "id": "seed-fin-2026-10-01",
-      "titulo": "Evento de fim de ano - entrada",
-      "valor": 1750,
-      "tipo": "receber",
-      "categoria": "Eventos",
-      "vencimento": "2026-10-13T12:00:00.000Z",
-      "status": "Pendente"
-    },
-    {
-      "id": "seed-fin-2026-10-02",
-      "titulo": "Compra de embalagens",
-      "valor": 610,
-      "tipo": "pagar",
-      "categoria": "Fornecedor",
-      "vencimento": "2026-10-24T12:00:00.000Z",
-      "status": "Pendente"
-    },
-    {
-      "id": "seed-fin-2026-11-01",
-      "titulo": "Venda Black Friday",
-      "valor": 2600,
-      "tipo": "receber",
-      "categoria": "Vendas",
-      "vencimento": "2026-11-18T12:00:00.000Z",
-      "status": "Pendente"
-    },
-    {
-      "id": "seed-fin-2026-11-02",
-      "titulo": "Taxas de plataforma",
-      "valor": 320,
-      "tipo": "pagar",
-      "categoria": "Taxas",
-      "vencimento": "2026-11-26T12:00:00.000Z",
-      "status": "Pendente"
-    },
-    {
-      "id": "seed-fin-2026-12-01",
-      "titulo": "Encomendas de dezembro",
-      "valor": 3400,
-      "tipo": "receber",
-      "categoria": "Eventos",
-      "vencimento": "2026-12-12T12:00:00.000Z",
-      "status": "Pendente"
-    },
-    {
-      "id": "seed-fin-2026-12-02",
-      "titulo": "Reposicao final de estoque",
-      "valor": 940,
-      "tipo": "pagar",
-      "categoria": "Fornecedor",
-      "vencimento": "2026-12-21T12:00:00.000Z",
-      "status": "Pendente"
-    }
-  ],
+  "contas": [],
   "contasReceber": [],
   "contasPagar": [],
   "diasTrabalho": [],
   "horariosTrabalho": [],
-  "solicitacoesAlteracaoEscopo": []
+  "solicitacoesAlteracaoEscopo": [],
+  "$schema": "./node_modules/json-server/schema.json"
 }

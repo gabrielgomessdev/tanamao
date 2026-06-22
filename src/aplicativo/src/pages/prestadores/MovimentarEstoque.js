@@ -28,6 +28,7 @@ import {
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { Ionicons } from '@expo/vector-icons';
 import HomeHeader from '../../components/home/HomeHeader';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const Select = ({
   label,
@@ -116,6 +117,9 @@ const MovimentarEstoque = ({
   const { produto } =
     route.params || {};
 
+  const [prestadorId, setPrestadorId] =
+    useState(null);
+
   const [tipo, setTipo] = useState('');
   const [data, setData] = useState(
     new Date()
@@ -200,7 +204,7 @@ const MovimentarEstoque = ({
       );
 
       setSituacao(
-        produto?.disponivel
+        produto?.disponivel_venda
           ? 'Ativo'
           : 'Inativo'
       );
@@ -230,14 +234,68 @@ const MovimentarEstoque = ({
   const carregarLocais =
     async () => {
       try {
+        const usuario =
+          JSON.parse(
+            await AsyncStorage.getItem(
+              '@usuario'
+            )
+          );
+
         const dados =
-          await listarLocaisEstoque();
+          await listarLocaisEstoque(
+            usuario.id
+          );
 
         setLocais(dados);
       } catch (error) {
         console.log(error);
       }
     };
+
+  useEffect(() => {
+    carregarPrestador();
+  }, []);
+
+  const carregarPrestador = async () => {
+    try {
+
+      const usuarioStorage =
+        await AsyncStorage.getItem(
+          '@usuario'
+        );
+
+      const usuario =
+        usuarioStorage
+          ? JSON.parse(usuarioStorage)
+          : null;
+
+      if (!usuario) {
+        return;
+      }
+
+      const response = await fetch(
+        `${API_URL}/prestadores`
+      );
+
+      const prestadores =
+        await response.json();
+
+      const prestador =
+        prestadores.find(
+          (item) =>
+            item.id_usuario === usuario.id
+        );
+
+      if (prestador) {
+        setPrestadorId(
+          prestador.id_prestador
+        );
+      }
+
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   const handleMovimentar =
     async () => {
@@ -354,11 +412,11 @@ const MovimentarEstoque = ({
 
           produto: nome,
 
-          produto_id:
-            produto.originalId ||
-            produto.id,
+          produto_id:produto.id,
 
           codigo: codigo,
+
+          id_prestador: prestadorId,
 
           preco: precoFormatado,
 
@@ -412,6 +470,7 @@ const MovimentarEstoque = ({
         );
       }
     };
+    
 
   return (
     <View style={styles.page}>
@@ -578,10 +637,8 @@ const MovimentarEstoque = ({
               <TextInput
                 style={[
                   styles.input,
-                  styles.inputDisabled,
                 ]}
                 value={marca}
-                editable={false}
                 onChangeText={setMarca}
                 placeholder="Marca"
                 placeholderTextColor="#94A3B8"
