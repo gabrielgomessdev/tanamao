@@ -7,7 +7,9 @@ Clique nas imagens abaixo para acessar os conteúdos
 [![PDF - Apresentação "Tá na Mão!"](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4/blob/main/docs/img/Capa%20Slide.png)]([https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4/blob/main/docs/img/Capa%20Slide.png](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4/blob/main/docs/img/Apresenta%C3%A7%C3%A3o%20-%20T%C3%A1%20na%20M%C3%A3o!.pdf))
 
 ### Vídeo de apresentação
-[Vídeo da Apresentação - "Tá na Mão!"]()
+[Vídeo da Apresentação - "Tá na Mão!"](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4/blob/main/docs/img/videos/videov1.mp4)
+
+*Nota: Devido ao tamanho do vídeo, o GitHub não consegue reproduzi-lo diretamente no navegador. Por favor, faça o download do arquivo para assisti-lo em sua máquina.
 
 
 ## Título do Projeto
@@ -43,8 +45,5 @@ O Verde-Água (#00A2AD) o equilíbrio entre a inovação, a clareza e a renovaç
 
 O Amarelo Dourado (#EF9E31) usado no logo representa a energia que move o negócio, trazendo a sensação de otimismo e dinamismo para o nosso símbolo.
 
-# Apresentação da Solução
 
-Nota: Devido ao tamanho do vídeo, o GitHub não consegue reproduzi-lo diretamente no navegador. Por favor, faça o download do arquivo para assisti-lo em sua máquina.
 
-[Clique aqui para abrir e baixar o vídeo](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4/blob/main/docs/img/videos/videov1.mp4)
