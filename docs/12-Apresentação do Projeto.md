@@ -42,3 +42,9 @@ O Azul Vivo (#006FCC) relembra a origem de inovação tecnológica da ferramenta
 O Verde-Água (#00A2AD) o equilíbrio entre a inovação, a clareza e a renovação. A representação do novo jeito de se fazer coisas já cotidianas. Ela traz a sensação de modernidade ao nosso ambiente digital, sendo usada na maior parte dos nossos destaques.
 
 O Amarelo Dourado (#EF9E31) usado no logo representa a energia que move o negócio, trazendo a sensação de otimismo e dinamismo para o nosso símbolo.
+
+# Apresentação da Solução
+
+Nota: Devido ao tamanho do vídeo, o GitHub não consegue reproduzi-lo diretamente no navegador. Por favor, faça o download do arquivo para assisti-lo em sua máquina.
+
+[Clique aqui para abrir e baixar o vídeo](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4/blob/main/docs/img/videos/videov1.mp4)
