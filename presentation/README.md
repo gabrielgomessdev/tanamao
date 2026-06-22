@@ -1,5 +1,5 @@
 # Apresentação da Solução
 
-Faça uma apresentação de um resumo de todos o processo de desenvolvimento e no final apresente a solução desenvolvida, usando um pequeno vídeo.
+Nota: Devido ao tamanho do vídeo, o GitHub não consegue reproduzi-lo diretamente no navegador. Por favor, faça o download do arquivo para assisti-lo em sua máquina.
 
 [Clique aqui para assistir ao vídeo](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t1-t1grupo4/blob/main/docs/img/videos/videov1.mp4)
